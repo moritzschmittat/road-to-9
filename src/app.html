@@ -823,6 +823,15 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .nextup{font-size:18px;margin:0}   /* inside the card, same as the other card titles */
 .sbtns{flex-wrap:wrap;gap:8px}
 .session .chooser{margin:0}
+.tltime{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.tlt-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tlt-head .eyebrow{margin:0}
+.tlt-head b{font-family:var(--f-display);font-size:22px}
+.tlt-rows{display:grid;gap:8px;margin-top:14px}
+.tlt-row{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:12px;align-items:center;font-size:14px}
+.tlt-row i{display:block;height:10px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.tlt-row i b{display:block;height:100%;border-radius:999px;background:#5aa9ff}
+.tlt-m{font-variant-numeric:tabular-nums;color:var(--muted);min-width:56px;text-align:right}
 .wk-go{all:unset;cursor:pointer;display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .wk-go:hover{background:var(--accent);color:#fff}.wk-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .wk-now{display:inline-block;margin-top:5px;font-size:11px;font-weight:800;color:var(--accent)}
@@ -1668,9 +1677,36 @@ function timelineHTML(){
       <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p><p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p>Both lines build up day by day. Tap a name to show or hide its line.</p>')}</h2></div>
       <div class="row tl-ctrl"><div class="tl-toggles" role="group" aria-label="Lines">${TL_LINES.map(([v,l,c]) => `<button class="tl-tog" data-tlm="${v}" aria-pressed="${tlShow[v]}" style="--c:${c}"><i></i>${l}</button>`).join('')}</div><select id="tlsubj" aria-label="Subject"><option value="all">Everything</option>${CURRICULUM.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
     <div class="tl-chart" id="tlchart"></div>
-    <div class="row" style="justify-content:center;margin-top:10px"><div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div></div></section>`;
+    <div class="row" style="justify-content:center;margin-top:10px"><div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div></div>
+    <div class="tltime" id="tltime"></div></section>`;
+}
+// Time studied in the range and subject(s) picked for the chart: the minutes actually spent (the count-up timer)
+function timeStudied(){
+  const today = todayStr();
+  const from = tlRange==='week' ? addDays(today,-6) : tlRange==='month' ? addDays(today,-29) : (S.settings.startedOn || '0000');
+  const subs = tlSubj==='all' ? CURRICULUM.map(x => x.id) : [tlSubj]; const on = new Set(subs);
+  const by = {}, kinds = {learn:0, ref:0, paper:0}; let total = 0, n = 0;
+  S.log.filter(l => l.d >= from && l.d <= today).forEach(l => {
+    const real = sessMins(l); let counted = 0;
+    // a refresher of several topics is shared out between their subjects
+    const parts = l.cm && (l.c||[]).length > 1 ? (() => { const tot = l.c.reduce((a,id) => a + (l.cm[id]||0), 0) || 1; return l.c.map(id => [CARD[id] ? CARD[id].sid : l.s, real * (l.cm[id]||0) / tot]); })() : [[l.s, real]];
+    parts.forEach(([sid, m]) => { if (!on.has(sid)) return; by[sid] = (by[sid]||0) + m; counted += m; });
+    if (!counted) return;
+    total += counted; n++; kinds[l.t==='paper' ? 'paper' : l.t==='learn' ? 'learn' : 'ref'] += counted;
+  });
+  const when = tlRange==='week' ? 'in the last 7 days' : tlRange==='month' ? 'in the last 30 days' : 'since you started';
+  const head = `<div class="tlt-head"><span class="eyebrow">Time studied ${when}</span><b>${fmtMin(total)}</b><span class="small muted">${n} session${n===1?'':'s'}</span></div>`;
+  if (!total) return head;
+  const bar = (label, m, max) => `<div class="tlt-row"><span>${label}</span><i><b style="width:${Math.max(2, 100*m/max)}%"></b></i><span class="tlt-m">${fmtMin(m)}</span></div>`;
+  let rows;
+  if (tlSubj==='all'){ const list = subs.map(id => [id, by[id]||0]).sort((a,b) => b[1]-a[1]); const max = list[0][1] || 1;
+    rows = list.map(([id, m]) => bar(esc(SUBJ[id].name), m, max)).join(''); }
+  else { const max = Math.max(kinds.learn, kinds.ref, kinds.paper) || 1;
+    rows = [['Revising', kinds.learn], ['Refreshers', kinds.ref], ['Past papers', kinds.paper]].filter(([,m]) => m).map(([l, m]) => bar(l, m, max)).join(''); }
+  return head + `<div class="tlt-rows">${rows}</div>`;
 }
 function drawTimeline(){
+  const tt = document.getElementById('tltime'); if (tt) tt.innerHTML = timeStudied();
   const host = document.getElementById('tlchart'); if (!host) return;
   const sel = document.getElementById('tlsubj'); if (sel) sel.value = tlSubj;
   const series = TL_LINES.map(([k,l,c]) => ({k, l, c, pts: timelineSeries(k)}));
