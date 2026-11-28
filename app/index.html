@@ -2094,6 +2094,7 @@ function renderNext(){
 
   html = setupPanel() + mockPanel() + parkedPanel() + html;
   html += '<div class="cols"><div class="main">';
+  if (!current){ const q = nextQueued(); if (q){ current = {...q, phase:'work', ratings:{}, pr:{}}; resetTimer(); } }
   if (!current){
     const restDay = info.target===0;
     const reached = planDoneOn(today)>=info.target && info.target>0;
@@ -2211,7 +2212,8 @@ function nextUpHTML(){
   const m = n.mins || (n.cm ? Object.values(n.cm).reduce((a,b) => a+b, 0) : 45);
   const what = n.type==='paper' ? 'past paper' : n.type==='learn' ? 'revision' : n.type==='quick' ? 'quick refresher' : 'refresher';
   const many = n.type!=='paper' && n.cards.length > 1 ? ` · ${n.cards.length} topics` : '';
-  return `<h2 class="nextup">${timerOpen() ? 'Now' : 'Next up'}: ${m} min ${what}${many}</h2>`;
+  const of = n.of ? ` · ${n.of[0]} of ${n.of[1]}` : '';
+  return `<h2 class="nextup">${timerOpen() ? 'Now' : 'Next up'}: ${m} min ${what}${many}${of}</h2>`;
 }
 const timerOpen = () => timer.running || timer.used > 0;
 // The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
@@ -2240,6 +2242,20 @@ function quickNext(){
   const c = liveSubjects(today).flatMap(sb => sb.cards).filter(c => cs(c.id).st==='review' && !busy.has(c.id))
     .sort((a,b) => (refMin(a.id)===5 ? 0 : 1) - (refMin(b.id)===5 ? 0 : 1) || (cs(a.id).due < cs(b.id).due ? -1 : 1))[0];
   return c ? {type:'quick', cards:[c.id], mins:5, cm:{[c.id]:5}} : null;
+}
+// "Refresh · about 20 min" after the goal is reached: separate short refreshers, one after the other,
+// each with its own timer and its own rating (not one combined session)
+let extraQ = [], extraDay = null;
+function queueRefreshers(pack){
+  const one = id => ({type:'review', cards:[id], mins:pack.cm[id], cm:{[id]:pack.cm[id]}, extra:true});
+  const all = pack.cards.map(one); all.forEach((x, i) => x.of = [i + 1, all.length]);
+  extraQ = all.slice(1); extraDay = todayStr(); return all[0];
+}
+function nextQueued(){
+  if (extraDay !== todayStr()){ extraQ = []; return null; }
+  const done = new Set(S.log.filter(l => l.d===extraDay).flatMap(l => l.c || []));
+  while (extraQ.length && done.has(extraQ[0].cards[0])) extraQ.shift();
+  return extraQ.shift() || null;
 }
 function startQuick(){
   const n = quickNext(); if (!n) return false;
@@ -2353,6 +2369,7 @@ function bindNext(){
   // "Do this now" on a planned box in the week calendar
   document.querySelectorAll('#view [data-wkpick]').forEach(b => b.onclick = () => {
     const n = wkPlans[+b.dataset.wkpick]; if (!n) return;
+    extraQ = extraQ.filter(x => x !== n);
     if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
     current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; choosing = false;
     resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
@@ -2370,9 +2387,10 @@ function bindNext(){
   on('anyway', () => { window.__anyway = true; render(); });
   on('ovundo', () => setOverride(todayStr(), null));
   document.querySelectorAll('#view [data-extra]').forEach(b => b.onclick = () => {
-    const n = pickNext(b.dataset.extra);
+    let n = pickNext(b.dataset.extra);
     if (!n){ b.textContent = b.dataset.extra==='refresh' ? 'Nothing to refresh yet' : 'Nothing left to revise'; b.disabled = true; return; }
-    current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}, extra:true}; resetTimer(); render(); });
+    if (isRef(n) && n.cards.length > 1) n = queueRefreshers(n);
+    current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, of:n.of, phase:'work', ratings:{}, pr:{}, extra:true}; resetTimer(); render(); });
   document.querySelectorAll('#view [data-addsess]').forEach(b => b.onclick = () => { const t = todayStr(); const keep = current;
     const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
     setOverride(t, base + (+b.dataset.addsess || 45)); if (keep) { current = keep; render(); } });
@@ -2391,9 +2409,10 @@ function bindNext(){
   document.querySelectorAll('#view [data-mskip]').forEach(b => b.onclick = () => saveMock(b.dataset.mskip, true));
   on('skipday', () => { const t = todayStr(), y = window.scrollY;
     const setOv = n => { const o = Object.assign({}, S.settings.overrides||{}); if (n==null) delete o[t]; else o[t] = n; S.settings.overrides = o; save(true); };
-    if (current.tab==='skip'){ if (current.skipOv) setOv(current.skipOv.was); current.tab = null; delete current.skipOv; }   // Undo
+    if (current.tab==='skip'){ if (current.skipOv) setOv(current.skipOv.was); if (current.skipQ) extraQ = current.skipQ; current.tab = null; delete current.skipOv; delete current.skipQ; }   // Undo
     else { stopTimer(); const inf = dayInfo(t), dn = planDoneOn(t);
       if (inf.target > 0 && dn < inf.target){ current.skipOv = {was: (S.settings.overrides||{})[t] ?? null}; setOv(dn); }   // stop short of today's goal
+      if (extraQ.length){ current.skipQ = extraQ; extraQ = []; }
       current.tab = 'skip'; }
     render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-ov]').forEach(b => b.onclick = () => setOverride(todayStr(), +b.dataset.ov));
@@ -2666,7 +2685,7 @@ function weekHTML(){
   const cols = days.map(d => {
     const info = dayInfo(d);
     const done = S.log.filter(l => l.d===d).map(l => ({n: l.t==='paper' ? {type:'paper', sid:l.s, cards:[]} : {type:l.t, cards:l.c, mins:l.mins, cm:l.cm}, r:l.r}));
-    const plan = d >= today ? (d===today ? (current && TAB()!=='skip' ? [current] : []).concat(todayRest || []) : mixDay(fc[d]||[], startKind(d))) : [];
+    const plan = d >= today ? (d===today ? (current && TAB()!=='skip' ? [current] : []).concat(extraDay===today && TAB()!=='skip' ? extraQ : [], todayRest || []) : mixDay(fc[d]||[], startKind(d))) : [];
     total += planDoneOn(d) + plan.reduce((x,n) => x + (n.mins || 45), 0);
     const item = (n, r, planned, now) => { const L = sessLabel(n);
       const go = !planned ? '' : now ? '<span class="wk-now">Now</span>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;
@@ -2947,7 +2966,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-11-27 18:22';
+const APP_VER = '2026-11-28 23:02';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
