@@ -182,17 +182,14 @@ def home():
     body = f'''
 <section class="hero"><div class="wrap grid">
   <div>
-    <p class="eyebrow">Free GCSE revision planner · summer 2027 · age 13+</p>
     <h1>We do the planning.<br><span class="hl">You do the learning.</span></h1>
     <p class="lead">Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you would forget it.</p>
     <div class="btns"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/how.html">How it works</a></div>
-    <p class="note">Try it now with a made-up student, no sign-up · free for GCSE 2027 · works on phone and laptop</p>
   </div>
   {shot('session', 1640, 1110, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, pick a different topic or skip the day", lazy=False)}
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">How it works</p>
   <h2>Three steps, then just follow the plan</h2>
   <div class="steps">
     <div class="card"><h3>Rate what you know</h3><p>Go through your subjects and rate every spec point, from very weak to very strong. Be honest: the weakest topics come first.</p></div>
@@ -205,7 +202,6 @@ def home():
 <section><div class="wrap split">
   {shot('week', 1840, 1360, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
   <div>
-    <p class="eyebrow">Every day</p>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
     <ul class="ticks">
@@ -221,7 +217,6 @@ def home():
 
 <section><div class="wrap split flip">
   <div>
-    <p class="eyebrow">After each session</p>
     <h2>Rate it honestly, in under a minute</h2>
     <ul class="ticks">
       <li>Five levels for every spec point, from very weak to very strong.</li>
@@ -236,7 +231,6 @@ def home():
 <section><div class="wrap split">
   {shot('stats', 1920, 1612, "Stats in Road to 9: every subject's spec points by confidence, and a timeline of progress running on to the mocks and exams")}
   <div>
-    <p class="eyebrow">Stats</p>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">
       <li>Learning done: how much of the revising and refreshing is behind you.</li>
@@ -248,7 +242,6 @@ def home():
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">Subjects</p>
   <h2>{len(SUBJ)} subjects, every topic of the spec</h2>
   <p class="muted" style="max-width:640px">Each subject follows its exam board's specification point by point. Pick the ones you take; topics your school doesn't teach can be switched off.</p>
   {subjects_grid()}
@@ -257,7 +250,6 @@ def home():
 
 <section><div class="wrap split">
   <div>
-    <p class="eyebrow">Made for students</p>
     <h2>Calm, private, no tricks</h2>
     <p class="muted">Revision is stressful enough. Road to 9 is built to lower the pressure, not to keep you on your phone.</p>
     <div class="btns"><a class="btn" href="/parents.html">For parents and teachers</a></div>
@@ -271,7 +263,6 @@ def home():
 </div></section>
 
 <section><div class="wrap narrow">
-  <p class="eyebrow">Questions</p>
   <h2>Good to know</h2>
   <div class="faq">{faq_html}</div>
   <div class="cta"><h2>Try it before you join</h2><p>Take a test drive with Sam, a made-up student with six weeks of history. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
@@ -292,7 +283,6 @@ def subjects_index():
   {subjects_grid()}
   <section class="split" style="padding:96px 0 0">
     <div>
-      <p class="eyebrow">Your subjects</p>
       <h2>Tick the ones you take</h2>
       <ul class="ticks">
         <li>Only the subjects you tick are planned.</li>
@@ -336,7 +326,6 @@ def subject_page(sid):
     body = f'''
 <div class="wrap narrow">
   <p class="crumbs"><a href="/">Home</a> › <a href="/subjects/">Subjects</a> › {e(s["name"])}</p>
-  <p class="eyebrow">Revision checklist</p>
   <h1>{e(name)} ({code})</h1>
   <p class="lead muted" style="font-size:19px;margin:0">Every topic of the course, grouped the way the specification is. Use it as a checklist, or let Road to 9 turn it into a daily plan.</p>
   <ul class="facts"><li><b>{len(secs)}</b>sections</li><li><b>{n}</b>topics</li><li><b>{p}</b>spec points</li></ul>
