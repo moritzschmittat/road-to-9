@@ -69,6 +69,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .demobtns{display:inline-flex;gap:8px;align-items:center}
 body.demo #deldetails{display:none}
 .demobar a.btn{text-decoration:none}
+.demobar .dshort{display:none}@media (max-width:560px){.demobar .dlong{display:none}.demobar .dshort{display:inline}}
 @media (max-width:640px){.demobar{position:static;font-size:13px;padding:8px 12px;gap:6px 10px}.demobtns{flex-wrap:wrap;justify-content:center;gap:6px}.demobar .btn.small{padding:6px 10px;font-size:13px}}
 .netpill.saving i{background:#13202b;box-shadow:none;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -914,7 +915,7 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .gtip{position:absolute;z-index:60;width:min(330px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);display:grid;gap:8px}
 .gtip p{margin:0;font-size:15px;font-weight:700;line-height:1.45}
 .gtip .gtn{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.gtip .gskip{border:0;background:none;color:inherit;opacity:.75;font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}
+.gtip .gskip{border:0;background:none;color:inherit;opacity:.75;font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}a.gskip{text-decoration:underline;text-underline-offset:3px}
 .gtip .gtgo,:root[data-theme] .gtip .gtgo{background:#1f45d6!important;color:#fff!important}
 </style>
 </head>
@@ -3369,7 +3370,7 @@ function demoBarFill(){   // during the guided start the bar offers a way straig
   const bar = document.querySelector('.demobar'); if (!bar) return;
   bar.innerHTML = guide ? `<span><b>Test drive.</b> Nothing you do is saved.</span><span class="demobtns"><button class="btn small ghost" id="demoskip">Skip to Sam’s planner</button></span>`
     : `<span><b>Test drive.</b> This is Sam, a made-up student. Try anything: nothing you do is saved.</span>
-    <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small primary" href="/#join">Get an invite</a></span>`;
+    <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small ghost" href="/" id="demohome"><span class="dlong">Back to the h</span><span class="dshort">H</span>omepage</a><a class="btn small primary" href="/#join">Get an invite</a></span>`;
   if (guide) $('#demoskip').onclick = () => guideDone();
   else $('#demoreset').onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
 }
@@ -3479,8 +3480,8 @@ function placeTip(){
   if (!tip){ document.body.insertAdjacentHTML('beforeend', '<div id="gtip" class="gtip" role="dialog" aria-live="polite" aria-label="Tip"></div>'); tip = $('#gtip'); }
   if (+tip.dataset.i !== gtip){
     tip.dataset.i = gtip;
-    tip.innerHTML = `<span class="gtn">${gtip + 1} of 3</span><p>${GTIPS[gtip][0]}</p><div class="row" style="justify-content:space-between"><button type="button" class="gskip">Skip tips</button><button type="button" class="btn small gtgo">${gtip === 2 ? 'Got it' : 'Next'}</button></div>`;
-    tip.querySelector('.gskip').onclick = () => { gtip = null; placeTip(); };
+    tip.innerHTML = `<span class="gtn">${gtip + 1} of 3</span><p>${GTIPS[gtip][0]}</p><div class="row" style="justify-content:space-between">${gtip === 2 ? '<a class="gskip" href="/">Back to the homepage</a>' : '<button type="button" class="gskip">Skip tips</button>'}<button type="button" class="btn small gtgo">${gtip === 2 ? 'Got it' : 'Next'}</button></div>`;
+    if (gtip < 2) tip.querySelector('.gskip').onclick = () => { gtip = null; placeTip(); };
     tip.querySelector('.gtgo').onclick = () => { gtip = gtip < 2 ? gtip + 1 : null; placeTip(); };
   }
   const r = el.getBoundingClientRect(), w = tip.offsetWidth, th = tip.offsetHeight, sy = window.scrollY;
