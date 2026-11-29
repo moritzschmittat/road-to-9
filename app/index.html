@@ -904,10 +904,10 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .gmine li{display:flex;gap:12px;align-items:flex-start;line-height:1.45}.gmine li>.rag{margin-top:4px;flex:none}
 .gthen{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap}
 .gchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sunk);white-space:nowrap}
-.gtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gtiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .gtiles .panel{display:flex;flex-direction:column;gap:2px}.gtiles b{font-size:30px;font-family:var(--f-display);line-height:1.1}.gtiles span{color:var(--muted);font-size:14px;font-weight:600}
 @media (max-width:600px){.gdays{grid-template-columns:repeat(2,minmax(0,1fr))}.gday:nth-child(3){display:none}
-  .gtiles{grid-template-columns:1fr}.gtiles .panel{flex-direction:row;align-items:baseline;gap:10px}.gtiles b{font-size:24px}
+  .gtiles,.gtiles.two{grid-template-columns:1fr}.gtiles .panel{flex-direction:row;align-items:baseline;gap:10px}.gtiles b{font-size:24px}
   .gmine.then li{flex-direction:column;gap:6px}
   .gfoot{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.gfoot .gnext{flex:1;justify-content:center}}
 .gring{box-shadow:0 0 0 3px #b6f738!important;border-radius:12px;position:relative;z-index:2}
@@ -3074,7 +3074,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-11-29 13:13';
+const APP_VER = '2026-11-29 13:40';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3414,7 +3414,9 @@ function renderGuide(){
     foot = `<span class="small muted gcount"></span>${next('Next', 'gnext', true)}`;
   } else if (st===4){
     body = `<h1>That’s all Road to 9 needs</h1>
-      <p class="glead">With every topic rated, Road to 9 can now build Sam’s study schedule.</p>
+      <p class="glead">You rated 3 of Sam’s topics. To save time in this test drive, we’ve already rated the other ${CURRICULUM.reduce((a, x) => a + x.cards.length, 0) - GUIDE_CARDS.length} for Sam. With every topic rated, Road to 9 can build Sam’s study schedule.</p>
+      <div class="gtiles two"><div class="panel"><b>3</b><span>topics rated by you</span></div><div class="panel"><b>${CURRICULUM.reduce((a, x) => a + x.cards.length, 0) - GUIDE_CARDS.length}</b><span>topics rated in advance, to save you time</span></div></div>
+      <p>A real student rates all their topics themselves when they start.</p>
       <div class="panel gadapt"><h2>The schedule adapts</h2>
         <ol><li>Sam does a session from the plan.</li><li>Sam rates their confidence again.</li><li>The sessions ahead reshuffle to match: weak topics sooner, strong ones later.</li></ol>
         <p class="small muted">Then the next session, and so on until the exams.</p></div>`;
