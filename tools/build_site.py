@@ -161,9 +161,12 @@ FAQ = [
     ('How do I join?', 'Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in.'),
     ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} subjects so far, including Edexcel International GCSE sciences, maths and languages, AQA humanities and PE, and OCR Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.'),
     ('Does it replace my notes, textbooks or lessons?', 'No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers.'),
-    ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to install. Your plan follows you between devices.'),
+    ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices.'),
+    ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
+    ('Can my parents see my plan?', 'No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.'),
+    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional, show only your first name, and share nothing else until you switch it on.'),
     ('What happens to my data?', 'We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
-    ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. The plan is built to get every topic as strong as it can be before the exam.'),
+    ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.'),
     ('Who makes Road to 9?', 'It started as a dad building a revision plan for his son\'s GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company.'),
 ]
 
@@ -172,14 +175,14 @@ def home():
     ids = {'Can I try it first?': 'try', 'How do I join?': 'join'}
     faq_html = ''.join(f'<details{f" id={ids[q]}" if q in ids else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     # roadto9.com/#join (the test drive's "Get an invite") opens that answer
-    faq_html += "<script>(function(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}})();</script>"
+    faq_html += "<script>(function(){function f(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}f();addEventListener('hashchange',f)})();</script>"
     faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
               'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Road to 9', 'url': SITE + '/'}
     body = f'''
 <section class="hero"><div class="wrap grid">
   <div>
-    <p class="eyebrow">GCSE revision planner</p>
+    <p class="eyebrow">Free GCSE revision planner · summer 2027 · age 13+</p>
     <h1>We do the planning.<br><span class="hl">You do the learning.</span></h1>
     <p class="lead">Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you would forget it.</p>
     <div class="btns"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/how.html">How it works</a></div>
@@ -204,6 +207,7 @@ def home():
   <div>
     <p class="eyebrow">Every day</p>
     <h2>Open it, and your week is already planned</h2>
+    <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
     <ul class="ticks">
       <li>You set how long you can study each day, including holidays and days off.</li>
       <li>Can’t study today? One tap, and everything planned moves on.</li>
@@ -270,9 +274,11 @@ def home():
   <p class="eyebrow">Questions</p>
   <h2>Good to know</h2>
   <div class="faq">{faq_html}</div>
+  <div class="cta"><h2>Try it before you join</h2><p>Take a test drive with Sam, a made-up student with six weeks of history. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/#join">How to get an invite</a></div></div>
 </div></section>
 '''
-    return page('/', 'Road to 9 · The GCSE revision planner',
+    return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
                 'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',
                 body, jsonld=[ORG, site_ld, faq_ld], forward=True)
 
@@ -364,7 +370,8 @@ def parents():
 <div class="wrap narrow prose">
   <p class="crumbs"><a href="/">Home</a> › For parents and teachers</p>
   <h1>For parents and teachers</h1>
-  <p class="lead">Road to 9 helps a student plan GCSE revision: what to revise each day, and when to come back to it. It is their space, built to be calm and private.</p>
+  <p class="lead">Planning revision across nine or ten GCSE subjects is a lot for a teenager. Road to 9 takes the specification of each of their courses, asks them to rate what they know, and turns that into a calm daily plan: what to revise today, and when to come back to it.</p>
+  <p>It is the student’s own space. There is no parent login or dashboard: the plan works best when students rate themselves honestly, without feeling watched.</p>
 
   <h2>What it does</h2>
   <ul class="ticks">
@@ -402,12 +409,12 @@ def parents():
   <h2>Who we are</h2>
   <p>Road to 9 started as a dad building a revision plan for his son's GCSEs. It worked well enough that his son's friends wanted it too. It is run by Schmittat Ltd (company no. 09452378), registered with the Information Commissioner's Office. It is free for students taking GCSEs in 2027. Questions or worries: <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
 </div>'''
-    return page('/parents.html', 'For parents and teachers · Road to 9',
+    return page('/parents.html', 'For parents and teachers · Road to 9 GCSE revision planner',
                 'What Road to 9 does for GCSE students, what data it keeps, and how it keeps students safe: no ads, no messaging, no tracking.',
                 body, active='/parents.html')
 
 
-HAND = [('how', 'How Road to 9 works', 'How Road to 9 plans GCSE revision: rate every spec point, revise each topic once, then short refreshers at growing gaps before you forget. The science behind it.', '/how.html'),
+HAND = [('how', 'How Road to 9 works · GCSE revision planning', 'How Road to 9 plans GCSE revision: rate every spec point, revise each topic once, then short refreshers at growing gaps before you forget. The science behind it.', '/how.html'),
         ('terms', 'Terms of use · Road to 9', 'The terms of use for Road to 9, the GCSE revision planner run by Schmittat Ltd.', None),
         ('privacy', 'Privacy · Road to 9', 'What Road to 9 keeps about students, why, who can see it and how to delete it. Written for teenagers.', None)]
 
