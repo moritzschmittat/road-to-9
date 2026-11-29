@@ -241,3 +241,10 @@ footer{padding:48px 0 64px}
 .stepshot{margin-top:auto;padding-top:22px}
 .stepshot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left;border-radius:12px;border:1px solid var(--line)}
 :root[data-mode="day"] .stepshot .for-night,:root:not([data-mode="day"]) .stepshot .for-day{display:none}
+
+/* the hero's one button */
+.btn.big{padding:18px 34px;font-size:19px;border-radius:14px}
+@media (max-width:520px){.btn.big{width:100%;padding:17px 24px}}
+/* every button is green (Moritz, 29 Nov) */
+.btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
