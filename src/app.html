@@ -296,6 +296,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .bch-h{display:flex;gap:8px;align-items:center}
 .optchip{white-space:normal;display:inline-block;max-width:100%;border-radius:8px;line-height:1.35}
 .bch-h .nm{font-weight:700}
+.bch-when{font-size:12px;font-weight:700;color:var(--muted);margin:-4px 0 0 18px}
 .bpts{display:grid;gap:2px}
 .bpt{display:grid;grid-template-columns:var(--codew,3.6em) minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;line-height:1.35;padding:3px 0}
 .bpt .code{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
@@ -389,6 +390,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .todoshow{margin:12px 0 4px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--lv2)}
 .todoitem p{margin:4px 0 6px;white-space:pre-wrap;line-height:1.5;font-size:15px}
 .todoitem b{font-size:13px}
+.fl{margin-top:8px}.fl .fk{font-size:12px;font-weight:800;color:var(--muted)}.fl p{margin:2px 0 0;white-space:pre-wrap;line-height:1.5;font-size:15px}.todoin .fl p{font-size:14px}
 .jday{font-weight:700;font-size:13px;margin:14px 0 8px}
 .jday:first-of-type{border-top:0;padding-top:0}
 .jentry{padding:6px 0}
@@ -2305,7 +2307,7 @@ function sessionHTML(){
       ${one ? (first.p.length ? '<div>' + pointsHTML(first) + '</div>' : '') : `<div class="multi">${cards.map(c => `<div class="mcard"><div class="kind" style="justify-content:space-between"><span class="kind"><span class="rag ${lvClass(cs(c.id).lvl)}"></span><span class="subj">${icon(c.sid,16)}${esc(SUBJ[c.sid].name)}</span></span><span class="chip">${cur.cm && cur.cm[c.id] != null ? cur.cm[c.id] : refMin(c.id)} min</span></div>
       <h3>${esc(c.n)}</h3>
       ${c.p.length ? pointsHTML(c) : ''}
-      ${S.todo[c.id] ? `<div class="todoin"><div class="eyebrow">Your to-do from last time</div><p>${esc(S.todo[c.id])}</p></div>` : ''}</div>`).join('')}</div>`}`;
+      ${fromLast(c.id) ? `<div class="todoin"><div class="eyebrow">From last time</div>${fromLast(c.id)}</div>` : ''}</div>`).join('')}</div>`}`;
   }
   let foot;
   // the "?" (how to spend the time) sits at the end of the button row
@@ -2319,8 +2321,8 @@ function sessionHTML(){
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}` : '';
   foot = sessButtons(cards, false, howto, ratePanel);
-  const todos = cards.filter(c => S.todo[c.id]);
-  const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="todoshow"><div class="eyebrow">Your to-do from last time</div>${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}<p>${esc(S.todo[c.id])}</p></div>`).join('')}</div>` : '';
+  const todos = cards.filter(c => fromLast(c.id));
+  const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="todoshow"><div class="eyebrow">From last time</div>${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
   return `<section class="session ${sessCls()}">${nextUpHTML()}${head}${body + todoBlock}${foot}</section>`;
 }
 
@@ -2577,6 +2579,10 @@ function bindNext(){
   on('saveq', () => { doSave(); if (!startQuick()) render(); });
   document.querySelectorAll('#view [data-quick]').forEach(b => b.onclick = () => { if (!startQuick()){ b.textContent = 'Nothing to refresh yet'; b.disabled = true; } });
 }
+// what the student left for themselves last time on a topic: the to-do and the latest journal entry
+function lastNote(id){ for (let i = S.log.length - 1; i >= 0; i--){ const l = S.log[i]; if ((l.c || []).includes(id) && l.at && S.notes[l.at]) return {d: l.d, t: S.notes[l.at]}; } return null; }
+function fromLast(id){ const td = S.todo[id], jn = lastNote(id); if (!td && !jn) return '';
+  return `${td ? `<div class="fl"><span class="fk">To-do</span><p>${esc(td)}</p></div>` : ''}${jn ? `<div class="fl"><span class="fk">Journal · ${esc(fmtShort(jn.d))}</span><p>${esc(jn.t)}</p></div>` : ''}`; }
 function keepNote(at){ const t = (current && current.note || '').trim(); if (t) S.notes[at] = t;
   // to-do lists for the next refresher, per topic (an emptied box clears it)
   if (current && current.todo) Object.keys(current.todo).forEach(id => { const v = current.todo[id].trim(); if (v) S.todo[id] = v; else delete S.todo[id]; }); }
@@ -2725,24 +2731,37 @@ function historyHTML(id){
   const ev = topicHistory(id).filter(e => e.k!=='manual'); const x = cs(id);   // ratings changed on the Subjects board aren't listed
   const label = e => e.k==='mock' ? 'Lost marks in the mock: moved to weak' : e.k==='paperlost' ? 'Lost marks in a past paper: moved to weak' : e.k==='start' ? 'Starting rating' : e.k==='before' ? 'Before this session' : e.k==='manual' ? 'Rated on the Subjects board' : e.k==='later' ? 'Marked not taught yet' : e.k==='off' ? 'Marked off' :
     e.k==='learn' ? 'After ' + (e.m ? e.m + ' min ' : '') + (e.relearn ? 'revising again' : 'revision') : e.k==='quick' ? 'After ' + (e.m || 5) + ' min quick refresher' : 'After ' + (e.m ? e.m + ' min ' : '') + 'refresher';
-  const next = x.st==='review' ? (x.trk && !x.left ? 'All refreshers done' : `Next refresher ${fmtShort(x.due)}`) : x.st==='learning' ? 'Next: revise again' : x.st==='new' ? 'Next: revise' : '';
+  const next = ['review', 'learning', 'new'].includes(x.st) ? nextLine(id) : '';
   return `<div class="thist">
     <ol class="hlist">${ev.map((e, i) => `<li${i && ev[i-1].d===e.d ? ' class="same"' : ''}><span class="hd">${i && ev[i-1].d===e.d ? '' : esc(fmtShort(e.d))}</span><span class="hk">${esc(label(e))}</span><span></span>${e.pts && e.pts.some(v => v!=null) && CARD[id].p.length > 1 ? `<span class="hpts">${e.pts.map((v,j) => `<i class="rag ${v==null ? 'lv-x' : lvClass(v)}" title="${esc(CARD[id].p[j].c||'')}"></i>`).join('')}<small>spec points</small></span>` : ''}${e.note ? `<p class="hn"><b>Journal:</b>${esc(e.note)}</p>` : ''}</li>`).join('') || '<li class="muted small">Nothing yet.</li>'}</ol>
     ${S.todo[id] ? `<div class="small htodo"><b>To-do:</b>${esc(S.todo[id])}</div>` : ''}${next ? `<div class="small muted">${esc(next)}</div>` : ''}</div>`;
 }
+// when a topic is next in the plan, as it stands now (the same forecast as the week view)
+function nextLine(id, nRated){
+  const x = cs(id), c = CARD[id], today = todayStr();
+  if (x.st==='later') return 'Not taught yet';
+  if (x.st==='off') return 'Not on my course';
+  if (x.st==='unrated' || x.lvl==null) return nRated ? `${nRated} of ${c.p.length} rated` : 'Not rated yet';
+  if (x.st==='review' && x.trk && !x.left) return 'All refreshers done';
+  const kind = x.st==='review' ? 'refresher' : x.st==='learning' ? 'revising again' : 'revision';
+  const d = nextPlanned()[id];
+  if (d){ const g = Math.round((parse(d) - parse(today)) / DAY);
+    return `Next: ${kind} ${g <= 0 ? 'today' : g === 1 ? 'tomorrow' : 'on ' + parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'})}`; }
+  return x.st==='review' && x.due > today ? `Next: ${kind} after ${fmtShort(x.due)}` : `Next: ${kind}, not in the next 8 weeks`;
+}
 function chunkHTML(c){
   const x = cs(c.id); const b = x.st==='unrated' ? 'x' : band(x.lvl);
   const nRated = c.p.filter((_,j) => ptLvl(c,j)!=null).length;
-  const status = x.st==='review' ? `next check ${fmtShort(x.due)}` : x.st==='learning' ? 'relearn soon' : x.st==='new' ? 'to learn' : x.st==='later' ? 'not taught yet' : x.st==='off' ? 'not on my course' : (nRated ? `${nRated} of ${c.p.length} rated` : 'not rated');
   const dim = x.st==='later' || x.st==='off';
   return `<div class="bchunk ${dim?'dim':''}">
     <div class="bch-h"><span class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></span><span class="nm">${esc(c.n)}</span></div>
+    <div class="bch-when">${esc(nextLine(c.id, nRated))}</div>
     ${c.opt ? `<div><span class="chip optchip">Option: ${esc(c.opt)}</span></div>` : ''}
     <div class="bpts">${c.p.map((p,i) => { const k = pk(c.id,i); const v = ptLvl(c,i);
       return `<div class="bpt"><span class="code">${esc(p.c)}</span><span class="tx">${esc(p.t)}</span>
         <button class="cell lv-${lvCls(v)}" data-k="${k}" aria-label="${esc(p.c)}: ${v==null?'not rated':LVNAME[v]}. Change rating" aria-expanded="${editPt===k}" title="${v==null?'Not rated':LVNAME[v]}"></button></div>
         ${editPt===k ? `<div class="swatches" data-k="${k}">${LV.map(l => `<button class="lv-${lvCls(l)}" data-v="${l}" title="${LVNAME[l]}" aria-label="${LVNAME[l]}" aria-pressed="${v===l}"></button>`).join('')}<button class="clr" data-v="">Clear</button></div>` : ''}`; }).join('')}</div>
-    <div class="bch-f"><span class="status">${esc(status)}</span>${studyBtn(c.id)}
+    <div class="bch-f">${studyBtn(c.id)}
       <button class="histbtn" data-hist="${c.id}" aria-expanded="${openHist.has(c.id)}">History</button>
       <details class="more"><summary aria-label="More options for ${esc(c.n)}" title="More">⋯</summary><span class="ctrl moremenu" data-id="${c.id}">${todayStr() < laterCut() ? `<button data-v="later" aria-pressed="${x.st==='later'}">Not taught yet</button>` : ''}<button data-v="off" aria-pressed="${x.st==='off'}">Not on my course</button></span></details></div>${openHist.has(c.id) ? historyHTML(c.id) : ''}</div>`;
 }
