@@ -894,13 +894,12 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 @media (max-width:420px){.top .hdrright{gap:6px}.hdrmode{padding:2px}.hdrmode button{width:25px;height:22px}.hdrmode svg{width:14px;height:14px}.netpill .np2{display:none}}
 .netpill{white-space:nowrap}
 .wk-back{font-size:12px;font-weight:700;color:var(--muted);margin-top:3px}
-.jrated{border-color:var(--accent);margin-top:28px}
-.jrated h2{font-size:18px}
-.jrated ul{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:10px}
-.jrated li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.jrated li>.rag{margin-top:5px;flex:none}
-.jrated p{margin:0}
-.jrx{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;font-size:22px;color:var(--muted)}
-.jrx:hover{background:var(--sunk)}.jrx:focus-visible{outline:2px solid var(--accent)}
+.session.saved .savedwas{display:grid;gap:16px;opacity:.38;filter:grayscale(.8);pointer-events:none;user-select:none}
+.savedbox{border:2px solid var(--accent);border-radius:12px;padding:14px 16px;background:var(--surface);display:grid;gap:8px}
+.savedbox h3{margin:0;font-size:18px}
+.savedbox ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.savedbox li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:15px}.savedbox li>.rag{margin-top:5px;flex:none}
+.savedbox p{margin:0}
 /* the guided start of the test drive */
 body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #foot{display:none}
 .guide{max-width:680px;margin:0 auto;padding:12px 0 64px;display:flex;flex-direction:column;gap:22px}
@@ -2213,18 +2212,17 @@ function nextPlanned(){   // topic id -> first day it is planned again in the ne
 const backShort = d => { const g = Math.round((parse(d) - parse(todayStr())) / DAY);
   return g <= 0 ? 'later today' : g === 1 ? 'tomorrow' : parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); };
 function justRatedHTML(){
-  const j = justRated, today = todayStr();
-  if (!j || j.d !== today || !S.log.length || S.log[S.log.length - 1].at !== j.at) return '';
-  const np = nextPlanned();
+  const j = justRated, today = todayStr(), np = nextPlanned();
   const when = id => { const d = np[id] || null;
     if (d === null){ const due = cs(id).due; return due && due > today ? `not in the next 8 weeks, due from ${esc(fmtDay(due))} at the earliest` : 'not planned for the next 8 weeks'; }
     const gap = Math.round((parse(d) - parse(today)) / DAY);
     return gap === 0 ? '<b>later today</b>' : gap === 1 ? `<b>tomorrow</b>, ${esc(fmtDay(d))}` : `<b>in ${gap} days</b>, ${esc(fmtDay(d))}`; };
-  return `<section class="panel jrated" aria-live="polite"><div class="row" style="justify-content:space-between;align-items:center"><h2>Saved. ${j.cards.length > 1 ? 'These topics come' : 'This topic comes'} back</h2><button type="button" class="jrx" id="jrclose" aria-label="Close">×</button></div>
-    <ul>${j.cards.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span><b>${esc(CARD[id].n)}</b> <span class="muted">${esc(SUBJ[CARD[id].sid].name)}</span><br>${when(id)}</span></li>`).join('')}</ul>
-    <p class="small muted">That’s the plan right now. It shifts after every rating, so the day can still move.</p></section>`;
+  return `<div class="savedbox" aria-live="polite"><h3>Saved. ${j.cards.length > 1 ? 'These topics come' : 'This topic comes'} back</h3>
+    <ul>${j.cards.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span>${j.cards.length > 1 ? `<b>${esc(CARD[id].n)}</b> <span class="muted">${esc(SUBJ[CARD[id].sid].name)}</span><br>` : ''}${when(id)}</span></li>`).join('')}</ul>
+    <p class="small muted">That’s the plan right now. It shifts after every rating, so the day can still move.</p>
+    <div class="row end"><button class="btn primary" id="savednext">Next topic <span aria-hidden="true">→</span></button></div></div>`;
 }
-document.addEventListener('click', e => { if (e.target.closest('#jrclose')){ justRated = null; const el = document.querySelector('#view .jrated'); if (el) el.remove(); } });
+document.addEventListener('click', e => { if (e.target.closest('#savednext')){ justRated.hold = false; render(); window.scrollTo({top:0, behavior:'smooth'}); } });
 /* Picking a topic yourself (Study something else, and "In the mood for more?" after the day's goal): one layout.
    Subject chips on top, then a column per confidence level with its session length, the weaker the longer.
    Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong. */
@@ -2247,7 +2245,7 @@ function studyFor(id, mins){   // a topic picked from the table: the length foll
   if (current && current.type!=='paper') current.cards.forEach(k => skipped.delete(k));
   current = cs(id).st==='review' ? {type:'review', cards:[id], mins, cm:{[id]:mins}, phase:'work', ratings:{}, pr:{}, chosen:true}
                                  : {type:'learn', cards:[id], mins, phase:'work', ratings:{}, pr:{}, chosen:true};
-  choosing = false; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'});
+  choosing = false; chooseOpen = null; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'});
 }
 function renderNext(){
   const today = todayStr(); const info = dayInfo(today); const done = doneOn(today);
@@ -2256,6 +2254,11 @@ function renderNext(){
 
   html = setupPanel() + mockPanel() + parkedPanel() + html;
   html += '<div class="cols"><div class="main">';
+  // just saved: the topic card stays, greyed out, with when the topic comes back, until "Next topic"
+  if (current && justRated) justRated.hold = false;
+  const hold = !current && justRated && justRated.hold && justRated.d===today && justRated.shot && S.log.length && S.log[S.log.length - 1].at===justRated.at;
+  if (hold) html += `<section class="session saved"><div class="savedwas" inert>${justRated.shot}</div>${justRatedHTML()}</section>`;
+  else {
   if (!current){ const q = nextQueued(); if (q){ current = {...q, phase:'work', ratings:{}, pr:{}}; resetTimer(); } }
   if (!current){
     const restDay = info.target===0;
@@ -2267,7 +2270,7 @@ function renderNext(){
         <div class="row">${info.skippedDay || info.stoppedEarly ? `<button class="btn small" id="ovundo2">${info.skippedDay ? 'Undo, I can study today' : 'Undo, I can study more'}</button>` : restDay
           ? `<span class="small muted">Skip it and study instead:</span><button class="btn primary small" data-ov="45">45 min</button><button class="btn small" data-ov="90">1h 30m</button><button class="btn small" data-ov="135">2h 15m</button>`
           : `<span class="moreq">In the mood for more?</span>${quickNext() ? '<button class="btn primary" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>
-          <div class="chooser inmore"><p class="small muted" style="margin:0">Or pick a subject, then a topic by how confident you feel:</p>${pickerHTML()}</div><div>`}</div></section>`;
+          <div class="inmore"><p class="small muted" style="margin:0">Or pick a subject, then a topic by how confident you feel:</p>${pickerHTML()}</div><div>`}</div></section>`;
     } else {
       const plan = window.__anyway ? [] : restOfToday(Math.max(0, info.target - done));
       const n = mixDay(plan, startKind(today))[0] || pickNext();
@@ -2283,7 +2286,7 @@ function renderNext(){
   }
   if (!current && choosing) html += chooserHTML();
   if (current) html += sessionHTML();
-  html += justRatedHTML();   // under the topic card: when the topic just rated comes back
+  }
   planToday(info);
   html += '</div></div>' + weekHTML() + (S.settings.routine ? checkinHTML() : '');
   $('#view').innerHTML = html;
@@ -2357,7 +2360,7 @@ function sessionHTML(){
   // the "?" (how to spend the time) sits at the end of the button row
   const howto = (body.match(/<details class="howto">[\s\S]*?<\/details>/) || [''])[0]; body = body.replace(howto, '');
   const journalBox = `<label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Blurted cell structure, did 4 exam questions (11/14), kept mixing up mitosis and meiosis">${esc(cur.note||'')}</textarea></label>`;
-  const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save and show next</button>${quickNext() ? `<button class="btn" id="saveq" ${allRated(cards)?'':'disabled'}>Save + quick 5 min refresher</button>` : ''}</div>`;
+  const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button>${quickNext() ? `<button class="btn" id="saveq" ${allRated(cards)?'':'disabled'}>Save + quick 5 min refresher</button>` : ''}</div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `${one ? '' : '<div class="eyebrow">How would you do on an exam question about these tomorrow?</div>'}<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem"><div class="eyebrow">${one ? 'How would you do on an exam question about this tomorrow?' : esc(SUBJ[c.sid].name) + ' · ' + esc(c.n)}</div>
         <div class="allrow" data-id="${c.id}">Set all: ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
@@ -2546,7 +2549,7 @@ function bindNext(){
     if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
     current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; choosing = false;
     resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
-  { const cc = $('#chclose'); if (cc) cc.onclick = () => { choosing = false; if (current) current.tab = null; render(); };
+  { const cc = $('#chclose'); if (cc) cc.onclick = () => { choosing = false; chooseOpen = null; if (current) current.tab = null; render(); };
   }
   document.querySelectorAll('#view [data-pick]').forEach(b => b.onclick = () => {
     const n = todayRest[+b.dataset.pick]; if (!n) return;
@@ -2631,8 +2634,11 @@ function doSave(){
     const plan = planOf(), mins = actualMins();
     const cm = current.cm && mins !== plan ? Object.fromEntries(Object.entries(current.cm).map(([k, v]) => [k, Math.max(1, Math.round(v * mins / plan))])) : current.cm;
     S.log.push({d:today, at, t:current.type, s:CARD[current.cards[0]].sid, c:current.cards, r:current.cards.map(id=>current.ratings[id]), mins, plan, cm, prev, prevPts, ...(relearnFlag?{relearn:true}:{})});
-    justRated = {at, d: today, cards: [...current.cards]};
-    current = null; window.__anyway = false; stopTimer(); save(); window.scrollTo({top:0,behavior:'smooth'});
+    const card = document.querySelector('#view .session'); let shot = '';
+    if (card){ card.querySelectorAll('textarea').forEach(t => t.textContent = t.value); shot = card.innerHTML; }
+    justRated = {at, d: today, cards: [...current.cards], shot, hold: true};
+    current = null; window.__anyway = false; stopTimer(); save();
+    const sb = document.querySelector('#view .savedbox'); if (sb) sb.scrollIntoView({block:'center', behavior:'smooth'});
   }
 }
 
