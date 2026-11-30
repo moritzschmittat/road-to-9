@@ -1194,7 +1194,7 @@ function rateCard(id, r, type, today, lvl5){
   else if (r===2 && wasReview && old.lvl===2 && (old.n||0)>0){ s.st='learning'; s.stg=0; s.due=addDays(today,1); } // amber twice running: give it a proper learn session
   else if (!wasReview){ s.st='review'; s.stg=0; s.due=addDays(today, R_GAP[0]); }                      // just learned: 1st refresher tomorrow
   else if (r===2){ s.st='review'; s.stg=old.stg||0; s.due=addDays(today, R_GAP[Math.min(s.stg,4)]); }   // OK: repeat this step
-  else { s.st='review'; s.stg=Math.min((old.stg||0)+1, 5); s.due=addDays(today, R_GAP[Math.min(s.stg,4)]); } // strong: next step
+  else { s.st='review'; s.stg=Math.min((old.stg||0) + (L5<=1 ? 2 : 1), 5); s.due=addDays(today, R_GAP[Math.min(s.stg,4)]); } // strong: next step; very strong: skip one
   if (!(s.trk && s.left===0)) s.due = capDue(c, s.due, today);   // a finished green topic isn't pulled back before the exam
   S.cards[id] = s;
 }
@@ -3174,7 +3174,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-11-30 22:53';
+const APP_VER = '2026-11-30 22:55';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
