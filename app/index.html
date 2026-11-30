@@ -873,6 +873,14 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .top .brand span{white-space:nowrap}
 @media (max-width:420px){.top .hdrright{gap:6px}.hdrmode{padding:2px}.hdrmode button{width:25px;height:22px}.hdrmode svg{width:14px;height:14px}.netpill .np2{display:none}}
 .netpill{white-space:nowrap}
+.wk-back{font-size:12px;font-weight:700;color:var(--muted);margin-top:3px}
+.jrated{border-color:var(--accent);margin-bottom:28px}
+.jrated h2{font-size:18px}
+.jrated ul{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:10px}
+.jrated li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}.jrated li>.rag{margin-top:5px;flex:none}
+.jrated p{margin:0}
+.jrx{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;font-size:22px;color:var(--muted)}
+.jrx:hover{background:var(--sunk)}.jrx:focus-visible{outline:2px solid var(--accent)}
 /* the guided start of the test drive */
 body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #foot{display:none}
 .guide{max-width:680px;margin:0 auto;padding:12px 0 64px;display:flex;flex-direction:column;gap:22px}
@@ -2172,13 +2180,38 @@ function pointsHTML(c, opts){
   }).join('')+'</ul>';
 }
 
+/* after a rating: when each topic is currently planned to come back. Worked out from the same forecast as the week view,
+   so it is the real plan as it stands now, and it moves as later ratings reshuffle things. */
+let justRated = null;
+function nextPlanned(){   // topic id -> first day it is planned again in the next 8 weeks (cached until anything changes)
+  const today = todayStr(), key = [S.updated, today, S.log.length, current ? current.cards.join(',') : '', extraQ.length].join('|');
+  if (!window.__npCache || window.__npCache.key !== key){ const fc = forecast(addDays(today, 55)), m = {};
+    Object.keys(fc).sort().forEach(d => fc[d].forEach(n => (n.cards || []).forEach(id => { if (!(id in m)) m[id] = d; })));
+    window.__npCache = {key, m}; }
+  return window.__npCache.m;
+}
+const backShort = d => { const g = Math.round((parse(d) - parse(todayStr())) / DAY);
+  return g <= 0 ? 'later today' : g === 1 ? 'tomorrow' : parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); };
+function justRatedHTML(){
+  const j = justRated, today = todayStr();
+  if (!j || j.d !== today || !S.log.length || S.log[S.log.length - 1].at !== j.at) return '';
+  const np = nextPlanned();
+  const when = id => { const d = np[id] || null;
+    if (d === null){ const due = cs(id).due; return due && due > today ? `not in the next 8 weeks, due from ${esc(fmtDay(due))} at the earliest` : 'not planned for the next 8 weeks'; }
+    const gap = Math.round((parse(d) - parse(today)) / DAY);
+    return gap === 0 ? '<b>later today</b>' : gap === 1 ? `<b>tomorrow</b>, ${esc(fmtDay(d))}` : `<b>in ${gap} days</b>, ${esc(fmtDay(d))}`; };
+  return `<section class="panel jrated" aria-live="polite"><div class="row" style="justify-content:space-between;align-items:center"><h2>Saved. ${j.cards.length > 1 ? 'These topics come' : 'This topic comes'} back</h2><button type="button" class="jrx" id="jrclose" aria-label="Close">×</button></div>
+    <ul>${j.cards.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span><b>${esc(CARD[id].n)}</b> <span class="muted">${esc(SUBJ[CARD[id].sid].name)}</span><br>${when(id)}</span></li>`).join('')}</ul>
+    <p class="small muted">That’s the plan right now. It shifts after every rating, so the day can still move.</p></section>`;
+}
+document.addEventListener('click', e => { if (e.target.closest('#jrclose')){ justRated = null; const el = document.querySelector('#view .jrated'); if (el) el.remove(); } });
 function renderNext(){
   const today = todayStr(); const info = dayInfo(today); const done = doneOn(today);
   const s = S.settings;
   let html = '';
 
   html = setupPanel() + mockPanel() + parkedPanel() + html;
-  html += '<div class="cols"><div class="main">';
+  html += '<div class="cols"><div class="main">' + justRatedHTML();
   if (!current){ const q = nextQueued(); if (q){ current = {...q, phase:'work', ratings:{}, pr:{}}; resetTimer(); } }
   if (!current){
     const restDay = info.target===0;
@@ -2561,6 +2594,7 @@ function doSave(){
     const plan = planOf(), mins = actualMins();
     const cm = current.cm && mins !== plan ? Object.fromEntries(Object.entries(current.cm).map(([k, v]) => [k, Math.max(1, Math.round(v * mins / plan))])) : current.cm;
     S.log.push({d:today, at, t:current.type, s:CARD[current.cards[0]].sid, c:current.cards, r:current.cards.map(id=>current.ratings[id]), mins, plan, cm, prev, prevPts, ...(relearnFlag?{relearn:true}:{})});
+    justRated = {at, d: today, cards: [...current.cards]};
     current = null; window.__anyway = false; stopTimer(); save(); window.scrollTo({top:0,behavior:'smooth'});
   }
 }
@@ -2792,21 +2826,27 @@ function weekHTML(){
   const fc = window.__fcCache.fc;
   const days = Array.from({length:N}, (_,i) => addDays(mon,i));
   let total = 0;
+  const lastIdx = {}; S.log.forEach((l, i) => (l.c || []).forEach(id => lastIdx[id] = i));
+  const np = nextPlanned();
   const cols = days.map(d => {
     const info = dayInfo(d);
-    const done = S.log.filter(l => l.d===d).map(l => ({n: l.t==='paper' ? {type:'paper', sid:l.s, cards:[]} : {type:l.t, cards:l.c, mins:l.mins, cm:l.cm}, r:l.r}));
+    const done = S.log.map((l, i) => [l, i]).filter(([l]) => l.d===d).map(([l, i]) => ({n: l.t==='paper' ? {type:'paper', sid:l.s, cards:[]} : {type:l.t, cards:l.c, mins:l.mins, cm:l.cm}, r:l.r, i}));
     const plan = d >= today ? (d===today ? (current && TAB()!=='skip' ? [current] : []).concat(extraDay===today && TAB()!=='skip' ? extraQ : [], todayRest || []) : mixDay(fc[d]||[], startKind(d))) : [];
     total += planDoneOn(d) + plan.reduce((x,n) => x + (n.mins || 45), 0);
-    const item = (n, r, planned, now) => { const L = sessLabel(n);
+    const item = (n, r, planned, now, li) => { const L = sessLabel(n);
+      // a done box that is the topic's latest session says when the plan brings it back
+      const bid = !planned && li != null && n.cards && n.cards.length ? n.cards[0] : null;
+      const back = bid && lastIdx[bid] === li ? (np[bid] ? `<div class="wk-back">Back ${esc(backShort(np[bid]))}</div>` : cs(bid).due > today ? `<div class="wk-back">Back after ${esc(fmtShort(cs(bid).due))}</div>` : '') : '';
       const go = !planned ? '' : now ? '<span class="wk-now">Now</span>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
       const lc = v==null ? 'var(--grey)' : 'var(--lv' + String(snap(v)).replace('.','') + ')';
-      return `<li class="wk-s ${planned?'planned':''} t-${n.type}" style="border-left-color:${lc}">${isRef(n) ? '' : '<details class="sx"><summary>'}<div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : ''}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div>${isRef(n) ? '' : `</summary>${sessDetail(n)}</details>`}${go}</li>`; };
+      return `<li class="wk-s ${planned?'planned':''} t-${n.type}" style="border-left-color:${lc}">${isRef(n) ? '' : '<details class="sx"><summary>'}<div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : ''}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div>${isRef(n) ? '' : `</summary>${sessDetail(n)}</details>`}${back}${go}</li>`; };
     // refresher packs are listed card by card
     const split = (n, r) => ((n.type==='review' || n.type==='quick') && n.cards.length > 1
       ? n.cards.map((id, i) => { const m = n.cm && n.cm[id] != null ? n.cm[id] : refMin(id); return {n:{type:n.type, cards:[id], mins:m, cm:{[id]:m}}, r: r && r[i] != null ? [r[i]] : null}; })
       : [{n, r}]).map(x => ({...x, now: n === current}));
+    const splitDone = x => split(x.n, x.r).map(y => ({...y, i: x.i}));
     const dm = doneOn(d);
     const missed = '';   // no 'not done' line: past days only show what was done
     return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
@@ -2815,7 +2855,7 @@ function weekHTML(){
         ${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">Undo change</button>`
           : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
-      <ul>${done.flatMap(x => split(x.n, x.r)).map(x => item(x.n, x.r, false)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul></div>`;
+      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul></div>`;
   }).join('');
   return `<section class="panel"><div class="row" style="justify-content:space-between">
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
@@ -3076,7 +3116,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-11-29 14:50';
+const APP_VER = '2026-11-30 22:24';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
