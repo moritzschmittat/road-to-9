@@ -415,8 +415,23 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .linkbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:12px;cursor:pointer;padding:0;margin-left:auto}
 .tl-ctrl select{width:auto;min-width:150px}
 .chooser{border:2px solid var(--accent);scroll-margin-top:140px}
-.chrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:10px;align-items:end;margin:10px 0}
-.chrow label{display:flex;flex-direction:column;gap:4px}
+.chooser{display:grid;gap:14px}
+.chf{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chf .chl{font-size:12px;font-weight:800;color:var(--muted);width:84px}
+.chf button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink)}
+.chf button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--sunk)}
+.chf button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chf .chn2{font-size:11px;color:var(--muted);font-weight:800}.chf button.z{opacity:.45}
+.chlist{max-height:460px;overflow:auto;border-top:1px solid var(--line);padding-top:6px}
+.chlist h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:12px 0 4px}
+.chlist ul{list-style:none;margin:0;padding:0}
+.chlist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.chlist li:last-child{border-bottom:0}
+.chlist li>.rag{flex:none}
+.chlist .chn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.35}
+.chlist .chn span{font-size:12px;color:var(--muted);font-weight:600}
+.chlist li .btn{flex:none}
+@media (max-width:600px){.chf .chl{width:100%}.chlist{max-height:none}.chlist li{flex-wrap:wrap}.chlist li .btn{margin-left:24px}}
 @media (max-width:640px){.chrow{grid-template-columns:1fr}}
 .seg{display:flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
@@ -2348,7 +2363,7 @@ function sessButtons(cards, paper, howto, ratePanel){
     : off ? `<p class="skipnote small muted">${current.skipOv ? 'Skipped for today. Whatever was planned moves to the front of the queue next time you study.' : 'Stopped for today. Your goal for today was already done.'}</p>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
     ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help')}
-    ${tab('data-choose="1"', 'Different topic', 'choose')}
+    ${tab('data-choose="1"', 'Study something else', 'choose')}
     <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button>${howto || ''}</div>
     ${panel ? `<div class="spanel">${panel}</div>` : ''}`;
 }
@@ -2403,24 +2418,23 @@ function startQuick(){
   resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); return true;
 }
 /* pick any topic yourself */
-let choosing = false, chooseSid = null;
-function chooseStatus(id){
-  const x = cs(id);
-  if (x.st==='unrated') return 'not rated';
-  if (x.st==='later') return 'not taught yet';
-  if (x.st==='off') return 'off';
-  const lv = x.lvl!=null ? LVNAME[snap(x.lvl)] : '';
-  return lv + (x.st==='review' ? ' · refreshing' : x.st==='learning' ? ' · revise again' : ' · to revise');
-}
+let choosing = false, chooseSid = null, chooseLv = null;
+// Study something else: every topic in the plan, filtered by subject and by how confident you are, A to Z.
+// "Easy Maths today" = Maths + Strong.
 function chooserHTML(){
-  const sid = chooseSid && SUBJ[chooseSid] ? chooseSid : (current && current.type!=='paper' ? CARD[current.cards[0]].sid : current && current.sid) || CURRICULUM[0].id;
-  chooseSid = sid; const sb = SUBJ[sid];
-  const secs = []; sb.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
-  return `<section class="panel chooser" id="chooser"><div class="row" style="justify-content:space-between"><h2>Choose a topic</h2><button class="btn small ghost" id="chclose">Cancel</button></div>
-    <div class="chrow"><label class="small muted" for="chs">Subject<select id="chs">${CURRICULUM.map(x => `<option value="${x.id}" ${x.id===sid?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
-      <label class="small muted" for="chc">Topic<select id="chc">${secs.map(g => `<optgroup label="${esc(g.name)}">${g.cards.map(c => `<option value="${c.id}">${esc(c.n)} (${esc(chooseStatus(c.id))})</option>`).join('')}</optgroup>`).join('')}</select></label>
-      <button class="btn primary" id="chgo">Start</button></div>
-    <p class="small muted" style="margin:0">Starts a revise session on that topic: 20 minutes if you rated it strong, otherwise 45. Rate it at the end as usual and its refreshers start the next day. Whatever was planned stays in your week.</p></section>`;
+  const now = current && current.cards ? current.cards : [];
+  const pool = CURRICULUM.flatMap(sb => sb.cards).filter(c => studyPlan(c.id) && !now.includes(c.id));
+  const lvOf = c => snap(cs(c.id).lvl);
+  const fits = (c, sid, lv) => (!sid || c.sid===sid) && (lv == null || lvOf(c)===lv);
+  const n = (sid, lv) => pool.filter(c => fits(c, sid, lv)).length;
+  const list = pool.filter(c => fits(c, chooseSid, chooseLv)).sort((a, b) => a.n.localeCompare(b.n, 'en', {numeric: true}));
+  const groups = (chooseSid ? [SUBJ[chooseSid]] : CURRICULUM).map(sb => ({sb, cs: list.filter(c => c.sid===sb.id)})).filter(g => g.cs.length);
+  const item = c => `<li><i class="rag ${lvClass(cs(c.id).lvl)}" title="${LVNAME[lvOf(c)]}"></i><span class="chn"><b>${esc(c.n)}</b><span>${esc(LVNAME[lvOf(c)])} · ${esc(nextLine(c.id))}</span></span><button class="btn small" data-chpick="${c.id}">${esc(studyPlan(c.id).label)}</button></li>`;
+  return `<section class="panel chooser" id="chooser"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h2>Study something else</h2><button class="btn small ghost" id="chclose">Cancel</button></div>
+    <p class="small muted" style="margin:0">Pick by subject and by how confident you feel. Whatever was planned stays in your week.</p>
+    <div class="chf" role="group" aria-label="Subject"><span class="chl">Subject</span>${[null, ...CURRICULUM.map(x => x.id)].map(id => `<button type="button" class="${n(id, chooseLv) ? '' : 'z'}" data-chsub="${id || ''}" aria-pressed="${(chooseSid || null)===id}">${id ? icon(id, 15) + esc(SUBJ[id].name) : 'All'}<span class="chn2">${n(id, chooseLv)}</span></button>`).join('')}</div>
+    <div class="chf" role="group" aria-label="Confidence"><span class="chl">Confidence</span>${[null, 3, 2.5, 2, 1.5, 1].map(v => `<button type="button" class="${n(chooseSid, v) ? '' : 'z'}" data-chlv="${v == null ? '' : v}" aria-pressed="${chooseLv===v}">${v == null ? 'All' : `<i class="rag ${lvClass(v)}"></i>${LVNAME[v]}`}<span class="chn2">${n(chooseSid, v)}</span></button>`).join('')}</div>
+    <div class="chlist">${groups.length ? groups.map(g => `${chooseSid ? '' : `<h3>${icon(g.sb.id, 16)}${esc(g.sb.name)}</h3>`}<ul>${g.cs.map(item).join('')}</ul>`).join('') : '<p class="muted" style="margin:0">Nothing here. Try another subject or confidence level.</p>'}</div></section>`;
 }
 function parkedPanel(){
   const list = parked(); if (!list.length) return '';
@@ -2514,12 +2528,10 @@ function bindNext(){
     current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; choosing = false;
     resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
   { const cc = $('#chclose'); if (cc) cc.onclick = () => { choosing = false; if (current) current.tab = null; render(); };
-    const chs = $('#chs'); if (chs) chs.onchange = () => { chooseSid = chs.value; render(); const c2 = $('#chc'); if (c2) c2.focus(); };
-    const go = $('#chgo'); if (go) go.onclick = () => { const id = $('#chc').value; if (!CARD[id]) return;
-      if (current && current.type!=='paper') current.cards.forEach(x => skipped.delete(x));
-      const m = learnMin(id);
-      current = {type:'learn', cards:[id], mins:m, phase:'work', ratings:{}, pr:{}, chosen:true};
-      choosing = false; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); }; }
+    const keepY = f => { const y = window.scrollY; f(); render(); window.scrollTo(0, y); };
+    document.querySelectorAll('#chooser [data-chsub]').forEach(b => b.onclick = () => keepY(() => { chooseSid = b.dataset.chsub || null; }));
+    document.querySelectorAll('#chooser [data-chlv]').forEach(b => b.onclick = () => keepY(() => { chooseLv = b.dataset.chlv === '' ? null : +b.dataset.chlv; }));
+    document.querySelectorAll('#chooser [data-chpick]').forEach(b => b.onclick = () => studyNow(b.dataset.chpick)); }
   document.querySelectorAll('#view [data-pick]').forEach(b => b.onclick = () => {
     const n = todayRest[+b.dataset.pick]; if (!n) return;
     if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
