@@ -1119,9 +1119,11 @@ lastSnap = JSON.parse(JSON.stringify(S));
 
 const INTERVALS = [1,3,7,16,35,70];
 const REVIEW_N = 5; // (kept for older code paths)
-/* refresher plan after learning a topic: 1st 10 min next day, 2nd 10 min 3 days later, then 5 min after 1 week, 2 weeks and 1 month (and monthly after that) */
-const R_DUR = [10, 10, 5, 5, 5], R_GAP = [1, 3, 7, 14, 30];
-const refMin = id => { const x = cs(id); return x.trk ? 5 : R_DUR[Math.min(x.stg||0, 4)]; };
+/* refresher plan after learning a topic: next day, 3 days later, then after 1 week, 2 weeks and 1 month (and monthly after that).
+   Each refresher's length follows how confident you are now: 10 min if OK or weaker, 5 min if strong or very strong. */
+const R_GAP = [1, 3, 7, 14, 30];
+const refMin = id => { const v = cs(id).lvl; return v != null && v <= 1.5 ? 5 : 10; };
+const refsLeft = id => { const x = cs(id); return x.trk ? (x.left||0) : 5 - Math.min(x.stg||0, 5); };   // refreshers still to come
 /* topics rated green after revising get fewer, shorter refreshers spread out until the exam:
    very strong (dark green) 2 x 5 min, strong (light green) 3 x 5 min */
 const GREEN_LEFT = {g1:2, g2:3};
@@ -1344,11 +1346,11 @@ function pace(){
     else if (x.st==='review') active++;
     else if (x.st==='unrated'){ unrated++; learnNeed += 1.0; active++; }
   }));
-  // refresher minutes still to come: green topics 5 min each that are left, others the rest of 10+10+5+5+5,
+  // refresher minutes still to come: the refreshers left, each at today's length (5 min strong, 10 min otherwise),
   // topics not revised yet about 25 min on average (some will come out green)
   let refMins = 0;
   live.forEach(sb => sb.cards.forEach(c => { const x = cs(c.id);
-    if (x.st==='review') refMins += x.trk ? 5*(x.left||0) : R_DUR.slice(Math.min(x.stg||0, 5)).reduce((a,b) => a+b, 0);
+    if (x.st==='review') refMins += refsLeft(c.id) * refMin(c.id);
     else if (x.st==='new' || x.st==='learning' || x.st==='unrated') refMins += 25; }));
   const reviewNeed = Math.round(refMins/45);
   const end = live.reduce((m,s)=> examLast(s.id) > m ? examLast(s.id) : m, today);
@@ -2693,7 +2695,7 @@ function remMin(c){
   if (x.st==='later') return FULL_MIN;
   if (x.st==='new') return REM_NEW[snap(x.lvl)] ?? FULL_MIN;
   if (x.st==='learning') return RE_REV + 35;
-  if (x.st==='review') return x.trk ? 5*(x.left||0) : R_DUR.slice(Math.min(x.stg||0, 5)).reduce((a,b) => a+b, 0);
+  if (x.st==='review') return refsLeft(c.id) * refMin(c.id);
   return FULL_MIN;
 }
 function workOf(cards, overall){
@@ -3172,7 +3174,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-11-30 22:45';
+const APP_VER = '2026-11-30 22:53';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
