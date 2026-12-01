@@ -1296,9 +1296,9 @@ function pickNext(mode){
   // keep learning moving: once refreshers have taken half of today's time, switch to learning unless they're badly overdue
   const refToday = S.log.filter(l => l.d===today && (l.t==='review' || l.t==='quick')).reduce((a,l) => a + planMins(l), 0);
   const reviewHeavy = refToday >= Math.max(30, dayInfo(today).target*0.5) && maxOver < 14 && (relearn.length || fresh_.length);
-  // refreshers due: a block of up to 45 minutes (or whatever time is left), most overdue first
+  // refreshers due: one topic per session, most overdue first ("Refresh about 20 min" still asks for a batch, which is queued one by one)
   if (mode==='refresh') return pack(20);
-  if (due.length && !reviewHeavy && mode!=='revise') return pack(Math.max(15, Math.min(45, left)));
+  if (due.length && !reviewHeavy && mode!=='revise') return pack(0);   // one topic per session: the most overdue refresher
   const pool = relearn.concat(fresh_);
   const doneN = S.log.filter(l => l.d===today).length;
   // exam season: from papersFrom (around Easter) every 3rd session of a day is a past paper; in the last 4 weeks before the first exam, every 2nd
@@ -1313,7 +1313,7 @@ function pickNext(mode){
     if (pick) return {type:'paper', sid:pick.id, cards:[]};
   }
   if (!pool.length){
-    if (due.length) return pack(45);
+    if (due.length) return pack(0);
     const rev = all.filter(c => st(c).st==='review');
     if (!rev.length) return null;
     // nothing due: past-paper practice, nearest exam first (rotate away from the last subject)
@@ -1650,8 +1650,9 @@ function mixDay(list, start){
   refs.forEach((r, i) => groups[Math.floor(i*slots/refs.length)].push(r));
   const packOf = g => { const cm = {}; g.forEach(r => cm[r.id] = r.m); return {type:g[0].type, cards:g.map(r => r.id), mins:g.reduce((a,r) => a + r.m, 0), cm}; };
   const out = [];
-  if (start==='ref'){ groups.forEach((g, i) => { if (g.length) out.push(packOf(g)); if (blocks[i]) out.push(blocks[i]); }); }
-  else blocks.forEach((b, i) => { out.push(b); if (groups[i].length) out.push(packOf(groups[i])); });
+  // each refresher stays its own session; the groups only decide where they sit between the revise sessions
+  if (start==='ref'){ groups.forEach((g, i) => { g.forEach(r => out.push(packOf([r]))); if (blocks[i]) out.push(blocks[i]); }); }
+  else blocks.forEach((b, i) => { out.push(b); groups[i].forEach(r => out.push(packOf([r]))); });
   return out;
 }
 function restOfToday(n){
@@ -1662,7 +1663,7 @@ function restOfToday(n){
   if (current){ current.cards.forEach(id => skipped.add(id)); if (current.type==='paper') skipped.add('paper:'+current.sid);
     S.log.push({d:today, t:current.type, s: current.sid || CARD[current.cards[0]].sid, c:current.cards, r:[], mins:current.mins}); }
   try {
-    for (let left=n, guard=0; left>0 && guard<30; guard++){
+    for (let left=n, guard=0; left>0 && guard<80; guard++){
       const x = pickNext(); if (!x) break;
       // the day adds up exactly: a revise session that doesn't fit is shortened (20 min at least), a past paper needs 40+
       if (x.type==='paper' && left < 40) break;
@@ -2863,7 +2864,7 @@ function forecast(untilDay, from){
     for (let d = real; d <= untilDay; d = addDays(d,1)){
       FORCE_DAY = d; skipDay = d; out[d] = [];
       let left = dayInfo(d).target - planDoneOn(d);
-      for (let guard=0; left>0 && guard<30; guard++){
+      for (let guard=0; left>0 && guard<80; guard++){
         const n = pickNext(); if (!n) break;
         if ((n.type==='learn' || n.type==='paper') && left < Math.min(30, (n.mins||45) - 5)) break;
         out[d].push(n); left -= (n.mins || 45);
@@ -3193,7 +3194,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-01 17:13';
+const APP_VER = '2026-12-01 18:14';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3446,7 +3447,7 @@ function demoState(vis){   // vis: the test-drive visitor's ratings for GUIDE_CA
       FORCE_DAY = d; skipped = new Set(); skipDay = d;
       if (h('off' + d) < .12){ S.hist[d] = progressSnapshot(); continue; }   // the odd day off, like anyone
       let left = dayInfo(d).target, k = 0;
-      for (let guard = 0; left > 0 && guard < 12; guard++){
+      for (let guard = 0; left > 0 && guard < 40; guard++){
         const n = pickNext(); if (!n) break;
         if (n.type==='paper'){   // past papers too: 45 minutes, with a mark in the journal
           if (left < 40) break;
