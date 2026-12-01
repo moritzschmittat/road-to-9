@@ -837,6 +837,13 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .skipnote{margin:0}
 .spanel{display:grid;gap:12px;border:2px solid var(--accent);border-radius:var(--r);padding:16px 18px;background:var(--surface)}   /* one look for every tab's box */
 .spanel > .chooser{border:0;padding:0;margin:0;box-shadow:none;background:none}
+.spanel{gap:14px}
+.spanel h2{margin:0;font-size:18px}
+.spanel .spintro{margin:0}
+.spanel .skipnote{display:grid;gap:14px}
+.spanel .eyebrow,.spanel .minsrow label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;color:var(--ink)}
+.spanel .minsrow{margin:4px 0 0}
+.spanel .helpbox p{font-size:15px;margin:0;line-height:1.55}.spanel .helpbox{display:grid;gap:10px}
 .spanel > .helpbox{border:0;padding:0;margin:0}
 .spanel > .timer{background:none;padding:0}
 .spanel .rategrid.one > .rateitem{background:none;padding:0}   /* one topic: no grey box inside the blue one; several keep a box each */
@@ -2049,7 +2056,7 @@ function helpHTML(cards){
       : G.groups.length ? '<p class="muted">Nobody in your groups has marked this topic as very strong yet.</p>'
       : '<p class="muted">Join or start a group in Groups to see which friends are strong at a topic.</p>';
   }
-  return `<div class="helpbox"><div class="eyebrow">Who can help</div>${mates}${ask}</div>`;
+  return `<div class="helpbox">${mates}${ask}</div>`;
 }
 let gpoll = null;
 function renderGroups(){
@@ -2369,7 +2376,7 @@ function sessionHTML(){
   const journalBox = `<label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Blurted cell structure, did 4 exam questions (11/14), kept mixing up mitosis and meiosis">${esc(cur.note||'')}</textarea></label>`;
   const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button>${quickNext() ? `<button class="btn" id="saveq" ${allRated(cards)?'':'disabled'}>Save + quick 5 min refresher</button>` : ''}</div>`;
   const one = cards.length===1;
-  const ratePanel = TAB()==='rate' ? `${one ? '' : '<div class="eyebrow">How would you do on an exam question about these tomorrow?</div>'}<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem"><div class="eyebrow">${one ? 'How would you do on an exam question about this tomorrow?' : esc(SUBJ[c.sid].name) + ' · ' + esc(c.n)}</div>
+  const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
         <div class="allrow" data-id="${c.id}">Set all: ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
@@ -2398,8 +2405,14 @@ function sessButtons(cards, paper, howto, ratePanel){
   const started = timerOpen(), t = TAB(), off = t==='skip';   // all five look the same; the open one has a border
   const skip = off ? 'Undo' : doneOn(todayStr()) ? 'Can’t study any more today' : 'Can’t study today';
   const tab = (id, label, k) => `<button class="btn tabbtn${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}">${label}</button>`;
-  const panel = t==='timer' ? timerHTML() : t==='rate' ? ratePanel : t==='help' ? helpHTML(cards) : t==='choose' ? chooserHTML()
-    : off ? `<p class="skipnote small muted">${current.skipOv ? 'Skipped for today. Whatever was planned moves to the front of the queue next time you study.' : 'Stopped for today. Your goal for today was already done.'}</p>` : '';
+  // every tab's box: a heading, one muted line, then its content (the same as Study something else)
+  const boxTop = (h, intro) => `<h2>${h}</h2>${intro ? `<p class="small muted spintro">${intro}</p>` : ''}`;
+  const these = cards.length > 1 ? 'these' : 'this';
+  const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.') + timerHTML()
+    : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
+    : t==='help' ? boxTop('Help', `Who can help with ${these} ${cards.length > 1 ? 'topics' : 'topic'}.`) + helpHTML(cards)
+    : t==='choose' ? chooserHTML()
+    : off ? `<div class="skipnote">${boxTop(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.')}</div>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
     ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help')}
     ${tab('data-choose="1"', 'Study something else', 'choose')}
