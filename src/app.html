@@ -840,7 +840,8 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .spanel{gap:14px}
 .spanel h2{margin:0;font-size:18px}
 .spanel .spintro{margin:0}
-.spanel .chooser > .row:first-child{align-items:flex-start}.spanel #chclose{margin:-7px 0 -9px}   /* Cancel doesn't push the heading down, so every box lines up */
+.spanel .chooser > .row:first-child{align-items:flex-start}.spanel #chclose{margin:-7px 0 -9px}
+@media (max-width:420px){.spanel #chclose{display:none}}   /* phones: tapping the tab again closes it, and the heading stays on one line */   /* Cancel doesn't push the heading down, so every box lines up */
 .spanel .skipnote{display:grid;gap:14px}
 .spanel .eyebrow,.spanel .minsrow label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700;color:var(--ink)}
 .spanel .minsrow{margin:4px 0 0}
