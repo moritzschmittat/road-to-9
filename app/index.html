@@ -832,10 +832,15 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .ghelp{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .ghelp .gswitch span{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 .gmsg{border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:600}.gmsg.ok{background:var(--green-soft);color:var(--ink)}.gmsg.err{background:var(--red-soft);color:var(--ink)}
-.session.off > :not(.sbtns):not(.skipnote){opacity:.35;pointer-events:none;filter:grayscale(1)}
+.session.off > :not(.sbtns):not(.skipnote):not(.spanel){opacity:.35;pointer-events:none;filter:grayscale(1)}
 .session.off .sbtns > :not(#skipday){opacity:.35;pointer-events:none;filter:grayscale(1)}
 .skipnote{margin:0}
-.spanel{display:grid;gap:12px}
+.spanel{display:grid;gap:12px;border:2px solid var(--accent);border-radius:var(--r);padding:16px 18px;background:var(--surface)}   /* one look for every tab's box */
+.spanel > .chooser{border:0;padding:0;margin:0;box-shadow:none;background:none}
+.spanel > .helpbox{border:0;padding:0;margin:0}
+.spanel > .timer{background:none;padding:0}
+.spanel .rategrid.one > .rateitem{background:none;padding:0}   /* one topic: no grey box inside the blue one; several keep a box each */
+@media (max-width:600px){.spanel{padding:14px}}
 .session > *{transition:opacity .15s ease,filter .15s ease}
 .session.dim > :not(.sbtns):not(.spanel){opacity:.35;filter:grayscale(1)}
 @media (prefers-reduced-motion:reduce){.session > *{transition:none}}
@@ -3174,7 +3179,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-11-30 22:55';
+const APP_VER = '2026-12-01 16:36';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
