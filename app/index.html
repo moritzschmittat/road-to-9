@@ -2137,9 +2137,8 @@ function renderHome(){
         return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${workHTML(workOf(sb.cards))}<small class="ppl">learned</small></span><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`; }).join('')}</div></section>
   </div>
   ${timelineHTML()}
-  ${journalHTML()}
   ${S.settings.routine ? routineHTML() : ''}`;
-  bindHabits(); bindTimeline(); bindJournal(); bindMonth();
+  bindHabits(); bindTimeline(); bindMonth();
 }
 
 /* ---------- views ---------- */
@@ -3194,7 +3193,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-01 17:11';
+const APP_VER = '2026-12-01 17:13';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
