@@ -2376,7 +2376,7 @@ function sessionHTML(){
   // the "?" (how to spend the time) sits at the end of the button row
   const howto = (body.match(/<details class="howto">[\s\S]*?<\/details>/) || [''])[0]; body = body.replace(howto, '');
   const journalBox = `<label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Blurted cell structure, did 4 exam questions (11/14), kept mixing up mitosis and meiosis">${esc(cur.note||'')}</textarea></label>`;
-  const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button>${quickNext() ? `<button class="btn" id="saveq" ${allRated(cards)?'':'disabled'}>Save + quick 5 min refresher</button>` : ''}</div>`;
+  const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
         <div class="allrow" data-id="${c.id}">Set all: ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
@@ -2632,7 +2632,6 @@ function bindNext(){
   document.querySelectorAll('#view .allrow').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => keep(() => {
     const c = CARD[g.dataset.id]; c.p.forEach((_,i) => current.pr[pk(c.id,i)] = +b.dataset.all); })));
   on('save', () => doSave());
-  on('saveq', () => { doSave(); if (!startQuick()) render(); });
   document.querySelectorAll('#view [data-quick]').forEach(b => b.onclick = () => { if (!startQuick()){ b.textContent = 'Nothing to refresh yet'; b.disabled = true; } });
 }
 // what the student left for themselves last time on a topic: the to-do and the latest journal entry
