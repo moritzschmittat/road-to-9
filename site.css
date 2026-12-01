@@ -224,6 +224,8 @@ section{padding:120px 0}
 .prose{padding-bottom:120px}
 .prose > h1:first-child{margin-top:64px}
 .prose h2{margin-top:64px}
+.prose h3{margin-top:36px}
+@media (max-width:560px){.prose table{font-size:14px}.prose th,.prose td{padding:8px 6px}}
 .prose p,.prose li{margin-bottom:14px}
 footer{padding:48px 0 64px}
 @media (max-width:860px){section{padding:80px 0}.hero{padding:56px 0 72px}.hero .grid{gap:44px}.split{gap:44px}.cta{padding:30px 24px}.card{padding:24px 22px}}
