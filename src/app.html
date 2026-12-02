@@ -846,6 +846,9 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .spanel{gap:14px}
 .spanel h2{margin:0;font-size:18px}
 .spanel .spintro{margin:0}
+.spintro.closable{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.introx{all:unset;cursor:pointer;flex:none;width:24px;height:24px;margin:-3px -4px 0 0;display:grid;place-items:center;border-radius:999px;font-size:18px;line-height:1;color:var(--muted)}
+.introx:hover{background:var(--sunk);color:var(--ink)}.introx:focus-visible{outline:2px solid var(--accent)}
 .spanel .chooser > .row:first-child{align-items:flex-start}.spanel #chclose{margin:-7px 0 -9px}
 @media (max-width:420px){.spanel #chclose{display:none}}   /* phones: tapping the tab again closes it, and the heading stays on one line */   /* Cancel doesn't push the heading down, so every box lines up */
 .spanel .skipnote{display:grid;gap:14px}
@@ -2159,7 +2162,7 @@ let timer = {total:45*60, used:0, base:0, t0:0, running:false, h:null, rang:fals
 const clockText = s => s >= 3600 ? `${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}` : `${pad(Math.floor(s/60))}:${pad(s%60)}`;
 function timerHTML(){
   const done = timer.used >= timer.total;
-  return `<div class="timer ${done ? 'done' : ''}"><div class="tclock"><div class="clock" id="clock">${clockText(timer.used)}</div><div class="tlabel" id="tlabel">${done ? 'Planned time done ✓' : `of ${Math.round(timer.total/60)} min planned`}</div></div>
+  return `<div class="timer ${done ? 'done' : ''}"><div class="tclock"><div class="clock" id="clock">${clockText(timer.used)}</div><div class="tlabel" id="tlabel">${done ? 'Planned time done ✓' : ''}</div></div>
     <div class="bar"><i id="barfill" style="width:${Math.min(100, 100*timer.used/timer.total)}%"></i></div>
     <div class="row"><button class="btn" id="tpause">${timer.running ? 'Pause' : 'Resume'}</button></div></div>`;
 }
@@ -2417,9 +2420,11 @@ function sessButtons(cards, paper, howto, ratePanel){
   const skip = off ? 'Undo' : doneOn(todayStr()) ? 'Can’t study any more today' : 'Can’t study today';
   const tab = (id, label, k) => `<button class="btn tabbtn${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}">${label}</button>`;
   // every tab's box: a heading, one muted line, then its content (the same as Study something else)
-  const boxTop = (h, intro) => `<h2>${h}</h2>${intro ? `<p class="small muted spintro">${intro}</p>` : ''}`;
+  // an intro with a key can be closed for good (kept in settings, so it stays closed on every device)
+  const boxTop = (h, intro, key) => { const hide = key && (S.settings.hide || {})[key];
+    return `<h2>${h}</h2>${intro && !hide ? `<p class="small muted spintro${key ? ' closable' : ''}">${intro}${key ? `<button type="button" class="introx" data-hideintro="${key}" aria-label="Close this note for good" title="Don’t show this again">×</button>` : ''}</p>` : ''}`; };
   const these = cards.length > 1 ? 'these' : 'this';
-  const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.') + timerHTML()
+  const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.', 'timerIntro') + timerHTML()
     : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
     : t==='help' ? boxTop('Help', `Who can help with ${these} ${cards.length > 1 ? 'topics' : 'topic'}.`) + helpHTML(cards)
     : t==='choose' ? chooserHTML()
@@ -2572,6 +2577,7 @@ function bindNext(){
   on('helpbtn', () => setTab('help'));
   on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; toggleTimer(); } else setTab('timer'); });
   on('tpause', toggleTimer);
+  document.querySelectorAll('#view [data-hideintro]').forEach(b => b.onclick = () => { S.settings.hide = Object.assign({}, S.settings.hide, {[b.dataset.hideintro]: true}); b.closest('.spintro').remove(); save(true); });
   on('finish', () => { if (current.tab!=='rate') stopTimer(); setTab('rate'); });
   // "Do this now" on a planned box in the week calendar
   document.querySelectorAll('#view [data-wkpick]').forEach(b => b.onclick = () => {
