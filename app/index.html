@@ -846,8 +846,8 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .spanel{gap:14px}
 .spanel h2{margin:0;font-size:18px}
 .spanel .spintro{margin:0}
-.spintro.closable{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.introx{all:unset;cursor:pointer;flex:none;width:24px;height:24px;margin:-3px -4px 0 0;display:grid;place-items:center;border-radius:999px;font-size:18px;line-height:1;color:var(--muted)}
+.spintro.closable{display:flex;gap:6px;align-items:flex-start;justify-content:flex-start}
+.introx{all:unset;cursor:pointer;flex:none;width:24px;height:24px;margin:-3px 0 0 0;display:grid;place-items:center;border-radius:999px;font-size:18px;line-height:1;color:var(--muted)}
 .introx:hover{background:var(--sunk);color:var(--ink)}.introx:focus-visible{outline:2px solid var(--accent)}
 .spanel .chooser > .row:first-child{align-items:flex-start}.spanel #chclose{margin:-7px 0 -9px}
 @media (max-width:420px){.spanel #chclose{display:none}}   /* phones: tapping the tab again closes it, and the heading stays on one line */   /* Cancel doesn't push the heading down, so every box lines up */
@@ -3204,7 +3204,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 12:31';
+const APP_VER = '2026-12-02 12:36';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
