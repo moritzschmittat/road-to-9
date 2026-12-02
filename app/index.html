@@ -2171,8 +2171,7 @@ const planOf = () => current && current.mins ? current.mins : 45;
 const clampMins = v => Math.min(240, Math.max(1, Math.round(+v) || planOf()));
 const actualMins = () => current.actual != null ? current.actual : timer.used >= 30 ? clampMins(timer.used/60) : planOf();
 const minsRowHTML = () => `<div class="minsrow"><label for="actmins">Minutes you actually spent</label>
-  <span class="mstep"><button type="button" class="btn small ghost" data-mstep="-5" aria-label="5 minutes less">−5</button><input id="actmins" type="number" inputmode="numeric" min="1" max="240" value="${actualMins()}"><button type="button" class="btn small ghost" data-mstep="5" aria-label="5 minutes more">+5</button></span>
-  <span class="small muted">planned ${planOf()} min</span></div>`;
+  <span class="mstep"><button type="button" class="btn small ghost" data-mstep="-5" aria-label="5 minutes less">−5</button><input id="actmins" type="number" inputmode="numeric" min="1" max="240" value="${actualMins()}"><button type="button" class="btn small ghost" data-mstep="5" aria-label="5 minutes more">+5</button></span></div>`;
 
 // Address bar names match the tabs: #study, #groups, #stats, #settings, #study-<subject>.
 // Inside, the views keep their old names; old links (#next, #home, #plan, #topics-…) still work and are renamed.
