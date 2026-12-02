@@ -75,7 +75,7 @@ body.demo #deldetails{display:none}
 @keyframes blink{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.netpill.saving i{animation:none}}
 /* top bar */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px;flex-wrap:wrap}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:7;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px;flex-wrap:wrap}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .brand{font-family:var(--f-display);font-weight:600;font-size:23px;letter-spacing:-.01em}
 .brand span{color:var(--accent);font-style:italic}
@@ -929,7 +929,14 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .wkzoom button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* switchers: same corners as the buttons beside them, not pills */
 .seg,.wkzoom{border-radius:12px}.seg button,.wkzoom button{border-radius:9px}.tl-tog{border-radius:12px}
-@media (max-width:699px){.wkzoom{display:none}}   /* phones show the days one under the other, so there is nothing to zoom */
+@media (max-width:699px){.wkzoom{display:none}
+  /* phones: one column per day, with the day, date, time and Skip day as a header above the sessions */
+  .wk-day{grid-template-columns:1fr;gap:8px;padding:10px 12px}
+  .wk-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .wk-date{grid-column:1;grid-row:1}.wk-h .wk-ov{grid-column:2;grid-row:1;margin:0}
+  .wk-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:3px}
+  .wk-meta .wk-l,.wk-meta .wk-time,.wk-meta .wk-ex{margin-top:0}
+  .wk-day ul{grid-template-columns:1fr}}   /* phones show the days one under the other, so there is nothing to zoom */
 .top .brand span{white-space:nowrap}
 @media (max-width:420px){.top .hdrright{gap:6px}.hdrmode{padding:2px}.hdrmode button{width:25px;height:22px}.hdrmode svg{width:14px;height:14px}.netpill .np2{display:none}}
 .netpill{white-space:nowrap}
@@ -1862,6 +1869,8 @@ function bindTimeline(){
   drawTimeline();
 }
 window.addEventListener('resize', () => { if (route()==='home') drawTimeline(); });
+// crossing the phone width changes how many days the week shows, so draw it again from today
+if (window.matchMedia) matchMedia('(max-width:699px)').addEventListener('change', () => { weekOffset = 0; if (route()==='home' && document.querySelector('#view .wk')) { const y = window.scrollY; render(); window.scrollTo(0, y); } });
 
 
 /* ---------- subject icons (simple line drawings) ---------- */
@@ -2934,7 +2943,8 @@ function forecast(untilDay, from){
   return out;
 }
 let weekOffset = 0;   // pages of wkDays() days, counted from today
-const wkDays = () => [3,4,5,6,7].includes(S.settings.wkDays) ? S.settings.wkDays : 4;   // days shown side by side (default 4)
+const wkPhone = () => window.matchMedia && matchMedia('(max-width:699px)').matches;
+const wkDays = () => wkPhone() ? 7 : [3,4,5,6,7].includes(S.settings.wkDays) ? S.settings.wkDays : 4;   // days shown side by side (default 4); phones list a whole week, one day under the other
 function mondayOf(d){ const wd = (parse(d).getUTCDay()+6)%7; return addDays(d, -wd); }
 function sessLabel(n){
   if (n.type==='paper') return {k:'Past paper · 45 min', s:SUBJ[n.sid].name, t:'Exam practice'};
@@ -2983,8 +2993,8 @@ function weekHTML(){
     const dm = doneOn(d);
     const missed = '';   // no 'not done' line: past days only show what was done
     return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
-      <div class="wk-h"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span>
-        <div class="wk-l">${esc(info.label)}</div>${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}<div class="wk-time">${info.target ? (d <= today && dm ? `${fmtMin(dm)} of ${fmtMin(info.target)}` : fmtMin(info.target)) : (dm ? fmtMin(dm) : 'No study time')}</div>
+      <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span></span>
+        <div class="wk-meta"><div class="wk-l">${esc(info.label)}</div><div class="wk-time">${info.target ? (d <= today && dm ? `${fmtMin(dm)} of ${fmtMin(info.target)}` : fmtMin(info.target)) : (dm ? fmtMin(dm) : 'No study time')}</div>${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
         ${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">Undo change</button>`
           : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
@@ -3244,7 +3254,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 16:23';
+const APP_VER = '2026-12-02 19:14';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
