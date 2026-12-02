@@ -383,6 +383,9 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .tl-chart svg{display:block;max-width:100%;font-family:var(--f-body)}
 .tl-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:7px;line-height:1.35;white-space:nowrap}
 .tl-ctrl{gap:8px}
+.tl-head{justify-content:space-between;align-items:center;gap:12px}.tl-head h2{margin:0;white-space:nowrap}
+.tl-head .seg button{white-space:nowrap}.tl-ctrl select{padding-top:7px;padding-bottom:7px;font-size:14px}
+@media (max-width:520px){.tl-head .seg{width:100%}.tl-head .seg button{flex:1;padding-left:4px;padding-right:4px;font-size:12px}}
 .tl-toggles{display:flex;gap:6px;flex-wrap:wrap}
 .tl-tog{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
 .tl-tog i{width:12px;height:3px;border-radius:2px;background:var(--c);opacity:.35}
@@ -1769,11 +1772,11 @@ function timelineSeries(metric){
   return pts;
 }
 function timelineHTML(){
-  return `<section class="panel" id="tlpanel"><div class="row" style="justify-content:space-between;align-items:flex-end">
+  return `<section class="panel" id="tlpanel"><div class="row tl-head">
       <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p><p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p>Both lines build up day by day. Tap a name to show or hide its line.</p>')}</h2></div>
+      <div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div>
       <div class="row tl-ctrl"><div class="tl-toggles" role="group" aria-label="Lines">${TL_LINES.map(([v,l,c]) => `<button class="tl-tog" data-tlm="${v}" aria-pressed="${tlShow[v]}" style="--c:${c}"><i></i>${l}</button>`).join('')}</div><select id="tlsubj" aria-label="Subject"><option value="all">Everything</option>${CURRICULUM.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
-    <div class="tl-chart" id="tlchart"></div>
-    <div class="row" style="justify-content:center;margin-top:10px"><div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div></div></section>`;
+    <div class="tl-chart" id="tlchart"></div></section>`;
 }
 // Time studied in the range and subject(s) picked for the chart: the minutes actually spent (the count-up timer)
 function drawTimeline(){
