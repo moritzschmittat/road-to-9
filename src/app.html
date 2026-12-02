@@ -353,8 +353,8 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .pct.big{font-size:44px;line-height:1}
 .pct.mid{font-size:30px;line-height:1}
 .sp.all{margin:6px 0 4px}.sp.all .nm{font-size:16px}
-.barlegend{margin-left:160px}   /* starts where the bars start (name column 150px + gap) */
-@media (max-width:520px){.barlegend{margin-left:0}}
+.sphead{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}.sphead h2{margin:0;white-space:nowrap}   /* heading in the name column, legend where the bars start */
+@media (max-width:520px){.sphead{grid-template-columns:1fr}}
 .homecol{display:grid;gap:0;align-content:start;min-width:0}
 .pctbox{display:grid;gap:2px;justify-items:end;text-align:right}
 .pctpair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
@@ -2112,8 +2112,7 @@ function renderHome(){
   <div class="homegrid2">
     ${monthPanel(today)}
     <div class="homecol">
-    <section class="panel"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2>
-      <div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div>
+    <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
       <div class="sp all"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="ppl">confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate, so they can be planned: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
