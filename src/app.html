@@ -122,6 +122,9 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .rag.lv-x{background:var(--grey)}
 .allrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
 .allrow button{border:0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
+@media (max-width:600px){   /* phones: no label, the five buttons share one row, long names on two lines */
+  .allrow .alllbl{display:none}.allrow{flex-wrap:nowrap;gap:4px;align-items:stretch}
+  .allrow button{flex:1 1 0;min-width:0;padding:6px 2px;line-height:1.15;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center}}
 @media (max-width:520px){.points li.rated{grid-template-columns:auto auto minmax(0,1fr)} .points li.rated .pr{grid-column:3}}
 .multi{display:grid;gap:12px}
 .mcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;align-content:start}
@@ -2425,7 +2428,7 @@ function sessionHTML(){
   const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
-        <div class="allrow" data-id="${c.id}">Set all: ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
+        <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}` : '';
@@ -3602,7 +3605,7 @@ function renderGuide(){
     body = `<h1>Your turn: rate 3 of Sam’s Biology topics</h1>
       <p class="glead">Imagine you’re Sam. How would you do on an exam question about each point tomorrow? Any answer works.</p>
       ${GUIDE_CARDS.map(id => { const c = CARD[id]; return `<section class="panel grate" data-g="${id}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:10px"><h2>${esc(gName(id))}</h2><span class="small gstat"></span></div>
-        <div class="allrow" data-id="${id}">Set all: ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
+        <div class="allrow" data-id="${id}" role="group" aria-label="Set all points"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
         ${pointsHTML(c, {rate: true, pick: g.pts})}</section>`; }).join('')}`;
     foot = `<span class="small muted gcount"></span>${next('Next', 'gnext', true)}`;
   } else if (st===4){
