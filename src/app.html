@@ -508,7 +508,7 @@ details.howto > :not(summary){position:absolute;right:0;bottom:40px;width:min(52
 details.sx{min-width:0;flex:1}
 details.sx summary{list-style:none;cursor:pointer}
 details.sx summary::-webkit-details-marker{display:none}
-details.sx summary .wk-t::after{content:"▸";color:var(--muted);font-size:1.25em;line-height:1;margin-left:6px;vertical-align:-1px}   /* the open/close arrow sits after the topic name */
+details.sx summary .wk-t::after{content:"▸";color:var(--accent);font-size:1.25em;line-height:1;margin-left:6px;vertical-align:-1px}   /* the open/close arrow sits after the topic name */
 details.sx[open] summary .wk-t::after{content:"▾"}
 details.sx[open] .wk-t{-webkit-line-clamp:unset;display:block}
 .sd{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink)}
@@ -2555,6 +2555,9 @@ function bindNext(){
   document.querySelectorAll('#view [data-hideintro]').forEach(b => b.onclick = () => { S.settings.hide = Object.assign({}, S.settings.hide, {[b.dataset.hideintro]: true}); b.closest('.spintro').remove(); save(true); });
   on('finish', () => { if (current.tab!=='rate') stopTimer(); setTab('rate'); });
   // "Do this now" on a planned box in the week calendar
+  document.querySelectorAll('#view [data-wknow]').forEach(b => b.onclick = () => { const el = $('#view .session'); if (!el) return;
+    const off = ['.demobar', 'header.top'].reduce((t, q) => { const e = document.querySelector(q); return t + (e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.offsetHeight : 0); }, 0);   // clear anything stuck at the top
+    window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off - 12), behavior: 'smooth'}); });
   document.querySelectorAll('#view [data-wkpick]').forEach(b => b.onclick = () => {
     const n = wkPlans[+b.dataset.wkpick]; if (!n) return;
     extraQ = extraQ.filter(x => x !== n);
@@ -2905,7 +2908,7 @@ function weekHTML(){
       // a done box that is the topic's latest session says when the plan brings it back
       const bid = !planned && li != null && n.cards && n.cards.length ? n.cards[0] : null;
       const back = bid && lastIdx[bid] === li ? (np[bid] ? `<div class="wk-back">Back ${esc(backShort(np[bid]))}</div>` : cs(bid).due > today ? `<div class="wk-back">Back after ${esc(fmtShort(cs(bid).due))}</div>` : '') : '';
-      const go = !planned ? '' : now ? '<span class="wk-now">Now</span>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;
+      const go = !planned ? '' : now ? '<button class="wk-go" data-wknow="1">Do this now</button>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;   // the current one just takes you to it
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
       const lc = v==null ? 'var(--grey)' : 'var(--lv' + String(snap(v)).replace('.','') + ')';
