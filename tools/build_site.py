@@ -164,7 +164,7 @@ FAQ = [
     ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices.'),
     ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
     ('Can my parents see my plan?', 'No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.'),
-    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional, show only your first name, and share nothing else until you switch it on.'),
+    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices) and topics you can help with.'),
     ('What happens to my data?', 'We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
     ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.'),
     ('Who makes Road to 9?', 'It started as a dad building a revision plan for his son\'s GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company.'),
@@ -186,7 +186,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1640, 1110, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, pick a different topic or skip the day", lazy=False)}
+  {shot('session', 1800, 1166, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day", lazy=False)}
 </div></section>
 
 <section><div class="wrap">
@@ -199,7 +199,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('week', 1840, 1360, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
+  {shot('week', 1960, 1402, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
   <div>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
@@ -224,11 +224,11 @@ def home():
       <li>Say how long it really took, even if it ran over.</li>
     </ul>
   </div>
-  {shot('rate', 1640, 1646, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
+  {shot('rate', 1800, 1698, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
 </div></section>
 
 <section><div class="wrap split">
-  {shot('stats', 1920, 1612, "Stats in Road to 9: every subject's spec points by confidence, and a timeline of progress running on to the mocks and exams")}
+  {shot('stats', 2000, 1374, "Stats in Road to 9: confidence in every subject's spec points, and how much of the revision is already done")}
   <div>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">
@@ -289,7 +289,7 @@ def subjects_index():
         <li>Topics your school doesn't teach can be switched off one by one.</li>
       </ul>
     </div>
-    {shot('pick', 2160, 1420, "Choosing subjects in Road to 9's settings: a ticked list of all subjects with their exam boards")}
+    {shot('pick', 2160, 1404, "Choosing subjects in Road to 9's settings: a ticked list of all subjects with their exam boards")}
   </section>
   <div class="cta"><h2>Your subject isn't here?</h2><p>We add boards that students ask for. Email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a> with the board and course code.</p></div>
 </div>
@@ -341,7 +341,7 @@ def subject_page(sid):
   </div>
   <div class="sec"><h2>{e(s["name"])} in Road to 9</h2>
     <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day.</p>
-    {shot('subjects/' + sid, 1600, 1139, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
+    {shot('subjects/' + sid, 2128, 1240, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
     <p class="small muted">Shown with made-up ratings from the test drive.</p>
   </div>
   <div class="cta"><h2>Let Road to 9 plan it for you</h2><p>Rate the spec points once, and every day you get a short list of sessions for {e(s["name"])} and your other subjects, weakest first, with refreshers before you forget.</p>
@@ -367,7 +367,7 @@ def parents():
     <li>Each day it suggests a short list of revision sessions, weakest topics first, within the time the student says they have.</li>
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
   </ul>
-  ''' + shot('week', 1840, 1360, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
+  ''' + shot('week', 1960, 1402, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
 
   <h2>What it doesn't do</h2>
   <ul class="ticks no">
@@ -380,15 +380,17 @@ def parents():
   <h2>What we keep</h2>
   <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes and exam dates. Nobody else can read a student's planner. We can see account details, like when someone last signed in, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
 
-  ''' + shot('data', 2160, 448, "Road to 9's Settings: a button to download a copy of everything Road to 9 keeps") + '''
+  ''' + shot('data', 2160, 334, "Road to 9's Settings: a button to download a copy of everything Road to 9 keeps") + '''
 
   <h2>Age and consent</h2>
   <p>Road to 9 is for students aged 13 and over. When they join, students under 18 confirm that a parent or carer knows they are using it. There is no parent view: the plan belongs to the student, which helps them be honest about what they don't know yet.</p>
 
   <h2>Study groups</h2>
-  <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show which topics they could help with, or that they are studying right now. All of this is off until they switch it on, and there is still no messaging.</p>
+  <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show that they are studying right now (the subject and topic, never for how long), how they are feeling today, picked from six fixed choices such as tired or motivated, and which topics they could help with. While the app is open, a short note pops up when a friend starts studying or picks a new feeling. All of this is off until they switch it on, and there is still no messaging or free text.</p>
 
-  ''' + shot('privacy', 2160, 798, "What study groups see in Road to 9: only the first name, with showing when you're studying and offering help both switched off") + '''
+  ''' + shot('groupstatus', 768, 866, "A study group in Road to 9: Ana is studying Biology and feeling motivated, Maya is tired, and Leo shares nothing right now").replace('class="shot"', 'class="shot narrow"') + '''
+
+  ''' + shot('privacy', 2160, 844, "Road to 9's Groups page: showing when you're studying, how you're feeling and offering help are all switched off until you turn them on") + '''
 
   <h2>See it for yourself</h2>
   <p>Take a <a href="/demo/">test drive</a>: follow Sam, a made-up student, from the first step, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>

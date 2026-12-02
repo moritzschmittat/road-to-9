@@ -237,6 +237,7 @@ footer{padding:48px 0 64px}
 :root[data-mode="day"] .shot.phone{border-color:#cfd8e3;box-shadow:0 24px 60px -30px rgba(10,26,43,.35)}
 .prose .shot{margin:32px 0 12px}
 .prose .shot.phone{margin:36px auto 8px}
+.shot.narrow,.prose .shot.narrow{max-width:400px;margin-left:auto;margin-right:auto}
 
 /* small cropped screenshots at the bottom of the three steps */
 .steps .card{display:flex;flex-direction:column}
