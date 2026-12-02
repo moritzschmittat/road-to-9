@@ -351,6 +351,9 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .pct{font-family:var(--f-display);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .pct small{font-size:.6em;margin-left:1px;color:var(--muted)}
 .pct.big{font-size:44px;line-height:1}
+.pct.mid{font-size:30px;line-height:1}
+.sp.all{margin:6px 0 4px}.sp.all .nm{font-size:16px}
+.homecol{display:grid;gap:0;align-content:start;min-width:0}
 .pctbox{display:grid;gap:2px;justify-items:end;text-align:right}
 .pctpair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .pctpair .pctbox .small{max-width:340px}
@@ -581,7 +584,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .sp .nm{font-weight:700}
 .sp .small{text-align:right}
 /* calendar and progress stack in one column (Moritz, 13 Nov) */
-@media (max-width:520px){ .sp{grid-template-columns:100px minmax(0,1fr) 120px} .sp > .small{display:none} .mday{min-height:63px;padding:4px} .mday .mi svg{width:10px;height:10px} .mday .mc b{font-size:12px} .mday .mc small{font-size:8px} .mday .mc{gap:1px} }
+@media (max-width:520px){ .sp{grid-template-columns:minmax(0,1fr) auto;row-gap:6px} .sp .nm{grid-row:1;grid-column:1} .sp .pp{grid-row:1;grid-column:2} .sp .stack{grid-row:2;grid-column:1 / -1} .sp > .small{display:none} .mday{min-height:63px;padding:4px} .mday .mi svg{width:10px;height:10px} .mday .mc b{font-size:12px} .mday .mc small{font-size:8px} .mday .mc{gap:1px} }
 /* widescreen: use the full width */
 .sbody{display:grid;gap:16px}
 .rategrid{display:grid;gap:12px}
@@ -2141,13 +2144,17 @@ function renderHome(){
   </div>
   <div class="homegrid2">
     ${monthPanel(today)}
-    <section class="panel"><div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2>Progress${tipHTML('What do these numbers mean?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2></div><div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Learning done</div>${workHTML(w,'big')}</div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}<div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)),'big')}</div></div></div>
-      ${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}
+    <div class="homecol">
+    <section class="panel"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2>
+      <div class="sp all"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="ppl">confident</small></span></span></div>
       <div class="legend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate, so they can be planned: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
-      <div class="sprog">${CURRICULUM.map(sb => { const k = counts(sb); const wk = S.log.filter(l => l.d>=weekAgo && (l.s===sb.id || l.c.some(id => CARD[id] && CARD[id].sid===sb.id))).length;
-        return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${workHTML(workOf(sb.cards))}<small class="ppl">learned</small></span><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`; }).join('')}</div></section>
+      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
+    <section class="panel"><h2>Learning done${tipHTML('What does this show?', '<p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p>')}</h2>
+      ${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="ppl">learned</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
+      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span></span></a>`; }).join('')}</div></section>
+    </div>
   </div>
   ${timelineHTML()}
   ${S.settings.routine ? routineHTML() : ''}`;
@@ -2741,6 +2748,7 @@ function workOf(cards, overall){
 const hrs = m => m >= 60 ? Math.round(m/60) + 'h' : m + 'm';
 const workHTML = (w, cls) => w.pct==null ? `<span class="pct ${cls||''}">–</span>` : pctHTML(w.pct, cls);
 const pctHTML = (v, cls) => `<span class="pct ${cls||''}">${v}<small>%</small></span>`;
+const workBar = w => `<div class="stack">${w.pct==null ? '<i style="width:100%;background:var(--grey)"></i>' : `<i style="width:${w.pct}%;background:#5aa9ff"></i><i style="width:${100-w.pct}%;background:var(--grey)"></i>`}</div>`;   // learning done: behind you (blue) and still to go
 /* colour bars count spec points (the smallest unit), not chunks */
 function ptCounts(cards){
   const k = {l3:0,l25:0,l2:0,l15:0,l1:0,x:0,later:0};
