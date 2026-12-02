@@ -2095,7 +2095,10 @@ function renderGroups(){
       <section class="panel"><h2>Make a group</h2><form id="gmake" class="row"><input id="gname" maxlength="40" placeholder="Group name, e.g. Year 11 science" aria-label="Group name" style="flex:1 1 200px"><button class="btn primary" type="submit">Make group</button></form></section>
       <section class="panel"><h2>Join a group</h2><form id="gjoin" class="row"><input id="gcodein" maxlength="12" placeholder="ABCD-EFGH" aria-label="Group code" autocapitalize="characters" style="flex:1 1 160px;text-align:center;letter-spacing:.08em"><button class="btn primary" type="submit">Join</button></form></section>
     </div>
-    ${G.groups.length ? `<div class="ggrid">${G.groups.map(groupCard).join('')}</div>` : ''}`;
+    ${G.groups.length ? `<div class="ggrid">${G.groups.map(groupCard).join('')}</div>` : ''}
+    <section class="panel" id="invpanel"><h2>Invite friends</h2>
+      <p class="small muted" style="margin:0">Road to 9 is invite only. Each invite link works once. Send one to a friend yourself, however you normally talk to them; Road to 9 doesn’t contact anyone for you. When they open it they see your name${s.name ? ` (${esc(s.name)})` : ''} and type their own email. For friends aged 13 or over who are revising for GCSEs.</p>
+      <div id="invbody" class="small muted" style="margin-top:8px">Loading…</div></section>`;
   G.msg = ''; G.err = '';
   const after = async (p, ok) => { const { data, error } = await p; if (error){ G.err = (error.message||'').replace(/^.*?: /,'') || 'That didn’t work. Try again.'; render(); return; } G.msg = ok(data); await loadGroups(true); pushShare(true); render(); };
   $('#gmake').onsubmit = e => { e.preventDefault(); const n = $('#gname').value.trim(); if (!n){ $('#gname').focus(); return; }
@@ -2107,6 +2110,7 @@ function renderGroups(){
   document.querySelectorAll('[data-gcopy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.gcopy); b.textContent = 'Copied'; } catch(e){ b.textContent = b.dataset.gcopy; } });
   $('#gshowstudy').onchange = e => { S.settings.shareStudying = e.target.checked; save(true); pushShare(true); };
   document.querySelectorAll('[data-ghelp]').forEach(b => b.onchange = () => { S.settings.helpSubj = Object.assign({}, S.settings.helpSubj, {[b.dataset.ghelp]: b.checked}); save(true); pushShare(true); });
+  loadInvites();   // Invite friends: hidden once every link is used, unless more can be made
 }
 
 function renderHome(){
@@ -2969,9 +2973,6 @@ function renderPlan(){
       </div><div>
       <div class="seg themeseg" role="group" aria-label="Appearance">${[['night','Night'],['day','Day']].map(([v,l]) => `<button type="button" data-theme-set="${v}" aria-pressed="${(s.theme||'night')===v}">${l}</button>`).join('')}</div>
       </div></div></section>
-    <section class="panel" id="invpanel"><h2>Invite friends</h2>
-      <p class="small muted" style="margin:0">Road to 9 is invite only. Each invite link works once. Send one to a friend yourself, however you normally talk to them; Road to 9 doesn’t contact anyone for you. When they open it they see your name${s.name ? ` (${esc(s.name)})` : ''} and type their own email. For friends aged 13 or over who are revising for GCSEs.</p>
-      <div id="invbody" class="small muted" style="margin-top:8px">Loading…</div></section>
     <section class="panel"><h2>Your subjects</h2><p class="small muted" style="margin:0">Tick the subjects you take. Only these are planned. </p>
       <div class="subjpick">${ALL_SUBJECTS.map(x => `<label><input type="checkbox" data-subj="${x.id}" ${s.subjects.includes(x.id) ? 'checked' : ''}><span>${icon(x.id,16)} <b>${esc(x.name)}</b><small>${esc(x.board)}</small></span></label>`).join('')}</div><div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
@@ -3043,7 +3044,7 @@ function renderPlan(){
   planListeners.forEach(([t, f]) => view.addEventListener(t, f));
   $('#uname').addEventListener('blur', e => { const el = e.target; if (!el.value.trim()){ el.setCustomValidity('Add your first name or a nickname.'); el.reportValidity(); el.value = s.name || ''; el.setCustomValidity(''); } });
   bindBackup();
-  bindAccount(); loadInvites(); bindMissing();
+  bindAccount(); bindMissing();
   const u = $('#undo'); if (u) u.onclick = () => {
     const l = S.log.pop(); if (!l) return;
     Object.entries(l.prev||{}).forEach(([id,v]) => { if (v) S.cards[id]=v; else delete S.cards[id]; });
@@ -3088,7 +3089,7 @@ async function callFn(name, body){
   if (error){ let t = 'Something went wrong. Try again later.'; try { t = (await error.context.json()).error || t; } catch(e){} return {error: t}; }
   return data;
 }
-let invCache = null;   // last invite list, drawn at once on re-render so Settings doesn't jump while it reloads
+let invCache = null;   // last invite list, drawn at once on re-render so Groups doesn't jump while it reloads
 async function loadInvites(note){
   if (!$('#invbody')) return;
   if (invCache && !note) drawInvites(invCache);
