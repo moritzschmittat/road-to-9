@@ -3247,6 +3247,7 @@ const OB_LEVELS = [
   [2.5,'Weak','I’ve seen it but couldn’t explain it'],
   [3,'Very weak','I don’t really know it']];
 function obSet(patch){ S.settings.ob = Object.assign({}, S.settings.ob, patch); save(); }
+const obUndo = {};      // onboarding: a topic's state before Not taught yet / Not on my course, so pressing it again undoes it
 const obSecUndo = {};   // onboarding: what each 'Not taught yet: whole section' changed, so it can be undone
 function rateChunk(id, v){
   if (typeof v === 'number') CARD[id].p.forEach((_, j) => { S.pts[pk(id, j)] = v; });
@@ -3294,8 +3295,8 @@ function renderOnboarding(){
         <ul class="obrows">${g.cards.map(c => { const v = chunkChoice(c.id); return `<li><div class="obt"><b>${esc(c.n)}</b><ul class="obpts ${v==='later'||v==='off' ? 'dim' : ''}">${c.p.map((q, j) => { const pv = ptLvl(c, j);
             return `<li><span class="code">${esc(q.c)}</span><span class="tx">${esc(q.t)}</span><span class="obpb" role="group" aria-label="Rate ${esc(q.c)}">${[...OB_LEVELS].reverse().map(([lv, n]) => `<button class="obp ${lvClass(lv)}" data-obp="${pk(c.id, j)}" data-v="${lv}" aria-pressed="${pv===lv}" title="${n}" aria-label="${esc(q.c)}: ${n}"></button>`).join('')}</span></li>`; }).join('')}</ul></div>
           <div class="obbtns" role="group" aria-label="${esc(c.n)}">
-            <span class="obtxs"><button class="obtx" data-obr="${c.id}" data-v="later" aria-pressed="${v==='later'}">Not taught yet</button>
-            <button class="obtx" data-obr="${c.id}" data-v="off" aria-pressed="${v==='off'}" title="Not part of my course">Not on my course</button></span></div></li>`; }).join('')}</ul></section>`).join('')}
+            <span class="obtxs"><button class="obtx" data-obr="${c.id}" data-v="later" aria-pressed="${v==='later'}">${v==='later' ? 'Undo: not taught yet' : 'Not taught yet'}</button>
+            <button class="obtx" data-obr="${c.id}" data-v="off" aria-pressed="${v==='off'}" title="Not part of my course">${v==='off' ? 'Undo: not on my course' : 'Not on my course'}</button></span></div></li>`; }).join('')}</ul></section>`).join('')}
       <div class="obnav"><button class="btn ghost" id="obback">Back</button><button class="btn primary" id="obnext">${i+1 < subs.length ? 'Next subject' : 'Next: study time'}</button></div>
       <div id="obmsg" class="small" role="status"></div>`;
   } else {
@@ -3330,7 +3331,14 @@ function renderOnboarding(){
     }
     s.onboarded = true; s.ob = {step:'done', i:0}; s.startedOn = todayStr(); location.hash = '#study'; save();
   };
-  document.querySelectorAll('[data-obr]').forEach(b => b.onclick = () => { const v = b.dataset.v; rateChunk(b.dataset.obr, isNaN(+v) ? v : +v); });
+  document.querySelectorAll('[data-obr]').forEach(b => b.onclick = () => { const v = b.dataset.v, id = b.dataset.obr;
+    if ((v==='later' || v==='off') && chunkChoice(id)===v){   // pressed again: undo, back to how the topic was before
+      const u = obUndo[id]; delete obUndo[id];
+      if (u){ if (u.card) S.cards[id] = u.card; else delete S.cards[id]; if (u.rh) S.rh[id] = u.rh; else delete S.rh[id]; }
+      else { const pts = CARD[id].p.map((_, j) => S.pts[pk(id, j)]); if (pts.every(x => x != null)) S.cards[id] = {st:'new', lvl:deriveR(pts), n:0}; else delete S.cards[id]; }
+      save(); return; }
+    if ((v==='later' || v==='off') && !obUndo[id]) obUndo[id] = {card: S.cards[id] ? clone(S.cards[id]) : null, rh: S.rh[id] ? clone(S.rh[id]) : null};
+    rateChunk(id, isNaN(+v) ? v : +v); });
   document.querySelectorAll('[data-obp]').forEach(b => b.onclick = () => applyPoint(b.dataset.obp, +b.dataset.v));
   bindMissing();
   const tot = $('#obtotal'); if (tot){ const upd = () => { const ids = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
