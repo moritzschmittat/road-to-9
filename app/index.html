@@ -353,6 +353,8 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .pct.big{font-size:44px;line-height:1}
 .pct.mid{font-size:30px;line-height:1}
 .sp.all{margin:6px 0 4px}.sp.all .nm{font-size:16px}
+.barlegend{margin-left:160px}   /* starts where the bars start (name column 150px + gap) */
+@media (max-width:520px){.barlegend{margin-left:0}}
 .homecol{display:grid;gap:0;align-content:start;min-width:0}
 .pctbox{display:grid;gap:2px;justify-items:end;text-align:right}
 .pctpair{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
@@ -2146,8 +2148,8 @@ function renderHome(){
     ${monthPanel(today)}
     <div class="homecol">
     <section class="panel"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2>
+      <div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div>
       <div class="sp all"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="ppl">confident</small></span></span></div>
-      <div class="legend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate, so they can be planned: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
       <div class="sprog">${CURRICULUM.map(sb => `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
@@ -3212,7 +3214,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 12:43';
+const APP_VER = '2026-12-02 12:46';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
