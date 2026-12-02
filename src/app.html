@@ -508,8 +508,8 @@ details.howto > :not(summary){position:absolute;right:0;bottom:40px;width:min(52
 details.sx{min-width:0;flex:1}
 details.sx summary{list-style:none;cursor:pointer}
 details.sx summary::-webkit-details-marker{display:none}
-details.sx summary .wk-k::after{content:" ▸";color:var(--muted)}
-details.sx[open] summary .wk-k::after{content:" ▾"}
+details.sx summary .wk-t::after{content:"▸";color:var(--muted);font-size:1.25em;line-height:1;margin-left:6px;vertical-align:-1px}   /* the open/close arrow sits after the topic name */
+details.sx[open] summary .wk-t::after{content:"▾"}
 details.sx[open] .wk-t{-webkit-line-clamp:unset;display:block}
 .sd{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink)}
 .sd-sec{color:var(--muted);margin-bottom:4px}
@@ -532,7 +532,7 @@ details.sx[open] .wk-t{-webkit-line-clamp:unset;display:block}
 .tlist .tl-act:empty{display:none}
 .tlist details.sx summary > :first-child::after{content:" ▸";color:var(--muted)}
 .tlist details.sx[open] summary > :first-child::after{content:" ▾"}
-.tlist details.sx summary .wk-k::after{content:none}
+.tlist details.sx summary .wk-t::after{content:none}
 .tlist .wk-sub{font-weight:700}
 @media (min-width:700px){ .tlist .tl-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px} }
 /* time progress on Today */
@@ -2880,7 +2880,7 @@ function sessLabel(n){
 /* what's inside a session, shown when you open it */
 function sessDetail(n){
   if (n.type==='paper') return `<div class="sd">${esc(SUBJ[n.sid].board)}: 45 minutes of a past paper in exam conditions, then mark it.</div>`;
-  if (n.type==='learn'){ const c = CARD[n.cards[0]];
+  if (n.type==='learn' || n.cards.length===1){ const c = CARD[n.cards[0]];   // a refresher of one topic shows its spec points too
     return `<div class="sd"><div class="sd-sec">${esc(c.sec)}</div><ul class="sd-pts">${c.p.map((p,i) => `<li><i class="rag ${lvClass(ptLvl(c,i))}"></i><span class="code">${esc(p.c)}</span><span>${esc(p.t)}</span></li>`).join('')}</ul></div>`; }
   return `<div class="sd"><ul class="sd-pts">${n.cards.map(id => { const c = CARD[id]; return `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span class="code">${n.cm && n.cm[id] != null ? n.cm[id] : refMin(id)} min</span><span>${icon(c.sid,13)} ${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</span></li>`; }).join('')}</ul></div>`;
 }
@@ -2909,7 +2909,7 @@ function weekHTML(){
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
       const lc = v==null ? 'var(--grey)' : 'var(--lv' + String(snap(v)).replace('.','') + ')';
-      return `<li class="wk-s ${planned?'planned':''} t-${n.type}" style="border-left-color:${lc}">${isRef(n) ? '' : '<details class="sx"><summary>'}<div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : ''}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div>${isRef(n) ? '' : `</summary>${sessDetail(n)}</details>`}${back}${go}</li>`; };
+      return `<li class="wk-s ${planned?'planned':''} t-${n.type}" style="border-left-color:${lc}"><details class="sx"><summary><div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : ''}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div></summary>${sessDetail(n)}</details>${back}${go}</li>`; };   // every box opens to show its spec points
     // refresher packs are listed card by card
     const split = (n, r) => ((n.type==='review' || n.type==='quick') && n.cards.length > 1
       ? n.cards.map((id, i) => { const m = n.cm && n.cm[id] != null ? n.cm[id] : refMin(id); return {n:{type:n.type, cards:[id], mins:m, cm:{[id]:m}}, r: r && r[i] != null ? [r[i]] : null}; })
