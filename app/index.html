@@ -662,6 +662,8 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .obb{width:30px;height:30px;border-radius:7px;border:2px solid transparent;cursor:pointer;opacity:.35;padding:0}
 .obb[aria-pressed="true"]{opacity:1;border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}
 .obb:hover{opacity:.8}
+.obtxs{display:flex;flex-direction:column;gap:6px;align-items:stretch}.obtxs .obtx{text-align:center}
+@media (max-width:600px){.obtxs{flex-direction:row;flex-wrap:wrap}}   /* phones: the buttons already sit under the spec points, so side by side saves height */
 .obtx{border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:12px;border-radius:7px;padding:6px 8px;cursor:pointer}
 .obtx[aria-pressed="true"]{background:var(--sunk);color:var(--ink);border-color:var(--ink);font-weight:700}
 .obchips .chip{cursor:pointer;border:1px solid var(--line);font:inherit;font-size:15px;padding:8px 14px}
@@ -3193,7 +3195,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 09:37';
+const APP_VER = '2026-12-02 09:39';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3292,8 +3294,8 @@ function renderOnboarding(){
         <ul class="obrows">${g.cards.map(c => { const v = chunkChoice(c.id); return `<li><div class="obt"><b>${esc(c.n)}</b><ul class="obpts ${v==='later'||v==='off' ? 'dim' : ''}">${c.p.map((q, j) => { const pv = ptLvl(c, j);
             return `<li><span class="code">${esc(q.c)}</span><span class="tx">${esc(q.t)}</span><span class="obpb" role="group" aria-label="Rate ${esc(q.c)}">${[...OB_LEVELS].reverse().map(([lv, n]) => `<button class="obp ${lvClass(lv)}" data-obp="${pk(c.id, j)}" data-v="${lv}" aria-pressed="${pv===lv}" title="${n}" aria-label="${esc(q.c)}: ${n}"></button>`).join('')}</span></li>`; }).join('')}</ul></div>
           <div class="obbtns" role="group" aria-label="${esc(c.n)}">
-            <button class="obtx" data-obr="${c.id}" data-v="later" aria-pressed="${v==='later'}">Not taught yet</button>
-            <button class="obtx" data-obr="${c.id}" data-v="off" aria-pressed="${v==='off'}" title="Not part of my course">Not on my course</button></div></li>`; }).join('')}</ul></section>`).join('')}
+            <span class="obtxs"><button class="obtx" data-obr="${c.id}" data-v="later" aria-pressed="${v==='later'}">Not taught yet</button>
+            <button class="obtx" data-obr="${c.id}" data-v="off" aria-pressed="${v==='off'}" title="Not part of my course">Not on my course</button></span></div></li>`; }).join('')}</ul></section>`).join('')}
       <div class="obnav"><button class="btn ghost" id="obback">Back</button><button class="btn primary" id="obnext">${i+1 < subs.length ? 'Next subject' : 'Next: study time'}</button></div>
       <div id="obmsg" class="small" role="status"></div>`;
   } else {
