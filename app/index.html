@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* iPhone/iPad: stop Safari zooming in when a text box is tapped. iOS still allows pinch-zoom with this; other phones are left alone. */
-if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) { var vp = document.querySelector('meta[name=viewport]'); vp.content += ', maximum-scale=1'; }</script>
 <title>Road to 9</title>
 <meta name="description" content="Road to 9: the GCSE revision planner. We do the planning, you do the learning.">
 <meta name="robots" content="noindex">
@@ -992,6 +990,9 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .gtip .gtn{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
 .gtip .gskip{border:0;background:none;color:inherit;opacity:.75;font-weight:700;font-size:13px;padding:6px 0;cursor:pointer}a.gskip{text-decoration:underline;text-underline-offset:3px}
 .gtip .gtgo,:root[data-theme] .gtip .gtgo{background:#1f45d6!important;color:#fff!important}
+/* iPhone/iPad: iOS zooms in on any text box under 16px when it is tapped. Giving them 16px there stops that
+   without locking the viewport (a locked viewport kept the portrait width after turning an iPad sideways). */
+@supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -3254,7 +3255,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 19:16';
+const APP_VER = '2026-12-02 23:21';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
