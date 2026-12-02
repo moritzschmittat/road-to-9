@@ -844,7 +844,7 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .gname{font-weight:700}
 .gstudy{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink)}
 .gstudy i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
-.feelbox{display:grid;gap:10px;margin-top:6px}
+.feelbox{display:grid;gap:10px;margin:6px 0 16px}
 .feelq{font-weight:700}
 .feelpick{display:flex;flex-wrap:wrap;gap:8px}
 .feelpick button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;color:var(--ink)}
@@ -1990,7 +1990,7 @@ function monthGrid(today, first){
     <div class="legend" style="margin-top:8px"><span><i class="lg met"></i>Goal met</span><span><i class="lg part"></i>Some done</span><span><i class="lg miss"></i>Missed</span><span><i class="lg off"></i>Day off</span></div>`;
 }
 /* ---------- how are you feeling today: fixed choices only (no free text, so it can't become messaging) ----------
-   Kept in settings with the day it was picked; it clears itself at midnight. Shared with groups only with "Show how I'm feeling" on. */
+   Picked in Groups and kept in settings with the day it was picked; it clears itself at midnight. Shared with groups only with "Show how I'm feeling" on. */
 const FEELS = [['good','😀','Good','is feeling good'],['ok','🙂','OK','is feeling OK'],['motivated','💪','Motivated','is feeling motivated'],
   ['tired','😴','Tired','is feeling tired'],['stressed','😣','Stressed','is feeling stressed'],['break','☕','Need a break','needs a break']];
 const FEEL = Object.fromEntries(FEELS.map(([k,e,l,say]) => [k, {e, l, say}]));
@@ -2002,7 +2002,7 @@ function feelHTML(){
   const v = feelToday(), on = S.settings.shareFeeling;
   return `<div id="feelbox" class="feelbox"><div class="feelq">How are you feeling today?</div>
     <div class="feelpick" role="group" aria-label="How are you feeling today?">${FEELS.map(([k,e,l]) => `<button type="button" data-feel="${k}" aria-pressed="${v===k}"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}</div>
-    <p class="small muted" style="margin:0">${on ? 'Your study groups see this until midnight.' : 'Only you see this. To share it with your study groups, switch on “Show how I’m feeling” in Groups.'}${v ? ' Tap it again to clear it.' : ''}</p></div>`;
+    <p class="small muted" style="margin:0">${on ? 'Your study groups see this until midnight.' : 'Only you see this. To share it with your study groups, switch on “Show how I’m feeling” below.'}${v ? ' Tap it again to clear it.' : ''}</p></div>`;
 }
 /* ---------- groups: make or join with a code, leave with one click ----------
    Inside a group, members see each other's first name and, only if each switched it on:
@@ -2133,8 +2133,9 @@ function renderGroups(){
     <section class="panel"><h2>Groups</h2>
       <p class="muted" style="margin:0 0 8px">Study alongside your friends: see who’s studying right now, and who can help with a topic. Make a group and give the code to your friends, or join one with a code you’ve been given.</p>
       <p class="small muted" style="margin:0 0 12px">Road to 9 never shares your ratings, study time, journal, email or contact details, and has no messaging.</p>
+      ${feelHTML()}
       <label class="gswitch"><input type="checkbox" id="gshowstudy" ${s.shareStudying ? 'checked' : ''}><span><b>Show when I’m studying</b><br><span class="small muted">From Start until Finish and rate, your groups see the subject and topic.</span></span></label>
-      <label class="gswitch"><input type="checkbox" id="gshowfeel" ${s.shareFeeling ? 'checked' : ''}><span><b>Show how I’m feeling</b><br><span class="small muted">What you pick under “How are you feeling today?” in Settings, until midnight.</span></span></label>
+      <label class="gswitch"><input type="checkbox" id="gshowfeel" ${s.shareFeeling ? 'checked' : ''}><span><b>Show how I’m feeling</b><br><span class="small muted">What you pick above, until midnight.</span></span></label>
       <div class="eyebrow" style="margin:16px 0 6px">Offer help</div>
       <div class="ghelp">${CURRICULUM.map(x => `<label class="gswitch small"><input type="checkbox" data-ghelp="${x.id}" ${(s.helpSubj||{})[x.id] ? 'checked' : ''}><span>${icon(x.id,16)} ${esc(x.name)} <span class="muted">· ${strongBy[x.id]} very strong</span></span></label>`).join('')}</div>
     </section>
@@ -2156,7 +2157,7 @@ function renderGroups(){
     after(sb.from('group_members').delete().eq('group_id', g.id).eq('user_id', me), () => g.members.length > 1 ? `You left ${g.name}. To join again, use the code ${g.code}.` : `You left ${g.name}. You were the last member, so the group is gone.`); });
   document.querySelectorAll('[data-gcopy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.gcopy); b.textContent = 'Copied'; } catch(e){ b.textContent = b.dataset.gcopy; } });
   $('#gshowstudy').onchange = e => { S.settings.shareStudying = e.target.checked; save(true); pushShare(true); };
-  $('#gshowfeel').onchange = e => { S.settings.shareFeeling = e.target.checked; save(true); pushShare(true); };
+  $('#gshowfeel').onchange = e => { S.settings.shareFeeling = e.target.checked; save(true); pushShare(true); const box = $('#feelbox'); if (box) box.outerHTML = feelHTML(); };
   document.querySelectorAll('[data-ghelp]').forEach(b => b.onchange = () => { S.settings.helpSubj = Object.assign({}, S.settings.helpSubj, {[b.dataset.ghelp]: b.checked}); save(true); pushShare(true); });
   loadInvites();   // Invite friends: hidden once every link is used, unless more can be made
 }
@@ -3028,8 +3029,7 @@ function renderPlan(){
     <section class="panel"><h2>You</h2><div class="you3"><div>
       <input id="uname" value="${esc(s.name||'')}" maxlength="30" autocomplete="given-name" placeholder="First name or nickname" aria-label="First name or nickname"></div><div>
       ${routineAllowed() ? routineSettingsHTML(s) : ''}
-      </div></div>
-      ${feelHTML()}</section>
+      </div></div></section>
     <section class="panel"><h2>Your subjects</h2><p class="small muted" style="margin:0">Tick the subjects you take. Only these are planned. </p>
       <div class="subjpick">${ALL_SUBJECTS.map(x => `<label><input type="checkbox" data-subj="${x.id}" ${s.subjects.includes(x.id) ? 'checked' : ''}><span>${icon(x.id,16)} <b>${esc(x.name)}</b><small>${esc(x.board)}</small></span></label>`).join('')}</div><div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
