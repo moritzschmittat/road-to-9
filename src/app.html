@@ -2084,19 +2084,18 @@ function renderGroups(){
   };
   $('#view').innerHTML = `
     ${G.msg ? `<div class="gmsg ok">${esc(G.msg)}</div>` : ''}${G.err ? `<div class="gmsg err">${esc(G.err)}</div>` : ''}
-    <section class="panel"><h2>Settings</h2>
-      <div class="eyebrow" style="margin:0 0 6px">What your groups see</div>
-      <p class="small muted" style="margin:0 0 12px">Your first name${s.name ? ` (<b>${esc(s.name)}</b>)` : ', which you haven’t set yet: add it in Settings so friends know it’s you'}. Everything else is off until you switch it on. Road to 9 never shares your ratings, study time, journal, email or contact details, and has no messaging.</p>
+    <section class="panel"><h2>Groups</h2>
+      <p class="muted" style="margin:0 0 8px">Study alongside your friends: see who’s studying right now, and who can help with a topic. Make a group and give the code to your friends, or join one with a code you’ve been given.</p>
+      <p class="small muted" style="margin:0 0 12px">Road to 9 never shares your ratings, study time, journal, email or contact details, and has no messaging.</p>
       <label class="gswitch"><input type="checkbox" id="gshowstudy" ${s.shareStudying ? 'checked' : ''}><span><b>Show when I’m studying</b><br><span class="small muted">From Start until Finish and rate, your groups see the subject and topic.</span></span></label>
       <div class="eyebrow" style="margin:16px 0 6px">Offer help</div>
-      <p class="small muted" style="margin:0 0 8px">For the subjects you tick, friends studying a topic you rated very strong are told you’re good at it.</p>
       <div class="ghelp">${CURRICULUM.map(x => `<label class="gswitch small"><input type="checkbox" data-ghelp="${x.id}" ${(s.helpSubj||{})[x.id] ? 'checked' : ''}><span>${icon(x.id,16)} ${esc(x.name)} <span class="muted">· ${strongBy[x.id]} very strong</span></span></label>`).join('')}</div>
     </section>
     <div class="acctgrid">
       <section class="panel"><h2>Make a group</h2><form id="gmake" class="row"><input id="gname" maxlength="40" placeholder="Group name, e.g. Year 11 science" aria-label="Group name" style="flex:1 1 200px"><button class="btn primary" type="submit">Make group</button></form></section>
       <section class="panel"><h2>Join a group</h2><form id="gjoin" class="row"><input id="gcodein" maxlength="12" placeholder="ABCD-EFGH" aria-label="Group code" autocapitalize="characters" style="flex:1 1 160px;text-align:center;letter-spacing:.08em"><button class="btn primary" type="submit">Join</button></form></section>
     </div>
-    ${G.groups.length ? `<div class="ggrid">${G.groups.map(groupCard).join('')}</div>` : `<section class="panel"><h2>Groups</h2><p class="muted" style="margin:0">Study alongside your friends: see who’s studying right now, and who can help with a topic. Make a group and give the code to your friends, or join one with a code you’ve been given.</p></section>`}`;
+    ${G.groups.length ? `<div class="ggrid">${G.groups.map(groupCard).join('')}</div>` : ''}`;
   G.msg = ''; G.err = '';
   const after = async (p, ok) => { const { data, error } = await p; if (error){ G.err = (error.message||'').replace(/^.*?: /,'') || 'That didn’t work. Try again.'; render(); return; } G.msg = ok(data); await loadGroups(true); pushShare(true); render(); };
   $('#gmake').onsubmit = e => { e.preventDefault(); const n = $('#gname').value.trim(); if (!n){ $('#gname').focus(); return; }
