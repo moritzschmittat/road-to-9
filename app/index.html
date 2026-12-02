@@ -737,6 +737,8 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{background:var(--lime);color:var(--night);box-shadow:0 8px 24px -12px rgba(182,247,56,.7)}}
 .btn.ghost{border-radius:12px}
 input,select{border-radius:12px;padding:10px 12px;transition:border-color .12s ease,box-shadow .12s ease}
+/* our own down arrow, with room from the edge (the built-in one sits against the border in some browsers) */
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a97a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:38px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy-2);box-shadow:var(--ring)}
 input[type=checkbox],input[type=radio]{accent-color:var(--navy-2)}
 :root[data-theme="dark"] input[type=checkbox]{accent-color:var(--lime)}
@@ -782,7 +784,7 @@ html[data-theme="dark"] body{background:radial-gradient(1100px 560px at 50% -12%
 :root[data-theme="dark"] .panel,:root[data-theme="dark"] .ob{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 :root[data-theme="dark"] .ob{border-radius:26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 :root[data-theme="dark"] .obnav{background:linear-gradient(to top,rgba(12,24,38,.96) 70%,transparent)}
-:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13);color:var(--ink)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background-color:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13);color:var(--ink)}
 :root[data-theme="dark"] select option{background:#0c1724}
 :root[data-theme="dark"] .ob input:not([type]),:root[data-theme="dark"] .ob input[type=text],:root[data-theme="dark"] .ob input[type=email]{background:rgba(255,255,255,.05)}
 :root[data-theme="dark"] .brand b,:root[data-theme="dark"] .ob h1 span,:root[data-theme="dark"] .wm b{color:var(--lime)}
@@ -3186,7 +3188,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 13:02';
+const APP_VER = '2026-12-02 13:05';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
