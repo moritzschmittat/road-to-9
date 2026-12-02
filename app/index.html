@@ -2984,7 +2984,7 @@ function renderPlan(){
         <button class="btn small ghost" data-addpaper="${x.id}">+ Add paper</button></div>`).join('')}</div></section>
     <div class="acctgrid">
     <section class="panel" id="backup"><h2>Download your data</h2>
-      <div class="row"><button class="btn primary" id="exp">Download my data</button></div>
+      <div class="row"><button class="btn primary" id="exp">Download</button></div>
       <div id="bkmsg" class="small" role="status"></div>
       <div id="bkextra"></div></section>
     <section class="panel"><h2>Account</h2>
@@ -3189,7 +3189,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 13:07';
+const APP_VER = '2026-12-02 13:08';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
