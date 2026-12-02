@@ -2478,7 +2478,7 @@ function sessButtons(cards, paper, howto, ratePanel){
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
     ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help')}
     ${tab('data-choose="1"', 'Study something else', 'choose')}
-    <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button>${howto || ''}</div>
+    <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button></div>
     ${panel ? `<div class="spanel">${panel}</div>` : ''}`;
 }
 
@@ -3254,7 +3254,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 19:14';
+const APP_VER = '2026-12-02 19:16';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
