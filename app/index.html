@@ -3193,7 +3193,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-02 09:29';
+const APP_VER = '2026-12-02 09:37';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3245,6 +3245,7 @@ const OB_LEVELS = [
   [2.5,'Weak','I’ve seen it but couldn’t explain it'],
   [3,'Very weak','I don’t really know it']];
 function obSet(patch){ S.settings.ob = Object.assign({}, S.settings.ob, patch); save(); }
+const obSecUndo = {};   // onboarding: what each 'Not taught yet: whole section' changed, so it can be undone
 function rateChunk(id, v){
   if (typeof v === 'number') CARD[id].p.forEach((_, j) => { S.pts[pk(id, j)] = v; });
   setRating(id, v);
@@ -3286,7 +3287,8 @@ function renderOnboarding(){
       <div class="oblegend">${[...OB_LEVELS].reverse().map(([v, n, d]) => `<div><i class="rag ${lvClass(v)}"></i><b>${n}</b><span>${d}</span></div>`).join('')}
         <div><i class="rag lv-x"></i><b>Not taught yet</b><span>We haven’t covered it at school</span></div></div>
       <div class="obprog"><div class="bar"><i style="width:${Math.round(100*rated/sb.cards.length)}%"></i></div><span class="small muted">${rated} of ${sb.cards.length} topics rated</span></div>
-      ${secs.map(g => `<section class="obsec"><div class="obsech"><h2>${esc(g.name)}</h2><button class="linkbtn" data-obsec="${esc(g.cards.map(c => c.id).join(','))}">Not taught yet: whole section</button></div>
+      ${secs.map(g => `<section class="obsec"><div class="obsech"><h2>${esc(g.name)}</h2>${(() => { const key = g.cards.map(c => c.id).join(','), u = obSecUndo[key], undo = u && u.ids.some(id => chunkChoice(id)==='later');
+          return `<button class="linkbtn" data-obsec="${esc(key)}"${undo ? ' data-undo="1"' : ''}>${undo ? 'Undo: not taught yet' : 'Not taught yet: whole section'}</button>`; })()}</div>
         <ul class="obrows">${g.cards.map(c => { const v = chunkChoice(c.id); return `<li><div class="obt"><b>${esc(c.n)}</b><ul class="obpts ${v==='later'||v==='off' ? 'dim' : ''}">${c.p.map((q, j) => { const pv = ptLvl(c, j);
             return `<li><span class="code">${esc(q.c)}</span><span class="tx">${esc(q.t)}</span><span class="obpb" role="group" aria-label="Rate ${esc(q.c)}">${[...OB_LEVELS].reverse().map(([lv, n]) => `<button class="obp ${lvClass(lv)}" data-obp="${pk(c.id, j)}" data-v="${lv}" aria-pressed="${pv===lv}" title="${n}" aria-label="${esc(q.c)}: ${n}"></button>`).join('')}</span></li>`; }).join('')}</ul></div>
           <div class="obbtns" role="group" aria-label="${esc(c.n)}">
@@ -3332,7 +3334,16 @@ function renderOnboarding(){
   const tot = $('#obtotal'); if (tot){ const upd = () => { const ids = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
       const m = ids.reduce((a, id) => a + rateMins(id), 0); tot.innerHTML = ids.length ? `About ${fmtMin(m)} to rate ${ids.length} subject${ids.length===1?'':'s'}<small>You don’t have to rate everything to get started.</small>` : ''; };
     document.querySelectorAll('[data-obsubj]').forEach(x => x.addEventListener('change', upd)); upd(); }
-  document.querySelectorAll('[data-obsec]').forEach(b => b.onclick = () => { b.dataset.obsec.split(',').forEach(id => { if (chunkChoice(id)==null) setRating(id, 'later'); }); });
+  document.querySelectorAll('[data-obsec]').forEach(b => b.onclick = () => { const key = b.dataset.obsec;
+    if (b.dataset.undo){   // put back exactly what the section button changed, unless the student has since changed a topic themselves
+      const u = obSecUndo[key]; delete obSecUndo[key];
+      u.ids.forEach(id => { if (chunkChoice(id)!=='later') return; const p = u.prev[id];
+        if (p.card) S.cards[id] = p.card; else delete S.cards[id];
+        if (p.rh) S.rh[id] = p.rh; else delete S.rh[id]; });
+      save(); return; }
+    const ids = key.split(',').filter(id => chunkChoice(id)==null); if (!ids.length) return;
+    obSecUndo[key] = {ids, prev: Object.fromEntries(ids.map(id => [id, {card: S.cards[id] ? clone(S.cards[id]) : null, rh: S.rh[id] ? clone(S.rh[id]) : null}]))};
+    ids.forEach(id => setRating(id, 'later')); });
   document.querySelectorAll('[data-obt]').forEach(b => b.onclick = () => { const m = +b.dataset.m;
     if (b.dataset.obt==='wd') [1,2,3,4,5].forEach(d => s.week[d] = m); else [0,6].forEach(d => s.week[d] = m); save(); });
 }
