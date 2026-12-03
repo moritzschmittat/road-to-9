@@ -1648,8 +1648,66 @@ function bindHabits(){
 
 /* ---------- export (download a copy of your data) ---------- */
 function exportText(){ return JSON.stringify(Object.assign({app:'road-to-9', exportedAt:new Date().toISOString()}, S)); }
+/* A readable copy of the same data: one self-contained web page to open in any browser, read or print.
+   The .json file stays the one that can be loaded back in. */
+function readableHTML(){
+  const today = todayStr(), st = S.settings;
+  const COL = {1:'#1e8a4c', 1.5:'#8bc34a', 2:'#f2cf1d', 2.5:'#f39a1e', 3:'#d93a3a'};
+  const dot = v => v==null ? '<span class="dot none" title="Not rated"></span>' : `<span class="dot" style="background:${COL[v]}" title="${LVNAME[v]}"></span>`;
+  const lv = v => v==null ? '<span class="muted">Not rated</span>' : `${dot(v)}${LVNAME[v]}`;
+  const day = d => parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+  const kind = l => l.t==='learn' ? (l.relearn ? 'Revising again' : 'Revision') : l.t==='paper' ? 'Past paper' : l.t==='quick' ? 'Quick refresher' : 'Refresher';
+  const mins = m => m >= 60 ? `${Math.floor(m/60)} h ${m%60 ? m%60 + ' min' : ''}`.trim() : `${m} min`;
+  const subjects = CURRICULUM;
+  const studied = {}; S.log.forEach(l => { const sid = l.t==='paper' ? l.s : (CARD[(l.c||[])[0]]||{}).sid; if (sid) studied[sid] = (studied[sid]||0) + sessMins(l); });
+  const totalMin = Object.values(studied).reduce((a,b) => a+b, 0);
+  const subjHTML = subjects.map(x => {
+    const papers = (st.papers[x.id]||[]).map(q => `<li>${esc(q.n)}${q.mock ? ` · mock ${esc(day(q.mock))}` : ''}${q.exam ? ` · exam ${esc(day(q.exam))}` : ''}</li>`).join('');
+    let sec = '';
+    const rows = x.cards.map(c => { const xs = cs(c.id);
+      const head = sec !== c.sec ? `<tr class="sec"><th colspan="3">${esc(c.sec)}</th></tr>` : ''; sec = c.sec;
+      const status = xs.st==='off' ? 'Not on my course' : xs.st==='later' ? 'Not taught yet' : lv(xs.st==='unrated' ? null : xs.lvl);
+      const nRated = c.p.filter((_,j) => ptLvl(c,j)!=null).length;
+      const pts = c.p.map((q,j) => `<li>${dot(ptLvl(c,j))}<code>${esc(q.c)}</code> ${esc(q.t)}</li>`).join('');
+      return head + `<tr><td><b>${esc(c.n)}</b><ul class="pts">${pts}</ul>${S.todo[c.id] ? `<p class="todo"><b>To-do:</b> ${esc(S.todo[c.id])}</p>` : ''}</td><td>${status}</td><td>${esc(nextLine(c.id, nRated))}</td></tr>`; }).join('');
+    return `<section><h2>${esc(x.name)} <span class="muted">${esc(x.board)}</span></h2>
+      ${x.note ? `<p class="muted">${esc(x.note)}</p>` : ''}${papers ? `<ul class="papers">${papers}</ul>` : ''}
+      <p class="muted">Time studied: ${mins(studied[x.id]||0)}</p>
+      <table><thead><tr><th>Topic and spec points</th><th>Rating now</th><th>Next in the plan</th></tr></thead><tbody>${rows}</tbody></table></section>`; }).join('');
+  const cardName = id => CARD[id] ? `${CARD[id].n} (${SUBJ[CARD[id].sid].name})` : id;
+  const log = S.log.slice().reverse().map(l => `<tr><td>${esc(day(l.d))}</td><td>${esc(kind(l))}</td><td>${l.t==='paper' ? esc((SUBJ[l.s]||{}).name || '') : (l.c||[]).map((id,i) => `${esc(cardName(id))}${(l.r||[])[i]!=null ? ' · ' + lv(l.r[i]) : ''}`).join('<br>')}</td><td>${mins(sessMins(l))}</td></tr>`).join('');
+  const notes = S.log.filter(l => l.at && S.notes[l.at]).slice().reverse().map(l => `<li><b>${esc(day(l.d))}</b> · ${esc((l.c||[]).map(cardName).join(', ') || (SUBJ[l.s]||{}).name || '')}<p>${esc(S.notes[l.at])}</p></li>`).join('');
+  const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const week = DAYS.map((n,i) => `<li>${n}: ${mins(+st.week[i]||0)}</li>`).join('');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Road to 9: your data, ${esc(day(today))}</title>
+<style>body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202a;background:#fff;max-width:1000px;margin:0 auto;padding:24px 16px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:36px 0 6px;padding-top:12px;border-top:2px solid #17202a}h3{font-size:17px;margin:28px 0 6px}
+.muted{color:#5b6875;font-weight:400}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #d7dde3}
+thead th{font-size:13px;color:#5b6875}tr.sec th{background:#f1f4f7;font-size:14px}td:nth-child(2),td:nth-child(3){white-space:nowrap;font-size:14px}
+ul.pts{list-style:none;margin:4px 0 0;padding:0;font-size:13.5px}ul.pts li{margin:2px 0}code{font:12px ui-monospace,Menlo,monospace;color:#5b6875;margin-right:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}.dot.none{border:1px dashed #8a96a3}
+.todo{margin:6px 0 0;font-size:13.5px}ul.papers{margin:4px 0;padding-left:18px;font-size:14px}ol.notes{padding-left:0;list-style:none}ol.notes li{margin:0 0 14px}ol.notes p{margin:2px 0 0;white-space:pre-wrap}
+@media (max-width:640px){td:nth-child(2),td:nth-child(3){white-space:normal}}@media print{h2{break-before:page}body{padding:0}}</style></head><body>
+<h1>Road to 9: your data</h1>
+<p class="muted">${st.name ? esc(st.name) + ' · ' : ''}${esc(USER ? USER.email : '')} · downloaded ${esc(day(today))}</p>
+<p>This page shows everything in your planner: your subjects and exam dates, how you rated every topic and spec point, what the plan has next, your study history and your journal. Open it in any browser; print it or save it as a PDF if you like. To move your planner to another account, use the data file instead.</p>
+<h3>Summary</h3><ul><li>Subjects: ${subjects.map(x => esc(x.name)).join(', ') || 'none'}</li><li>Sessions done: ${S.log.length}</li><li>Time studied: ${mins(totalMin)}</li><li>Planner started: ${esc(day(st.startedOn || today))}</li></ul>
+<h3>Study time per day</h3><ul>${week}</ul>${st.mocks && st.mocks.from ? `<p>Mock exams: ${esc(day(st.mocks.from))} to ${esc(day(st.mocks.to || st.mocks.from))}</p>` : ''}
+${subjHTML}
+<h2>Study history</h2>${log ? `<table><thead><tr><th>Date</th><th>Session</th><th>Topics and rating after</th><th>Time</th></tr></thead><tbody>${log}</tbody></table>` : '<p class="muted">No sessions yet.</p>'}
+<h2>Journal</h2>${notes ? `<ol class="notes">${notes}</ol>` : '<p class="muted">No journal entries yet.</p>'}
+</body></html>`;
+}
+function saveFile(txt, name, type){
+  const url = URL.createObjectURL(new Blob([txt], {type}));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
 function bindBackup(){
   const exp = $('#exp'); if (!exp) return;
+  $('#exphtml').onclick = () => { const name = `road-to-9-${todayStr()}.html`; const m = $('#bkmsg');
+    try { saveFile(readableHTML(), name, 'text/html'); m.textContent = '✓ Downloaded ' + name + '. Open it in any browser.'; }
+    catch(e){ m.textContent = 'Downloads aren’t available here. Try the data file below, or another browser.'; } };
   exp.onclick = async () => {
     const txt = exportText(); const name = `road-to-9-progress-${todayStr()}.json`; const m = $('#bkmsg');
     try {
@@ -3069,7 +3127,8 @@ function renderPlan(){
         <button class="btn small ghost" data-addpaper="${x.id}">+ Add paper</button></div>`).join('')}</div></section>
     <div class="acctgrid">
     <section class="panel" id="backup"><h2>Download your data</h2>
-      <div class="row"><button class="btn primary" id="exp">Download</button></div>
+      <div class="row"><button class="btn primary" id="exphtml">Readable copy</button><button class="btn" id="exp">Data file</button></div>
+      <p class="small muted" style="margin:8px 0 0">The readable copy opens in any browser and prints. The data file moves your planner to another account.</p>
       <div id="bkmsg" class="small" role="status"></div>
       <div id="bkextra"></div></section>
     <section class="panel"><h2>Account</h2>
@@ -3272,7 +3331,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-03 18:16';
+const APP_VER = '2026-12-03 18:32';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
