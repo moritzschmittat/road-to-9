@@ -39,12 +39,15 @@ QUAL = {
     'lat':     ('OCR GCSE Latin', 'J282', 'ocr-gcse-latin', 'https://www.ocr.org.uk/qualifications/past-paper-finder/'),
     'grk':     ('OCR GCSE Classical Greek', 'J292', 'ocr-gcse-classical-greek', 'https://www.ocr.org.uk/qualifications/past-paper-finder/'),
 }
-GROUPS = [('Sciences and maths', ['bio', 'chem', 'phys', 'maths', 'fm', 'cs']),
-          ('Humanities and PE', ['geog', 'hist', 'rs', 'pe']),
-          ('English', ['englit', 'englang']),
-          ('Languages', ['fre', 'ger', 'spa', 'lat', 'grk'])]
+GROUPS = [('Sciences and maths', ['bio', 'bio8461', 'chem', 'chem8462', 'phys', 'phys8463', 'maths', 'maths1ma1', 'fm', 'addm6993', 'cs']),
+          ('Humanities and PE', ['geog', 'hist', 'hist1hi0', 'rs', 'rsedqb', 'pe']),
+          ('English', ['englit', 'englit1et0', 'englang', 'englang1en0']),
+          ('Languages', ['fre', 'fre8652', 'ger', 'spa', 'lat', 'grk'])]
 KIND_TAG = {'skill': 'Skill', 'words': 'Vocabulary', 'settext': 'Set text'}
 SUBJ = {s['id']: s for s in cur}
+for s_ in cur:   # subjects added from Dec 2026 carry their own website name, code and slug in curriculum.json
+    if s_['id'] not in QUAL and s_.get('qual'):
+        QUAL[s_['id']] = (*s_['qual'], s_['past'])
 assert set(QUAL) == set(SUBJ), set(QUAL) ^ set(SUBJ)
 assert sorted(sum((g[1] for g in GROUPS), [])) == sorted(SUBJ)
 
@@ -159,7 +162,7 @@ FAQ = [
     ('Is Road to 9 free?', 'Yes. It is free for students taking their GCSEs in summer 2027.'),
     ('Can I try it first?', 'Yes. Take a test drive at roadto9.com/demo: you follow Sam, a made-up student, from rating their first topics to six weeks into their revision, then try Sam’s planner yourself. There is nothing to sign up for and nothing you do is saved.'),
     ('How do I join?', 'Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in.'),
-    ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} subjects so far, including Edexcel International GCSE sciences, maths and languages, AQA humanities and PE, and OCR Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.'),
+    ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.'),
     ('Does it replace my notes, textbooks or lessons?', 'No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers.'),
     ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices.'),
     ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
@@ -295,7 +298,7 @@ def subjects_index():
 </div>
 <div style="height:72px"></div>'''
     return page('/subjects/', 'GCSE and IGCSE subjects and exam boards · Road to 9',
-                f'The {len(SUBJ)} GCSE and International GCSE subjects in Road to 9, from Edexcel, AQA and OCR, with every topic listed.',
+                f'The {len(SUBJ)} GCSE and International GCSE subjects in Road to 9, from Edexcel, AQA, OCR and Eduqas, with every topic listed.',
                 body, active='/subjects/')
 
 
@@ -327,7 +330,7 @@ def subject_page(sid):
   <p class="crumbs"><a href="/">Home</a> › <a href="/subjects/">Subjects</a> › {e(s["name"])}</p>
   <h1>{e(name)} ({code})</h1>
   <p class="lead muted" style="font-size:19px;margin:0">Every topic of the course, grouped the way the specification is. Use it as a checklist, or let Road to 9 turn it into a daily plan.</p>
-  <ul class="facts"><li><b>{len(secs)}</b>sections</li><li><b>{n}</b>topics</li><li><b>{p}</b>spec points</li></ul>
+  {f'<p class="muted" style="margin:10px 0 0">{e(s["note"])}. Taking different options? Tell us and we\'ll add them.</p>' if s.get('note') else ''}<ul class="facts"><li><b>{len(secs)}</b>sections</li><li><b>{n}</b>topics</li><li><b>{p}</b>spec points</li></ul>
   <div class="links"><a class="btn small" href="{e(s["spec"])}" rel="noopener">Official specification</a><a class="btn small" href="{e(pp)}" rel="noopener">Past papers and mark schemes</a></div>
   {sec_html}
   <div class="sec"><h2>How to revise {e(s["name"])} with this list</h2>

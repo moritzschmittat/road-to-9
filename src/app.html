@@ -689,10 +689,14 @@ body.signedout .top .brand{visibility:hidden}
 .login form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .login input[type=email]{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .login .note{font-size:14px}
-.subjpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px}
+.subjpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px;align-items:start}
 .subjpick label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.subjpick input{width:18px;height:18px}
+.subjpick input{width:18px;height:18px;flex:none}
 .subjpick small{display:block;color:var(--muted)}
+.subjpick .sgroup{display:grid;gap:0;padding:10px 12px 4px;border:1px solid var(--line);border-radius:14px;align-content:start}
+.subjpick .sgh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding-bottom:4px}.subjpick .sgh small{flex-basis:100%;margin-left:26px}
+.subjpick .sgroup label{border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0 9px 26px}
+.subjpick .sgb{font-weight:600}
 .danger{border:1px solid var(--lv3);color:var(--lv3);background:transparent}
 .invlinks{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .invlinks li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--revbg)}
@@ -1066,7 +1070,7 @@ const DEFAULT_PAPERS = {
   lat:[['Paper 1: Language','2027-05-11'],['Prose literature','2027-05-18'],['Verse literature','2027-06-07']],
   grk:[['Paper 1: Language','2027-05-12'],['Prose literature','2027-05-24'],['Verse literature','2027-06-08']]
 };
-const defaultPapers = () => { const o = {}; ALL_SUBJECTS.forEach(s => o[s.id] = (DEFAULT_PAPERS[s.id]||[['Paper 1','']]).map(([n, exam]) => ({n, mock:'', exam}))); return o; };
+const defaultPapers = () => { const o = {}; ALL_SUBJECTS.forEach(s => o[s.id] = (DEFAULT_PAPERS[s.id]||s.papers||[['Paper 1','']]).map(([n, exam]) => ({n, mock:'', exam}))); return o; };
 function defaultSettings(){
   const exams = {}; ALL_SUBJECTS.forEach(s => exams[s.id] = '2027-05-10');
   return {
@@ -1894,7 +1898,7 @@ const ICON_PATHS = {
   ger:'<path d="M3.5 4.5h17v11.5H9.5L5 20v-4H3.5z"/><text x="12" y="12.6" text-anchor="middle" font-size="6.6" font-weight="800" fill="currentColor" stroke="none" font-family="Manrope, system-ui, sans-serif">DE</text>',
   spa:'<path d="M3.5 4.5h17v11.5H9.5L5 20v-4H3.5z"/><text x="12" y="12.6" text-anchor="middle" font-size="6.6" font-weight="800" fill="currentColor" stroke="none" font-family="Manrope, system-ui, sans-serif">ES</text>'
 };
-const icon = (sid, size, cls) => `<svg class="sicon ${cls||''}" width="${size||20}" height="${size||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[sid]||''}</svg>`;
+const icon = (sid, size, cls) => `<svg class="sicon ${cls||''}" width="${size||20}" height="${size||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[sid]||ICON_PATHS[(SUBJ[sid]||{}).icon]||''}</svg>`;
 const iconTile = (sid, size) => `<span class="itile">${icon(sid, size||20)}</span>`;
 
 /* ---------- home ---------- */
@@ -2389,7 +2393,20 @@ const PAST_PAPERS = {
   lat:'https://www.ocr.org.uk/qualifications/past-paper-finder/',
   grk:'https://www.ocr.org.uk/qualifications/past-paper-finder/',
 };
-const ppLink = sid => PAST_PAPERS[sid] ? `<a href="${PAST_PAPERS[sid]}" target="_blank" rel="noopener">Past papers</a>` : '';
+/* Subject picker: one box per subject; a subject with more than one exam board lists the boards inside its box,
+   and ticking one board unticks the others (nobody takes two Biology GCSEs). */
+function subjPickHTML(attr, chosen, extra){
+  const groups = []; const at = {};
+  ALL_SUBJECTS.forEach(x => { if (!(x.name in at)){ at[x.name] = groups.length; groups.push([]); } groups[at[x.name]].push(x); });
+  const box = (x, inner) => `<input type="checkbox" data-${attr}="${x.id}" ${chosen.includes(x.id) ? 'checked' : ''}>${inner}`;
+  return `<div class="subjpick">${groups.map(g => g.length===1
+    ? `<label>${box(g[0], `<span>${icon(g[0].id,16)} <b>${esc(g[0].name)}</b><small>${esc(g[0].board)}</small>${g[0].note ? `<small>${esc(g[0].note)}</small>` : ''}${extra ? extra(g[0]) : ''}</span>`)}</label>`
+    : `<div class="sgroup" role="group" aria-label="${esc(g[0].name)}: pick your exam board"><div class="sgh">${icon(g[0].id,16)} <b>${esc(g[0].name)}</b><small>Pick your exam board</small></div>${g.map(x => `<label>${box(x, `<span><b class="sgb">${esc(x.board)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}${extra ? extra(x) : ''}</span>`)}</label>`).join('')}</div>`).join('')}</div>`;
+}
+document.addEventListener('change', e => { const t = e.target;   // capture phase, so the savers below see the unticked sibling
+  if (t.matches && t.matches('.sgroup input[type=checkbox]') && t.checked) t.closest('.sgroup').querySelectorAll('input[type=checkbox]').forEach(x => { if (x !== t) x.checked = false; }); }, true);
+const pastOf = sid => PAST_PAPERS[sid] || (SUBJ[sid]||{}).past || '';
+const ppLink = sid => pastOf(sid) ? `<a href="${pastOf(sid)}" target="_blank" rel="noopener">Past papers</a>` : '';
 const PAPER_HOW = `<details class="howto"><summary title="How to do a past-paper session"><span class="q" aria-hidden="true">?</span><span class="sr">How to do a past-paper session</span></summary><ol class="steps"><li><div><b>Paper</b><span>Take the next past paper you haven't used. Do 45 minutes of it in exam conditions: closed book, phone away. Note where you got to.</span></div></li>
       <li><div><b>Mark</b><span>Mark it with the mark scheme, honestly. Keep the papers in one folder so you can see your scores go up.</span></div></li>
       <li><div><b>Feed it back</b><span>Tick the topics that cost you marks below. They move to weak and come back in your next sessions.</span></div></li></ol></details>`;
@@ -2399,7 +2416,7 @@ function paperHTML(){
   return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head">
     <div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div><h2 class="topic">Exam practice</h2><div class="sec">${esc(subj.board)}</div></div>
         ${sessButtons([], true, PAPER_HOW)}
-    ${PAST_PAPERS[subj.id] ? `<p class="small" style="margin:0">${ppLink(subj.id)} and mark schemes for ${esc(subj.board)} (opens the exam board’s site)</p>` : ''}
+    ${pastOf(subj.id) ? `<p class="small" style="margin:0">${ppLink(subj.id)} and mark schemes for ${esc(subj.board)} (opens the exam board’s site)</p>` : ''}
     <details class="mocksub"><summary>After marking: which topics cost you marks?</summary>${lostListHTML(subj, 'data-plost')}</details>
     <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Paper 1 2023, 61/80, lost marks on enzymes and osmosis">${esc(cur.note||'')}</textarea></label>
     ${minsRowHTML()}
@@ -2898,7 +2915,7 @@ function renderTopics(sid){
     const s = SUBJ[sid]; const k = counts(s);
     const secs = []; s.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
     html += `<div class="bhead-top"><div><p style="margin:6px 0"><a href="#stats">← Back to Stats</a></p><h1 style="font-size:28px;display:flex;gap:12px;align-items:center">${iconTile(s.id,26)}${esc(s.name)}</h1>
-      <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${PAST_PAPERS[s.id] ? ' · ' + ppLink(s.id) : ''}</p></div>
+      <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${PAST_PAPERS[s.id] ? ' · ' + ppLink(s.id) : ''}</p></div>
       <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Learning done</div>${workHTML(w,'big')}${w.pct==null ? '<div class="small muted">rate topics to see this</div>' : ''}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div></div>
       <div class="key">${LV.map(l => `<span><i class="cellkey lv-${lvCls(l)}"></i>${LVNAME[l]}</span>`).join('')}<span><i class="cellkey lv-x"></i>Not rated</span></div></div>
       ${stackHTML(ptCounts(s.cards))}
@@ -3031,7 +3048,7 @@ function renderPlan(){
       ${routineAllowed() ? routineSettingsHTML(s) : ''}
       </div></div></section>
     <section class="panel"><h2>Your subjects</h2><p class="small muted" style="margin:0">Tick the subjects you take. Only these are planned. </p>
-      <div class="subjpick">${ALL_SUBJECTS.map(x => `<label><input type="checkbox" data-subj="${x.id}" ${s.subjects.includes(x.id) ? 'checked' : ''}><span>${icon(x.id,16)} <b>${esc(x.name)}</b><small>${esc(x.board)}</small></span></label>`).join('')}</div><div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
+      ${subjPickHTML('subj', s.subjects)}<div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
         <div id="msgmsg" class="small" role="status"></div></div></section>
     <div class="plangrid"><div>
@@ -3336,7 +3353,7 @@ function renderOnboarding(){
   } else if (step==='subjects'){
     body = `<h1>Which subjects would you like to study here?</h1>
       <ul class="obpoints"><li>You can add or remove subjects in Settings later.</li><li>Next, you rate the topics of each subject.</li><li>Not sure of your exam board? Check with your school.</li></ul>
-      <div class="subjpick">${ALL_SUBJECTS.map(x => `<label><input type="checkbox" data-obsubj="${x.id}" ${s.subjects.includes(x.id) ? 'checked' : ''}><span>${icon(x.id,16)} <b>${esc(x.name)}</b><small>${esc(x.board)}</small><small class="obmins">${x.cards.length} topics · ${x.cards.reduce((n, c) => n + c.p.length, 0)} spec points · about ${fmtMin(rateMins(x.id))} to rate</small></span></label>`).join('')}</div>
+      ${subjPickHTML('obsubj', s.subjects, x => `<small class="obmins">${x.cards.length} topics · ${x.cards.reduce((n, c) => n + c.p.length, 0)} spec points · about ${fmtMin(rateMins(x.id))} to rate</small>`)}
       <div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
         <div id="msgmsg" class="small" role="status"></div></div>
