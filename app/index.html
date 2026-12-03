@@ -637,6 +637,16 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .obsubj{display:flex;gap:12px;align-items:center}
 .obcount{margin-left:auto;align-self:flex-start;white-space:nowrap}.obsubj > div:nth-child(2){min-width:0;flex:1}
 @media (max-width:600px){.obcount .oblong{display:none}}
+.results .sphead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.results h2{margin:0}
+.resform{display:grid;gap:12px;padding:14px;border:2px solid var(--accent);border-radius:12px}
+.resgrid{display:grid;grid-template-columns:1fr;gap:10px 14px;align-items:end}@media (min-width:640px){.resgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.resgrid label,.resgrid>div{display:grid;gap:4px;min-width:0}.resgrid select,.resgrid input{width:100%;box-sizing:border-box}.resform .seg{border-radius:12px}.resform .seg button{flex:1;padding:10px 12px;border-radius:10px}
+.resmarks{display:flex;align-items:center;gap:8px}.resmarks input{width:4.6em!important;flex:none;text-align:center;padding-left:6px!important;padding-right:6px!important}.resmarks span{color:var(--muted);font-size:14px}.resmarks b{font-variant-numeric:tabular-nums}
+.ressub h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:6px 0 4px}.ressub ul{list-style:none;margin:0;padding:0}
+.resrow{padding:10px 0;border-top:1px solid var(--line)}.resh{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.resh .chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk)}.resh .chip.exam{background:var(--accent);color:var(--accent-ink)}
+.resnum{margin-left:auto;display:flex;gap:10px;align-items:baseline;font-weight:700;font-variant-numeric:tabular-nums}.resg{padding:2px 8px;border:1px solid var(--line);border-radius:8px}
+.resnote{margin:6px 0 0;white-space:pre-wrap}.resl{margin:4px 0 0}
 .missbox{display:grid;gap:6px;margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px}
 .missbox .row{flex-wrap:nowrap;gap:8px}
 .missbox input{flex:1}
@@ -1108,7 +1118,7 @@ const lsSet = v => { if (DEMO) return; try { localStorage.setItem(LS, v); } catc
 const DELETE_CONFIRMED = new URLSearchParams(location.search).get('delete') === 'confirm';
 var lastSnap = null;
 let S = null; // {v, updated, cards:{id:state}, settings, log:[]}
-function fresh(){ return {v:1, updated:0, cards:{}, pts:{}, habits:{}, hist:{}, settings:defaultSettings(), log:[]}; }
+function fresh(){ return {v:1, updated:0, cards:{}, pts:{}, habits:{}, hist:{}, res:{}, settings:defaultSettings(), log:[]}; }
 function applyTheme(t){
   const day = t==='day';
   document.documentElement.setAttribute('data-theme', day ? 'light' : 'dark');
@@ -1156,7 +1166,7 @@ function normalise(x){
     list.forEach((q, i) => { const d = dp[sb.id] && dp[sb.id][i]; if (!q.exam && d && d.exam && d.n===q.n) q.exam = d.exam; });
     s.settings.papers[sb.id] = list; });
   ALL_SUBJECTS.forEach(sb => s.settings.exams[sb.id] = examFirst(sb.id, s.settings));
-  s.cards = x.cards || {}; s.pts = x.pts || {}; s.habits = x.habits || {}; s.hist = x.hist || {}; s.log = x.log || []; s.mt = x.mt || {}; s.notes = x.notes || {}; s.todo = x.todo || {}; s.rh = x.rh || {};
+  s.cards = x.cards || {}; s.pts = x.pts || {}; s.habits = x.habits || {}; s.hist = x.hist || {}; s.log = x.log || []; s.mt = x.mt || {}; s.notes = x.notes || {}; s.todo = x.todo || {}; s.rh = x.rh || {}; s.res = x.res || {};
   // refreshers only for topics revised with the plan: anything else goes back to "revise first"
   const studied = new Set(s.log.flatMap(l => l.c || []));
   const cards = {}; Object.keys(s.cards).forEach(id => { const c = s.cards[id];
@@ -1488,7 +1498,7 @@ function stamp(){
   const now = Date.now(); S.mt = S.mt || {};
   const prev = lastSnap || {cards:{}, pts:{}, habits:{}, log:[], settings:{}};
   const dm = (pre, cur, old) => { new Set([...Object.keys(cur||{}), ...Object.keys(old||{})]).forEach(k => { if (JSON.stringify((cur||{})[k]) !== JSON.stringify((old||{})[k])) S.mt[pre+k] = now; }); };
-  dm('c:', S.cards, prev.cards); dm('p:', S.pts, prev.pts); dm('h:', S.habits, prev.habits); dm('x:', S.hist, prev.hist); dm('n:', S.notes, prev.notes); dm('t:', S.todo, prev.todo); dm('r:', S.rh, prev.rh);
+  dm('c:', S.cards, prev.cards); dm('p:', S.pts, prev.pts); dm('h:', S.habits, prev.habits); dm('x:', S.hist, prev.hist); dm('n:', S.notes, prev.notes); dm('t:', S.todo, prev.todo); dm('r:', S.rh, prev.rh); dm('m:', S.res, prev.res);
   if (JSON.stringify(S.settings) !== JSON.stringify(prev.settings)) S.mt.s = now;
   const a = new Set(S.log.map(l => l.at)), b = new Set((prev.log||[]).map(l => l.at));
   a.forEach(x => { if (!b.has(x)) S.mt['l:'+x] = now; }); b.forEach(x => { if (!a.has(x)) S.mt['l:'+x] = now; });
@@ -1507,7 +1517,7 @@ function merge(a, b){
     });
     out[name] = res;
   };
-  mm('c:', 'cards'); mm('p:', 'pts'); mm('h:', 'habits'); mm('x:', 'hist'); mm('n:', 'notes'); mm('t:', 'todo'); mm('r:', 'rh');
+  mm('c:', 'cards'); mm('p:', 'pts'); mm('h:', 'habits'); mm('x:', 'hist'); mm('n:', 'notes'); mm('t:', 'todo'); mm('r:', 'rh'); mm('m:', 'res');
   out.settings = clone(((A.s||0) >= (B.s||0) ? (A.s||0) === (B.s||0) ? (aNewer ? a : b) : a : b).settings);
   const logs = {}; [a, b].forEach(x => (x.log||[]).forEach(l => { logs[l.at] = l; }));
   out.log = Object.values(logs).filter(l => { const inA = (a.log||[]).some(x => x.at===l.at), inB = (b.log||[]).some(x => x.at===l.at);
@@ -1694,6 +1704,7 @@ ul.pts{list-style:none;margin:4px 0 0;padding:0;font-size:13.5px}ul.pts li{margi
 <h3>Summary</h3><ul><li>Subjects: ${subjects.map(x => esc(x.name)).join(', ') || 'none'}</li><li>Sessions done: ${S.log.length}</li><li>Time studied: ${mins(totalMin)}</li><li>Planner started: ${esc(day(st.startedOn || today))}</li></ul>
 <h3>Study time per day</h3><ul>${week}</ul>${st.mocks && st.mocks.from ? `<p>Mock exams: ${esc(day(st.mocks.from))} to ${esc(day(st.mocks.to || st.mocks.from))}</p>` : ''}
 ${subjHTML}
+<h2>Mock and exam results</h2>${(rs => rs.length ? `<table><thead><tr><th>Date</th><th>Subject and paper</th><th>Marks and grade</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(day(r.d))}</td><td><b>${esc(SUBJ[r.sid].name)}</b> · ${esc(r.p || 'Whole subject')} · ${r.k==='exam' ? 'Exam' : 'Mock'}${r.note ? `<p class="todo">${esc(r.note)}</p>` : ''}</td><td>${r.got!=null && r.max ? `${r.got}/${r.max} (${resPct(r)}%)` : ''}${r.g ? `<br>Grade ${esc(r.g)}` : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">No results yet.</p>')(Object.values(S.res||{}).filter(r => SUBJ[r.sid]).sort((x,y) => x.d < y.d ? 1 : -1))}
 <h2>Study history</h2>${log ? `<table><thead><tr><th>Date</th><th>Session</th><th>Topics and rating after</th><th>Time</th></tr></thead><tbody>${log}</tbody></table>` : '<p class="muted">No sessions yet.</p>'}
 <h2>Journal</h2>${notes ? `<ol class="notes">${notes}</ol>` : '<p class="muted">No journal entries yet.</p>'}
 </body></html>`;
@@ -2260,9 +2271,10 @@ function renderHome(){
       <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span></span></a>`; }).join('')}</div></section>
     </div>
   </div>
+  ${resultsHTML()}
   ${timelineHTML()}
   ${S.settings.routine ? routineHTML() : ''}`;
-  bindHabits(); bindTimeline(); bindMonth();
+  bindHabits(); bindTimeline(); bindMonth(); bindResults();
 }
 
 /* ---------- views ---------- */
@@ -2626,6 +2638,73 @@ function parkedPanel(){
     <div class="parklist">${bySubj.map(g => `<details><summary>${icon(g.sb.id,15)}${esc(g.sb.name)} · ${g.cs.length}</summary><div class="row">${g.cs.map(c => `<button class="btn small" data-taught="${c.id}">${esc(c.n)}</button>`).join('')}</div></details>`).join('')}</div>
     <div class="row"><button class="btn small ghost" id="parklater">Not yet, ask again in 2 weeks</button></div></section>`;
 }
+/* ---------- mock and exam results (Stats) ----------
+   S.res = {id: {sid, p (paper name, '' for the whole subject), k:'mock'|'exam', d, got, max, g (grade as given), note, lost:[topic ids]}}.
+   Private like the rest of the planner: never shared with groups. Topics ticked as costing marks drop to weak. */
+let resEdit = null, resDraft = null;   // null, 'new' or a result id; the draft survives re-renders while typing
+const resPct = r => r.got != null && r.max ? Math.round(100 * r.got / r.max) : null;
+function resBlank(){
+  const today = todayStr(); const sid = (CURRICULUM[0]||{}).id || '';
+  // the paper whose mock date is closest before today is the likely one
+  let best = null; CURRICULUM.forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock && q.mock <= today && (!best || q.mock > best.d)) best = {sid: sb.id, p: q.n, d: q.mock}; }));
+  return {sid: best ? best.sid : sid, p: best ? best.p : '', k: today >= '2027-08-01' ? 'exam' : 'mock', d: today, got: null, max: null, g: '', note: '', lost: []};
+}
+function resFormHTML(r){
+  const sb = SUBJ[r.sid]; const papers = sb ? (S.settings.papers[sb.id]||[]).map(q => q.n) : [];
+  return `<div class="resform" id="resform">
+    <div class="resgrid">
+      <label><span class="small muted">Subject</span><select id="r_sid">${CURRICULUM.map(x => `<option value="${x.id}" ${x.id===r.sid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <label><span class="small muted">Paper</span><select id="r_p"><option value="" ${!r.p ? 'selected' : ''}>Whole subject</option>${papers.map(n => `<option ${n===r.p ? 'selected' : ''}>${esc(n)}</option>`).join('')}${r.p && !papers.includes(r.p) ? `<option selected>${esc(r.p)}</option>` : ''}</select></label>
+      <div><span class="small muted">Type</span><div class="seg" role="group" aria-label="Mock or final exam">${[['mock','Mock'],['exam','Final exam']].map(([k,l]) => `<button type="button" class="${r.k===k ? 'on' : ''}" aria-pressed="${r.k===k}" data-rk="${k}">${l}</button>`).join('')}</div></div>
+      <label><span class="small muted">Date</span><input type="date" id="r_d" value="${esc(r.d)}"></label>
+      <div><span class="small muted">Marks</span><div class="resmarks"><input id="r_got" type="number" inputmode="numeric" min="0" placeholder="33" value="${r.got ?? ''}"><span>out of</span><input id="r_max" type="number" inputmode="numeric" min="1" placeholder="40" value="${r.max ?? ''}"><b id="r_pct">${resPct(r)!=null ? resPct(r) + '%' : ''}</b></div></div>
+      <label><span class="small muted">Grade</span><input id="r_g" maxlength="4" placeholder="8" value="${esc(r.g)}" autocomplete="off"></label>
+    </div>
+    <label class="jbox"><span class="eyebrow">Journal · how did it go?</span><textarea id="r_note" rows="3" placeholder="e.g. Felt confident on the photo card, lost marks on the past tense in the conversation">${esc(r.note)}</textarea></label>
+    ${sb ? `<details class="mocksub" ${r.lost.length ? 'open' : ''}><summary>Which topics cost you marks? ${r.lost.length ? `<span class="muted">(${r.lost.length})</span>` : ''}</summary><p class="small muted" style="margin:6px 0">Ticked topics move to weak, so they come up again soon.</p>${lostListHTML(sb, 'data-rlost').replace(/data-rlost="([^"]+)"/g, (m, id) => m + (r.lost.includes(id) ? ' checked' : ''))}</details>` : ''}
+    <div class="row"><button class="btn primary" id="r_save">Save result</button><button class="btn ghost" id="r_cancel">Cancel</button>${resEdit && resEdit!=='new' ? '<button class="btn ghost danger" id="r_del">Delete</button>' : ''}</div>
+  </div>`;
+}
+function resultsHTML(){
+  if (!CURRICULUM.length) return '';
+  const all = Object.entries(S.res||{}).map(([id, r]) => Object.assign({id}, r)).filter(r => SUBJ[r.sid]);
+  const bySid = CURRICULUM.map(sb => [sb, all.filter(r => r.sid===sb.id).sort((a,b) => a.d < b.d ? 1 : -1)]).filter(x => x[1].length);
+  const row = r => `<li class="resrow"><div class="resh"><span class="chip ${r.k==='exam' ? 'exam' : ''}">${r.k==='exam' ? 'Exam' : 'Mock'}</span><b>${esc(r.p || 'Whole subject')}</b><span class="muted small">${esc(fmtShort(r.d))}</span>
+      <span class="resnum">${r.got!=null && r.max ? `${r.got}/${r.max} <span class="muted">· ${resPct(r)}%</span>` : ''}${r.g ? `<span class="resg">Grade ${esc(r.g)}</span>` : ''}</span>
+      <button class="btn small ghost" data-redit="${r.id}">Edit</button></div>
+    ${r.note ? `<p class="resnote">${esc(r.note)}</p>` : ''}${(r.lost||[]).length ? `<p class="small muted resl">Cost marks: ${r.lost.filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(', ')}</p>` : ''}</li>`;
+  return `<section class="panel results" id="results"><div class="sphead"><h2>Mock and exam results${tipHTML('What goes here?', '<p>Your marks and grades from mocks and the real exams, with a note on how it went. Only you can see them; they are never shared with your groups.</p><p>Tick the topics that cost you marks and they move to weak, so the planner brings them back soon.</p>')}</h2>${resEdit ? '' : '<button class="btn small" id="r_new">Add a result</button>'}</div>
+    ${resEdit ? resFormHTML(resDraft) : ''}
+    ${bySid.length ? bySid.map(([sb, list]) => `<div class="ressub"><h3>${icon(sb.id,17)}${esc(sb.name)}</h3><ul>${list.map(row).join('')}</ul></div>`).join('')
+      : resEdit ? '' : '<p class="small muted" style="margin:0">No results yet. Add your mock marks as they come back.</p>'}
+  </section>`;
+}
+function bindResults(){
+  const box = $('#results'); if (!box) return;
+  const redraw = () => { const y = window.scrollY; box.outerHTML = resultsHTML(); bindResults(); window.scrollTo(0, y); };
+  const open = (id) => { resEdit = id; resDraft = id==='new' ? resBlank() : Object.assign({lost:[]}, clone(S.res[id])); redraw(); const f = $('#resform'); if (f) f.scrollIntoView({block:'nearest'}); };
+  const nb = $('#r_new'); if (nb) nb.onclick = () => open('new');
+  box.querySelectorAll('[data-redit]').forEach(b => b.onclick = () => open(b.dataset.redit));
+  const f = $('#resform'); if (!f) return;
+  const num = v => v === '' ? null : Math.max(0, Math.round(+v * 10) / 10);
+  const read = () => { const d = resDraft;
+    d.sid = $('#r_sid').value; d.p = $('#r_p').value; d.d = $('#r_d').value || todayStr();
+    d.got = num($('#r_got').value); d.max = num($('#r_max').value) || null; d.g = $('#r_g').value.trim(); d.note = $('#r_note').value;
+    d.lost = [...f.querySelectorAll('[data-rlost]:checked')].map(x => x.dataset.rlost);
+    const pc = resPct(d); $('#r_pct').textContent = pc!=null ? pc + '%' : ''; };
+  f.addEventListener('input', read); f.addEventListener('change', e => { if (e.target.id==='r_sid'){ read(); resDraft.p = ''; resDraft.lost = []; redraw(); } else read(); });
+  f.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { read(); resDraft.k = b.dataset.rk; f.querySelectorAll('[data-rk]').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); }); });
+  $('#r_cancel').onclick = () => { resEdit = null; resDraft = null; redraw(); };
+  const del = $('#r_del'); if (del) del.onclick = () => { delete S.res[resEdit]; resEdit = null; resDraft = null; save(); };
+  $('#r_save').onclick = () => { read(); const d = resDraft; const id = resEdit==='new' ? Date.now().toString(36) : resEdit;
+    const was = (S.res[id] || {}).lost || [];
+    S.res[id] = {sid: d.sid, p: d.p, k: d.k, d: d.d, got: d.got, max: d.max, g: d.g, note: d.note.trim(), lost: d.lost};
+    const fresh = d.lost.filter(x => !was.includes(x)); if (fresh.length) lostMarks(fresh, 'mock');
+    // once a subject's mocks are over, this answers the "How did your mocks go?" question on the Study page too
+    if (d.k==='mock'){ const last = mockOver(d.sid); if (last){ const r = mockRes()[d.sid] || {}; mockRes()[d.sid] = {d: todayStr(), pct: resPct(d) ?? r.pct ?? null, lost: [...new Set([...(r.lost||[]), ...d.lost])], skip: false}; } }
+    resEdit = null; resDraft = null; current = null; save(); };
+}
+
 /* ---------- after the mocks: how did it go, and which topics cost marks? ----------
    Self-ratings tend to be generous. Once a subject's last mock paper is over, the student enters the mark (optional)
    and ticks the topics that cost marks; those drop to "weak" so the planner brings them forward. */
@@ -3331,7 +3410,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-03 18:32';
+const APP_VER = '2026-12-03 19:10';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

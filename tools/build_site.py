@@ -381,7 +381,7 @@ def parents():
   </ul>
 
   <h2>What we keep</h2>
-  <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes and exam dates. Nobody else can read a student's planner. We can see account details, like when someone last signed in, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
+  <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, and mock and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
 
   ''' + shot('data', 2160, 448, "Road to 9's Settings: buttons to download a readable copy of everything Road to 9 keeps, or a data file") + '''
 
