@@ -653,6 +653,11 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .missbox .row{flex-wrap:nowrap;gap:8px}
 .missbox input{flex:1}
 .subjpick small.obmins{display:block;color:var(--accent);font-size:12px;margin-top:2px}
+.obnav.warn{flex-wrap:wrap}
+.obwarn{flex-basis:100%;border:2px solid var(--accent);border-radius:14px;padding:12px 14px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.obwarn p{margin:0;flex:1 1 300px}.obwb{display:flex;gap:8px;flex-wrap:wrap}
+.obrows>li.obflash{animation:obflash 2s ease-out}
+@keyframes obflash{0%,40%{box-shadow:0 0 0 2px var(--accent);border-radius:10px}100%{box-shadow:0 0 0 2px transparent}}
 .obnr{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 .obtotal{font-size:14px;color:var(--muted);font-weight:600;text-align:right;line-height:1.35}
 .obtotal small{display:block;font-weight:500;font-size:12.5px;opacity:.85}
@@ -3443,7 +3448,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-04 08:37';
+const APP_VER = '2026-12-04 08:39';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3543,7 +3548,7 @@ function renderOnboarding(){
           const btn = (v, label) => { const u = obSecUndo[key + '|' + v], undo = u && u.ids.some(id => chunkChoice(id)===v);
             return `<button class="obtx" data-obsec="${esc(key)}" data-v="${v}" aria-pressed="${!!undo}"${undo ? ' data-undo="1"' : ''}>${undo ? 'Undo: ' + label.toLowerCase() : label}</button>`; };
           return `<span class="obsecb"><span class="small muted">Whole section:</span>${btn('later', 'Not taught yet')}${btn('off', 'Not on my course')}</span>`; })()}</div>
-        <ul class="obrows">${g.cards.map(c => { const v = chunkChoice(c.id); return `<li><div class="obt"><b>${esc(c.n)}</b><ul class="obpts ${v==='later'||v==='off' ? 'dim' : ''}">${c.p.map((q, j) => { const pv = ptLvl(c, j);
+        <ul class="obrows">${g.cards.map(c => { const v = chunkChoice(c.id); return `<li data-obcard="${c.id}"><div class="obt"><b>${esc(c.n)}</b><ul class="obpts ${v==='later'||v==='off' ? 'dim' : ''}">${c.p.map((q, j) => { const pv = ptLvl(c, j);
             return `<li><span class="code">${esc(q.c)}</span><span class="tx">${esc(q.t)}</span><span class="obpb" role="group" aria-label="Rate ${esc(q.c)}">${[...OB_LEVELS].reverse().map(([lv, n]) => `<button class="obp ${lvClass(lv)}" data-obp="${pk(c.id, j)}" data-v="${lv}" aria-pressed="${pv===lv}" title="${n}" aria-label="${esc(q.c)}: ${n}"></button>`).join('')}</span></li>`; }).join('')}</ul></div>
           <div class="obbtns" role="group" aria-label="${esc(c.n)}">
             <span class="obtxs"><button class="obtx" data-obr="${c.id}" data-v="later" aria-pressed="${v==='later'}">${v==='later' ? 'Undo: not taught yet' : 'Not taught yet'}</button>
@@ -3577,8 +3582,19 @@ function renderOnboarding(){
       s.subjects = pick; return go('rate', 0);
     }
     if (step==='rate'){
-      const i = ob.i||0;
-      return i+1 < CURRICULUM.length ? go('rate', i+1) : go('time');
+      const i = ob.i||0, sb = CURRICULUM[Math.min(i, CURRICULUM.length-1)];
+      const next = () => i+1 < CURRICULUM.length ? go('rate', i+1) : go('time');
+      const left = sb.cards.filter(c => chunkChoice(c.id)==null);
+      if (!left.length || $('.obwarn')) return next();   // second press on Next while the reminder shows: carry on
+      const nav = $('.obnav'); nav.classList.add('warn');
+      nav.insertAdjacentHTML('afterbegin', `<div class="obwarn" role="status"><p><b>${left.length===sb.cards.length ? `None of your ${sb.cards.length} ${esc(sb.name)} topics are rated yet.` : `${left.length} of ${sb.cards.length} ${esc(sb.name)} topics aren’t rated yet.`}</b>
+        Rating them now makes your plan fit you from the start. You can also rate them later on the Study page.</p>
+        <div class="obwb"><button class="btn primary" id="obnow">Rate them now</button><button class="btn ghost" id="oblater">Rate later</button></div></div>`);
+      $('#oblater').onclick = next;
+      $('#obnow').onclick = () => { $('.obwarn').remove(); nav.classList.remove('warn');
+        const li = document.querySelector(`[data-obcard="${left[0].id}"]`);
+        if (li){ li.scrollIntoView({behavior:'smooth', block:'center'}); li.classList.remove('obflash'); void li.offsetWidth; li.classList.add('obflash'); } };
+      return;
     }
     s.onboarded = true; s.ob = {step:'done', i:0}; s.startedOn = todayStr(); location.hash = '#study'; save();
   };
