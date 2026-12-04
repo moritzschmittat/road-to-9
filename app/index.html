@@ -701,7 +701,8 @@ body.signedout .top .brand{visibility:hidden}
 .login form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .login input[type=email]{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .login .note{font-size:14px}
-.subjpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px;align-items:start}
+.subjpick{columns:260px;column-gap:8px;margin-top:10px}
+.subjpick>label,.subjpick>.sgroup{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}
 .subjpick label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .subjpick input{width:18px;height:18px;flex:none}
 .subjpick small{display:block;color:var(--muted)}
@@ -3442,7 +3443,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-03 20:07';
+const APP_VER = '2026-12-04 08:37';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
