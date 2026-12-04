@@ -4031,6 +4031,10 @@ function demoState(vis){   // vis: the test-drive visitor's ratings for GUIDE_CA
       S.hist[d] = progressSnapshot();
     }
   } finally { FORCE_DAY = null; skipped = keepSkip; skipDay = keepSkipDay; }
+  // two past papers Sam marked at home, and target grades, so Results, the chart and the targets have something to show
+  S.settings.target = {bio:'8', chem:'7', maths:'8', fre:'7', hist:'7'};
+  S.res = {demo1:{sid:'bio', p:'Paper 1', k:'practice', d:addDays(real, -22), got:47, max:70, g:'7', note:'June 2023 Paper 1. Ran short of time on the last long answer.', lost:[]},
+           demo2:{sid:'chem', p:'Paper 1', k:'practice', d:addDays(real, -9), got:40, max:70, g:'6', note:'Moles questions cost the most marks.', lost:[]}};
   S.hist[real] = progressSnapshot();
   return S;
 }

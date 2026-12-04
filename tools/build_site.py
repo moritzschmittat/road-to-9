@@ -167,7 +167,7 @@ FAQ = [
     ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices.'),
     ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
     ('Can my parents see my plan?', 'No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.'),
-    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices) and topics you can help with.'),
+    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices), topics you can help with and which subjects you take.'),
     ('What happens to my data?', 'We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
     ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.'),
     ('Who makes Road to 9?', 'It started as a dad building a revision plan for his son\'s GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company.'),
@@ -189,7 +189,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1800, 1166, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day", lazy=False)}
+  {shot('session', 1800, 1432, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day", lazy=False)}
 </div></section>
 
 <section><div class="wrap">
@@ -202,7 +202,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('week', 1960, 1402, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
+  {shot('week', 1960, 1558, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
   <div>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
@@ -210,11 +210,26 @@ def home():
       <li>You set how long you can study each day, including holidays and days off.</li>
       <li>Can’t study today? One tap, and everything planned moves on.</li>
       <li>Want to get ahead? Start any planned topic straight away.</li>
-      <li>Mocks and exams pull refreshers forward, and the last four weeks before each exam put that subject first.</li>
-      <li>Past papers join the plan in the spring, and the topics that cost you marks come back sooner.</li>
+      <li>Mocks and exams pull refreshers forward, and the last 10 days before each paper put its topics first.</li>
+      <li>Past papers join the plan in the spring. Enter your marks, and the topics that cost you marks come back sooner.</li>
+      <li>A checklist the evening before every mock and exam, and your exam dates in your phone’s calendar.</li>
+      <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
       <li>A journal and a to-do for each topic, waiting for you next time.</li>
     </ul>
   </div>
+</div></section>
+
+<section><div class="wrap split flip">
+  <div>
+    <h2>Ready for exam day</h2>
+    <p>The closer a paper gets, the more the plan is about that paper. In the last 10 days, its subject gets most of your time and its own topics come first, refreshers and past papers included.</p>
+    <ul class="ticks">
+      <li>The evening before every mock and exam: a checklist for the time and room, pens, calculator, water and sleep.</li>
+      <li>Your exam dates and results day in your phone’s calendar, with a reminder the evening before.</li>
+      <li>Results day ready: add your grades and keep them with your revision history.</li>
+    </ul>
+  </div>
+  {shot('examday', 1800, 1420, "Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers")}
 </div></section>
 
 <section><div class="wrap split flip">
@@ -231,12 +246,14 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('stats', 2000, 1374, "Stats in Road to 9: confidence in every subject's spec points, and how much of the revision is already done")}
+  {shot('progress', 1200, 782, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
   <div>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">
       <li>Learning done: how much of the revising and refreshing is behind you.</li>
       <li>Confidence: how strong your own ratings are, subject by subject.</li>
+      <li>A target grade for each subject: the ones furthest below target get more time.</li>
+      <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>
       <li>Your mocks and exams on the timeline, so you can see the time you have left.</li>
       <li>A calendar of every day, and each topic’s history with your journal notes.</li>
     </ul>
@@ -369,8 +386,10 @@ def parents():
     <li>The student rates every spec point of their subjects, from very weak to very strong.</li>
     <li>Each day it suggests a short list of revision sessions, weakest topics first, within the time the student says they have.</li>
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
+    <li>Students can set a target grade and record mock, practice paper and exam results; subjects furthest below target get more time.</li>
+    <li>In the last 10 days before each exam paper, its topics come first, and the evening before there is a short checklist.</li>
   </ul>
-  ''' + shot('week', 1960, 1402, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
+  ''' + shot('week', 1960, 1558, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
 
   <h2>What it doesn't do</h2>
   <ul class="ticks no">
@@ -389,11 +408,11 @@ def parents():
   <p>Road to 9 is for students aged 13 and over. When they join, students under 18 confirm that a parent or carer knows they are using it. There is no parent view: the plan belongs to the student, which helps them be honest about what they don't know yet.</p>
 
   <h2>Study groups</h2>
-  <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show that they are studying right now (the subject and topic, never for how long), how they are feeling today, picked from six fixed choices such as tired or motivated, and which topics they could help with. While the app is open, a short note pops up when a friend starts studying or picks a new feeling. All of this is off until they switch it on, and there is still no messaging or free text.</p>
+  <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show that they are studying right now (the subject and topic, never for how long), how they are feeling today, picked from six fixed choices such as tired or motivated, which topics they could help with, and which subjects they take, so the group can count down to the exams they share. A friend who sees someone studying a subject they take can press Join in to start the same topic on their own screen. While the app is open, a short note pops up when a friend starts studying or picks a new feeling. All of this is off until they switch it on, and there is still no messaging or free text. Target grades and results are never shared.</p>
 
-  ''' + shot('groupstatus', 768, 866, "A study group in Road to 9: Ana is studying Biology and feeling motivated, Maya is tired, and Leo shares nothing right now").replace('class="shot"', 'class="shot narrow"') + '''
+  ''' + shot('groupstatus', 768, 1208, "A study group in Road to 9: Ana is studying Biology and feeling motivated, with a Join in button, Maya is tired, Leo shares nothing right now, and a countdown to the exams they all take").replace('class="shot"', 'class="shot narrow"') + '''
 
-  ''' + shot('privacy', 2160, 1112, "Road to 9's Groups page: showing when you're studying, how you're feeling and offering help are all switched off until you turn them on") + '''
+  ''' + shot('privacy', 2160, 1222, "Road to 9's Groups page: showing when you're studying, how you're feeling, your subjects and offering help are all switched off until you turn them on") + '''
 
   <h2>See it for yourself</h2>
   <p>Take a <a href="/demo/">test drive</a>: follow Sam, a made-up student, from the first step, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>
