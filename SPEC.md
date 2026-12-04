@@ -182,6 +182,24 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   topics, journals, to-dos, emails or contact details.
 - Tables `groups`, `group_members`, `shares` with row-level security (`supabase/007_groups.sql`);
   joining and making go through `create_group` / `join_group` functions.
+- **Show my subjects** (off by default, 4 Dec 2026): `shares.subjects`, subject ids only (`012_shared_subjects.sql`).
+  Each group card counts down to the next exam papers that everyone showing their subjects takes (same specification).
+- **Join in** (4 Dec 2026): next to a friend who shows they're studying, if you take that subject. Starts the same topic
+  (same specification), your own next topic in that subject (another board) or a past paper, timer running. Nothing is sent to the friend.
+
+## 4a. Planner additions (built 4 Dec 2026)
+
+- **Target grade** per subject (Settings, subject page; 9 to 1, A to E for the FSMQ). In the subject balance the weight is
+  multiplied by 1 + 0.25 × (target − latest grade in Results), between 0.5 and 2.25; with no graded result, 1 + 0.1 × (target − 6), between 0.7 and 1.4.
+- **Results** take mocks, practice papers and final exams. A past-paper session can save marks and grade as a practice paper;
+  ticked topics drop to weak. Results with marks show on the progress chart as dots at the percentage, labelled with the grade.
+- **Final run-in**: within 10 days of an exam paper, that subject's weight is multiplied by 3 + (10 − days)/2, its due refreshers
+  come first, past-paper turns go to it, and if the paper's topics can be told apart (section names, a small map for Geography) those come first.
+- **Day before a paper** (mock or exam): a checklist on Study (timetable, pens, calculator where allowed, water, phone, sleep). On the day: good luck.
+- **Need a break** picked as today's feeling halves today's time (rounded to 15 min), with "Keep my full plan".
+- **5-minute break** in the timer after 10 minutes: pauses the session clock, counts down, beeps.
+- **Calendar files** (.ics): exam and mock dates plus results day (19 Aug 2027) with a 6 pm reminder the evening before;
+  the next 7 days of the plan as all-day events (a snapshot). Results day panel on Study from a week before.
 
 ## 5. Subjects
 
