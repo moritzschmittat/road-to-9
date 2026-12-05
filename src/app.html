@@ -80,6 +80,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 nav{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:999px}
 nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
 nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (max-width:360px){nav{gap:2px}nav a{padding:6px 10px}}   /* the smallest phones (320 px): the four tabs fit */
 
 .sync{font-size:12px;color:var(--muted);text-align:right;min-height:16px}
 
@@ -118,11 +119,13 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .pr button:hover{opacity:.7}
 .pr button[aria-pressed="true"]{opacity:1;outline:2.5px solid var(--ink);outline-offset:1px}
 .rag.lv-x{background:var(--grey)}
-.allrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
-.allrow button{border:0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
-@media (max-width:600px){   /* phones: no label, the five buttons share one row, long names on two lines */
-  .allrow .alllbl{display:none}.allrow{flex-wrap:nowrap;gap:4px;align-items:stretch}
-  .allrow button{flex:1 1 0;min-width:0;padding:6px 2px;line-height:1.15;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center}}
+.allrow{container-type:inline-size}   /* sized by its own width, not the screen's: it sits in narrow columns too */
+.allin{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.allin button{border:0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
+@container (max-width:460px){   /* narrow: "Set all" on its own line, the five buttons share the row below, long names on two lines */
+  .allin{gap:4px;align-items:stretch}.alllbl{flex-basis:100%;font-size:12px}
+  .allin button{flex:1 1 0;min-width:0;padding:6px 2px;line-height:1.15;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center}}
+@container (max-width:250px){ .allin button{font-size:0;min-height:26px} }   /* too narrow for words: colours only (the name stays as the tooltip and for screen readers) */
 @media (max-width:520px){.points li.rated{grid-template-columns:auto auto minmax(0,1fr)} .points li.rated .pr{grid-column:3}}
 .multi{display:grid;gap:12px}
 .mcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;align-content:start}
@@ -2639,7 +2642,7 @@ function sessionHTML(){
   const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
-        <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
+        <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}` : '';
@@ -4076,7 +4079,7 @@ function renderGuide(){
     body = `<h1>Your turn: rate 3 of Sam’s Biology topics</h1>
       <p class="glead">Imagine you’re Sam. How would you do on an exam question about each point tomorrow? Any answer works.</p>
       ${GUIDE_CARDS.map(id => { const c = CARD[id]; return `<section class="panel grate" data-g="${id}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:10px"><h2>${esc(gName(id))}</h2><span class="small gstat"></span></div>
-        <div class="allrow" data-id="${id}" role="group" aria-label="Set all points"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div>
+        <div class="allrow" data-id="${id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(c, {rate: true, pick: g.pts})}</section>`; }).join('')}`;
     foot = `<span class="small muted gcount"></span>${next('Next', 'gnext', true)}`;
   } else if (st===4){
