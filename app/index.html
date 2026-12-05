@@ -99,6 +99,7 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .session .head{display:grid;gap:6px}
 .ratenote{margin:0 0 12px;font-size:14px;color:var(--muted)}
 .ratenote a{color:var(--accent);font-weight:700;text-decoration:none}
+.wkunr{margin-top:12px;padding:10px 14px;border:1.5px solid var(--accent);border-radius:12px;font-size:14px;color:var(--muted);line-height:1.5}.wkunr b{color:var(--ink)}.wkunr a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 .torate{color:var(--accent);font-weight:700}
 .session .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .session .toprow .subj{flex-shrink:0;margin-top:4px}
@@ -3452,7 +3453,15 @@ function weekHTML(){
       <div class="row wkctl"><span class="seg wkzoom" role="group" aria-label="Days side by side"><span class="small muted">Days</span>${[3,4,5,6,7].map(k => `<button type="button" data-wkdays="${k}" aria-pressed="${k===N}">${k}</button>`).join('')}</span>
         <span class="row"><button class="btn small ghost" id="wkprev" aria-label="Earlier days">←</button><button class="btn small ghost" id="wknow">Today</button><button class="btn small ghost" id="wknext" aria-label="Later days">→</button></span></div></div>
     <p class="small muted" style="margin:0">Solid boxes are done, dashed boxes are planned and shift after every rating. The colour on the left is how confident you are. ${fmtMin(total)} of study in these ${N} days.</p>
-    <div class="wk" style="--wkn:${N}">${cols}</div></section>`;
+    <div class="wk" style="--wkn:${N}">${cols}</div>${unratedNote()}</section>`;
+}
+// Unrated topics never get planned, so say so under the week and link to where they can be rated.
+function unratedNote(){
+  const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
+  if (!todo.length) return '';
+  const n = todo.reduce((a, x) => a + x.n, 0);
+  return `<div class="wkunr" role="note"><b>${n} ${n===1 ? 'topic isn’t' : 'topics aren’t'} rated yet, so ${n===1 ? 'it isn’t' : 'they aren’t'} in this plan.</b>
+    Rate ${n===1 ? 'it' : 'them'} and the plan makes room: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</div>`;
 }
 
 const paperRow = q => `<div class="paprow"><input class="pn" value="${esc(q.n)}" aria-label="Paper name"><label class="pd"><span>Mock</span><input class="pm" type="date" value="${q.mock||''}" aria-label="Mock date"></label><label class="pd"><span>Exam</span><input class="pe" type="date" value="${q.exam||''}" aria-label="Exam date"></label><button class="x" data-rmpaper="1" aria-label="Remove paper" title="Remove paper">×</button></div>`;
@@ -3702,7 +3711,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-05 15:34';
+const APP_VER = '2026-12-05 16:46';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
