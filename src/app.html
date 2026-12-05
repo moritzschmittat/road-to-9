@@ -650,7 +650,6 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .tgtbox{justify-items:end}.tline{margin:8px 0 0}
 .pmarks{display:grid;gap:6px;background:var(--sunk);border-radius:12px;padding:12px 14px}
 .icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow .small{flex:1 1 260px}
-.wklink{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .timer.brk{border:2px solid #ff9f43}.timer.brk .clock{color:#ff9f43}.brkover{margin:0;color:#ff9f43;font-weight:700}
 .tl-tog.rdot i{width:10px;height:10px;border-radius:50%}
 .runl,.prepl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -2855,7 +2854,7 @@ function resultsDayPanel(){
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-goresults]'); if (!b) return;
   setTimeout(() => { const n = $('#r_new'); if (n){ n.click(); const r = $('#results'); if (r) r.scrollIntoView({block:'start'}); } }, 60); });
 
-/* ---------- calendar file (.ics): exam and mock dates, or the next 7 days of the plan ---------- */
+/* ---------- calendar file (.ics): exam and mock dates, and results day ---------- */
 function icsText(events){
   const z = n => String(n).padStart(2, '0'), d0 = new Date();
   const stamp = `${d0.getUTCFullYear()}${z(d0.getUTCMonth()+1)}${z(d0.getUTCDate())}T${z(d0.getUTCHours())}${z(d0.getUTCMinutes())}${z(d0.getUTCSeconds())}Z`;
@@ -2880,19 +2879,8 @@ function icsExams(){
   ev.push({uid:'results-day-2027', d:RESULTS_DAY, t:'GCSE results day', desc:'Your school tells you when and where to collect your results.'});
   return icsText(ev.sort((a,b) => a.d < b.d ? -1 : 1));
 }
-function icsWeek(){
-  const today = todayStr(), end = addDays(today, 6); const fc = forecast(end);
-  const days = {[today]: (current ? [current] : []).concat(todayRest || [])};
-  for (let d = addDays(today, 1); d <= end; d = addDays(d, 1)) days[d] = mixDay(fc[d] || [], startKind(d));
-  const ev = [];
-  Object.entries(days).forEach(([d, list]) => { if (!list.length) return;
-    const mins = list.reduce((a, n) => a + (n.mins || 45), 0);
-    const desc = list.map(n => { const L = sessLabel(n); return `${L.k}: ${L.s}, ${L.t}`; }).join('\n') + '\n\nThis is a snapshot: the plan moves after every rating. Open Road to 9 for the latest.';
-    ev.push({uid:'plan-' + d, d, t:`Road to 9: ${fmtMin(mins)} of revision`, desc}); });
-  return icsText(ev);
-}
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ics]'); if (!b) return;
-  const k = b.dataset.ics; saveFile(k==='week' ? icsWeek() : icsExams(), k==='week' ? 'road-to-9-next-7-days.ics' : 'road-to-9-exams.ics', 'text/calendar'); });
+  saveFile(icsExams(), 'road-to-9-exams.ics', 'text/calendar'); });
 
 /* ---------- options within a subject (Geography's living world, landscapes and resources; Latin and Greek set texts) ----------
    subject.opts = [{g, n (how many to take), c:[{l, ids}]}]. Once a student has picked n choices in a group, the topics of
@@ -3460,7 +3448,7 @@ function weekHTML(){
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
       <div class="row wkctl"><span class="seg wkzoom" role="group" aria-label="Days side by side"><span class="small muted">Days</span>${[3,4,5,6,7].map(k => `<button type="button" data-wkdays="${k}" aria-pressed="${k===N}">${k}</button>`).join('')}</span>
         <span class="row"><button class="btn small ghost" id="wkprev" aria-label="Earlier days">←</button><button class="btn small ghost" id="wknow">Today</button><button class="btn small ghost" id="wknext" aria-label="Later days">→</button></span></div></div>
-    <p class="small muted" style="margin:0">Solid boxes are done, dashed boxes are planned and shift after every rating. The colour on the left is how confident you are. ${fmtMin(total)} of study in these ${N} days. <button type="button" class="wklink" data-ics="week">Add the next 7 days to my calendar</button></p>
+    <p class="small muted" style="margin:0">Solid boxes are done, dashed boxes are planned and shift after every rating. The colour on the left is how confident you are. ${fmtMin(total)} of study in these ${N} days.</p>
     <div class="wk" style="--wkn:${N}">${cols}</div></section>`;
 }
 

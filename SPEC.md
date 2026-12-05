@@ -198,8 +198,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - **Day before a paper** (mock or exam): a checklist on Study (timetable, pens, calculator where allowed, water, phone, sleep). On the day: good luck.
 - **Need a break** picked as today's feeling halves today's time (rounded to 15 min), with "Keep my full plan".
 - **5-minute break** in the timer after 10 minutes: pauses the session clock, counts down, beeps.
-- **Calendar files** (.ics): exam and mock dates plus results day (19 Aug 2027) with a 6 pm reminder the evening before;
-  the next 7 days of the plan as all-day events (a snapshot). Results day panel on Study from a week before.
+- **Calendar file** (.ics): exam and mock dates plus results day (19 Aug 2027) with a 6 pm reminder the evening before.
+  (A 7-day plan export was tried and removed on 5 Dec 2026: the plan moves after every rating, so the copy went stale.) Results day panel on Study from a week before.
 
 ## 5. Subjects
 
