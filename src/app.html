@@ -366,6 +366,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .pctpair .pctbox .small{max-width:340px}
 .bhead-top .pctpair{margin-left:auto}
 .pp{display:inline-flex;gap:14px;justify-content:flex-end;align-items:baseline}
+.sp .pp > span{min-width:62px;text-align:right}   /* the figures line up in columns */
 .pp > span{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.05}
 .ppl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .srow .meta .pp{margin-bottom:4px}
@@ -2365,9 +2366,9 @@ function renderHome(){
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate, so they can be planned: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
       <div class="sprog">${CURRICULUM.map(sb => `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
-    <section class="panel"><h2>Learning done${tipHTML('What does this show?', '<p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p>')}</h2>
-      ${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="ppl">learned</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
-      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span></span></a>`; }).join('')}</div></section>
+    ${(sp => `<section class="panel"><h2>Learning done${tipHTML('What does this show?', '<p><b>Learned</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p><p><b>Spent</b> is the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p>')}</h2>
+      ${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="ppl">learned</small></span><span>${spentHTML(Object.values(sp).reduce((a, b) => a + b, 0), 'mid')}<small class="ppl">spent</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
+      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span><span>${spentHTML(sp[sb.id]||0)}<small class="ppl">spent</small></span></span></a>`; }).join('')}</div></section>`)(spentBy())}
     </div>
   </div>
   ${resultsHTML()}
@@ -3240,6 +3241,15 @@ function workOf(cards, overall){
   return {pct: total && (overall || n >= unr) ? Math.round(100*(total-left)/total) : null, done: total-left, left, n, unr};
 }
 const hrs = m => m >= 60 ? Math.round(m/60) + 'h' : m + 'm';
+// actual time spent per subject, from the session log (a session on several topics is split evenly between them)
+function spentBy(){
+  const out = {};
+  (S.log||[]).forEach(l => { const m = +l.mins || 0; if (!m) return;
+    if (l.t==='paper'){ if (l.s) out[l.s] = (out[l.s]||0) + m; return; }
+    const ids = (l.c||[]).filter(id => CARD[id]); ids.forEach(id => { const sid = CARD[id].sid; out[sid] = (out[sid]||0) + m/ids.length; }); });
+  return out;
+}
+const spentHTML = (m, cls) => `<span class="pct ${cls||''}">${m >= 60 ? (Math.round(m/6)/10) + '<small>h</small>' : Math.round(m||0) + '<small>m</small>'}</span>`;
 const workHTML = (w, cls) => w.pct==null ? `<span class="pct ${cls||''}">–</span>` : pctHTML(w.pct, cls);
 const pctHTML = (v, cls) => `<span class="pct ${cls||''}">${v}<small>%</small></span>`;
 const workBar = w => `<div class="stack">${w.pct==null ? '<i style="width:100%;background:var(--grey)"></i>' : `<i style="width:${w.pct}%;background:#5aa9ff"></i><i style="width:${100-w.pct}%;background:var(--grey)"></i>`}</div>`;   // learning done: behind you (blue) and still to go
@@ -3348,7 +3358,7 @@ function renderTopics(sid){
     const secs = []; s.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
     html += `<div class="bhead-top"><div><p style="margin:6px 0"><a href="#stats">← Back to Stats</a></p><h1 style="font-size:28px;display:flex;gap:12px;align-items:center">${iconTile(s.id,26)}${esc(s.name)}</h1>
       <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div>
-      <div class="pctpair"><div class="pctbox tgtbox"><div class="eyebrow">Target grade</div>${targetSel(s.id)}</div>${(w => `<div class="pctbox"><div class="eyebrow">Learning done</div>${workHTML(w,'big')}${w.pct==null ? '<div class="small muted">rate topics to see this</div>' : ''}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div></div>
+      <div class="pctpair"><div class="pctbox tgtbox"><div class="eyebrow">Target grade</div>${targetSel(s.id)}</div>${(w => `<div class="pctbox"><div class="eyebrow">Learning done</div>${workHTML(w,'big')}${w.pct==null ? '<div class="small muted">rate topics to see this</div>' : ''}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id]||0,'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div></div>
       <div class="key">${LV.map(l => `<span><i class="cellkey lv-${lvCls(l)}"></i>${LVNAME[l]}</span>`).join('')}<span><i class="cellkey lv-x"></i>Not rated</span></div></div>
       ${targetOf(s.id) ? `<p class="small muted tline" data-tline="${s.id}">${targetLine(s.id)}</p>` : `<p class="small muted tline" data-tline="${s.id}"></p>`}
       ${stackHTML(ptCounts(s.cards))}
