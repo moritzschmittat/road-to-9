@@ -42,7 +42,7 @@ QUAL = {
 GROUPS = [('Sciences and maths', ['bio', 'bio8461', 'chem', 'chem8462', 'phys', 'phys8463', 'maths', 'maths1ma1', 'fm', 'addm6993', 'cs']),
           ('Humanities and PE', ['geog', 'hist', 'hist1hi0', 'rs', 'rsedqb', 'pe']),
           ('English', ['englit', 'englit1et0', 'englang', 'englang1en0']),
-          ('Languages', ['fre', 'fre8652', 'ger', 'spa', 'lat', 'grk'])]
+          ('Languages', ['fre', 'fre8652', 'ger', 'spa', 'spa8692', 'lat', 'grk'])]
 KIND_TAG = {'skill': 'Skill', 'words': 'Vocabulary', 'settext': 'Set text'}
 SUBJ = {s['id']: s for s in cur}
 for s_ in cur:   # subjects added from Dec 2026 carry their own website name, code and slug in curriculum.json

@@ -203,7 +203,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 
 ## 5. Subjects
 
-27 specifications are built in so far (Pearson Edexcel IGCSE and GCSE, AQA, OCR and Eduqas). Friends take different subjects and boards, so:
+28 specifications are built in so far (Pearson Edexcel IGCSE and GCSE, AQA, OCR and Eduqas). Friends take different subjects and boards, so:
 
 - Settings and onboarding have a subject picker; a subject with several boards lists them in one box, and ticking one board unticks the others.
 - New boards are added as spec-point lists in `subjects/`, one file per specification.
