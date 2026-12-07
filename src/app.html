@@ -366,7 +366,14 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .pctpair .pctbox .small{max-width:340px}
 .bhead-top .pctpair{margin-left:auto}
 .pp{display:inline-flex;gap:14px;justify-content:flex-end;align-items:baseline}
-.sp .pp > span{min-width:62px;text-align:right}   /* the figures line up in columns */
+.sp .pp > span{min-width:62px;text-align:right}
+.ldhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ldhead h2{margin:0}
+.ldpie{display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center}.ldpie svg{flex:none;max-width:100%;height:auto}
+.pietot{font-family:var(--f-display);font-weight:700;font-size:26px;fill:var(--ink)}.pielbl{font-size:12px;fill:var(--muted)}
+.pieleg{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:0 1 380px;min-width:0}
+.pieleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:14px}
+.pieleg i{width:12px;height:12px;border-radius:3px}.pieleg .pn{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pieleg b{font-variant-numeric:tabular-nums;text-align:right;min-width:3ch}.pieleg .muted{font-size:12px;text-align:right;min-width:5.5em}   /* the figures line up in columns */
 .pp > span{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.05}
 .ppl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .srow .meta .pp{margin-bottom:4px}
@@ -2366,9 +2373,7 @@ function renderHome(){
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate, so they can be planned: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
       <div class="sprog">${CURRICULUM.map(sb => `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
-    ${(sp => `<section class="panel"><h2>Learning done${tipHTML('What does this show?', '<p><b>Learned</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p><p><b>Spent</b> is the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p>')}</h2>
-      ${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="ppl">learned</small></span><span>${spentHTML(Object.values(sp).reduce((a, b) => a + b, 0), 'mid')}<small class="ppl">spent</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
-      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span><span>${spentHTML(sp[sb.id]||0)}<small class="ppl">spent</small></span></span></a>`; }).join('')}</div></section>`)(spentBy())}
+    ${learnPanel()}
     </div>
   </div>
   ${resultsHTML()}
@@ -3249,6 +3254,33 @@ function spentBy(){
     const ids = (l.c||[]).filter(id => CARD[id]); ids.forEach(id => { const sid = CARD[id].sid; out[sid] = (out[sid]||0) + m/ids.length; }); });
   return out;
 }
+/* "Learning done" panel: two tabs. By subject: learned % and hours spent. Time split: a pie of the time spent, 100% = all of it. */
+let ldTab = 'subj'; try { if (localStorage.getItem('gcse-ld-tab')==='pie') ldTab = 'pie'; } catch(e){}
+const PIE_COLS = ['#5aa9ff','#c6f432','#ff9f43','#b78cff','#2dd4bf','#f472b6','#facc15','#fb7185','#94a3b8','#38bdf8','#a3e635','#e879f9'];
+function learnPanel(){
+  const sp = spentBy(), total = Object.values(sp).reduce((a, b) => a + b, 0);
+  const tabs = `<div class="seg ldtabs" role="group" aria-label="Show">${[['subj','By subject'],['pie','Time split']].map(([k,l]) => `<button type="button" data-ldtab="${k}" aria-pressed="${ldTab===k}">${l}</button>`).join('')}</div>`;
+  const tip = tipHTML('What does this show?', '<p><b>Learned</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p><p><b>Spent</b> is the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p><p><b>Time split</b> shows how all the time you’ve spent is shared between your subjects.</p>');
+  let body;
+  if (ldTab==='pie'){
+    const rows = CURRICULUM.map((sb, i) => ({sb, m: sp[sb.id]||0, col: PIE_COLS[i % PIE_COLS.length]})).filter(x => x.m > 0).sort((a,b) => b.m - a.m);
+    if (!total) body = '<p class="small muted" style="margin:0">Nothing studied yet. Finish a session and your time shows up here.</p>';
+    else {
+      const R = 80, C = 2*Math.PI*R; let off = 0;
+      const segs = rows.map(x => { const f = x.m/total, len = f*C; const seg = `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${x.col}" stroke-width="40" stroke-dasharray="${Math.max(0, len - (rows.length > 1 ? 1.5 : 0))} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"><title>${esc(x.sb.name)}: ${Math.round(100*f)}%, ${fmtMin(x.m)}</title></circle>`; off += len; return seg; }).join('');
+      body = `<div class="ldpie"><svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Time spent per subject">${segs}
+          <text x="100" y="98" text-anchor="middle" class="pietot">${(Math.round(total/6)/10)}h</text><text x="100" y="118" text-anchor="middle" class="pielbl">in total</text></svg>
+        <ul class="pieleg">${rows.map(x => `<li><i style="background:${x.col}"></i><span class="pn">${icon(x.sb.id,15)}${esc(x.sb.name)}</span><b>${Math.round(100*x.m/total)}%</b><span class="muted">${fmtMin(x.m)}</span></li>`).join('')}</ul></div>`;
+    }
+  } else {
+    body = `${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="ppl">learned</small></span><span>${spentHTML(total, 'mid')}<small class="ppl">spent</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
+      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span><span>${spentHTML(sp[sb.id]||0)}<small class="ppl">spent</small></span></span></a>`; }).join('')}</div>`;
+  }
+  return `<section class="panel" id="ldpanel"><div class="ldhead"><h2>Learning done${tip}</h2>${tabs}</div>${body}</section>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ldtab]'); if (!b) return;
+  ldTab = b.dataset.ldtab; try { localStorage.setItem('gcse-ld-tab', ldTab); } catch(err){}
+  const el = document.getElementById('ldpanel'); if (el) el.outerHTML = learnPanel(); });
 const spentHTML = (m, cls) => `<span class="pct ${cls||''}">${m >= 60 ? (Math.round(m/6)/10) + '<small>h</small>' : Math.round(m||0) + '<small>m</small>'}</span>`;
 const workHTML = (w, cls) => w.pct==null ? `<span class="pct ${cls||''}">–</span>` : pctHTML(w.pct, cls);
 const pctHTML = (v, cls) => `<span class="pct ${cls||''}">${v}<small>%</small></span>`;
