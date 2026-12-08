@@ -572,6 +572,9 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .hnext{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;gap:4px;align-content:start}
 .hn-t{font-size:24px;letter-spacing:-.01em}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.tiles.slider .tile{animation:tslr .28s ease-out}.tiles.slidel .tile{animation:tsll .28s ease-out}
+@keyframes tslr{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes tsll{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tiles.slider .tile,.tiles.slidel .tile{animation:none}}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:6px;container-type:inline-size;min-width:0}
 .tnum{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-variant-numeric:tabular-nums}
 .tnum b{font-family:var(--f-display);font-size:clamp(18px,10.5cqi,38px);font-weight:600;line-height:1.1;white-space:nowrap}
@@ -2063,9 +2066,10 @@ const QUOTES = [
   ["One session at a time.","Your planner"]
 ];
 function quoteOf(d){ const n = diff('2026-01-01', d); return QUOTES[((n % QUOTES.length) + QUOTES.length) % QUOTES.length]; }
-function periodStats(from, to){
+function periodStats(from, to, only){   // only: optionally count just some days (e.g. school days)
   const today = todayStr(); let planned=0, plannedLeft=0, done=0;
   for (let d=from; d<=to; d=addDays(d,1)){
+    if (only && !only(d)) continue;
     const t = dayInfo(d).target; const dn = doneOn(d);
     if (d < S.settings.startedOn){ done += dn; continue; }
     planned += Math.max(t, d < today ? dn : t);
@@ -2093,6 +2097,26 @@ function tile(title, sub, st){
     <div class="tbar"><i style="width:${pct}%"></i></div></div>`;
 }
 let monthOffset = 0;
+/* The four tiles above the calendar follow the month shown. This month: today, this week, this month, whole project.
+   Another month: its school days, its weekends and holidays, the month itself, and the whole project. */
+function tilesHTML(dir){
+  const today = todayStr(), s = S.settings, end = Object.values(s.exams).sort().slice(-1)[0] || '2027-06-18';
+  const first = monthFirst(today, monthOffset), last = addDays(monthFirst(first, 1), -1);
+  const mname = parse(first).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
+  const whole = tile('Whole project', '', periodStats(s.startedOn, end));
+  let html;
+  if (!monthOffset){
+    const info = dayInfo(today), mon = mondayOf(today);
+    html = tile('Today', info.label, {planned: info.target, done: doneOn(today), left: Math.max(0, info.target-planDoneOn(today))})
+      + tile('This week', '', periodStats(mon, addDays(mon,6))) + tile('This month', '', periodStats(first, last)) + whole;
+  } else {
+    const school = d => baseDayInfo(d).kind==='school';
+    html = tile(`School days in ${mname.split(' ')[0]}`, '', periodStats(first, last, school))
+      + tile('Weekends and holidays', '', periodStats(first, last, d => !school(d)))
+      + tile(mname, '', periodStats(first, last)) + whole;
+  }
+  return `<div class="tiles${dir ? ' slide' + (dir > 0 ? 'r' : 'l') : ''}" id="tiles">${html}</div>`;
+}
 const monthFirst = (today, off) => { const d = parse(today.slice(0,8)+'01'); d.setUTCMonth(d.getUTCMonth() + off); return iso(d); };
 function monthPanel(today){
   const first = monthFirst(today, monthOffset); const d = parse(first);
@@ -2102,7 +2126,8 @@ function monthPanel(today){
   return `<section class="panel" id="mpanel"><div class="mnav"><button class="btn small ghost" id="mprev" aria-label="Previous month" ${canBack?'':'disabled'}>←</button><h2>${esc(name)}</h2><button class="btn small ghost" id="mnext" aria-label="Next month" ${canFwd?'':'disabled'}>→</button></div>${monthGrid(today, first)}</section>`;
 }
 function bindMonth(){
-  const go = d => () => { monthOffset += d; const el = document.getElementById('mpanel'); if (el){ el.outerHTML = monthPanel(todayStr()); bindMonth(); } };
+  const go = d => () => { monthOffset += d; const el = document.getElementById('mpanel'); if (el){ el.outerHTML = monthPanel(todayStr()); bindMonth(); }
+    const t = document.getElementById('tiles'); if (t) t.outerHTML = tilesHTML(d); };
   const p = document.getElementById('mprev'), n = document.getElementById('mnext'); if (p) p.onclick = go(-1); if (n) n.onclick = go(1);
 }
 // on phones the cells are narrow: "Christmas holiday" → "Christmas", "February half term" → "Half term"
@@ -2359,12 +2384,7 @@ function renderHome(){
   const greenPts = CURRICULUM.reduce((a,sb) => a + sb.cards.reduce((b,c) => b + (cs(c.id).st==='off' ? 0 : c.p.filter((_,i) => { const v = ptLvl(c,i); return v!=null && v<=1.5; }).length), 0), 0);
   const weekAgo = addDays(today,-6);
   const toMocks = s.mocks ? diff(today, s.mocks.from) : -1; const firstExam = Object.values(s.exams).sort()[0];
-  $('#view').innerHTML = `<div class="tiles">
-    ${tile('Today', info.label, stDay)}
-    ${tile('This week', `${fmtShort(mon)} to ${fmtShort(addDays(mon,6))}`, periodStats(mon, addDays(mon,6)))}
-    ${tile('This month', parse(today).toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}), periodStats(m0, mEnd))}
-    ${tile('Whole project', `${fmtShort(s.startedOn)} to ${fmtShort(end)}`, periodStats(s.startedOn, end))}
-  </div>
+  $('#view').innerHTML = `${tilesHTML()}
   <div class="homegrid2">
     ${monthPanel(today)}
     <div class="homecol">
@@ -3758,7 +3778,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-07 22:35';
+const APP_VER = '2026-12-08 22:24';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
