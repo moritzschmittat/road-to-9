@@ -221,3 +221,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
    in settings, privacy page, delete account. Move the first student's progress across.
 2. Study groups and the who's-studying bar.
 3. Who can help.
+
+## Sessions in progress (13 Dec 2026)
+
+A session that's started but not finished (topic, timer, notes, ratings so far) is kept on the device (`localStorage`, key `roadto9:<user id>:run`) as it changes and every 10 s while the timer runs, and online in `open_sessions` (`013_open_sessions.sql`, own row only, through `put_open_session` / `get_open_session`) at every change and about once a minute. Opening the app again brings it back with the timer paused, from whichever copy is newer; a session finished elsewhere clears it. A session picked up on a later day is saved for the day it was done. Closing the tab while the timer runs asks first. Signing out removes the device copy but keeps the online one.

@@ -2422,6 +2422,35 @@ function saveRun(){
     } else localStorage.removeItem(runKey());
     runSavedAt = Date.now();
   } catch(e){}
+  pushRun();
+}
+/* ...and online too (table open_sessions), about once a minute while the timer runs and at every change, so it also
+   survives cleared browser data and can be picked up on another device. Emptied when the session is finished. */
+let runSynced = false, runPushed = {sig: '', at: 0}, signingOut = false;
+function pushRun(force){
+  if (DEMO || !USER || !sb || !runSynced || signingOut) return;
+  let r = null; try { r = JSON.parse(localStorage.getItem(runKey()) || 'null'); } catch(e){}
+  const sig = r ? JSON.stringify(r.current) + '|' + (timer.running ? 1 : 0) : 'none', now = Date.now();
+  if (!force && sig === runPushed.sig && (!r || !timer.running || now - runPushed.at < 60000)) return;
+  if (sig === 'none' && runPushed.sig === 'none') return;
+  runPushed = {sig, at: now};
+  sb.rpc('put_open_session', {p_run: r, p_at: new Date(r ? r.at : now).toISOString()}).then(() => {}, () => {});
+}
+async function checkServerRun(){
+  if (DEMO || !USER) return;
+  try {
+    const {data, error} = await sb.rpc('get_open_session'); if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data; const sRun = row && row.run, sAt = row && row.at ? Date.parse(row.at) : 0;
+    let local = null; try { local = JSON.parse(localStorage.getItem(runKey()) || 'null'); } catch(e){}
+    const lAt = local ? local.at : 0, idle = !timer.running && (!timerOpen() || (current && current.restored));
+    if (sRun && sAt > lAt + 1000 && idle && sRun.current){            // newer on the server: started or carried on elsewhere
+      localStorage.setItem(runKey(), JSON.stringify(sRun)); restoreRun(); if (current) current.other = true; render();
+    } else if (!sRun && sAt > lAt + 1000 && local && idle && current && current.restored){   // already finished elsewhere
+      localStorage.removeItem(runKey()); current = null; resetTimer(); render();
+    }
+    runPushed = {sig: sRun ? 'server' : 'none', at: 0};
+  } catch(e){}
+  runSynced = true; saveRun();
 }
 function restoreRun(){
   if (DEMO) return;
@@ -2434,13 +2463,13 @@ function restoreRun(){
     if (!current.tab) current.tab = 'timer';
   } catch(e){}
 }
-window.addEventListener('pagehide', saveRun);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState==='hidden') saveRun(); });
+window.addEventListener('pagehide', () => { saveRun(); pushRun(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='hidden'){ saveRun(); pushRun(true); } });
 // closing the tab while the timer runs: the browser asks first (the session is kept either way)
 window.addEventListener('beforeunload', e => { saveRun(); if (!DEMO && USER && timer.running){ e.preventDefault(); e.returnValue = ''; } });
 const restNote = () => { if (!current || !current.restored) return '';
   const t = new Date(current.restored), d = current.day ? fmtDay(current.day) : 'today';
-  return `<p class="small restnote">Picked up where you left off (${esc(d)}, ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}). The timer is paused: press Resume to carry on, or Finish and rate to save it.${current.day ? ' It will be saved for ' + esc(fmtDay(current.day)) + '.' : ''}</p>`; };
+  return `<p class="small restnote">Picked up where you left off${current.other ? ' on another device or browser' : ''} (${esc(d)}, ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}). The timer is paused: press Resume to carry on, or Finish and rate to save it.${current.day ? ' It will be saved for ' + esc(fmtDay(current.day)) + '.' : ''}</p>`; };
 const clockText = s => s >= 3600 ? `${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}` : `${pad(Math.floor(s/60))}:${pad(s%60)}`;
 // A 5-minute break: the session clock pauses, a countdown runs, three beeps at the end, then Resume.
 let brk = {end:0, h:null, over:false};
@@ -3807,7 +3836,7 @@ function bindAccount(){
 async function signOut(){
   if (DEMO){ location.href = '/'; return; }
   if (pendingSync && !confirm('Some changes haven’t reached the online copy yet. Sign out anyway and lose them?')) return;
-  stopTimer(); current = null;
+  signingOut = true; stopTimer(); current = null;   // a session in progress stays online, to pick up after signing in again
   try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); } catch(e){}   // nothing left behind on a shared computer
   if (liveChannel) sb.removeChannel(liveChannel);
   await sb.auth.signOut().catch(() => {});
@@ -3815,7 +3844,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-13 13:09';
+const APP_VER = '2026-12-13 13:20';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3849,7 +3878,7 @@ function startApp(user){
   if (DEMO && !location.hash.slice(1)) guide = {step: 1, pts: {}};   // a fresh visit starts with the guided start; #study and other links go straight in
   if (DEMO){ demoBanner(); render(); setState('demo'); setSync('Test drive: nothing is saved'); startFriendWatch(); return; }
   restoreRun();
-  render(); connect(); startPresence(); startFriendWatch();
+  render(); connect(); startPresence(); startFriendWatch(); checkServerRun();
 }
 /* ---------- onboarding: welcome → subjects → rate every topic → study time ---------- */
 // Terms of use version. Change it when terms.html changes in a way that matters: everyone is asked to agree again.
