@@ -667,6 +667,7 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .tgtbox{justify-items:end}.tline{margin:8px 0 0}
 .pmarks{display:grid;gap:6px;background:var(--sunk);border-radius:12px;padding:12px 14px}
 .icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow .small{flex:1 1 260px}
+.restnote{flex-basis:100%;margin:0;padding:8px 12px;border-radius:10px;background:var(--sunk);color:var(--ink)}
 .timer.brk{border:2px solid #ff9f43}.timer.brk .clock{color:#ff9f43}.brkover{margin:0;color:#ff9f43;font-weight:700}
 .tl-tog.rdot i{width:10px;height:10px;border-radius:50%}
 .runl,.prepl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -2157,7 +2158,7 @@ const FEEL = Object.fromEntries(FEELS.map(([k,e,l,say]) => [k, {e, l, say}]));
 const feelToday = () => { const f = S.settings.feel; return f && f.d === todayStr() && FEEL[f.v] ? f.v : null; };
 document.addEventListener('click', e => { const b = e.target.closest('#feelbox [data-feel]'); if (!b) return;
   const v = b.dataset.feel; S.settings.feel = feelToday() === v ? null : {v, d: todayStr()};   // tap again to clear
-  if (!timer.running) current = null;   // "Need a break" makes today lighter, so plan today again
+  if (!timerOpen()) current = null;   // "Need a break" makes today lighter, so plan today again
   const box = $('#feelbox'); if (box) box.outerHTML = feelHTML(); save(true); pushShare(true); });
 function feelHTML(){
   const v = feelToday(), on = S.settings.shareFeeling;
@@ -2407,6 +2408,39 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let current = null;   // {type, cards, phase:'work'|'rate', ratings:{}}
 let timer = {total:45*60, used:0, base:0, t0:0, running:false, h:null, rang:false};   // counts up; total = the planned time
+/* The session in progress (topic, timer, notes, ratings so far) is kept on this device as you go, so closing the tab,
+   a reload, or Chrome putting a background tab to sleep never loses it: opening Road to 9 again brings it back, paused. */
+const runKey = () => LS + ':run';
+let runSavedAt = 0;
+function saveRun(){
+  if (DEMO || !USER) return;
+  try {
+    if (current && (timerOpen() || (current.note||'').trim())){
+      const used = timer.running ? timer.base + Math.round((Date.now() - timer.t0)/1000) : timer.used;
+      const c = Object.assign({}, current); delete c.restored;
+      localStorage.setItem(runKey(), JSON.stringify({at: Date.now(), d: current.day || todayStr(), current: c, used, total: timer.total, rang: timer.rang}));
+    } else localStorage.removeItem(runKey());
+    runSavedAt = Date.now();
+  } catch(e){}
+}
+function restoreRun(){
+  if (DEMO) return;
+  try {
+    const r = JSON.parse(localStorage.getItem(runKey()) || 'null'); if (!r || !r.current) return;
+    const c = r.current, ids = c.cards || [];
+    if (ids.some(id => !CARD[id]) || (c.type==='paper' && !SUBJ[c.sid]) || Date.now() - r.at > 7*864e5){ localStorage.removeItem(runKey()); return; }
+    current = Object.assign(c, {restored: r.at, day: r.d !== todayStr() ? r.d : (c.day || null)});
+    timer.total = r.total || (current.mins||45)*60; timer.used = r.used || 0; timer.base = timer.used; timer.rang = !!r.rang; timer.running = false;
+    if (!current.tab) current.tab = 'timer';
+  } catch(e){}
+}
+window.addEventListener('pagehide', saveRun);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState==='hidden') saveRun(); });
+// closing the tab while the timer runs: the browser asks first (the session is kept either way)
+window.addEventListener('beforeunload', e => { saveRun(); if (!DEMO && USER && timer.running){ e.preventDefault(); e.returnValue = ''; } });
+const restNote = () => { if (!current || !current.restored) return '';
+  const t = new Date(current.restored), d = current.day ? fmtDay(current.day) : 'today';
+  return `<p class="small restnote">Picked up where you left off (${esc(d)}, ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}). The timer is paused: press Resume to carry on, or Finish and rate to save it.${current.day ? ' It will be saved for ' + esc(fmtDay(current.day)) + '.' : ''}</p>`; };
 const clockText = s => s >= 3600 ? `${Math.floor(s/3600)}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}` : `${pad(Math.floor(s/60))}:${pad(s%60)}`;
 // A 5-minute break: the session clock pauses, a countdown runs, three beeps at the end, then Resume.
 let brk = {end:0, h:null, over:false};
@@ -2429,7 +2463,7 @@ function timerHTML(){
   const done = timer.used >= timer.total;
   return `<div class="timer ${done ? 'done' : ''}"><div class="tclock"><div class="clock" id="clock">${clockText(timer.used)}</div><div class="tlabel" id="tlabel">${done ? 'Planned time done ✓' : ''}</div></div>
     <div class="bar"><i id="barfill" style="width:${Math.min(100, 100*timer.used/timer.total)}%"></i></div>
-    ${brk.over ? '<p class="small brkover">Break over. Press Resume when you’re ready.</p>' : ''}
+    ${brk.over ? '<p class="small brkover">Break over. Press Resume when you’re ready.</p>' : ''}${timer.running ? '' : restNote()}
     <div class="row"><button class="btn" id="tpause">${timer.running ? 'Pause' : 'Resume'}</button>${timer.used >= 600 ? '<button class="btn ghost" id="tbreak">5-minute break</button>' : ''}</div></div>`;
 }
 // "Minutes you actually spent": filled in from the timer (or the plan if it wasn't used), changeable
@@ -2462,6 +2496,7 @@ function headerMeta(){
 }
 function render(){
   if (S && S.settings) applyTheme(S.settings.theme);
+  if (USER) setTimeout(saveRun, 0);
   const hm = document.getElementById('hdrmeta'); if (hm) hm.innerHTML = headerMeta();
   if (guide && location.hash.slice(1)){ guide = null; document.body.classList.remove('guiding'); demoBarFill(); }   // any link out of the guide (logo, back button) goes to the planner
   if (guide){ renderGuide(); return; }
@@ -2812,7 +2847,7 @@ function targetLine(sid){
 }
 document.addEventListener('change', e => { const t = e.target.closest && e.target.closest('[data-target]'); if (!t) return;
   const o = Object.assign({}, S.settings.target); if (t.value) o[t.dataset.target] = t.value; else delete o[t.dataset.target];
-  S.settings.target = o; if (!timer.running) current = null;
+  S.settings.target = o; if (!timerOpen()) current = null;
   const line = document.querySelector(`[data-tline="${t.dataset.target}"]`); if (line) line.textContent = targetLine(t.dataset.target);
   document.querySelectorAll(`[data-target="${t.dataset.target}"]`).forEach(x => { if (x !== t) x.value = t.value; });
   save(true); });
@@ -3094,7 +3129,7 @@ function bindNext(){
   on('tpause', toggleTimer);
   on('tbreak', () => startBreak(5));
   on('tbrend', () => endBreak());
-  on('keepfull', () => { S.settings.feel = Object.assign({}, S.settings.feel, {full:true}); if (!timer.running) current = null; save(); });
+  on('keepfull', () => { S.settings.feel = Object.assign({}, S.settings.feel, {full:true}); if (!timerOpen()) current = null; save(); });
   document.querySelectorAll('#view [data-hideintro]').forEach(b => b.onclick = () => { S.settings.hide = Object.assign({}, S.settings.hide, {[b.dataset.hideintro]: true}); b.closest('.spintro').remove(); save(true); });
   on('finish', () => { if (current.tab!=='rate') stopTimer(); setTab('rate'); });
   // "Do this now" on a planned box in the week calendar
@@ -3163,7 +3198,7 @@ function bindNext(){
   { const keepPP = () => { if (!current || current.type!=='paper') return; const v = id => { const el = $('#' + id); return el ? el.value : ''; };
       current.pp = {p: v('pp_p'), got: v('pp_got')==='' ? null : Math.max(0, +v('pp_got')), max: v('pp_max')==='' ? null : Math.max(1, +v('pp_max')), g: v('pp_g').trim()}; };
     ['pp_p','pp_got','pp_max','pp_g'].forEach(id => { const el = $('#' + id); if (el){ el.oninput = keepPP; el.onchange = keepPP; } }); }
-  on('paperdone', () => { const at = new Date().toISOString(); const lost = [...document.querySelectorAll('#view [data-plost]:checked')].map(x => x.dataset.plost); lostMarks(lost, 'paper'); S.log.push({d:todayStr(), at, t:'paper', s:current.sid, c:[], r:[], prev:{}, mins:actualMins(), plan:45}); keepNote(at);
+  on('paperdone', () => { const at = new Date().toISOString(); const lost = [...document.querySelectorAll('#view [data-plost]:checked')].map(x => x.dataset.plost); lostMarks(lost, 'paper'); S.log.push({d:current.day || todayStr(), at, t:'paper', s:current.sid, c:[], r:[], prev:{}, mins:actualMins(), plan:45}); keepNote(at);
     { const pp = current.pp || {}; if (pp.got != null || pp.g || lost.length) S.res[Date.now().toString(36)] = {sid: current.sid, p: pp.p || '', k:'practice', d: todayStr(), got: pp.got ?? null, max: pp.got != null ? (pp.max || null) : null, g: pp.g || '', note: (current.note || '').trim(), lost}; }
     current = null; window.__anyway = false; stopTimer(); save(); window.scrollTo({top:0,behavior:'smooth'}); });
   on('later', () => { setRating(current.cards[0], 'later'); current=null; render(); });
@@ -3183,7 +3218,7 @@ function keepNote(at){ const t = (current && current.note || '').trim(); if (t) 
   if (current && current.todo) Object.keys(current.todo).forEach(id => { const v = current.todo[id].trim(); if (v) S.todo[id] = v; else delete S.todo[id]; }); }
 function doSave(){
   {
-    const today = todayStr(); const prev = {};
+    const today = current.day || todayStr(); const prev = {};   // a session picked up the next day is saved for the day it was done
     const prevPts = {};
     current.cards.forEach(id => { const c = CARD[id];
       c.p.forEach((_,i) => { const k = pk(id,i); prevPts[k] = S.pts[k]!=null ? S.pts[k] : null; S.pts[k] = current.pr[k]; });
@@ -3208,6 +3243,7 @@ function resetTimer(){ if (current) current.tab = null; stopTimer(); clearInterv
 function stopTimer(){ if (timer.running) timer.used = timer.base + Math.round((Date.now() - timer.t0)/1000); if (timer.h) clearInterval(timer.h); timer.h=null; timer.running=false; }
 function tick(){
   timer.used = timer.base + Math.round((Date.now() - timer.t0)/1000);
+  if (Date.now() - runSavedAt > 10000) saveRun();
   const c = document.getElementById('clock'); if (c) c.textContent = clockText(timer.used);
   const b = document.getElementById('barfill'); if (b) b.style.width = Math.min(100, 100*timer.used/timer.total)+'%';
   // planned time reached: one beep, the bar turns green, and the clock keeps going for anyone who carries on
@@ -3607,7 +3643,7 @@ function renderPlan(){
     document.querySelectorAll('.papsub').forEach(box => { const sid = box.dataset.sid;
       s.papers[sid] = [...box.querySelectorAll('.paprows .paprow')].map(r => ({n: r.querySelector('.pn').value.trim() || 'Paper', mock: r.querySelector('.pm').value, exam: r.querySelector('.pe').value}));
       s.exams[sid] = examFirst(sid, s); });
-    if (!timer.running) current = null;   // replan, but never drop a session that's running
+    if (!timerOpen()) current = null;   // replan, but never drop a session that's running
   };
   let saveT = null;
   const nameEl = $('#uname');
@@ -3771,7 +3807,8 @@ function bindAccount(){
 async function signOut(){
   if (DEMO){ location.href = '/'; return; }
   if (pendingSync && !confirm('Some changes haven’t reached the online copy yet. Sign out anyway and lose them?')) return;
-  try { localStorage.removeItem(LS); } catch(e){}   // nothing left behind on a shared computer
+  stopTimer(); current = null;
+  try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); } catch(e){}   // nothing left behind on a shared computer
   if (liveChannel) sb.removeChannel(liveChannel);
   await sb.auth.signOut().catch(() => {});
   location.hash = ''; location.reload();
@@ -3811,6 +3848,7 @@ function startApp(user){
   if (location.search && !DEMO) history.replaceState(null, '', location.pathname + location.hash);   // drop ?join= once signed in
   if (DEMO && !location.hash.slice(1)) guide = {step: 1, pts: {}};   // a fresh visit starts with the guided start; #study and other links go straight in
   if (DEMO){ demoBanner(); render(); setState('demo'); setSync('Test drive: nothing is saved'); startFriendWatch(); return; }
+  restoreRun();
   render(); connect(); startPresence(); startFriendWatch();
 }
 /* ---------- onboarding: welcome → subjects → rate every topic → study time ---------- */
