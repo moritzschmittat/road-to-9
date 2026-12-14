@@ -3259,7 +3259,7 @@ function bindNext(){
     const c = CARD[g.dataset.id]; c.p.forEach((_,i) => current.pr[pk(c.id,i)] = +b.dataset.all); })));
   on('save', () => doSave());
   on('flgo', () => { const c = CARD[current.cards[0]]; if (!c.p.every((_, j) => current.pr[pk(c.id, j)] != null)) return;
-    c.p.forEach((_, j) => S.pts[pk(c.id, j)] = current.pr[pk(c.id, j)]);
+    c.p.forEach((_, j) => S.pts[pk(c.id, j)] = current.pr[pk(c.id, j)]); current.fl = true;
     setRating(c.id, deriveR(c.p.map((_, j) => current.pr[pk(c.id, j)]))); });   // now a normal topic: the session carries on
   document.querySelectorAll('#view [data-flskip]').forEach(b => b.onclick = () => { setRating(current.cards[0], b.dataset.flskip); current = null; save(); });
   document.querySelectorAll('#view [data-quick]').forEach(b => b.onclick = () => { if (!startQuick()){ b.textContent = 'Nothing to refresh yet'; b.disabled = true; } });
@@ -3284,7 +3284,7 @@ function doSave(){
     // real minutes (mins) for the stats and the history; the plan's minutes (plan) so planning is never moved by them
     const plan = planOf(), mins = actualMins();
     const cm = current.cm && mins !== plan ? Object.fromEntries(Object.entries(current.cm).map(([k, v]) => [k, Math.max(1, Math.round(v * mins / plan))])) : current.cm;
-    S.log.push({d:today, at, t:current.type, s:CARD[current.cards[0]].sid, c:current.cards, r:current.cards.map(id=>current.ratings[id]), mins, plan, cm, prev, prevPts, ...(relearnFlag?{relearn:true}:{})});
+    S.log.push({d:today, at, t:current.type, s:CARD[current.cards[0]].sid, c:current.cards, r:current.cards.map(id=>current.ratings[id]), mins, plan, cm, prev, prevPts, ...(relearnFlag?{relearn:true}:{}), ...(current.fl?{fl:true}:{})});
     const card = document.querySelector('#view .session'); let shot = '';
     if (card){ card.querySelectorAll('textarea').forEach(t => t.textContent = t.value); shot = card.innerHTML; }
     justRated = {at, d: today, cards: [...current.cards], shot, hold: true};
