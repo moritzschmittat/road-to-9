@@ -122,7 +122,8 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .rag.lv-x{background:var(--grey)}
 .allrow{container-type:inline-size}   /* sized by its own width, not the screen's: it sits in narrow columns too */
 .allin{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
-.allin button{border:0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.allin button{border:0;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;opacity:.4}   /* faint until chosen, like the point buttons */
+.allin button:hover{opacity:.75}.allin button[aria-pressed="true"]{opacity:1;outline:2.5px solid var(--ink);outline-offset:1px}
 @container (max-width:460px){   /* narrow: "Set all" on its own line, the five buttons share the row below, long names on two lines */
   .allin{gap:4px;align-items:stretch}.alllbl{flex-basis:100%;font-size:12px}
   .allin button{flex:1 1 0;min-width:0;padding:6px 2px;line-height:1.15;white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center}}
@@ -2730,7 +2731,7 @@ function sessionHTML(){
     return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div></div><div class="sec">${esc(first.sec)}</div></div>
       <div class="firstlook"><div class="eyebrow">First look · about a minute</div>
         <p>You haven’t rated this topic yet. How well do you know it right now? Tap one colour for the whole topic, or rate each point.</p>
-        <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
+        <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(first, {rate:true, pick:cur.pr})}
         <div class="row flrow"><button class="btn primary" id="flgo" ${allIn ? '' : 'disabled'}>Start studying</button>
           <button class="btn ghost small" data-flskip="later">Not taught yet</button><button class="btn ghost small" data-flskip="off">Not on my course</button></div></div></section>`;
@@ -2759,7 +2760,7 @@ function sessionHTML(){
   const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
-        <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
+        <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}` : '';
@@ -4266,7 +4267,7 @@ function renderGuide(){
     body = `<h1>Your turn: rate 3 of Sam’s Biology topics</h1>
       <p class="glead">Imagine you’re Sam. How would you do on an exam question about each point tomorrow? Any answer works.</p>
       ${GUIDE_CARDS.map(id => { const c = CARD[id]; return `<section class="panel grate" data-g="${id}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:10px"><h2>${esc(gName(id))}</h2><span class="small gstat"></span></div>
-        <div class="allrow" data-id="${id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
+        <div class="allrow" data-id="${id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => g.pts[pk(c.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(c, {rate: true, pick: g.pts})}</section>`; }).join('')}`;
     foot = `<span class="small muted gcount"></span>${next('Next', 'gnext', true)}`;
   } else if (st===4){
@@ -4312,6 +4313,7 @@ function renderGuide(){
         if (k === c.p.length) n++;
         box.querySelector('.gstat').innerHTML = k === c.p.length ? '<b class="gok">Rated</b>' : `<span class="muted">${k} of ${c.p.length}</span>`;
         box.querySelectorAll('.pr').forEach(row => row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(g.pts[row.dataset.k] === +x.dataset.v))));
+        box.querySelectorAll('.allrow button').forEach(x => x.setAttribute('aria-pressed', String(c.p.every((_, i) => g.pts[pk(id, i)] === +x.dataset.all))));
         box.querySelectorAll('.points li').forEach((li, i) => { const r = li.querySelector('.rag'); r.className = 'rag ' + lvClass(g.pts[pk(id,i)]); }); });
       $('.gcount').textContent = `${n} of 3 rated`; b.disabled = n < 3;
     };
