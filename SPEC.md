@@ -225,3 +225,10 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 ## Sessions in progress (13 Dec 2026)
 
 A session that's started but not finished (topic, timer, notes, ratings so far) is kept on the device (`localStorage`, key `roadto9:<user id>:run`) as it changes and every 10 s while the timer runs, and online in `open_sessions` (`013_open_sessions.sql`, own row only, through `put_open_session` / `get_open_session`) at every change and about once a minute. Opening the app again brings it back with the timer paused, from whichever copy is newer; a session finished elsewhere clears it. A session picked up on a later day is saved for the day it was done. Closing the tab while the timer runs asks first. Signing out removes the device copy but keeps the online one.
+
+## Rating at sign-up and first looks (14 Dec 2026)
+
+- Sign-up rates topics with one tap each (all spec points get that level); "Rate each spec point" opens a topic for point-by-point rating. Estimate: 5 s per topic (`RATE_SECS`).
+- The rating step shows overall progress across all subjects (% of topics, time left), "Everything saves as you go", and a "done, nice work" line after each finished subject.
+- Unrated topics are planned as **first looks** (20 min, `FIRST_LOOK`): the session opens with the topic's rating (whole topic or per point, or Not taught yet / Not on my course), then carries on as a normal revise session. In the subject balance an unrated topic weighs 1.5 and sorts just after OK topics.
+- Why: on 14 Dec, 7 of 9 students who finished setup had rated little or nothing, so their plans were empty; only the two who rated nearly everything were studying.

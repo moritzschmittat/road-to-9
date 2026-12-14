@@ -195,7 +195,7 @@ def home():
 <section><div class="wrap">
   <h2>Three steps, then just follow the plan</h2>
   <div class="steps">
-    <div class="card"><h3>Rate what you know</h3><p>Go through your subjects and rate every spec point, from very weak to very strong. Be honest: the weakest topics come first.</p><div class="stepshot"><img class="for-night" src="/img/step-rate-night.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"><img class="for-day" src="/img/step-rate-day.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"></div></div>
+    <div class="card"><h3>Rate what you know</h3><p>One tap per topic, from very weak to very strong: about 5 minutes a subject. Be honest: the weakest topics come first. Anything you skip comes up later as a first look.</p><div class="stepshot"><img class="for-night" src="/img/step-rate-night.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"><img class="for-day" src="/img/step-rate-day.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"></div></div>
     <div class="card"><h3>Revise each topic once</h3><p>Each day you get a short list of sessions, mostly 45 minutes. Start the timer, revise from your own notes, then rate the topic again.</p><div class="stepshot"><img class="for-night" src="/img/step-session-night.webp" loading="lazy" alt="A revise session in Road to 9 with the timer running"><img class="for-day" src="/img/step-session-day.webp" loading="lazy" alt="A revise session in Road to 9 with the timer running"></div></div>
     <div class="card"><h3>Refresh it before you forget</h3><p>Topics come back as 5 to 10 minute refreshers at growing gaps, so they stick until the exam instead of fading after a week.</p><div class="stepshot"><img class="for-night" src="/img/step-refresh-night.webp" loading="lazy" alt="A topic's history in Road to 9: revised, then refreshers, with the next one booked"><img class="for-day" src="/img/step-refresh-day.webp" loading="lazy" alt="A topic's history in Road to 9: revised, then refreshers, with the next one booked"></div></div>
   </div>
@@ -351,7 +351,7 @@ def subject_page(sid):
   {sec_html}
   <div class="sec"><h2>How to revise {e(s["name"])} with this list</h2>
     <ol>
-      <li>Rate every spec point honestly, from very weak to very strong.</li>
+      <li>Rate each topic honestly, from very weak to very strong (one tap each, or point by point).</li>
       <li>Revise the weakest topics first, one topic per session.</li>
       <li>Come back to each topic a day later, then a few days later, then a week or two later. Try to recall it before you look.</li>
       <li>From the spring, do full past papers and go back to the topics that cost you marks.</li>
