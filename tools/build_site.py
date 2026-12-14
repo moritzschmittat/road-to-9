@@ -351,7 +351,7 @@ def subject_page(sid):
   {sec_html}
   <div class="sec"><h2>How to revise {e(s["name"])} with this list</h2>
     <ol>
-      <li>Rate each topic honestly, from very weak to very strong (one tap each, or point by point).</li>
+      <li>Rate each topic honestly, from very weak to very strong (one tap each; the spec points come after the first session on a topic).</li>
       <li>Revise the weakest topics first, one topic per session.</li>
       <li>Come back to each topic a day later, then a few days later, then a week or two later. Try to recall it before you look.</li>
       <li>From the spring, do full past papers and go back to the topics that cost you marks.</li>

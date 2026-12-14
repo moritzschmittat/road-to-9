@@ -735,7 +735,7 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 @media (min-width:601px){.obrows .obbtns{margin-top:30px}}   /* line the buttons up with the first spec point (under the topic name) */   /* phones: the buttons already sit under the spec points, so side by side saves height */
 .obth{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}.obth b{flex:1 1 180px}
 .obtop{display:inline-flex;gap:5px}.obtop.dim{opacity:.35}
-.obmore{align-self:flex-start;border:0;background:none;color:var(--accent);font:inherit;font-size:12.5px;font-weight:700;padding:4px 0 0;cursor:pointer}
+
 .oball .obprog{flex-wrap:wrap;gap:4px 12px}.oball .obprog .bar{flex:1 1 220px}
 .oball{display:grid;gap:4px;padding:10px 14px;border-radius:12px;background:var(--sunk);margin:12px 0 6px}.oball .bar i{background:var(--accent)}
 .obdone{margin:10px 0 0;padding:8px 12px;border-radius:10px;border:1.5px solid var(--accent);font-weight:700}
@@ -2726,13 +2726,13 @@ function sessionHTML(){
   const st = cs(first.id);
   const kindLabel = isLearn ? (st.st==='learning' ? 'Revise again' : 'Revise') : 'Refresh';
   let head, body;
-  if (isLearn && st.st==='unrated'){   // first look: rate the topic first (a tap, or point by point), then study it
+  if (isLearn && st.st==='unrated'){   // first look: one tap for the whole topic, then study it (points are rated after the session)
     const allIn = first.p.every((_, j) => cur.pr[pk(first.id, j)] != null);
     return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div></div><div class="sec">${esc(first.sec)}</div></div>
       <div class="firstlook"><div class="eyebrow">First look · about a minute</div>
-        <p>You haven’t rated this topic yet. How well do you know it right now? Tap one colour for the whole topic, or rate each point.</p>
+        <p>You haven’t rated this topic yet. How well do you know it right now? Tap one colour for the whole topic. You rate each spec point after the session.</p>
         <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
-        ${pointsHTML(first, {rate:true, pick:cur.pr})}
+        ${first.p.length ? pointsHTML(first) : ''}
         <div class="row flrow"><button class="btn primary" id="flgo" ${allIn ? '' : 'disabled'}>Start studying</button>
           <button class="btn ghost small" data-flskip="later">Not taught yet</button><button class="btn ghost small" data-flskip="off">Not on my course</button></div></div></section>`;
   }
@@ -3871,7 +3871,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-14 17:03';
+const APP_VER = '2026-12-14 18:53';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -3917,7 +3917,6 @@ const TERMS_TICK = `<label class="obterms"><input type="checkbox" id="obterms"> 
 // about 6 seconds per colour picker (one per spec point)
 const RATE_SECS = 5;   // about 5 seconds per topic with one tap each (opening a topic to rate its points takes longer)
 const rateMins = sid => { const sb = ALL_SUBJECTS.find(x => x.id===sid); return sb ? Math.max(1, Math.ceil(sb.cards.length * RATE_SECS / 60)) : 0; };
-const obOpen = new Set();   // onboarding: topics opened to rate point by point
 const OB_STEPS = [['welcome','You'],['subjects','Subjects'],['rate','Rate topics'],['time','Study time']];
 const OB_LEVELS = [
   [1,'Very strong','I could answer exam questions on it now'],
@@ -3970,7 +3969,7 @@ function renderOnboarding(){
         return `${ob.done && SUBJ[ob.done] && ob.done !== sb.id ? `<div class="obdone" role="status">✓ ${esc(SUBJ[ob.done].name)} done. Nice work! ${doneS} of ${subs.length} subjects rated.</div>` : ''}
         <div class="oball"><div class="obprog"><div class="bar"><i style="width:${pct}%"></i></div><span class="small"><b>${pct}%</b> of all your topics${A < T ? ` · about ${fmtMin(Math.max(1, leftM))} left` : ''}</span></div>
           <div class="small muted">Everything saves as you go, so you can stop and come back any time.</div></div>`; })()}
-      <p class="lead">How well do you know each topic right now? One tap per topic, or open a topic to rate its spec points one by one. Not sure? Leave it: it comes up later in your plan as a first look.</p>
+      <p class="lead">How well do you know each topic right now? One tap per topic. You rate the spec points one by one later, after your first session on each topic. Not sure? Leave it: it comes up later in your plan as a first look.</p>
       <div class="oblegend">${[...OB_LEVELS].reverse().map(([v, n, d]) => `<div><i class="rag ${lvClass(v)}"></i><b>${n}</b><span>${d}</span></div>`).join('')}
         <div><i class="rag lv-x"></i><b>Not taught yet</b><span>We haven’t covered it at school</span></div></div>
       <div class="obprog"><div class="bar"><i style="width:${Math.round(100*rated/sb.cards.length)}%"></i></div><span class="small muted">${esc(sb.name)}: ${rated} of ${sb.cards.length} topics rated</span></div>
@@ -3981,12 +3980,9 @@ function renderOnboarding(){
           return `<span class="obsecb"><span class="small muted">Whole section:</span>${btn('later', 'Not taught yet')}${btn('off', 'Not on my course')}</span>`; })()}</div>
         <ul class="obrows">${g.cards.map(c => { const v = chunkChoice(c.id); const vals = c.p.map((_, j) => ptLvl(c, j));
           const same = vals.every(x => x != null && x === vals[0]) ? vals[0] : null, mixed = same == null && vals.some(x => x != null) && v!=='later' && v!=='off';
-          const open = obOpen.has(c.id) || mixed;
           return `<li data-obcard="${c.id}"><div class="obt"><div class="obth"><b>${esc(c.n)}</b>
             <span class="obtop ${v==='later'||v==='off' ? 'dim' : ''}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}">${[...OB_LEVELS].reverse().map(([lv, n]) => `<button class="obb ${lvClass(lv)}" data-obtop="${c.id}" data-v="${lv}" aria-pressed="${same===lv && v!=='later' && v!=='off'}" title="${n}" aria-label="${esc(c.n)}: ${n}"></button>`).join('')}</span></div>
-            <button type="button" class="obmore" data-obmore="${c.id}" aria-expanded="${open}">${open ? (mixed ? 'Points rated one by one' : 'Hide the spec points') : `Rate each spec point (${c.p.length})`}</button>
-            ${open ? `<ul class="obpts ${v==='later'||v==='off' ? 'dim' : ''}">${c.p.map((q, j) => { const pv = ptLvl(c, j);
-            return `<li><span class="code">${esc(q.c)}</span><span class="tx">${esc(q.t)}</span><span class="obpb" role="group" aria-label="Rate ${esc(q.c)}">${[...OB_LEVELS].reverse().map(([lv, n]) => `<button class="obp ${lvClass(lv)}" data-obp="${pk(c.id, j)}" data-v="${lv}" aria-pressed="${pv===lv}" title="${n}" aria-label="${esc(q.c)}: ${n}"></button>`).join('')}</span></li>`; }).join('')}</ul>` : ''}</div>
+            ${mixed ? `<span class="small muted">Points rated one by one. A tap sets them all.</span>` : ''}</div>
           <div class="obbtns" role="group" aria-label="${esc(c.n)}">
             <span class="obtxs"><button class="obtx" data-obr="${c.id}" data-v="later" aria-pressed="${v==='later'}">${v==='later' ? 'Undo: not taught yet' : 'Not taught yet'}</button>
             <button class="obtx" data-obr="${c.id}" data-v="off" aria-pressed="${v==='off'}" title="Not part of my course">${v==='off' ? 'Undo: not on my course' : 'Not on my course'}</button></span></div></li>`; }).join('')}</ul></section>`).join('')}
@@ -4047,8 +4043,6 @@ function renderOnboarding(){
   // one tap rates the whole topic (every spec point the same)
   document.querySelectorAll('[data-obtop]').forEach(b => b.onclick = () => { const id = b.dataset.obtop, v = +b.dataset.v, c = CARD[id]; current = null;
     const y = window.scrollY; c.p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); window.scrollTo(0, y); });
-  document.querySelectorAll('[data-obmore]').forEach(b => b.onclick = () => { const id = b.dataset.obmore, y = window.scrollY;
-    if (obOpen.has(id)) obOpen.delete(id); else obOpen.add(id); render(); window.scrollTo(0, y); });
   bindMissing();
   const tot = $('#obtotal'); if (tot){ const upd = () => { const ids = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
       const m = ids.reduce((a, id) => a + rateMins(id), 0); tot.innerHTML = ids.length ? `About ${fmtMin(m)} to rate ${ids.length} subject${ids.length===1?'':'s'}<small>One tap per topic. You can stop and carry on later.</small>` : ''; };

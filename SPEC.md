@@ -228,7 +228,7 @@ A session that's started but not finished (topic, timer, notes, ratings so far) 
 
 ## Rating at sign-up and first looks (14 Dec 2026)
 
-- Sign-up rates topics with one tap each (all spec points get that level); "Rate each spec point" opens a topic for point-by-point rating. Estimate: 5 s per topic (`RATE_SECS`).
+- Sign-up rates whole topics only, one tap each (all spec points get that level). Point-by-point rating starts in the rating step after the first session on a topic (Casper's suggestion, 14 Dec). A topic whose points were already rated differently shows "Points rated one by one. A tap sets them all." Estimate: 5 s per topic (`RATE_SECS`).
 - The rating step shows overall progress across all subjects (% of topics, time left), "Everything saves as you go", and a "done, nice work" line after each finished subject.
-- Unrated topics are planned as **first looks** (20 min, `FIRST_LOOK`): the session opens with the topic's rating (whole topic or per point, or Not taught yet / Not on my course), then carries on as a normal revise session. In the subject balance an unrated topic weighs 1.5 and sorts just after OK topics.
+- Unrated topics are planned as **first looks** (20 min, `FIRST_LOOK`): the session opens with a one-tap rating of the whole topic (or Not taught yet / Not on my course), with its spec points shown to read, then carries on as a normal revise session. In the subject balance an unrated topic weighs 1.5 and sorts just after OK topics.
 - Why: on 14 Dec, 7 of 9 students who finished setup had rated little or nothing, so their plans were empty; only the two who rated nearly everything were studying.
