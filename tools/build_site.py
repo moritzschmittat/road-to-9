@@ -40,7 +40,7 @@ QUAL = {
     'grk':     ('OCR GCSE Classical Greek', 'J292', 'ocr-gcse-classical-greek', 'https://www.ocr.org.uk/qualifications/past-paper-finder/'),
 }
 GROUPS = [('Sciences, maths and technology', ['bio', 'bio8461', 'chem', 'chem8462', 'phys', 'phys8463', 'maths', 'maths1ma1', 'fm', 'addm6993', 'cs', 'dt8552']),
-          ('Humanities and PE', ['geog', 'hist', 'hist1hi0', 'rs', 'rsedqb', 'pe']),
+          ('Humanities, music and PE', ['geog', 'hist', 'hist1hi0', 'rs', 'rsedqb', 'pe', 'mus1mu0']),
           ('English', ['englit', 'englit1et0', 'englang', 'englang1en0']),
           ('Languages', ['fre', 'fre8652', 'ger', 'spa', 'spa8692', 'lat', 'grk'])]
 KIND_TAG = {'skill': 'Skill', 'words': 'Vocabulary', 'settext': 'Set text'}

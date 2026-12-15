@@ -29,7 +29,7 @@
 - [x] DPIA addendum (signed by Moritz 15 Nov 2026, "online now" kept for now) for study groups (names, studying status and very strong topics shared inside groups) and for "online now" on the admin page (presence table, last-seen time only, since 15 Nov 2026), error reports (client_errors, no user), mock marks and topics that cost marks (inside the planner).
 - [x] 4 Dec 2026: target grades, practice paper log, results on the progress chart, calendar files, results day, final run-in, day-before checklist, break timer, lighter day on "need a break", Join in and shared exam countdown in groups ("Show my subjects", migration 012 applied).
 - [ ] DPIA addendum for "Show my subjects" and Join in (shared inside groups only, off by default); target grades and practice papers stay inside the planner.
-- [ ] Teacher check of the 10 new subject summaries (Moritz arranging).
+- [ ] Teacher check of the new subject summaries (Moritz arranging): the 10 from November, Spanish 8692, D&T 8552, and Music 1MU0 (added 15 Dec 2026 for Freddie, set works checked against Pearson spec Issue 4).
 - [ ] Groups across different exam boards: match by subject only (today: same specification, by topic).
 
 ## Website (live 16 Nov 2026)
