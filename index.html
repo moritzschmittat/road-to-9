@@ -39,10 +39,16 @@
   <div class="shot"><img class="for-night" src="/img/session-night.webp" width="1800" height="1432" alt="A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day"><img class="for-day" src="/img/session-day.webp" width="1800" height="1432" loading="lazy" alt="A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day"></div>
 </div></section>
 
-<section class="launch"><div class="wrap"><div class="card launchcard" id="launch">
+<section class="launch"><div class="wrap"><div class="card launchcard" id="launch" data-url="https://aabzydfrevhufprmmjnq.supabase.co" data-key="sb_publishable_U0bYmsiwR1jI5bGwYPbVUA_JmyayzZS">
   <div class="lhead"><span class="lpill">Soft launch</span><p>Road to 9 opened to invited students in November 2026.</p></div>
   <dl class="lstats" hidden><div data-k="active"><dd>&nbsp;</dd><dt>students studying</dt></div><div data-k="hours"><dd>&nbsp;</dd><dt>hours studied together</dt></div><div data-k="subjects"><dd>&nbsp;</dd><dt>subjects</dt></div><div data-k="week_hours" hidden><dd>&nbsp;</dd><dt>hours in the last 7 days</dt></div></dl>
-</div></div></section><script>(function(){var c=document.getElementById('launch');if(!c||!window.fetch)return;fetch('https://aabzydfrevhufprmmjnq.supabase.co/rest/v1/rpc/public_stats',{method:'POST',headers:{apikey:'sb_publishable_U0bYmsiwR1jI5bGwYPbVUA_JmyayzZS','Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(s){if(!s||!s.active)return;c.querySelectorAll('[data-k]').forEach(function(d){var v=s[d.dataset.k];if(v==null)return;d.hidden=false;d.querySelector('dd').textContent=Number(v).toLocaleString('en-GB')});c.querySelector('.lstats').hidden=false}).catch(function(){})})();</script>
+  <figure class="lgrowth" hidden>
+    <figcaption>Students since 1 December <span class="muted">· studying means a session in the last 14 days</span></figcaption>
+    <div class="lchart"><div class="ltip" hidden></div></div>
+    <table class="sr-only"><caption>Students per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Signed up</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
+  </figure>
+</div></div></section>
+<script src="/launch.js" defer></script>
 
 <section><div class="wrap">
   <h2>Three steps, then just follow the plan</h2>

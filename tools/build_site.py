@@ -175,20 +175,22 @@ FAQ = [
 
 
 def launch_card():
-    """Soft-launch totals. Filled in the browser from public_stats() (migration 014): totals only, study up to
-    yesterday, hours only once 3+ students studied, the 7-day figure only once 5+ studied that week. Without it, only the sentence shows."""
+    """Soft-launch card. launch.js fills it in the browser from public_stats() (migration 014) and public_growth()
+    (migration 015): totals and counts of people only. Hours only once 3+ students studied, the 7-day figure only once
+    5+ studied that week, no hours per day in the chart. Without an answer, only the sentence shows."""
     cfg = json.loads((root / 'config.json').read_text())
     stat = lambda k, label, hide=False: f'<div data-k="{k}"{" hidden" if hide else ""}><dd>&nbsp;</dd><dt>{label}</dt></div>'
-    js = ("<script>(function(){var c=document.getElementById('launch');if(!c||!window.fetch)return;"
-          f"fetch('{cfg['supabase_url']}/rest/v1/rpc/public_stats',{{method:'POST',headers:{{apikey:'{cfg['supabase_key']}','Content-Type':'application/json'}},body:'{{}}'}})"
-          ".then(function(r){return r.ok?r.json():null}).then(function(s){if(!s||!s.active)return;"
-          "c.querySelectorAll('[data-k]').forEach(function(d){var v=s[d.dataset.k];if(v==null)return;d.hidden=false;d.querySelector('dd').textContent=Number(v).toLocaleString('en-GB')});"
-          "c.querySelector('.lstats').hidden=false}).catch(function(){})})();</script>")
     return f'''
-<section class="launch"><div class="wrap"><div class="card launchcard" id="launch">
+<section class="launch"><div class="wrap"><div class="card launchcard" id="launch" data-url="{cfg['supabase_url']}" data-key="{cfg['supabase_key']}">
   <div class="lhead"><span class="lpill">Soft launch</span><p>Road to 9 opened to invited students in November 2026.</p></div>
   <dl class="lstats" hidden>{stat('active', 'students studying')}{stat('hours', 'hours studied together')}{stat('subjects', 'subjects')}{stat('week_hours', 'hours in the last 7 days', True)}</dl>
-</div></div></section>{js}'''
+  <figure class="lgrowth" hidden>
+    <figcaption>Students since 1 December <span class="muted">· studying means a session in the last 14 days</span></figcaption>
+    <div class="lchart"><div class="ltip" hidden></div></div>
+    <table class="sr-only"><caption>Students per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Signed up</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
+  </figure>
+</div></div></section>
+<script src="/launch.js" defer></script>'''
 
 
 def home():

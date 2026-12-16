@@ -67,3 +67,20 @@ select cron.schedule('stats-daily', '10 0 * * *', $$select public.snapshot_stats
 -- rebuild the days from 1 Dec 2026 (run once, 16 Dec 2026)
 select public.snapshot_stats(d::date, true)
 from generate_series('2026-12-01'::date, current_date - 1, interval '1 day') d;
+
+-- For the growth chart in the homepage soft-launch card: from 1 Dec 2026, students who finished setup and
+-- students studying, per day. Counts of people only; no hours per day, because with few students a daily
+-- hours line would show how long one person studied.
+create or replace function public.public_growth()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object('d', to_char(day, 'YYYY-MM-DD'), 'students', students, 'active', active) order by day), '[]'::jsonb)
+  from public.stats_daily
+  where day >= '2026-12-01' and day < current_date;
+$$;
+revoke all on function public.public_growth() from public;
+grant execute on function public.public_growth() to anon, authenticated;
