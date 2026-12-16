@@ -18,6 +18,9 @@
       Students' messages in the backup from 15 Nov 2026. Full rebuild written up in RESTORE.md (tools/restore.py) and tested
       the same day into an empty database: all migrations from zero, every field matched the backup.
       Backup alarm live 15 Nov 2026: email to Moritz if the 3am backup fails or none has arrived by 9am.
+      Checked 16 Dec 2026: the night's .r9b opened with BACKUP_KEY, --check OK, counts matched the live database
+      (15 users, 13 planners, 117 invites, 1 group, 3 messages). Full rebuild into an empty project not repeated since 15 Nov
+      (migrations 012 to 014 untested from zero).
 - [x] SMTP_PASS set (14 Nov 2026): student messages now also arrive by email.
 - [x] Accounts unused for 12 months: warning email 2 weeks before, then deleted (runs after the nightly backup; admins never; at most 20 a night). Done 15 Nov 2026.
 - [ ] Public study-time counter once there are about 10 students.
