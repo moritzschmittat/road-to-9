@@ -176,6 +176,16 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Students = finished setup, minus accounts in `stats_exclude` (Moritz's admin account; add test accounts there
   by hand, never in the repo). No response or an error: only the sentence shows.
 
+## 3i. Daily totals for a growth chart (built 16 Dec 2026)
+
+- `stats_daily` (migration 015): one row per day with accounts, students (finished setup), studying (a session in the
+  last 14 days), students who studied that day, hours that day, hours in total, subjects of the studying students.
+  Totals only; not readable by the app or the website.
+- pg_cron job `stats-daily` saves yesterday at 00:10 UTC. 1 to 15 Dec 2026 were rebuilt from sign-up dates and the
+  study log (`rebuilt = true`). Admin accounts in `stats_exclude` are left out.
+- Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
+  the rows saved each night.
+
 ## 4. Study groups (built 14 Nov 2026)
 
 - **Groups tab** between Study and Stats. Anyone can make a group (gets a code like `ABCD-EFGH`),
