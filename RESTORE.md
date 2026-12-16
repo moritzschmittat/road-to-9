@@ -79,6 +79,8 @@ known to be wrong), add `--overwrite-planners`.
 1. Open roadto9.com/admin.html: everyone listed, invite links there.
 2. Sign in with a student account (email link): planner, ratings and history as before.
 3. Next morning: a new `.r9b` in Drive, and `python3 backup_decrypt.py --check` says OK.
+4. The homepage totals leave out admin accounts listed in `stats_exclude`, which isn't in the backup. On a new
+   project, ask me to add your account again, or the homepage counts you as a student.
 
 Students don't need to do anything except sign in again with their email if asked.
 Someone who was invited but never joined has to be invited again from the admin page (the old invitation email no longer works).

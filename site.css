@@ -251,3 +251,17 @@ footer{padding:48px 0 64px}
 /* every button is green (Moritz, 29 Nov) */
 .btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn:hover{filter:brightness(1.06)}
+
+/* soft-launch card on the homepage (totals from public_stats) */
+section.launch{padding:0 0 40px;border-top:0}
+section.launch + section{border-top:1px solid var(--line)}
+.launchcard{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding:18px 22px}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.lhead p{margin:0;color:var(--muted)}
+.lpill{font:700 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a1a2b;background:var(--accent);border-radius:999px;padding:6px 10px}
+.lstats{display:flex;gap:10px 28px;flex-wrap:wrap;margin:0}
+.lstats div{display:flex;align-items:baseline;gap:7px}
+.lstats dd{margin:0;font:650 24px/1 Sora,system-ui,sans-serif;color:var(--ink)}
+.lstats dt{color:var(--muted);font-size:14px}
+.lstats[hidden],.lstats [hidden]{display:none}
+@media (max-width:640px){.lstats{gap:8px 20px}.lstats dd{font-size:20px}}

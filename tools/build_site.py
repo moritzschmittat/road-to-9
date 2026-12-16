@@ -174,6 +174,23 @@ FAQ = [
 ]
 
 
+def launch_card():
+    """Soft-launch totals. Filled in the browser from public_stats() (migration 014): totals only, study up to
+    yesterday, the 7-day figure only once 5+ students studied that week. Without it, only the sentence shows."""
+    cfg = json.loads((root / 'config.json').read_text())
+    stat = lambda k, label, hide=False: f'<div data-k="{k}"{" hidden" if hide else ""}><dd>&nbsp;</dd><dt>{label}</dt></div>'
+    js = ("<script>(function(){var c=document.getElementById('launch');if(!c||!window.fetch)return;"
+          f"fetch('{cfg['supabase_url']}/rest/v1/rpc/public_stats',{{method:'POST',headers:{{apikey:'{cfg['supabase_key']}','Content-Type':'application/json'}},body:'{{}}'}})"
+          ".then(function(r){return r.ok?r.json():null}).then(function(s){if(!s||!s.students)return;"
+          "c.querySelectorAll('[data-k]').forEach(function(d){var v=s[d.dataset.k];if(v==null)return;d.hidden=false;d.querySelector('dd').textContent=Number(v).toLocaleString('en-GB')});"
+          "c.querySelector('.lstats').hidden=false}).catch(function(){})})();</script>")
+    return f'''
+<section class="launch"><div class="wrap"><div class="card launchcard" id="launch">
+  <div class="lhead"><span class="lpill">Soft launch</span><p>Road to 9 opened to invited students in November 2026.</p></div>
+  <dl class="lstats" hidden>{stat('students', 'students signed up')}{stat('hours', 'hours studied')}{stat('subjects', 'subjects in use')}{stat('week_hours', 'hours in the last 7 days', True)}</dl>
+</div></div></section>{js}'''
+
+
 def home():
     ids = {'Can I try it first?': 'try', 'How do I join?': 'join'}
     faq_html = ''.join(f'<details{f" id={ids[q]}" if q in ids else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
@@ -191,6 +208,7 @@ def home():
   </div>
   {shot('session', 1800, 1432, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day", lazy=False)}
 </div></section>
+{launch_card()}
 
 <section><div class="wrap">
   <h2>Three steps, then just follow the plan</h2>
