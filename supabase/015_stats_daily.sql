@@ -68,9 +68,9 @@ select cron.schedule('stats-daily', '10 0 * * *', $$select public.snapshot_stats
 select public.snapshot_stats(d::date, true)
 from generate_series('2026-12-01'::date, current_date - 1, interval '1 day') d;
 
--- For the growth chart in the homepage soft-launch card: from 1 Dec 2026, students who finished setup and
--- students studying, per day. Counts of people only; no hours per day, because with few students a daily
--- hours line would show how long one person studied.
+-- For the growth chart in the homepage soft-launch card: students studying per day from 1 Dec 2026, and hours
+-- studied in total only on days when at least 10 students were studying (with fewer, a daily hours line would show
+-- how long one person studied). Counts and totals only.
 create or replace function public.public_growth()
 returns jsonb
 language sql
@@ -78,7 +78,11 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce(jsonb_agg(jsonb_build_object('d', to_char(day, 'YYYY-MM-DD'), 'students', students, 'active', active) order by day), '[]'::jsonb)
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'd', to_char(day, 'YYYY-MM-DD'),
+           'active', active,
+           'hours', case when active >= 10 then round(hours_total) end
+         ) order by day), '[]'::jsonb)
   from public.stats_daily
   where day >= '2026-12-01' and day < current_date;
 $$;

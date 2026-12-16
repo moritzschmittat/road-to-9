@@ -180,9 +180,10 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 
 - `stats_daily` (migration 015): one row per day with accounts, students (finished setup), studying (a session in the
   last 14 days), students who studied that day, hours that day, hours in total, subjects of the studying students.
-  Totals only. The website reads just two columns of it through `public_growth()`: students (finished setup) and
-  studying, per day from 1 Dec 2026, drawn as a chart in the soft-launch card by `launch.js`. No hours per day in
-  public, because with few students a daily hours line would show how long one person studied.
+  Totals only. The website reads it through `public_growth()`: students studying per day from 1 Dec 2026, drawn as a
+  chart in the soft-launch card by `launch.js`, and hours studied in total only for days with 10+ students studying
+  (an "Hours" tab appears once there are two such days). With fewer, a daily hours line would show how long one
+  person studied.
 - pg_cron job `stats-daily` saves yesterday at 00:10 UTC. 1 to 15 Dec 2026 were rebuilt from sign-up dates and the
   study log (`rebuilt = true`). Admin accounts in `stats_exclude` are left out.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as

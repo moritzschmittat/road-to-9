@@ -177,7 +177,7 @@ FAQ = [
 def launch_card():
     """Soft-launch card. launch.js fills it in the browser from public_stats() (migration 014) and public_growth()
     (migration 015): totals and counts of people only. Hours only once 3+ students studied, the 7-day figure only once
-    5+ studied that week, no hours per day in the chart. Without an answer, only the sentence shows."""
+    5+ studied that week; the chart shows students studying, and hours only from days with 10+ studying. Without an answer, only the sentence shows."""
     cfg = json.loads((root / 'config.json').read_text())
     stat = lambda k, label, hide=False: f'<div data-k="{k}"{" hidden" if hide else ""}><dd>&nbsp;</dd><dt>{label}</dt></div>'
     return f'''
@@ -185,9 +185,10 @@ def launch_card():
   <div class="lhead"><span class="lpill">Soft launch</span><p>Road to 9 opened to invited students in November 2026.</p></div>
   <dl class="lstats" hidden>{stat('active', 'students studying')}{stat('hours', 'hours studied together')}{stat('subjects', 'subjects')}{stat('week_hours', 'hours in the last 7 days', True)}</dl>
   <figure class="lgrowth" hidden>
-    <figcaption>Students since 1 December <span class="muted">· studying means a session in the last 14 days</span></figcaption>
+    <figcaption><span><span class="lcap">Students studying since 1 December</span> <span class="muted">· <span class="lsub">a session in the last 14 days</span></span></span>
+      <span class="ltabs" hidden><button type="button" data-tab="active" aria-pressed="true">Studying</button><button type="button" data-tab="hours" aria-pressed="false">Hours</button></span></figcaption>
     <div class="lchart"><div class="ltip" hidden></div></div>
-    <table class="sr-only"><caption>Students per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Signed up</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
+    <table class="sr-only"><caption>Students studying per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
   </figure>
 </div></div></section>
 <script src="/launch.js" defer></script>'''
