@@ -168,9 +168,11 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 ## 3h. Soft-launch totals on the homepage (built 16 Dec 2026)
 
 - Card under the hero: "Road to 9 opened to invited students in November 2026", then students signed up,
-  hours studied, subjects in use. Filled in the browser from `public_stats()` (migration 014), callable without signing in.
+  "students studying" (a session in the last 14 days), "hours studied together" (everyone, all time) and the
+  number of subjects those students take. Filled in the browser from `public_stats()` (migration 014), callable without signing in.
 - Totals only. Study counted up to yesterday, so the numbers don't move while someone studies. "Hours in the last
   7 days" appears only once at least 5 students studied that week (friends never see each other's study time).
+- Hours only once at least 3 students have studied (nobody can work out one person's total).
 - Students = finished setup, minus accounts in `stats_exclude` (Moritz's admin account; add test accounts there
   by hand, never in the repo). No response or an error: only the sentence shows.
 
