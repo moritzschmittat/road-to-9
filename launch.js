@@ -87,7 +87,12 @@
       [0, Math.floor((R.length - 1) / 2), R.length - 1].forEach(function (i, n) {
         el('text', {x: x(i), y: H - 6, class: 'lax', 'text-anchor': n === 0 ? 'start' : n === 2 ? 'end' : 'middle'}, svg).textContent = fmt(R[i].d);
       });
-      var d = R.map(function (r, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(r[V.k]).toFixed(1); }).join(' ');
+      // students are whole counts, so a stepped line: each change is its own step. Hours stay a smooth line.
+      var d = R.map(function (r, i) {
+        var px = x(i).toFixed(1), py = y(r[V.k]).toFixed(1);
+        if (!i) return 'M' + px + ' ' + py;
+        return V.k === 'active' ? 'H' + px + ' V' + py : 'L' + px + ' ' + py;
+      }).join(' ');
       el('path', {d: d, class: 'lline ' + V.cls}, svg);
       var last = R[R.length - 1][V.k];
       el('circle', {cx: x(R.length - 1), cy: y(last), r: 4, class: 'ldot ' + V.cls}, svg);
