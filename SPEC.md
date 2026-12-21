@@ -208,7 +208,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Stats keeps the month calendar with its four tiles. Tap a day: a row opens under its week with every session of
   that day (time, kind, subject, topics with the rating given, minutes, the note). A day ahead (up to 8 weeks) shows
   the plan as it stands. Tap again or × to close.
-- Mute: in "Study something else" for a single-topic session, mute it for 3 days, 1 week or 2 weeks
+- Mute: its own button between Help and Study something else (single-topic sessions), mute it for 3 days, 1 week or 2 weeks
   (S.settings.mute[id] = the day it comes back). pickNext, quick refreshers and extra time skip muted topics.
   The Study page lists muted topics with Unmute.
 

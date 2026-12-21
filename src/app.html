@@ -614,7 +614,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .mdtopics{display:grid !important;gap:3px}.mdtopic{display:flex;align-items:flex-start;gap:6px;font-size:14px}.mdtopic .rag{margin-top:3px}.mdtopic .rag{flex:none}
 .mdnote{font-size:13px;color:var(--muted);font-style:italic}
 .obsafe{display:grid;gap:8px;margin:22px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.obsafe h2{margin:0}.obsafe p{margin:0}.obsafe summary{cursor:pointer;font-weight:700}.obsafe details p{margin-top:6px}
-.muterow{display:grid;gap:8px;padding:10px 12px;margin:0 0 12px;border:1px dashed var(--line);border-radius:12px}
+.muterow{display:grid;gap:8px}
 .mutelist{display:grid;gap:6px;margin-top:8px}.mutei{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mutei > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
 .lg.met{background:var(--green-soft);border:1px solid var(--green)}.lg.part{background:var(--blue-soft);border:1px solid var(--blue)}.lg.miss{background:var(--red-soft);border:1px solid var(--red)}.lg.off{background:var(--sunk);border:1px solid var(--line)}
@@ -2839,7 +2839,7 @@ const timerOpen = () => timer.running || timer.used > 0;
 // The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
 const TAB = () => current && current.tab || null;
-const sessCls = () => TAB()==='skip' ? 'off' : ['rate','help','choose'].includes(TAB()) ? 'dim' : '';
+const sessCls = () => TAB()==='skip' ? 'off' : ['rate','help','mute','choose'].includes(TAB()) ? 'dim' : '';
 function sessButtons(cards, paper, howto, ratePanel){
   const started = timerOpen(), t = TAB(), off = t==='skip';   // all five look the same; the open one has a border
   const skip = off ? 'Undo' : doneOn(todayStr()) ? 'Can’t study any more today' : 'Can’t study today';
@@ -2852,10 +2852,11 @@ function sessButtons(cards, paper, howto, ratePanel){
   const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.', 'timerIntro') + timerHTML()
     : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
     : t==='help' ? boxTop('Help', `Who can help with ${these} ${cards.length > 1 ? 'topics' : 'topic'}.`) + helpHTML(cards)
-    : t==='choose' ? (!paper && cards.length===1 ? muteRowHTML(cards[0]) : '') + chooserHTML()
+    : t==='mute' && cards.length===1 ? boxTop('Mute', 'Want a break from this topic? Pick how long it stays out of your plan. It comes back by itself after that.') + muteRowHTML(cards[0])
+    : t==='choose' ? chooserHTML()
     : off ? `<div class="skipnote">${boxTop(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.')}</div>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
-    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help')}
+    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help') + (cards.length===1 ? tab('id="mutebtn"', 'Mute', 'mute') : '')}
     ${tab('data-choose="1"', 'Study something else', 'choose')}
     <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button></div>
     ${panel ? `<div class="spanel">${panel}</div>` : ''}`;
@@ -2920,9 +2921,9 @@ function chooserHTML(){
     ${pickerHTML()}</section>`;
 }
 function muteRowHTML(c){
-  return `<div class="muterow"><p class="small" style="margin:0">Want a break from <b>${esc(c.n)}</b>? Mute it and it stays out of your plan for:</p>
+  return `<div class="muterow"><p class="small" style="margin:0">Mute <b>${esc(c.n)}</b> for:</p>
     <div class="row">${[[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}">${l}</button>`).join('')}</div>
-    <p class="small muted" style="margin:0">It comes back by itself after that. You can unmute it any time on the Study page.</p></div>`;
+    <p class="small muted" style="margin:0">You can unmute it any time on the Study page.</p></div>`;
 }
 function mutedPanel(){
   const list = muteList(); if (!list.length) return '';
@@ -3256,6 +3257,7 @@ function bindNext(){
   // tabs under the topic
   const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; render(); window.scrollTo(0, y); };
   on('helpbtn', () => setTab('help'));
+  on('mutebtn', () => setTab('mute'));
   on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; toggleTimer(); } else setTab('timer'); });
   on('tpause', toggleTimer);
   on('tbreak', () => startBreak(5));
