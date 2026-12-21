@@ -35,7 +35,7 @@
       unfinished sessions kept online (open_sessions, migration 013); daily totals (stats_daily) and the public homepage figures (site_stats, totals only, privacy floors); Resend as email processor (21 Dec 2026).
 - [ ] Full restore test into a temporary Supabase project (last done 15 Nov 2026; migrations 012 to 016 untested from zero). Needs Moritz's OK for the project (pennies).
 - [x] Sign-in and invite emails through Resend since 21 Dec 2026 (Ireland region, DKIM/SPF on roadto9.com, checked: DKIM and SPF pass). Reason: school Outlook put SiteGround mail in junk.
-- [ ] Moritz: add the edge function secret RESEND_KEY (a Resend API key, Sending access, roadto9.com) so the nightly emails (first-session email, inactivity warning) go through Resend; until then they use SiteGround.
+- [x] Edge function secret RESEND_KEY set 22 Dec 2026 (Resend key "Road to 9 server", Sending access): the nightly emails (first-session email, inactivity warning) go through Resend. SiteGround (SMTP_PASS) is the fallback; the copy of student messages to hello@ still uses it.
 - [ ] Decide: send the first-session email once to the 4 students who set up before 20 Dec and never studied? (lower NUDGE_FROM)
 - [ ] Ask the school IT to allow roadto9.com (Moritz); students can also mark it Not junk / Safe sender.
 - [ ] Moritz: switch on "Leaked password protection" in Supabase Authentication settings (clears the last security warning; the app uses email codes, not passwords).
