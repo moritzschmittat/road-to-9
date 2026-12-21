@@ -200,12 +200,14 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Both nightly emails (this one and the inactivity warning) go through Resend when the edge function secret
   RESEND_KEY is set, else SiteGround (SMTP_PASS) as before.
 
-## 3k. Calendar tab, day view and muted topics (21 Dec 2026)
+## 3k. Calendar tab, day view and muted topics (21 to 22 Dec 2026)
 
-- The month calendar and the four tiles that follow it moved from Stats to their own tab, Calendar (#calendar).
-  Stats keeps Confidence, Learning done, Results and Progress over time.
-- Tap a day: a row opens under its week with every session of that day (time, kind, subject, topics with the rating
-  given, minutes, the note). A day ahead (up to 8 weeks) shows the plan as it stands. Tap again or × to close.
+- Calendar tab (#calendar): the "Next x days" week card, moved from the bottom of Study. renderCal runs Study's render
+  (so today's session and plan are worked out the same way) and keeps only the week card. "Do this now" and picking a
+  box there go to Study.
+- Stats keeps the month calendar with its four tiles. Tap a day: a row opens under its week with every session of
+  that day (time, kind, subject, topics with the rating given, minutes, the note). A day ahead (up to 8 weeks) shows
+  the plan as it stands. Tap again or × to close.
 - Mute: in "Study something else" for a single-topic session, mute it for 3 days, 1 week or 2 weeks
   (S.settings.mute[id] = the day it comes back). pickNext, quick refreshers and extra time skip muted topics.
   The Study page lists muted topics with Unmute.
