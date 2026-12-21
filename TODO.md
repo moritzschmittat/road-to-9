@@ -23,7 +23,7 @@
       (migrations 012 to 014 untested from zero).
 - [x] SMTP_PASS set (14 Nov 2026): student messages now also arrive by email.
 - [x] Accounts unused for 12 months: warning email 2 weeks before, then deleted (runs after the nightly backup; admins never; at most 20 a night). Done 15 Nov 2026.
-- [ ] Public study-time counter once there are about 10 students.
+- [x] Public counter: soft-launch card on the homepage since 16 Dec 2026 (students studying, hours studied together, subjects, growth chart). From 21 Dec 2026 read from the public table site_stats (migration 016); hours rounded down to tens until 10 students are studying, then exact, and the chart gets an Hours tab.
 - [x] ICO data protection fee registered and paid for Schmittat Ltd, 15 Nov 2026.
 - [ ] Processor terms (Supabase, GitHub, SiteGround, Google); solicitor review before charging.
 - [x] Study groups and "Need help?" (14 Nov 2026).
@@ -31,7 +31,10 @@
 - [x] RGS subjects added 15 Nov 2026: French, History, RS, Latin, Classical Greek. Latin/Greek: check which prose and verse options RGS takes.
 - [x] DPIA addendum (signed by Moritz 15 Nov 2026, "online now" kept for now) for study groups (names, studying status and very strong topics shared inside groups) and for "online now" on the admin page (presence table, last-seen time only, since 15 Nov 2026), error reports (client_errors, no user), mock marks and topics that cost marks (inside the planner).
 - [x] 4 Dec 2026: target grades, practice paper log, results on the progress chart, calendar files, results day, final run-in, day-before checklist, break timer, lighter day on "need a break", Join in and shared exam countdown in groups ("Show my subjects", migration 012 applied).
-- [ ] DPIA addendum for "Show my subjects" and Join in (shared inside groups only, off by default); target grades and practice papers stay inside the planner.
+- [ ] DPIA addendum for "Show my subjects" and Join in (shared inside groups only, off by default); target grades and practice papers stay inside the planner;
+      unfinished sessions kept online (open_sessions, migration 013); daily totals (stats_daily) and the public homepage figures (site_stats, totals only, privacy floors).
+- [ ] Full restore test into a temporary Supabase project (last done 15 Nov 2026; migrations 012 to 016 untested from zero). Needs Moritz's OK for the project (pennies).
+- [ ] Moritz: switch on "Leaked password protection" in Supabase Authentication settings (clears the last security warning; the app uses email codes, not passwords).
 - [ ] Teacher check of the new subject summaries (Moritz arranging): the 10 from November, Spanish 8692, D&T 8552, and Music 1MU0 (added 15 Dec 2026 for Freddie, set works checked against Pearson spec Issue 4).
 - [ ] Groups across different exam boards: match by subject only (today: same specification, by topic).
 
