@@ -189,6 +189,16 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3k. Calendar tab, day view and muted topics (21 Dec 2026)
+
+- The month calendar and the four tiles that follow it moved from Stats to their own tab, Calendar (#calendar).
+  Stats keeps Confidence, Learning done, Results and Progress over time.
+- Tap a day: a row opens under its week with every session of that day (time, kind, subject, topics with the rating
+  given, minutes, the note). A day ahead (up to 8 weeks) shows the plan as it stands. Tap again or × to close.
+- Mute: in "Study something else" for a single-topic session, mute it for 3 days, 1 week or 2 weeks
+  (S.settings.mute[id] = the day it comes back). pickNext, quick refreshers and extra time skip muted topics.
+  The Study page lists muted topics with Unmute.
+
 ## 3j. Homepage figures as a public table (21 Dec 2026)
 
 - `site_stats` (migration 016) replaces `public_stats()` and `public_growth()`, which let anyone run a SECURITY DEFINER

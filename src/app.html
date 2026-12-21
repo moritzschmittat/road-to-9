@@ -80,7 +80,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 nav{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:999px}
 nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
 nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-@media (max-width:360px){nav{gap:2px}nav a{padding:6px 10px}}   /* the smallest phones (320 px): the four tabs fit */
+@media (max-width:480px){nav{gap:2px}nav a{padding:6px 9px;font-size:13px}}
+@media (max-width:360px){nav a{padding:5px 6px;font-size:12px}}   /* the smallest phones (320 px): the five tabs fit */
 
 .sync{font-size:12px;color:var(--muted);text-align:right;min-height:16px}
 
@@ -602,6 +603,18 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .mday.part{background:var(--blue-soft);color:var(--blue)}
 .mday.miss{background:var(--red-soft);color:var(--red)}
 .mday.off{background:var(--sunk);color:var(--muted)}
+.mday[data-mday]{cursor:pointer}.mday[data-mday]:hover{filter:brightness(1.06)}.mday.open{outline:2px solid var(--ink);outline-offset:1px}
+.mdetail{grid-column:1 / -1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:2px 0 6px;min-width:0}
+.mdhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mdhead h3{margin:0;font-size:16px}.mdhead button{margin-left:auto}
+.mdetail > p{margin:6px 0 4px}
+.mdlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.mdlist li{display:grid;gap:3px;padding:8px 0 0;border-top:1px solid var(--line);min-width:0}
+.mdlist li > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.mdk{font-size:12px;font-weight:700;color:var(--muted)}
+.mdtopics{display:grid !important;gap:3px}.mdtopic{display:flex;align-items:flex-start;gap:6px;font-size:14px}.mdtopic .rag{margin-top:3px}.mdtopic .rag{flex:none}
+.mdnote{font-size:13px;color:var(--muted);font-style:italic}
+.muterow{display:grid;gap:8px;padding:10px 12px;margin:0 0 12px;border:1px dashed var(--line);border-radius:12px}
+.mutelist{display:grid;gap:6px;margin-top:8px}.mutei{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mutei > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
 .lg.met{background:var(--green-soft);border:1px solid var(--green)}.lg.part{background:var(--blue-soft);border:1px solid var(--blue)}.lg.miss{background:var(--red-soft);border:1px solid var(--red)}.lg.off{background:var(--sunk);border:1px solid var(--line)}
 .sprog{display:grid;gap:8px;margin-top:6px}
@@ -1072,6 +1085,7 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
     <div class="hdrmeta" id="hdrmeta"></div>
     <nav aria-label="Views" id="mainnav">
       <a href="#study" id="nav-next">Study</a>
+      <a href="#calendar" id="nav-cal">Calendar</a>
       <a href="#stats" id="nav-home">Stats</a>
       <a href="#groups" id="nav-groups">Groups</a>
       <a href="#settings" id="nav-plan">Settings</a>
@@ -1379,12 +1393,15 @@ const droppedToday = () => { const x = S.settings.dropped; return x && x.d===tod
 // a subject is studied up to the day before its last paper, and not on the day of any of its papers
 function liveSubjects(today){ return CURRICULUM.filter(s => examLast(s.id) > today && !paperDates(s.id, null, 'exam').includes(today)); }
 
+/* muted topics: kept out of the plan until the day in S.settings.mute[id] (the student picked 3 days, a week or 2 weeks) */
+const muted = (id, d) => { const u = (S.settings.mute || {})[id]; return !!u && u > (d || todayStr()); };
+function muteList(){ const m = S.settings.mute || {}, t = todayStr(); return Object.keys(m).filter(id => CARD[id] && m[id] > t).sort((a,b) => m[a] < m[b] ? -1 : 1); }
 function pickNext(mode){
   const today = todayStr();
   if (skipDay!==today){ skipped = new Set(); skipDay = today; }
   const doneToday = new Set(S.log.filter(l=>l.d===today).flatMap(l=>l.c));
   const live = liveSubjects(today);
-  const dropped = droppedToday(); const out = id => skipped.has(id) || dropped.has(id);
+  const dropped = droppedToday(); const out = id => skipped.has(id) || dropped.has(id) || muted(id, today);
   const all = live.flatMap(s => s.cards).filter(c => !out(c.id) && !doneToday.has(c.id));
   const st = c => cs(c.id);
   const RI = runIn(today); const inRun = c => { const r = RI[c.sid]; return !!r && (!r.ids || r.ids.has(c.id)); };   // the final run-in before a paper
@@ -2131,6 +2148,7 @@ function tilesHTML(dir){
   }
   return `<div class="tiles${dir ? ' slide' + (dir > 0 ? 'r' : 'l') : ''}" id="tiles">${html}</div>`;
 }
+let mOpen = null;   // the day opened in the month calendar
 const monthFirst = (today, off) => { const d = parse(today.slice(0,8)+'01'); d.setUTCMonth(d.getUTCMonth() + off); return iso(d); };
 function monthPanel(today){
   const first = monthFirst(today, monthOffset); const d = parse(first);
@@ -2140,10 +2158,35 @@ function monthPanel(today){
   return `<section class="panel" id="mpanel"><div class="mnav"><button class="btn small ghost" id="mprev" aria-label="Previous month" ${canBack?'':'disabled'}>←</button><h2>${esc(name)}</h2><button class="btn small ghost" id="mnext" aria-label="Next month" ${canFwd?'':'disabled'}>→</button></div>${monthGrid(today, first)}</section>`;
 }
 function bindMonth(){
-  const go = d => () => { monthOffset += d; const el = document.getElementById('mpanel'); if (el){ el.outerHTML = monthPanel(todayStr()); bindMonth(); }
+  const go = d => () => { monthOffset += d; mOpen = null; const el = document.getElementById('mpanel'); if (el){ el.outerHTML = monthPanel(todayStr()); bindMonth(); }
     const t = document.getElementById('tiles'); if (t) t.outerHTML = tilesHTML(d); };
   const p = document.getElementById('mprev'), n = document.getElementById('mnext'); if (p) p.onclick = go(-1); if (n) n.onclick = go(1);
 }
+const LOGKIND = l => l.t==='paper' ? 'Past paper' : l.fl ? 'First look' : l.t==='learn' ? (l.relearn ? 'Learn again' : 'New topic') : l.t==='quick' ? 'Quick refresher' : 'Refresher';
+function dayDetailHTML(d, today){
+  const info = dayInfo(d), t = info.target, dn = doneOn(d);
+  const head = `<div class="mdhead"><h3>${esc(fmtDay(d))}</h3><span class="muted small">${esc(info.label || '')}</span><button type="button" class="btn small ghost" data-mday="${d}" aria-label="Close">×</button></div>`;
+  if (d > today){
+    const plan = diff(today, d) <= 56 ? (forecast(d)[d] || []) : null;
+    return head + `<p class="small muted">${t ? t + ' min planned' : 'Day off'}${plan && plan.length ? '. The plan as it stands today (it moves as you rate topics):' : ''}</p>`
+      + (plan && plan.length ? `<ul class="mdlist">${plan.map(n => { const L = sessLabel(n); return `<li><span class="mdk">${esc(L.k)}</span><span>${n.sid || (n.cards[0] && CARD[n.cards[0]]) ? icon(n.sid || CARD[n.cards[0]].sid, 15) : ''}<b>${esc(L.s)}</b> ${esc(L.t)}</span></li>`; }).join('')}</ul>` : '');
+  }
+  const done = S.log.filter(l => l.d===d && ['learn','review','quick','paper'].includes(l.t)).sort((a,b) => (a.at||'') < (b.at||'') ? -1 : 1);
+  const tm = at => at ? new Date(at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : '';
+  const rows = done.map(l => {
+    const topics = l.t==='paper' ? '' : (l.c||[]).filter(id => CARD[id]).map((id,i) => { const r = l.r && l.r[i]; return `<span class="mdtopic"><i class="rag ${lvClass(r)}" title="${r!=null ? LVNAME[snap(r)] : 'Not rated'}"></i><span>${esc(CARD[id].n)}${r!=null ? ` <span class="muted">· ${LVNAME[snap(r)].toLowerCase()}</span>` : ''}</span></span>`; }).join('');
+    const note = l.at && S.notes[l.at] ? `<span class="mdnote">“${esc(S.notes[l.at])}”</span>` : '';
+    return `<li><span class="mdk">${esc(tm(l.at))}${tm(l.at) ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}</span><span>${SUBJ[l.s] ? icon(l.s,15) + `<b>${esc(SUBJ[l.s].name)}</b>` : ''}</span>${topics ? `<span class="mdtopics">${topics}</span>` : ''}${note}</li>`;
+  }).join('');
+  return head + `<p class="small muted">${dn ? dn + ' min studied' + (t ? ' of ' + t + ' planned' : '') : d===today ? 'Nothing finished yet today.' : t ? 'Nothing studied. ' + t + ' min were planned.' : 'Day off.'}</p>` + (rows ? `<ul class="mdlist">${rows}</ul>` : '');
+}
+function toggleDay(d){
+  mOpen = mOpen===d ? null : d;
+  const el = document.getElementById('mpanel'); if (el){ el.outerHTML = monthPanel(todayStr()); bindMonth(); }
+  const o = document.getElementById('mdetail'); if (o && mOpen) o.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+document.addEventListener('click', e => { const c = e.target.closest('#mpanel [data-mday]'); if (c) toggleDay(c.dataset.mday); });
+document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('#mpanel .mday[data-mday]'); if (c && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); toggleDay(c.dataset.mday); } });
 // on phones the cells are narrow: "Christmas holiday" → "Christmas", "February half term" → "Half term"
 const holShort = n => { let t = n.replace(/\s+holidays?$/i, ''); const w = t.split(/\s+/); if (t.length > 10 && w.length > 2) t = w.slice(-2).join(' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 function monthGrid(today, first){
@@ -2158,7 +2201,9 @@ function monthGrid(today, first){
     if (d < S.settings.startedOn) cls = 'pre';
     else if (d < today || (d===today && dn > 0)) cls = t===0 ? (dn ? 'met' : 'off') : dn>=t ? 'met' : dn>0 ? 'part' : 'miss';   // today updates as soon as something is done
     else if (t===0) cls = 'off';
-    cells += `<div class="mday ${cls} ${inM?'':'out'} ${d===today?'now':''}" title="${esc(fmtDay(d))}${hol ? ' · ' + esc(hol) : ''}${cls==='fut' ? ': ' + t + ' min planned' : cls==='pre' ? '' : ': ' + dn + ' min studied' + (t ? ' of ' + t + ' scheduled' : '')}"><span class="mtop"><span class="md">${parse(d).getUTCDate()}</span>${hol ? `<span class="mhol"><span class="hfull">${esc(hol)}</span><span class="hshort">${esc(holShort(hol))}</span></span>` : ''}</span>${(sids => sids.length ? `<span class="mi">${sids.map(x => `<span title="${esc(SUBJ[x].name)}">${icon(x,16)}</span>`).join('')}</span>` : '<span></span>')(d <= today ? [...new Set(S.log.filter(l => l.d===d).flatMap(l => l.t==='paper' ? [l.s] : (l.c||[]).filter(id => CARD[id]).map(id => CARD[id].sid)))].filter(x => SUBJ[x]) : [])}<span class="mc">${cls==='pre' ? '' : cls==='fut' ? (t ? `<b>${t}</b><small>min</small>` : '') : (t || dn) ? `<b>${dn}</b><small>${t ? '/' + t + ' ' : ''}min</small>` : ''}</span></div>`;
+    const tap = cls !== 'pre';
+    cells += `<div class="mday ${cls} ${inM?'':'out'} ${d===today?'now':''}${mOpen===d ? ' open' : ''}"${tap ? ` data-mday="${d}" role="button" tabindex="0" aria-expanded="${mOpen===d}"` : ''} title=""${esc(fmtDay(d))}${hol ? ' · ' + esc(hol) : ''}${cls==='fut' ? ': ' + t + ' min planned' : cls==='pre' ? '' : ': ' + dn + ' min studied' + (t ? ' of ' + t + ' scheduled' : '')}"><span class="mtop"><span class="md">${parse(d).getUTCDate()}</span>${hol ? `<span class="mhol"><span class="hfull">${esc(hol)}</span><span class="hshort">${esc(holShort(hol))}</span></span>` : ''}</span>${(sids => sids.length ? `<span class="mi">${sids.map(x => `<span title="${esc(SUBJ[x].name)}">${icon(x,16)}</span>`).join('')}</span>` : '<span></span>')(d <= today ? [...new Set(S.log.filter(l => l.d===d).flatMap(l => l.t==='paper' ? [l.s] : (l.c||[]).filter(id => CARD[id]).map(id => CARD[id].sid)))].filter(x => SUBJ[x]) : [])}<span class="mc">${cls==='pre' ? '' : cls==='fut' ? (t ? `<b>${t}</b><small>min</small>` : '') : (t || dn) ? `<b>${dn}</b><small>${t ? '/' + t + ' ' : ''}min</small>` : ''}</span></div>`;
+    if (i % 7 === 6 && mOpen && mOpen >= addDays(d, -6) && mOpen <= d) cells += `<div class="mdetail" id="mdetail">${dayDetailHTML(mOpen, today)}</div>`;   // the open day's row, under its week
   }
   return `<div class="mgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x => `<div class="mh">${x}</div>`).join('')}${cells}</div>
     <div class="legend" style="margin-top:8px"><span><i class="lg met"></i>Goal met</span><span><i class="lg part"></i>Some done</span><span><i class="lg miss"></i>Missed</span><span><i class="lg off"></i>Day off</span></div>`;
@@ -2398,17 +2443,16 @@ function renderHome(){
   const greenPts = CURRICULUM.reduce((a,sb) => a + sb.cards.reduce((b,c) => b + (cs(c.id).st==='off' ? 0 : c.p.filter((_,i) => { const v = ptLvl(c,i); return v!=null && v<=1.5; }).length), 0), 0);
   const weekAgo = addDays(today,-6);
   const toMocks = s.mocks ? diff(today, s.mocks.from) : -1; const firstExam = Object.values(s.exams).sort()[0];
-  $('#view').innerHTML = `${tilesHTML()}
+  $('#view').innerHTML = `
   <div class="homegrid2">
-    ${monthPanel(today)}
     <div class="homecol">
     <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
       <div class="sp all"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="ppl">confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
       <div class="sprog">${CURRICULUM.map(sb => `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
-    ${learnPanel()}
     </div>
+    <div class="homecol">${learnPanel()}</div>
   </div>
   ${resultsHTML()}
   ${timelineHTML()}
@@ -2416,6 +2460,11 @@ function renderHome(){
   bindHabits(); bindTimeline(); bindMonth(); bindResults();
 }
 
+/* ---------- Calendar tab: the month (tap a day to see what was studied) with the four tiles that follow the month ---------- */
+function renderCal(){
+  $('#view').innerHTML = `${tilesHTML()}${monthPanel(todayStr())}`;
+  bindMonth();
+}
 /* ---------- views ---------- */
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2517,7 +2566,7 @@ const minsRowHTML = () => `<div class="minsrow"><label for="actmins">Minutes you
 
 // Address bar names match the tabs: #study, #groups, #stats, #settings, #study-<subject>.
 // Inside, the views keep their old names; old links (#next, #home, #plan, #topics-…) still work and are renamed.
-const HASH_IN = {study:'next', stats:'home', settings:'plan', groups:'groups', subjects:'topics'};
+const HASH_IN = {study:'next', calendar:'cal', stats:'home', settings:'plan', groups:'groups', subjects:'topics'};
 const HASH_OLD = {next:'study', home:'stats', plan:'settings', topics:'subjects'};
 function route(){
   let h = (location.hash||'').slice(1);
@@ -2545,9 +2594,10 @@ function render(){
   const r = route();
   // Study = today's session + the subjects list; a subject's own page sits under Study too
   const tab = r.startsWith('topics') ? 'home' : r;
-  ['home','next','groups','plan'].forEach(n => $('#nav-'+n).setAttribute('aria-current', tab===n ? 'page' : 'false'));
+  ['home','next','cal','groups','plan'].forEach(n => $('#nav-'+n).setAttribute('aria-current', tab===n ? 'page' : 'false'));
   syncStudying();
   if (r==='home') renderHome();
+  else if (r==='cal') renderCal();
   else if (r==='groups') renderGroups();
   else if (r.startsWith('topics-') && SUBJ[r.split('-')[1]]) renderTopics(r.split('-')[1]);
   else if (r.startsWith('topics')){ history.replaceState(null, '', location.pathname + location.search + '#stats'); renderHome(); const el = document.querySelector('.sprog'); if (el) el.scrollIntoView(); }
@@ -2622,7 +2672,7 @@ function renderNext(){
   const s = S.settings;
   let html = '';
 
-  html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + html;
+  html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + mutedPanel() + html;
   html += '<div class="cols"><div class="main">';
   // just saved: the topic card stays, greyed out, with when the topic comes back, until "Next topic"
   if (current && justRated) justRated.hold = false;
@@ -2797,7 +2847,7 @@ function sessButtons(cards, paper, howto, ratePanel){
   const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.', 'timerIntro') + timerHTML()
     : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
     : t==='help' ? boxTop('Help', `Who can help with ${these} ${cards.length > 1 ? 'topics' : 'topic'}.`) + helpHTML(cards)
-    : t==='choose' ? chooserHTML()
+    : t==='choose' ? (!paper && cards.length===1 ? muteRowHTML(cards[0]) : '') + chooserHTML()
     : off ? `<div class="skipnote">${boxTop(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.')}</div>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
     ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help')}
@@ -2812,7 +2862,7 @@ function allRated(cards){ return cards.every(c => c.p.every((_,i) => current.pr[
 function quickNext(){
   const today = todayStr();
   const busy = new Set(S.log.filter(l => l.d===today).flatMap(l => l.c || []).concat(current ? current.cards : [], (todayRest||[]).flatMap(n => n.cards || [])));
-  const c = liveSubjects(today).flatMap(sb => sb.cards).filter(c => cs(c.id).st==='review' && !busy.has(c.id))
+  const c = liveSubjects(today).flatMap(sb => sb.cards).filter(c => cs(c.id).st==='review' && !busy.has(c.id) && !muted(c.id, today))
     .sort((a,b) => (refMin(a.id)===5 ? 0 : 1) - (refMin(b.id)===5 ? 0 : 1) || (cs(a.id).due < cs(b.id).due ? -1 : 1))[0];
   return c ? {type:'quick', cards:[c.id], mins:5, cm:{[c.id]:5}} : null;
 }
@@ -2839,7 +2889,7 @@ function planExtra(N){
   // a gap of 5 minutes or more left over: top it up with short refreshers that fit, soonest due first
   if (left >= 5){
     const today = todayStr(), busy = new Set(S.log.filter(l => l.d===today).flatMap(l => l.c || []).concat(out.flatMap(n => n.cards || [])));
-    const fit = liveSubjects(today).flatMap(sb => sb.cards).filter(c => cs(c.id).st==='review' && !busy.has(c.id)).sort((a,b) => cs(a.id).due < cs(b.id).due ? -1 : 1);
+    const fit = liveSubjects(today).flatMap(sb => sb.cards).filter(c => cs(c.id).st==='review' && !busy.has(c.id) && !muted(c.id, today)).sort((a,b) => cs(a.id).due < cs(b.id).due ? -1 : 1);
     for (const c of fit){ const m = refMin(c.id); if (m <= left + 2){ out.push({type:'review', cards:[c.id], mins:m, cm:{[c.id]:m}}); left -= m; } if (left < 5) break; }
   }
   return out;
@@ -2864,6 +2914,30 @@ function chooserHTML(){
     <p class="small muted" style="margin:0">Pick a subject, then a topic by how confident you feel. Whatever was planned stays in your week.</p>
     ${pickerHTML()}</section>`;
 }
+function muteRowHTML(c){
+  return `<div class="muterow"><p class="small" style="margin:0">Want a break from <b>${esc(c.n)}</b>? Mute it and it stays out of your plan for:</p>
+    <div class="row">${[[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}">${l}</button>`).join('')}</div>
+    <p class="small muted" style="margin:0">It comes back by itself after that. You can unmute it any time on the Study page.</p></div>`;
+}
+function mutedPanel(){
+  const list = muteList(); if (!list.length) return '';
+  return `<section class="panel setup mutep"><h2>Muted topics</h2>
+    <p class="small muted" style="margin:0">They stay out of your plan until the day shown.</p>
+    <div class="mutelist">${list.map(id => `<div class="mutei"><span>${icon(CARD[id].sid,15)}${esc(CARD[id].n)} <span class="muted">· back on ${esc(fmtShort(S.settings.mute[id]))}</span></span><button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div></section>`;
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-mute]'), u = e.target.closest('[data-unmute]');
+  if (m && current && current.cards && current.cards.length===1){
+    const id = current.cards[0], n = +m.dataset.mute; S.settings.mute = S.settings.mute || {};
+    Object.keys(S.settings.mute).forEach(k => { if (S.settings.mute[k] <= todayStr()) delete S.settings.mute[k]; });   // tidy old ones
+    S.settings.mute[id] = addDays(todayStr(), n);
+    current = null; save(true); render(); window.scrollTo({top:0, behavior:'smooth'});
+    popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`);
+  } else if (u){
+    delete (S.settings.mute || {})[u.dataset.unmute];
+    if (!timerOpen()) current = null; save(true); render();
+  }
+});
 function parkedPanel(){
   const list = parked(); if (!list.length) return '';
   const asked = S.settings.laterAsked; if (asked && diff(asked, todayStr()) < 14) return '';
