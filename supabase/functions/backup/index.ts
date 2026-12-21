@@ -14,6 +14,64 @@ const KEEP_DAYS = 365;     // accounts unused for 12 months are deleted...
 const WARN_DAYS = 14;      // ...after a warning email two weeks before
 const MAX_DELETE = 20;     // safety: never more than this in one night; more means something is wrong, so nothing is deleted
 const SITE = "https://roadto9.com/";
+const APP = "https://roadto9.com/app/";
+const NUDGE_AFTER = 2;     // days after finishing setup...
+const NUDGE_WITHIN = 30;   // ...and not later than this: one "your first session is ready" email to anyone who hasn't studied yet
+const MAX_NUDGE = 30;      // safety: at most this many a night
+const NUDGE_FROM = "2026-12-20";   // only setups finished from this day on (the email started on 22 Dec 2026)
+
+// Email goes out through Resend when RESEND_KEY is set (better delivery to school Outlook), else SiteGround as before.
+function mailer() {
+  const rk = Deno.env.get("RESEND_KEY");
+  if (rk) return nodemailer.createTransport({ host: "smtp.resend.com", port: 465, secure: true, auth: { user: "resend", pass: rk } });
+  const pass = Deno.env.get("SMTP_PASS");
+  return pass ? nodemailer.createTransport({ host: Deno.env.get("SMTP_HOST") ?? "gukm1088.siteground.biz", port: 465, secure: true, auth: { user: "hello@roadto9.com", pass } }) : null;
+}
+const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+
+// Once, 2 days after finishing setup: if the student hasn't done a single session yet, one email saying the plan is ready.
+// Never again after that, never to admins, nothing tracked (no pixels, no tracked links). Marked in app_metadata.first_nudge_at.
+// deno-lint-ignore no-explicit-any
+async function firstNudge(svc: any, users: any[], progress: any[]) {
+  const mail = mailer(); if (!mail) return;
+  const admins = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+  const doc = new Map(progress.map((p: { user_id: string; doc: any }) => [p.user_id, p.doc]));
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });   // YYYY-MM-DD
+  const age = (d: string) => Math.round((Date.parse(today) - Date.parse(d)) / DAY);
+  let sent = 0;
+  for (const u of users) {
+    if (sent >= MAX_NUDGE) break;
+    if (!u.email || admins.includes(u.email.toLowerCase()) || u.app_metadata?.first_nudge_at) continue;
+    const d = doc.get(u.id); const st = d?.settings;
+    if (!st?.onboarded || !st.startedOn) continue;
+    if (st.startedOn < NUDGE_FROM) continue;
+    const a = age(st.startedOn); if (a < NUDGE_AFTER || a > NUDGE_WITHIN) continue;
+    if ((d.log ?? []).some((l: { t: string }) => ["learn", "review", "quick", "paper"].includes(l.t))) continue;   // already studying
+    const name = String(st.name ?? "").trim().split(/\s+/)[0].slice(0, 30);
+    try {
+      await mail.sendMail({
+        from: '"Road to 9" <hello@roadto9.com>', to: u.email,
+        subject: "Your first Road to 9 session is ready",
+        text: `Hi${name ? " " + name : ""},\n\nYou've set up Road to 9 and your plan is ready.\n\n` +
+          `Open it and press Start: your first session is one topic, about 20 to 45 minutes. After that the plan works out what comes next.\n\n` +
+          `Open my plan: ${APP}\n\nThis is the only email like this we'll send.\n` +
+          `If it landed in junk, mark it as not junk, so your sign-in links reach you too.\n\nRoad to 9\nhello@roadto9.com`,
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:8px;color:#13202b;line-height:1.5">
+  <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:24px;margin:0 0 14px">Road to 9</h2>
+  <p>Hi${name ? " " + esc(name) : ""},</p>
+  <p>You've set up Road to 9 and your plan is ready.</p>
+  <p>Open it and press Start: your first session is one topic, about 20 to 45 minutes. After that the plan works out what comes next.</p>
+  <p style="margin:22px 0"><a href="${APP}" style="display:inline-block;background:#1f45d6;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold">Open my plan</a></p>
+  <p style="font-size:13px;color:#566775">This is the only email like this we'll send. If it landed in junk, mark it as not junk, so your sign-in links reach you too.</p>
+  <p style="font-size:12px;color:#566775;margin-top:22px">Road to 9 is run by Schmittat Ltd. Questions: hello@roadto9.com</p>
+</div>`,
+      });
+      await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), first_nudge_at: new Date().toISOString() } });
+      sent++;
+    } catch (e) { console.error("nudge: email failed", e); }
+  }
+  console.log(`nudge: sent ${sent}`);
+}
 
 // After the nightly backup: warn, then delete, accounts nobody has used for 12 months.
 // "Used" = the latest of: account created, last sign-in, last save of the planner, last time the app was open.
@@ -39,8 +97,7 @@ async function tidy(svc: any, users: any[], progress: any[]) {
   }
   if (toDelete.length > MAX_DELETE) { console.error(`tidy: ${toDelete.length} accounts due for deletion, more than ${MAX_DELETE}; nothing deleted`); return; }
 
-  const pass = Deno.env.get("SMTP_PASS");
-  const mail = pass ? nodemailer.createTransport({ host: Deno.env.get("SMTP_HOST") ?? "gukm1088.siteground.biz", port: 465, secure: true, auth: { user: "hello@roadto9.com", pass } }) : null;
+  const mail = mailer();
   for (const u of toWarn) {
     if (!mail) break;   // no warning can go out, so nobody gets nearer to deletion
     const on = new Date(now + WARN_DAYS * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
@@ -49,7 +106,7 @@ async function tidy(svc: any, users: any[], progress: any[]) {
         from: '"Road to 9" <hello@roadto9.com>', to: u.email,
         subject: "Your Road to 9 account will be deleted on " + on,
         text: `Hello,\n\nYou haven't used Road to 9 for almost a year, so we'll delete your account and your planner on ${on}.\n\n` +
-          `Want to keep it? Just sign in at ${SITE} before then.\nWant a copy first? Sign in, then Settings → Download my data.\n\n` +
+          `Want to keep it? Just sign in at ${APP} before then.\nWant a copy first? Sign in, then Settings → Download my data.\n\n` +
           `If you do nothing, everything is deleted for good.\n\nRoad to 9\nhello@roadto9.com`,
       });
       await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), inactive_warned_at: new Date().toISOString() } });
@@ -134,5 +191,6 @@ Deno.serve(async (req) => {
   out.set(new TextEncoder().encode("R9B1"), 0); out.set(salt, 4); out.set(iv, 20); out.set(sealed, 32);
   // The backup is safely made; now the 12-month clean-up (never stops the backup from being returned).
   try { await tidy(svc, raw, progress ?? []); } catch (e) { console.error("tidy failed", e); }
+  try { await firstNudge(svc, raw, progress ?? []); } catch (e) { console.error("nudge failed", e); }
   return new Response(out, { headers: { "Content-Type": "application/octet-stream", "Cache-Control": "no-store" } });
 });

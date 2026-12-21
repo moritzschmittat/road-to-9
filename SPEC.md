@@ -189,6 +189,17 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3l. Emails after setup (22 Dec 2026)
+
+- The last setup step (study time) ends with "One more thing: our emails": add hello@roadto9.com to safe senders,
+  mark Not junk, with how-to for Outlook, Gmail and iPhone Mail; and it says the one email below is the only other one.
+- The nightly backup function (after the backup and the 12-month tidy) sends ONE email, "Your first Road to 9 session
+  is ready", to students who finished setup 2 to 30 days ago and haven't done a session; setups from 20 Dec 2026 on
+  only (NUDGE_FROM); at most 30 a night; never admins; marked in app_metadata.first_nudge_at so it never repeats;
+  no tracking. Arrives early morning (the backup runs about 4am UK).
+- Both nightly emails (this one and the inactivity warning) go through Resend when the edge function secret
+  RESEND_KEY is set, else SiteGround (SMTP_PASS) as before.
+
 ## 3k. Calendar tab, day view and muted topics (21 Dec 2026)
 
 - The month calendar and the four tiles that follow it moved from Stats to their own tab, Calendar (#calendar).

@@ -613,6 +613,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .mdk{font-size:12px;font-weight:700;color:var(--muted)}
 .mdtopics{display:grid !important;gap:3px}.mdtopic{display:flex;align-items:flex-start;gap:6px;font-size:14px}.mdtopic .rag{margin-top:3px}.mdtopic .rag{flex:none}
 .mdnote{font-size:13px;color:var(--muted);font-style:italic}
+.obsafe{display:grid;gap:8px;margin:22px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.obsafe h2{margin:0}.obsafe p{margin:0}.obsafe summary{cursor:pointer;font-weight:700}.obsafe details p{margin-top:6px}
 .muterow{display:grid;gap:8px;padding:10px 12px;margin:0 0 12px;border:1px dashed var(--line);border-radius:12px}
 .mutelist{display:grid;gap:6px;margin-top:8px}.mutei{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mutei > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
@@ -3946,7 +3947,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-21 23:00';
+const APP_VER = '2026-12-21 23:03';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -4070,6 +4071,11 @@ function renderOnboarding(){
       <p class="lead">A rough guide is fine. You can set each day, holidays, mocks and exam dates in Settings later.</p>
       <h2>On a school day</h2>${chips('wd', [30,45,60,90,120], wd)}
       <h2>On a weekend day</h2>${chips('we', [60,90,120,180,240], we)}
+      <div class="obsafe"><h2>One more thing: our emails</h2>
+        <p>Your sign-in links come from <b>hello@roadto9.com</b>. School email often puts new senders in junk, so add it to your safe senders now. If an email from us lands in junk, mark it <b>Not junk</b>.</p>
+        <details><summary>How?</summary><p class="small"><b>Outlook</b> (most school accounts): Settings → Mail → Junk email → Safe senders → Add, then type hello@roadto9.com.<br>
+          <b>Gmail</b>: add hello@roadto9.com to your contacts. <b>iPhone Mail</b>: open one of our emails, tap our name, then Add to Contacts.</p></details>
+        <p class="small muted" style="margin:0">Apart from sign-in links, we send you one email two days from now if you haven't started yet. That's it.</p></div>
       
       <div class="obnav"><button class="btn ghost" id="obback">Back</button><button class="btn primary" id="obnext">Let’s go</button></div>`;
   }
