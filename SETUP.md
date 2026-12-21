@@ -37,8 +37,12 @@ About 30 minutes in total. Do them in this order.
 5. **Login emails from your own mailbox**: Authentication → Emails → SMTP Settings →
    enable custom SMTP:
    - Sender email: `hello@roadto9.com`, sender name: `Road to 9`
-   - Host: the SMTP server from step 1.2, port **465**
-   - Username: `hello@roadto9.com`, password: the mailbox password
+   - Since 21 Dec 2026 through **Resend** (better delivery to school Outlook accounts than SiteGround's shared servers):
+     host `smtp.resend.com`, port **465**, username `resend`, password: a Resend API key with
+     *Sending access* to roadto9.com (region Ireland; DNS: TXT `resend._domainkey`, CNAME `send`, CNAME `rsend`).
+     Moritz creates and pastes the key himself.
+   - Before that: host from step 1.2, username `hello@roadto9.com`, password the mailbox password.
+     Switching back is just these three fields.
 6. **Send me two values** (Project Settings → API Keys / Data API):
    - the **Project URL** (`https://xxxx.supabase.co`)
    - the **anon** key or **publishable** key (`sb_publishable_…` or a long `eyJ…`)

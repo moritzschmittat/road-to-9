@@ -27,7 +27,7 @@ so take the newest file.
 ## 2. New Supabase project
 
 Follow SETUP.md section 3, steps 1 to 5 (London region, sign-ups OFF, Site URL and redirect URLs,
-SMTP from hello@roadto9.com). Then paste the two email templates from `supabase/email/` (see its README).
+SMTP: Resend with sender hello@roadto9.com, see SETUP.md 3.5). Then paste the two email templates from `supabase/email/` (see its README).
 
 ## 3. Database
 
