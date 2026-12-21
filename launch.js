@@ -1,13 +1,13 @@
-/* Soft-launch card on the homepage: totals from public_stats() and the growth chart from public_growth()
-   (supabase/014 and 015). Totals only. If the database doesn't answer, only the sentence shows. */
+/* Soft-launch card on the homepage, filled from the public table site_stats (supabase/016): one row per day,
+   written each night with the privacy floors already applied. Totals only. If the database doesn't answer, only the
+   sentence shows. */
 (function () {
   var card = document.getElementById('launch');
   if (!card || !window.fetch) return;
   var url = card.dataset.url, key = card.dataset.key;
-  var rpc = function (name) {
-    return fetch(url + '/rest/v1/rpc/' + name, {method: 'POST', headers: {apikey: key, 'Content-Type': 'application/json'}, body: '{}'})
-      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-  };
+  var load = fetch(url + '/rest/v1/site_stats?select=day,active,subjects,hours,hours_exact,week_hours&day=gte.2026-12-01&order=day.asc',
+      {headers: {apikey: key}})
+    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var fmt = function (iso) { var p = iso.split('-'); return +p[2] + ' ' + MON[+p[1] - 1]; };
   var NS = 'http://www.w3.org/2000/svg';
@@ -18,19 +18,22 @@
     return e;
   };
 
-  rpc('public_stats').then(function (s) {
+  load.then(function (all) {
+    var s = all && all.length ? all[all.length - 1] : null;
     if (!s || !s.active) return;
     card.querySelectorAll('[data-k]').forEach(function (d) {
       var v = s[d.dataset.k]; if (v == null) return;
-      d.hidden = false; d.querySelector('dd').textContent = Number(v).toLocaleString('en-GB');
+      // hours are rounded down to a multiple of 10 until 10 students are studying: shown as "50+"
+      d.hidden = false; d.querySelector('dd').textContent = Number(v).toLocaleString('en-GB') + (d.dataset.k === 'hours' && !s.hours_exact ? '+' : '');
     });
     card.querySelector('.lstats').hidden = false;
   });
 
-  rpc('public_growth').then(function (rows) {
-    if (!rows || rows.length < 7) return;   // a week at least, or a chart says nothing
+  load.then(function (all) {
+    if (!all || all.length < 7) return;   // a week at least, or a chart says nothing
+    var rows = all.map(function (r) { return {d: r.day, active: r.active, hours: r.hours_exact ? r.hours : null}; });
     var fig = card.querySelector('.lgrowth');
-    // hours only come back for days with 10+ students studying (public_growth in supabase/015)
+    // hours per day only from days with 10+ students studying (exact figures)
     var hrows = rows.filter(function (r) { return r.hours != null; });
     var VIEWS = {
       active: {rows: rows, k: 'active', name: 'Studying', cls: 's2', cap: 'Students studying since 1 December', sub: 'a session in the last 14 days'},

@@ -175,9 +175,9 @@ FAQ = [
 
 
 def launch_card():
-    """Soft-launch card. launch.js fills it in the browser from public_stats() (migration 014) and public_growth()
-    (migration 015): totals and counts of people only. Hours only once 3+ students studied, the 7-day figure only once
-    5+ studied that week; the chart shows students studying, and hours only from days with 10+ studying. Without an answer, only the sentence shows."""
+    """Soft-launch card. launch.js fills it in the browser from the public table site_stats (migration 016), written
+    each night with the privacy floors applied: hours rounded down to tens until 10 students are studying, the 7-day
+    figure only once 5+ studied that week, the chart's hours only from days with 10+ studying."""
     cfg = json.loads((root / 'config.json').read_text())
     stat = lambda k, label, hide=False: f'<div data-k="{k}"{" hidden" if hide else ""}><dd>&nbsp;</dd><dt>{label}</dt></div>'
     return f'''

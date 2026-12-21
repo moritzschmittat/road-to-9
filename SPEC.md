@@ -189,6 +189,15 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3j. Homepage figures as a public table (21 Dec 2026)
+
+- `site_stats` (migration 016) replaces `public_stats()` and `public_growth()`, which let anyone run a SECURITY DEFINER
+  function over everyone's planners (flagged by the Supabase security advisor). The nightly job writes one row per day
+  with only what the homepage may show; anyone can read it, nothing per person is in it.
+- Hours studied together: exact once 10+ students are studying; before that rounded down to a multiple of 10 and shown
+  as "50+", so the day-to-day change can't show what one student studied the day before; nothing until 3 have studied.
+- The card shows the latest row (yesterday); the chart reads the rows from 1 Dec 2026.
+
 ## 4. Study groups (built 14 Nov 2026)
 
 - **Groups tab** between Study and Stats. Anyone can make a group (gets a code like `ABCD-EFGH`),
