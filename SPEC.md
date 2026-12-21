@@ -210,7 +210,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   the plan as it stands. Tap again or × to close.
 - Mute: its own button between Help and Study something else (single-topic sessions), mute it for 3 days, 1 week or 2 weeks
   (S.settings.mute[id] = the day it comes back). pickNext, quick refreshers and extra time skip muted topics.
-  The Study page lists muted topics with Unmute.
+  Muted topics leave the level columns of Study something else and sit in their own Muted column, left of Very weak,
+  each with Unmute (the session and the picker stay open).
 
 ## 3j. Homepage figures as a public table (21 Dec 2026)
 
