@@ -308,6 +308,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .bch-h .nm{font-weight:700}
 .bch-when{font-size:12px;font-weight:700;color:var(--muted);margin:-4px 0 0 18px}
 .bpts{display:grid;gap:2px}
+.bquick{margin:2px 0 4px}
 .bpt{display:grid;grid-template-columns:var(--codew,3.6em) minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;line-height:1.35;padding:3px 0}
 .bpt .code{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
 .cell{width:40px;height:28px;border:0;border-radius:5px;cursor:pointer}
@@ -3628,14 +3629,19 @@ function nextLine(id, nRated){
     return `Next: ${kind} ${g <= 0 ? 'today' : g === 1 ? 'tomorrow' : 'on ' + parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'})}`; }
   return x.st==='review' && x.due > today ? `Next: ${kind} after ${fmtShort(x.due)}` : `Next: ${kind}, not in the next 8 weeks`;
 }
+/* Subjects board: a topic that hasn't been rated yet gets the same quick rating as in setup, one tap for the whole topic.
+   The row stays for the rest of the visit on topics rated with it, so a slip can be put right. */
+const boardQuick = new Set();
 function chunkHTML(c){
   const x = cs(c.id); const b = x.st==='unrated' ? 'x' : band(x.lvl);
+  const open = x.st==='unrated' || x.st==='later', quick = open || (boardQuick.has(c.id) && x.st!=='off');
   const nRated = c.p.filter((_,j) => ptLvl(c,j)!=null).length;
   const dim = x.st==='later' || x.st==='off';
   return `<div class="bchunk ${dim?'dim':''}">
     <div class="bch-h"><span class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></span><span class="nm">${esc(c.n)}</span></div>
     <div class="bch-when">${esc(nextLine(c.id, nRated))}</div>
     ${c.opt ? `<div><span class="chip optchip">Option: ${esc(c.opt)}</span></div>` : ''}
+    ${quick ? `<div class="allrow bquick" data-id="${c.id}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}"><div class="allin"><span class="alllbl">Whole topic:</span> ${LV.map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${!open && c.p.every((_, j) => ptLvl(c, j)===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>` : ''}
     <div class="bpts">${c.p.map((p,i) => { const k = pk(c.id,i); const v = ptLvl(c,i);
       return `<div class="bpt"><span class="code">${esc(p.c)}</span><span class="tx">${esc(p.t)}</span>
         <button class="cell lv-${lvCls(v)}" data-k="${k}" aria-label="${esc(p.c)}: ${v==null?'not rated':LVNAME[v]}. Change rating" aria-expanded="${editPt===k}" title="${v==null?'Not rated':LVNAME[v]}"></button></div>
@@ -3648,6 +3654,7 @@ function renderTopics(sid){
   let html='';
   const prevBoard = document.querySelector('.board'); const keepX = prevBoard && prevBoard.dataset.sid===sid ? prevBoard.scrollLeft : 0; const keepY = window.scrollY;
   if (!sid || !SUBJ[sid]){ location.hash = '#stats'; return; }
+  if (!(prevBoard && prevBoard.dataset.sid===sid)) boardQuick.clear();
   {
     const s = SUBJ[sid]; const k = counts(s);
     const secs = []; s.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
@@ -3670,6 +3677,9 @@ function renderTopics(sid){
     const x = cs(id);
     if (x.st===v){ unpark(id); return; }   // toggle back on
     setRating(id, v); }));
+  // one tap rates the whole topic (every spec point the same), as in setup
+  document.querySelectorAll('#view .bquick button').forEach(b => b.onclick = () => { const id = b.closest('.bquick').dataset.id, v = +b.dataset.all; current = null; editPt = null;
+    boardQuick.add(id); CARD[id].p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); });
   document.querySelectorAll('#view [data-study]').forEach(b => b.onclick = () => studyNow(b.dataset.study));
   document.querySelectorAll('#view [data-hist]').forEach(b => b.onclick = () => { const id = b.dataset.hist; openHist.has(id) ? openHist.delete(id) : openHist.add(id); renderTopics(sid); });
   document.querySelectorAll('#view .cell').forEach(b => b.onclick = () => { editPt = editPt===b.dataset.k ? null : b.dataset.k; renderTopics(sid); });

@@ -189,6 +189,14 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3p. One-tap rating wherever a topic is rated for the first time (22 Dec 2026)
+
+- Setup and first looks already rate a whole topic with one tap. The subject board now does too: every topic that is
+  not rated yet (or parked as not taught yet) shows a "Whole topic:" row with the five levels (chunkHTML, .bquick).
+  One tap sets every spec point and the topic's rating, exactly like setup (S.pts + setRating).
+- The row stays for the rest of that visit on topics rated with it (boardQuick), so a slip can be put right; it is gone
+  when the student comes back. Rating single points on the board works as before.
+
 ## 3o. Done for today (22 Dec 2026)
 
 - When nothing is left on today's list (goal reached, nothing queued), the Saved box's button reads "Done for today"
