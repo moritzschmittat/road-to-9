@@ -209,7 +209,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1800, 1432, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, get help, study something else or skip the day", lazy=False)}
+  {shot('session', 1800, 1166, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, mute the topic, study something else or skip the day", lazy=False)}
 </div></section>
 {launch_card()}
 
@@ -223,7 +223,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('week', 1960, 1558, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
+  {shot('week', 1960, 2128, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
   <div>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
@@ -409,7 +409,7 @@ def parents():
     <li>Students can set a target grade and record mock, practice paper and exam results; subjects furthest below target get more time.</li>
     <li>In the last 10 days before each exam paper, its topics come first, and the evening before there is a short checklist.</li>
   </ul>
-  ''' + shot('week', 1960, 1558, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
+  ''' + shot('week', 1960, 2128, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
 
   <h2>What it doesn't do</h2>
   <ul class="ticks no">

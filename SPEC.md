@@ -189,6 +189,17 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3n. Friends' names instead of Help; Add more (22 Dec 2026)
+
+- The Help button and its box are gone. Friends in the student's groups who share a topic as very strong (opt-in
+  "Offer help") show as "Good at this: names" at the top right of the session, under the subject (up to 3 names, then
+  +n; per topic in a multi-topic refresher). Filled in place once groups load (matesHTML / fillMates), no re-render.
+- "Add more" at the bottom of Today opens the same picker as Study something else. The picked topic is queued after
+  the open session (extraQ) and today's time grows by its length (setTodayMins keeps the session and the queue);
+  with nothing open it starts straight away. Queued rows have Do this now and × (× shrinks today's time back).
+  planToday and restOfToday count the queue, so a queued topic is never planned twice. The queue lives in memory:
+  after a reload the extra time stays and the planner fills it.
+
 ## 3m. Today list on Study (22 Dec 2026)
 
 - Under the session card: "Today" with all of today's sessions. Done (from the log, by time) with a big green tick,

@@ -103,7 +103,10 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .wkunr{margin-top:12px;padding:10px 14px;border:1.5px solid var(--accent);border-radius:12px;font-size:14px;color:var(--muted);line-height:1.5}.wkunr b{color:var(--ink)}.wkunr a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 .torate{color:var(--accent);font-weight:700}
 .session .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.session .toprow .subj{flex-shrink:0;margin-top:4px}
+.session .toprow .trr{flex-shrink:0;max-width:48%;display:grid;justify-items:end;gap:4px;margin-top:4px;text-align:right}
+.mates{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:2px 6px;font-size:13px;color:var(--ink);cursor:help}
+.mates:empty{display:none}.mates .ml{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mcard > .mates{justify-content:flex-start;margin:-2px 0 4px}
 .kind{display:inline-flex;gap:8px;align-items:center}
 .subj{font-size:15px;font-weight:700;color:var(--accent)}
 .topic{font-size:clamp(28px,6vw,42px);font-weight:600;letter-spacing:-.015em}
@@ -625,6 +628,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .td.now{border-color:var(--accent)}.td.now .tdmark{border:2px solid var(--accent);color:var(--accent);font-size:14px}
 .td.next{border-style:dashed}
 .tdbtn{display:flex;gap:4px;align-items:center}
+.tdadd{margin-top:10px}.todayl .addp{margin-top:10px}
 @media (max-width:560px){.td{grid-template-columns:auto 1fr}.tdbtn{grid-column:2}}
 .mutelist{display:grid;gap:6px;margin-top:8px}.mutei{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mutei > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
@@ -1864,6 +1868,8 @@ function restOfToday(n){
   S = JSON.parse(JSON.stringify(keepS)); skipped = new Set(keepSkip); skipDay = today;
   if (current){ current.cards.forEach(id => skipped.add(id)); if (current.type==='paper') skipped.add('paper:'+current.sid);
     S.log.push({d:today, t:current.type, s: current.sid || CARD[current.cards[0]].sid, c:current.cards, r:[], mins:current.mins}); }
+  if (extraDay===today) extraQ.forEach(x => { (x.cards || []).forEach(id => skipped.add(id));   // already queued for today: not planned twice
+    if (x.cards && x.cards.length) S.log.push({d:today, t:x.type, s:CARD[x.cards[0]].sid, c:x.cards, r:[], mins:x.mins}); });
   try {
     for (let left=n, guard=0; left>0 && guard<80; guard++){
       const x = pickNext(); if (!x) break;
@@ -1884,27 +1890,47 @@ let todayPlanned = null;   // minutes of everything listed for today: done + now
 function todayListHTML(){
   const today = todayStr();
   const done = S.log.filter(l => l.d===today && ['learn','review','quick','paper'].includes(l.t)).sort((a,b) => (a.at||'') < (b.at||'') ? -1 : 1);
-  const rest = TAB()==='skip' ? [] : (todayRest || []);
-  if (!done.length && !current && !rest.length) return '';
+  const off = TAB()==='skip';
+  const rest = off ? [] : (todayRest || []), queued = !off && extraDay===today ? extraQ : [];
   const tm = at => at ? new Date(at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : '';
   const sub = n => n.type==='paper' ? (SUBJ[n.sid] ? icon(n.sid,15) + esc(SUBJ[n.sid].name) : '') : [...new Set((n.cards||[]).filter(id => CARD[id]).map(id => CARD[id].sid))].map(x => icon(x,15) + esc(SUBJ[x].name)).join(', ');
   const topics = n => n.type==='paper' ? 'Past paper' : (n.cards||[]).filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(' · ');
   const doneMin = done.reduce((a, l) => a + (l.mins || 0), 0);
-  const left = (current ? (current.mins || 45) : 0) + rest.reduce((a, n) => a + (n.mins || 45), 0);
+  const left = (current ? (current.mins || 45) : 0) + queued.concat(rest).reduce((a, n) => a + (n.mins || 45), 0);
+  const nextRow = (n, pick, drop) => `<li class="td next"><span class="tdmark" aria-hidden="true"></span><div><span class="tdk">${esc(sessLabel(n).k)}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div>
+      <span class="tdbtn"><button type="button" class="btn small ghost" ${pick}>Do this now</button><button type="button" class="btn small ghost" ${drop} aria-label="Take this off today" title="Take this off today">×</button></span></li>`;
   const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s};
       return `<li class="td done"><span class="tdmark" aria-label="Done">✓</span><div><span class="tdk">${esc(tm(l.at))}${tm(l.at) ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div></li>`; })
     .concat(current ? [`<li class="td now"><span class="tdmark" aria-label="Now">▶</span><div><span class="tdk">Now · ${esc(sessLabel(current).k)}</span><span class="tds">${sub(current)}</span><span class="tdt">${topics(current)}</span></div></li>`] : [])
-    .concat(rest.map((n, i) => `<li class="td next"><span class="tdmark" aria-hidden="true"></span><div><span class="tdk">${esc(sessLabel(n).k)}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div>
-      <span class="tdbtn"><button type="button" class="btn small ghost" data-pick="${i}">Do this now</button><button type="button" class="btn small ghost" data-drop="${i}" aria-label="Take this off today" title="Take this off today">×</button></span></li>`));
+    .concat(queued.map((n, i) => nextRow(n, `data-qpick="${i}"`, `data-qdrop="${i}"`)))
+    .concat(rest.map((n, i) => nextRow(n, `data-pick="${i}"`, `data-drop="${i}"`)));
   return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Today</h2>
     <span class="small muted">${doneMin ? fmtMin(doneMin) + ' done' : 'Nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length ? ' · all done' : ''}</span></div>
-    <ul class="tdl">${rows.join('')}</ul></section>`;
+    ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
+    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add more'}</button></div>
+    ${addOpen ? `<div class="spanel addp"><h2>Add more</h2><p class="small muted" style="margin:0">Pick a subject, then a topic by how confident you feel. ${current ? 'It’s added to today, after the session that’s open now.' : 'It starts straight away.'}</p>${pickerHTML()}</div>` : ''}</section>`;
+}
+/* "Add more" at the bottom of Today: the same picker as Study something else, but the topic is ADDED to today
+   (queued after the open session, and today's time grows by its length). With nothing open it starts straight away. */
+let addOpen = false;
+// change today's study time and keep the open session and the queue as they are (setOverride would redraw without them)
+function setTodayMins(n){ const t = todayStr(), o = Object.assign({}, S.settings.overrides||{}); o[t] = n; S.settings.overrides = o; window.__anyway = false; save(true); }
+function addToday(id, mins){
+  addOpen = false; chooseOpen = null;
+  if (!current) return studyFor(id, mins);
+  const t = todayStr();
+  if (extraDay !== t){ extraQ = []; extraDay = t; }
+  extraQ.push(cs(id).st==='review' ? {type:'review', cards:[id], mins, cm:{[id]:mins}, chosen:true} : {type:'learn', cards:[id], mins, chosen:true});
+  const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
+  const y = window.scrollY; setTodayMins(base + mins); render(); window.scrollTo(0, y);
+  popNote(`<b>${esc(CARD[id].n)}</b> is added to today.`);
 }
 function planToday(info){
   const today = todayStr();
-  const left = Math.max(0, info.target - planDoneOn(today) - (current ? (current.mins || 45) : 0));
+  const q = extraDay===today ? extraQ.reduce((a, n) => a + (n.mins || 45), 0) : 0;   // sessions queued for today (Add more, extra refreshers)
+  const left = Math.max(0, info.target - planDoneOn(today) - (current ? (current.mins || 45) : 0) - q);
   todayRest = mixDay(restOfToday(left), startKind(today, current));
-  todayPlanned = planDoneOn(today) + (current ? (current.mins || 45) : 0) + todayRest.reduce((a, n) => a + (n.mins || 45), 0);
+  todayPlanned = planDoneOn(today) + (current ? (current.mins || 45) : 0) + q + todayRest.reduce((a, n) => a + (n.mins || 45), 0);
 }
 
 
@@ -2323,23 +2349,20 @@ function studyingText(st){
   return 'Studying ' + (sb2 ? esc(sb2.name) : 'now') + (st.paper ? ' · past paper' : c ? ' · ' + esc(c.n) : '');
 }
 // on a session: group mates who rated this topic very strong and offer help with it
-function helpHTML(cards){
-  const subjNames = [...new Set(cards.map(c => SUBJ[c.sid].name))].join(' and ');
-  const codes = [...new Set(cards.flatMap(c => c.p.map(p => p.c)))].slice(0, 3).join(', ');
-  const ask = `<p>Your ${esc(subjNames)} teacher is always a good person to ask.${codes ? ` Take the spec point codes with you (${esc(codes)}) so they know exactly what you mean.` : ''}</p>`;
-  let mates = '';
-  if (!groupsReady()) mates = '';
-  else if (!G.loaded){ loadGroups().then(() => { if (G.loaded && TAB()==='help') render(); }); mates = '<p class="muted">Checking your groups…</p>'; }
-  else {
-    if (Date.now() - G.at > 300000 && !G.loading) loadGroups(true).then(() => { if (TAB()==='help') render(); });
-    const ids = new Set(cards.map(c => c.id));
-    const who = groupMates().filter(u => (G.shares[u] && G.shares[u].strong || []).some(id => ids.has(id)));
-    mates = who.length
-      ? `<p>${who.map(u => `<b>${esc(shareName(u))}</b>`).join(', ')} ${who.length>1 ? 'have' : 'has'} marked ${cards.length>1 ? 'one of these topics' : 'this topic'} as very strong. Ask them however you normally talk to them. Road to 9 has no messaging.</p>`
-      : G.groups.length ? '<p class="muted">Nobody in your groups has marked this topic as very strong yet.</p>'
-      : '<p class="muted">Join or start a group in Groups to see which friends are strong at a topic.</p>';
-  }
-  return `<div class="helpbox">${mates}${ask}</div>`;
+/* Friends in your groups who marked a topic as very strong (and chose to share that): their names sit at the top right
+   of the session. Filled in place once the groups have loaded, so nothing re-renders while a session is open. */
+function matesInner(ids){
+  if (!groupsReady() || !G.loaded) return '';
+  const set = new Set(ids);
+  const names = groupMates().filter(u => (G.shares[u] && G.shares[u].strong || []).some(id => set.has(id))).map(shareName);
+  return names.length ? `<span class="ml">Good at this</span><span>${names.slice(0, 3).map(n => `<b>${esc(n)}</b>`).join(', ')}${names.length > 3 ? ' +' + (names.length - 3) : ''}</span>` : '';
+}
+let matesTry = 0;
+function fillMates(){ document.querySelectorAll('#view [data-mates]').forEach(el => { el.innerHTML = matesInner(el.dataset.mates.split(',')); }); }
+function matesHTML(ids){
+  if (!groupsReady()) return '';
+  if ((!G.loaded || Date.now() - G.at > 300000) && Date.now() - matesTry > 60000){ matesTry = Date.now(); Promise.resolve(loadGroups(G.loaded)).then(fillMates); }
+  return `<span class="mates" data-mates="${ids.join(',')}" title="Friends in your groups who marked this topic as very strong. Ask them however you normally talk to them. Road to 9 has no messaging.">${matesInner(ids)}</span>`;
 }
 /* "Join in": a friend shows they're studying a subject you take too. One tap starts the same topic (the same exam board),
    or your own next topic in that subject (another board), or a past paper, with the timer running. No chat involved. */
@@ -2686,7 +2709,8 @@ const MORE_MIN = {3:45, 2.5:30, 2:20, 1.5:10, 1:5};
 let chooseOpen = null;   // the confidence column shown in full
 function pickerHTML(){
   const np = nextPlanned(), now = current && current.cards ? current.cards : [];
-  const pool = CURRICULUM.flatMap(sb => sb.cards).filter(c => studyPlan(c.id) && !now.includes(c.id) && !muted(c.id));
+  const qd = extraDay===todayStr() ? extraQ.flatMap(n => n.cards || []) : [];
+  const pool = CURRICULUM.flatMap(sb => sb.cards).filter(c => studyPlan(c.id) && !now.includes(c.id) && !qd.includes(c.id) && !muted(c.id));
   const mlist = muteList().filter(id => !chooseSid || CARD[id].sid===chooseSid);
   const n = sid => pool.filter(c => !sid || c.sid===sid).length;
   const cols = [3, 2.5, 2, 1.5, 1].map(v => ({v, l: pool.filter(c => (!chooseSid || c.sid===chooseSid) && snap(cs(c.id).lvl)===v)
@@ -2818,7 +2842,7 @@ function sessionHTML(){
   let head, body;
   if (isLearn && st.st==='unrated'){   // first look: one tap for the whole topic, then study it (points are rated after the session)
     const allIn = first.p.every((_, j) => cur.pr[pk(first.id, j)] != null);
-    return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div></div><div class="sec">${esc(first.sec)}</div></div>
+    return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>
       <div class="firstlook"><div class="eyebrow">First look · about a minute</div>
         <p>You haven’t rated this topic yet. How well do you know it right now? Tap one colour for the whole topic. You rate each spec point after the session.</p>
         <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
@@ -2827,19 +2851,19 @@ function sessionHTML(){
           <button class="btn ghost small" data-flskip="later">Not taught yet</button><button class="btn ghost small" data-flskip="off">Not on my course</button></div></div></section>`;
   }
   if (isLearn){
-    head = `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div></div><div class="sec">${esc(first.sec)}</div></div>`;
+    head = `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`;
     body = `${first.p.length ? '<div>' + pointsHTML(first) + '</div>' : ''}
       <details class="howto"><summary title="How to spend the ${cur.mins || 45} minutes"><span class="q" aria-hidden="true">?</span><span class="sr">How to spend the ${cur.mins || 45} minutes</span></summary><ol class="steps">${((cur.mins||45) <= SHORT_REV ? LEARN_SHORT : (cur.mins||45) < 45 ? LEARN_AGAIN : (LEARN[first.k]||LEARN.content)).map(([a,b]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol></details>`;
   } else {
     const one = cards.length === 1;
     // One topic: same layout as a revise session (title, subject top right, section), spec points hidden until tried.
     head = one
-      ? `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div></div><div class="sec">${esc(first.sec)}</div></div>`
+      ? `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`
       : '';
     const kinds = [...new Set(cards.map(c => c.k))];
     body = `<details class="howto"><summary title="How to do a review"><span class="q" aria-hidden="true">?</span><span class="sr">How to do a review</span></summary><ul class="howlist">${kinds.map(k => `<li>${esc(REVIEW[k]||REVIEW.content)}</li>`).join('')}<li>Try ${one ? 'the topic' : 'each topic'} from memory first, then check yourself against the spec points.</li></ul></details>
       ${one ? (first.p.length ? '<div>' + pointsHTML(first) + '</div>' : '') : `<div class="multi">${cards.map(c => `<div class="mcard"><div class="kind" style="justify-content:space-between"><span class="kind"><span class="rag ${lvClass(cs(c.id).lvl)}"></span><span class="subj">${icon(c.sid,16)}${esc(SUBJ[c.sid].name)}</span></span><span class="chip">${cur.cm && cur.cm[c.id] != null ? cur.cm[c.id] : refMin(c.id)} min</span></div>
-      <h3>${esc(c.n)}</h3>
+      <h3>${esc(c.n)}</h3>${matesHTML([c.id])}
       ${c.p.length ? pointsHTML(c) : ''}
       ${fromLast(c.id) ? `<div class="todoin"><div class="eyebrow">From last time</div>${fromLast(c.id)}</div>` : ''}</div>`).join('')}</div>`}`;
   }
@@ -2873,7 +2897,7 @@ const timerOpen = () => timer.running || timer.used > 0;
 // The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
 const TAB = () => current && current.tab || null;
-const sessCls = () => TAB()==='skip' ? 'off' : ['rate','help','mute','choose'].includes(TAB()) ? 'dim' : '';
+const sessCls = () => TAB()==='skip' ? 'off' : ['rate','mute','choose'].includes(TAB()) ? 'dim' : '';
 function sessButtons(cards, paper, howto, ratePanel){
   const started = timerOpen(), t = TAB(), off = t==='skip';   // all five look the same; the open one has a border
   const skip = off ? 'Undo' : doneOn(todayStr()) ? 'Can’t study any more today' : 'Can’t study today';
@@ -2885,12 +2909,11 @@ function sessButtons(cards, paper, howto, ratePanel){
   const these = cards.length > 1 ? 'these' : 'this';
   const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.', 'timerIntro') + timerHTML()
     : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
-    : t==='help' ? boxTop('Help', `Who can help with ${these} ${cards.length > 1 ? 'topics' : 'topic'}.`) + helpHTML(cards)
     : t==='mute' && cards.length===1 ? boxTop('Mute', 'Want a break from this topic? Pick how long it stays out of your plan. It comes back by itself after that.') + muteRowHTML(cards[0])
     : t==='choose' ? chooserHTML()
     : off ? `<div class="skipnote">${boxTop(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.')}</div>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
-    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="helpbtn"', 'Help', 'help') + (cards.length===1 ? tab('id="mutebtn"', 'Mute', 'mute') : '')}
+    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + (cards.length===1 ? tab('id="mutebtn"', 'Mute', 'mute') : '')}
     ${tab('data-choose="1"', 'Study something else', 'choose')}
     <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button></div>
     ${panel ? `<div class="spanel">${panel}</div>` : ''}`;
@@ -3284,7 +3307,6 @@ function bindNext(){
   document.querySelectorAll('#view [data-choose]').forEach(b => b.onclick = () => { if (current) return setTab('choose'); choosing = !choosing; const y = window.scrollY; render(); window.scrollTo(0, y); const el = $('#chooser'); if (el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); });
   // tabs under the topic
   const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; render(); window.scrollTo(0, y); };
-  on('helpbtn', () => setTab('help'));
   on('mutebtn', () => setTab('mute'));
   on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; toggleTimer(); } else setTab('timer'); });
   on('tpause', toggleTimer);
@@ -3311,7 +3333,15 @@ function bindNext(){
     current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
   on('anyway', () => { window.__anyway = true; render(); });
   on('ovundo', () => setOverride(todayStr(), null));
-  document.querySelectorAll('#view [data-mpick]').forEach(b => b.onclick = () => studyFor(b.dataset.mpick, +b.dataset.mmin));
+  document.querySelectorAll('#view [data-mpick]').forEach(b => b.onclick = () => (b.closest('.addp') ? addToday : studyFor)(b.dataset.mpick, +b.dataset.mmin));
+  on('addmore', () => { const y = window.scrollY; addOpen = !addOpen; chooseOpen = null; render(); window.scrollTo(0, y); const el = document.querySelector('.addp'); if (el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  // sessions added with Add more: start one now, or take it off today again (today's time shrinks back)
+  document.querySelectorAll('#view [data-qpick]').forEach(b => b.onclick = () => { const n = extraQ[+b.dataset.qpick]; if (!n) return;
+    extraQ = extraQ.filter(x => x !== n); if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
+    current = {...n, phase:'work', ratings:{}, pr:{}}; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
+  document.querySelectorAll('#view [data-qdrop]').forEach(b => b.onclick = () => { const n = extraQ[+b.dataset.qdrop]; if (!n) return;
+    const t = todayStr(), base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t)), y = window.scrollY;
+    extraQ = extraQ.filter(x => x !== n); setTodayMins(Math.max(planDoneOn(t), base - (n.mins || 45))); render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-mall]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseOpen = chooseOpen===+b.dataset.mall ? null : +b.dataset.mall; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-chsub]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseSid = b.dataset.chsub || null; chooseOpen = null; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-more]').forEach(b => b.onclick = () => {
@@ -3981,7 +4011,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-22 07:15';
+const APP_VER = '2026-12-22 07:35';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
