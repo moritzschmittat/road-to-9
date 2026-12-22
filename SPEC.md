@@ -189,6 +189,12 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3m. Today list on Study (22 Dec 2026)
+
+- Under the session card: "Today" with all of today's sessions. Done (from the log, by time) with a big green tick,
+  the one open now (▶, accent border), then the rest of today's plan (todayRest, dashed) with Do this now (data-pick)
+  and × (data-drop, takes it off today). Header: minutes done and minutes to go. Not on the Calendar tab.
+
 ## 3l. Emails after setup (22 Dec 2026)
 
 - The last setup step (study time) ends with "One more thing: our emails": add hello@roadto9.com to safe senders,

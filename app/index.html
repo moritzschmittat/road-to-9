@@ -616,6 +616,16 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .mdnote{font-size:13px;color:var(--muted);font-style:italic}
 .obsafe{display:grid;gap:8px;margin:22px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.obsafe h2{margin:0}.obsafe p{margin:0}.obsafe summary{cursor:pointer;font-weight:700}.obsafe details p{margin-top:6px}
 .muterow{display:grid;gap:8px}
+.tdl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.td{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.td > div{display:grid;gap:2px;min-width:0}.tdk{font-size:12px;font-weight:700;color:var(--muted)}.tds{display:flex;align-items:center;gap:6px;font-weight:700;flex-wrap:wrap}.tdt{font-size:14px;color:var(--muted)}
+.tdmark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;line-height:1;border:2px dashed var(--line);color:var(--muted)}
+.td.done .tdmark{background:var(--lv1);border:0;color:#fff;font-size:22px}
+.td.done .tds,.td.done .tdt{opacity:.75}
+.td.now{border-color:var(--accent)}.td.now .tdmark{border:2px solid var(--accent);color:var(--accent);font-size:14px}
+.td.next{border-style:dashed}
+.tdbtn{display:flex;gap:4px;align-items:center}
+@media (max-width:560px){.td{grid-template-columns:auto 1fr}.tdbtn{grid-column:2}}
 .mutelist{display:grid;gap:6px;margin-top:8px}.mutei{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mutei > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
 .lg.met{background:var(--green-soft);border:1px solid var(--green)}.lg.part{background:var(--blue-soft);border:1px solid var(--blue)}.lg.miss{background:var(--red-soft);border:1px solid var(--red)}.lg.off{background:var(--sunk);border:1px solid var(--line)}
@@ -1870,6 +1880,26 @@ function restOfToday(n){
 }
 let todayPlanned = null;   // minutes of everything listed for today: done + now + still to do
 // Works out the rest of today (shown in the week calendar), so "Do this now" and the quick refresher know what's planned
+/* Study: today's sessions. Done ones with a big tick, the one open now, then the rest of today's plan. */
+function todayListHTML(){
+  const today = todayStr();
+  const done = S.log.filter(l => l.d===today && ['learn','review','quick','paper'].includes(l.t)).sort((a,b) => (a.at||'') < (b.at||'') ? -1 : 1);
+  const rest = TAB()==='skip' ? [] : (todayRest || []);
+  if (!done.length && !current && !rest.length) return '';
+  const tm = at => at ? new Date(at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : '';
+  const sub = n => n.type==='paper' ? (SUBJ[n.sid] ? icon(n.sid,15) + esc(SUBJ[n.sid].name) : '') : [...new Set((n.cards||[]).filter(id => CARD[id]).map(id => CARD[id].sid))].map(x => icon(x,15) + esc(SUBJ[x].name)).join(', ');
+  const topics = n => n.type==='paper' ? 'Past paper' : (n.cards||[]).filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(' · ');
+  const doneMin = done.reduce((a, l) => a + (l.mins || 0), 0);
+  const left = (current ? (current.mins || 45) : 0) + rest.reduce((a, n) => a + (n.mins || 45), 0);
+  const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s};
+      return `<li class="td done"><span class="tdmark" aria-label="Done">✓</span><div><span class="tdk">${esc(tm(l.at))}${tm(l.at) ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div></li>`; })
+    .concat(current ? [`<li class="td now"><span class="tdmark" aria-label="Now">▶</span><div><span class="tdk">Now · ${esc(sessLabel(current).k)}</span><span class="tds">${sub(current)}</span><span class="tdt">${topics(current)}</span></div></li>`] : [])
+    .concat(rest.map((n, i) => `<li class="td next"><span class="tdmark" aria-hidden="true"></span><div><span class="tdk">${esc(sessLabel(n).k)}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div>
+      <span class="tdbtn"><button type="button" class="btn small ghost" data-pick="${i}">Do this now</button><button type="button" class="btn small ghost" data-drop="${i}" aria-label="Take this off today" title="Take this off today">×</button></span></li>`));
+  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Today</h2>
+    <span class="small muted">${doneMin ? fmtMin(doneMin) + ' done' : 'Nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length ? ' · all done' : ''}</span></div>
+    <ul class="tdl">${rows.join('')}</ul></section>`;
+}
 function planToday(info){
   const today = todayStr();
   const left = Math.max(0, info.target - planDoneOn(today) - (current ? (current.mins || 45) : 0));
@@ -2717,7 +2747,7 @@ function renderNext(){
   if (current) html += sessionHTML();
   }
   planToday(info);
-  html += '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
+  html += todayListHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
   $('#view').innerHTML = html;
   bindNext();
 }
@@ -3951,7 +3981,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-21 23:12';
+const APP_VER = '2026-12-22 07:15';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
