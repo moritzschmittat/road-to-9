@@ -609,7 +609,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .mday.miss{background:var(--red-soft);color:var(--red)}
 .mday.off{background:var(--sunk);color:var(--muted)}
 .mday[data-mday]{cursor:pointer}.mday[data-mday]:hover{filter:brightness(1.06)}.mday.open{outline:2px solid var(--ink);outline-offset:1px}
-.mdetail{grid-column:1 / -1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:2px 0 6px;min-width:0}
+.mdetail{grid-column:1 / -1;background:var(--surface);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:2px 0 6px;min-width:0}
 .mdhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mdhead h3{margin:0;font-size:16px}.mdhead button{margin-left:auto}
 .mdetail > p{margin:6px 0 4px}
 .mdlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
@@ -4032,7 +4032,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-22 15:47';
+const APP_VER = '2026-12-22 15:49';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
