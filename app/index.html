@@ -2858,7 +2858,7 @@ function sessionHTML(){
         <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${first.p.length ? pointsHTML(first) : ''}
         <div class="row flrow"><button class="btn primary" id="flgo" ${allIn ? '' : 'disabled'}>Start studying</button>
-          <button class="btn ghost small" data-flskip="later">Not taught yet</button><button class="btn ghost small" data-flskip="off">Not on my course</button></div></div></section>`;
+          <button class="btn ghost" data-flskip="later">Not taught yet</button><button class="btn ghost" data-flskip="off">Not on my course</button></div></div></section>`;
   }
   if (isLearn){
     head = `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`;
@@ -4022,7 +4022,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-22 07:54';
+const APP_VER = '2026-12-22 07:55';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
