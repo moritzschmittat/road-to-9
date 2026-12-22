@@ -1904,15 +1904,16 @@ function todayListHTML(){
     .concat(current ? [`<li class="td now"><span class="tdmark" aria-label="Now">▶</span><div><span class="tdk">Now · ${esc(sessLabel(current).k)}</span><span class="tds">${sub(current)}</span><span class="tdt">${topics(current)}</span></div></li>`] : [])
     .concat(queued.map((n, i) => nextRow(n, `data-qpick="${i}"`, `data-qdrop="${i}"`)))
     .concat(rest.map((n, i) => nextRow(n, `data-pick="${i}"`, `data-drop="${i}"`)));
-  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Today</h2>
-    <span class="small muted">${doneMin ? fmtMin(doneMin) + ' done' : 'Nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length ? ' · all done' : ''}</span></div>
+  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Today'}</h2>
+    <span class="small muted">${doneMin ? fmtMin(doneMin) + ' done' : 'Nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add more'}</button></div>
-    ${addOpen ? `<div class="spanel addp"><h2>Add more</h2><p class="small muted" style="margin:0">Pick a subject, then a topic by how confident you feel. ${current ? 'It’s added to today, after the session that’s open now.' : 'It starts straight away.'}</p>${pickerHTML()}</div>` : ''}</section>`;
+    ${addOpen ? `<div class="spanel addp"><h2>Add more</h2>${dayDone ? `<div class="row">${quickNext() ? '<button class="btn" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>` : ''}
+      <p class="small muted" style="margin:0">${dayDone ? 'Or pick' : 'Pick'} a subject, then a topic by how confident you feel. ${current ? 'It’s added to today, after the session that’s open now.' : 'It starts straight away.'}</p>${pickerHTML()}</div>` : ''}</section>`;
 }
 /* "Add more" at the bottom of Today: the same picker as Study something else, but the topic is ADDED to today
    (queued after the open session, and today's time grows by its length). With nothing open it starts straight away. */
-let addOpen = false;
+let addOpen = false, dayDone = false;   // dayDone: today's goal is reached and nothing is open
 // change today's study time and keep the open session and the queue as they are (setOverride would redraw without them)
 function setTodayMins(n){ const t = todayStr(), o = Object.assign({}, S.settings.overrides||{}); o[t] = n; S.settings.overrides = o; window.__anyway = false; save(true); }
 function addToday(id, mins){
@@ -2699,7 +2700,13 @@ function justRatedHTML(){
   return `<div class="savedbox" aria-live="polite"><h3>Saved. ${j.cards.length > 1 ? 'These topics come' : 'This topic comes'} back</h3>
     <ul>${j.cards.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span>${j.cards.length > 1 ? `<b>${esc(CARD[id].n)}</b> <span class="muted">${esc(SUBJ[CARD[id].sid].name)}</span><br>` : ''}${when(id)}</span></li>`).join('')}</ul>
     <p class="small muted">That’s the plan right now. It shifts after every rating, so the day can still move.</p>
-    <div class="row end"><button class="btn primary" id="savednext">Next topic <span aria-hidden="true">→</span></button></div></div>`;
+    <div class="row end"><button class="btn primary" id="savednext">${moreToday() ? 'Next topic <span aria-hidden="true">→</span>' : 'Done for today'}</button></div></div>`;
+}
+// is anything still on today's list (queued with Add more, or planned and not yet done)? If not, the Saved box says "Done for today"
+function moreToday(){
+  const t = todayStr(), info = dayInfo(t);
+  if (extraDay===t){ const done = new Set(S.log.filter(l => l.d===t).flatMap(l => l.c || [])); if (extraQ.some(n => !done.has(n.cards[0]))) return true; }
+  return !((info.target===0 || planDoneOn(t) >= info.target) && !window.__anyway);
 }
 document.addEventListener('click', e => { if (e.target.closest('#savednext')){ justRated.hold = false; render(); window.scrollTo({top:0, behavior:'smooth'}); } });
 /* Picking a topic yourself (Study something else, and "In the mood for more?" after the day's goal): one layout.
@@ -2737,6 +2744,7 @@ function renderNext(){
 
   html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + html;
   html += '<div class="cols"><div class="main">';
+  dayDone = false;
   // just saved: the topic card stays, greyed out, with when the topic comes back, until "Next topic"
   if (current && justRated) justRated.hold = false;
   const hold = !current && justRated && justRated.hold && justRated.d===today && justRated.shot && S.log.length && S.log[S.log.length - 1].at===justRated.at;
@@ -2746,10 +2754,12 @@ function renderNext(){
   if (!current){
     const restDay = info.target===0;
     const reached = planDoneOn(today)>=info.target && info.target>0;
-    if ((restDay || reached) && !window.__anyway){
+    dayDone = reached && !restDay && !info.skippedDay && !info.stoppedEarly && !window.__anyway;
+    if (dayDone){ /* goal reached: no card, only today's list with everything ticked and Add more */ }
+    else if ((restDay || reached) && !window.__anyway){
       html += `<section class="session"><div class="head"><div class="eyebrow">${restDay?'Day off':'Done for today'}</div>
         <h2 class="topic">${info.skippedDay ? 'Skipped today.' : info.stoppedEarly ? 'Finished for today.' : restDay ? esc(info.label)+'.' : 'Goal reached.'}</h2>
-        <p class="muted" style="margin:0">${info.skippedDay ? 'No problem. Anything that was due today moves to the front of the queue next time you study.' : info.stoppedEarly ? `You studied ${fmtMin(done)} today. Whatever was left moves to the front of the queue next time you study.` : restDay ? 'No revision planned today. Enjoy it.' : `You studied ${fmtMin(done)} today. Your brain stores it while you rest.`}</p></div>
+        <p class="muted" style="margin:0">${info.skippedDay ? 'No problem. Anything that was due today moves to the front of the queue next time you study.' : info.stoppedEarly ? `You studied ${fmtMin(done)} today.` : restDay ? 'No revision planned today. Enjoy it.' : `You studied ${fmtMin(done)} today. Your brain stores it while you rest.`}</p></div>
         <div class="row">${info.skippedDay || info.stoppedEarly ? `<button class="btn small" id="ovundo2">${info.skippedDay ? 'Undo, I can study today' : 'Undo, I can study more'}</button>` : restDay
           ? `<span class="small muted">Skip it and study instead:</span><button class="btn primary small" data-ov="45">45 min</button><button class="btn small" data-ov="90">1h 30m</button><button class="btn small" data-ov="135">2h 15m</button>`
           : `<span class="moreq">In the mood for more?</span>${quickNext() ? '<button class="btn primary" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>
@@ -3334,6 +3344,7 @@ function bindNext(){
   on('anyway', () => { window.__anyway = true; render(); });
   on('ovundo', () => setOverride(todayStr(), null));
   document.querySelectorAll('#view [data-mpick]').forEach(b => b.onclick = () => (b.closest('.addp') ? addToday : studyFor)(b.dataset.mpick, +b.dataset.mmin));
+  { const ap = document.querySelector('#view .addp'); if (ap) ap.addEventListener('click', e => { if (e.target.closest('[data-quick],[data-more],[data-extra]')) addOpen = false; }, true); }
   on('addmore', () => { const y = window.scrollY; addOpen = !addOpen; chooseOpen = null; render(); window.scrollTo(0, y); const el = document.querySelector('.addp'); if (el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); });
   // sessions added with Add more: start one now, or take it off today again (today's time shrinks back)
   document.querySelectorAll('#view [data-qpick]').forEach(b => b.onclick = () => { const n = extraQ[+b.dataset.qpick]; if (!n) return;

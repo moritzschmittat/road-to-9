@@ -189,6 +189,14 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3o. Done for today (22 Dec 2026)
+
+- When nothing is left on today's list (goal reached, nothing queued), the Saved box's button reads "Done for today"
+  instead of "Next topic" (moreToday()). It closes the session.
+- With the goal reached and nothing open, Study shows no "Goal reached" card any more: only today's list, headed
+  "Done for today", every row ticked, with Add more. The old card's options (quick refresher, refresh about 20 min,
+  45 min, 1 hour) sit at the top of the Add more panel in that state. Day off, skipped and finished-early cards stay.
+
 ## 3n. Friends' names instead of Help; Add more (22 Dec 2026)
 
 - The Help button and its box are gone. Friends in the student's groups who share a topic as very strong (opt-in
