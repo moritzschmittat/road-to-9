@@ -189,6 +189,12 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3q. Today rows: Do this now, Not today, Mute (22 Dec 2026)
+
+- Each planned row in Today has three buttons. "Not today" is the old × (takes the session off today). "Mute" (one-topic
+  sessions only) opens the 3 days / 1 week / 2 weeks choice under the row and mutes that topic without touching the open
+  session; a topic added with Add more also gives its time back.
+
 ## 3p. One-tap rating wherever a topic is rated for the first time (22 Dec 2026)
 
 - Setup and first looks already rate a whole topic with one tap. The subject board now does too: every topic that is
