@@ -618,6 +618,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .mdtopics{display:grid !important;gap:3px}.mdtopic{display:flex;align-items:flex-start;gap:6px;font-size:14px}.mdtopic .rag{margin-top:3px}.mdtopic .rag{flex:none}
 .mdnote{font-size:13px;color:var(--muted);font-style:italic}
 .obsafe{display:grid;gap:8px;margin:22px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.obsafe h2{margin:0}.obsafe p{margin:0}.obsafe summary{cursor:pointer;font-weight:700}.obsafe details p{margin-top:6px}
+.hsteps{margin:6px 0 0;padding-left:22px;display:grid;gap:6px}#remind summary{cursor:pointer;font-weight:700}#remind details{margin-top:12px}#remind select{width:auto}
 .muterow{display:grid;gap:8px}
 .tdl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .td{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);min-width:0}
@@ -3839,6 +3840,7 @@ function renderPlan(){
         <div class="paprows">${(s.papers[x.id]||[]).map(q => paperRow(q)).join('')}</div>
         <button class="btn small ghost" data-addpaper="${x.id}">+ Add paper</button></div>`).join('')}</div></section>
     <div class="acctgrid">
+    ${remindPanel()}
     <section class="panel" id="backup"><h2>Download your data</h2>
       <div class="row"><button class="btn primary" id="exphtml">Readable copy</button><button class="btn" id="exp">Data file</button></div>
       <p class="small muted" style="margin:8px 0 0">The readable copy opens in any browser and prints. The data file moves your planner to another account.</p>
@@ -3880,7 +3882,7 @@ function renderPlan(){
   const autosave = full => { clearTimeout(saveT); if (!document.body.contains(nameEl)) return;   // Settings is no longer on screen
     collect(); const y = window.scrollY; save(!full); if (full) window.scrollTo(0, y); setSync('Settings saved');
     const m = $('#savedmsg'); if (m) m.textContent = '✓ Saved'; };
-  const skipAuto = el => !el.closest || el.closest('#deldetails, .missbox, #invpanel, #backup, #feelbox') || el.matches('[data-theme-set]');
+  const skipAuto = el => !el.closest || el.closest('#deldetails, .missbox, #invpanel, #backup, #feelbox, #remind') || el.matches('[data-theme-set]');
   // #view stays in place between pages, so swap the listeners rather than add more each time Settings opens
   const view = $('#view');
   if (planListeners) planListeners.forEach(([t, f]) => view.removeEventListener(t, f));
@@ -3888,7 +3890,7 @@ function renderPlan(){
                    ['change', e => { if (skipAuto(e.target)) return; autosave(e.target.matches('[data-subj]')); }]];
   planListeners.forEach(([t, f]) => view.addEventListener(t, f));
   $('#uname').addEventListener('blur', e => { const el = e.target; if (!el.value.trim()){ el.setCustomValidity('Add your first name or a nickname.'); el.reportValidity(); el.value = s.name || ''; el.setCustomValidity(''); } });
-  bindBackup();
+  bindBackup(); fillRemind();
   bindAccount(); bindMissing();
   const u = $('#undo'); if (u) u.onclick = () => {
     const l = S.log.pop(); if (!l) return;
@@ -3924,9 +3926,90 @@ function renderLogin(msg){
         : /rate|seconds/i.test(error.message || '') ? '⚠ Please wait a minute before asking for another link.' : '⚠ Couldn’t send the link: ' + error.message;
       return;
     }
+    if (onHomeScreen()) return codeForm(email);   // an email link opens in the browser, not in the home-screen app
     m.innerHTML = '✓ Check your inbox for an email from Road to 9 and tap the link in it. You can close this tab.';
   };
 }
+/* Signing in inside the home-screen app: the code from the email, or the copied link (also when Outlook has rewritten it). */
+function codeForm(email){
+  $('#loginform').outerHTML = `<form id="codeform">
+      <input id="lcode" required autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Code from the email" aria-label="Code or copied link from the email">
+      <button class="btn primary" type="submit">Sign in</button></form>`;
+  $('#lmsg').innerHTML = `✓ We’ve emailed ${esc(email)}. Type the code from that email here. No code in it? Press and hold the button in the email, copy the link and paste it here. <a href="./">Start again</a>`;
+  $('#lcode').focus();
+  $('#codeform').onsubmit = async ev => {
+    ev.preventDefault(); let v = $('#lcode').value.trim(); const m = $('#lmsg'), b = $('#codeform button');
+    try { v = decodeURIComponent(v); } catch(e){}
+    const link = v.match(/token_hash=([\w-]+)/), code = v.replace(/\s/g, '');
+    if (!link && !/^\d{6,10}$/.test(code)){ m.textContent = '⚠ That doesn’t look like the code or the link from the email.'; return; }
+    b.disabled = true; m.textContent = 'Signing you in…';
+    const {data, error} = await sb.auth.verifyOtp(link ? {token_hash: link[1], type: 'magiclink'} : {email, token: code, type: 'email'});
+    if (error || !data.session){ b.disabled = false; m.innerHTML = '⚠ That code or link is wrong, has been used or has run out. <a href="./">Ask for a new one</a>.'; return; }
+    location.hash = '#study'; startApp(data.session.user);
+    sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT' && USER){ USER = null; renderLogin(''); } });
+  };
+}
+
+/* ---------- on the phone: home screen icon and the optional daily reminder ---------- */
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const isPhone = () => isIOS() || /Android/.test(navigator.userAgent);
+const onHomeScreen = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+let installAsk = null;   // Android and Chrome offer their own "install" window; keep it for our button
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installAsk = e; document.querySelectorAll('[data-install]').forEach(b => b.hidden = false); });
+function homeScreenSteps(){
+  return isIOS() ? `<ol class="hsteps"><li>Tap the <b>Share</b> button (the square with an arrow pointing up). In some versions it’s behind the <b>···</b> button.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Road to 9 from the new icon and sign in once more. After you ask for the email, that screen tells you what to do.</li></ol>`
+    : `<button type="button" class="btn" data-install ${installAsk ? '' : 'hidden'}>Add to home screen</button>
+      <ol class="hsteps"><li>Open the browser menu (<b>⋮</b>, usually at the top right).</li><li>Tap <b>Add to Home screen</b> or <b>Install</b>.</li></ol>`;
+}
+document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('[data-install]'); if (!b || !installAsk) return;
+  const a = installAsk; installAsk = null; a.prompt(); const r = await a.userChoice.catch(() => null); b.hidden = true;
+  if (r && r.outcome==='accepted') b.insertAdjacentHTML('afterend', '<p class="small" role="status">✓ Added. Look for the Road to 9 icon.</p>'); });
+
+const REMIND_READY = false;   // set to true once migration 017 is applied
+const REMIND_TIMES = Array.from({length: 29}, (_, i) => 420 + i*30);   // 07:00 to 21:00, nothing at night
+const rClock = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+async function remindSub(){ if (!REMIND_READY || !canPush()) return null; const r = await navigator.serviceWorker.getRegistration('/app/'); return r ? r.pushManager.getSubscription() : null; }
+const remindPanel = () => !REMIND_READY && (!isPhone() || onHomeScreen()) ? '' : `<section class="panel" id="remind"><h2>${REMIND_READY ? 'Reminders and home screen' : 'Home screen'}</h2>${REMIND_READY ? '<div id="remindbody" class="small muted">Checking this device…</div>' : ''}
+    ${isPhone() && !onHomeScreen() ? `<details${isIOS() ? ' open' : ''}><summary>Put Road to 9 on your home screen</summary>${homeScreenSteps()}</details>` : ''}</section>`;
+async function fillRemind(note){
+  const box = () => $('#remindbody'); if (!box()) return;
+  const put = h => { if (box()) box().innerHTML = h + (note ? `<p class="small" role="status" style="margin:8px 0 0">${note}</p>` : ''); };
+  if (DEMO) return put('In your own account you can switch on one reminder a day here. Off unless you want it.');
+  if (!canPush()) return put(isIOS() && !onHomeScreen() ? 'You can get one reminder a day. On an iPhone or iPad this only works from the home screen icon, so add that first, then come back here in the app.'
+    : 'This browser can’t show reminders. They work in Chrome, Edge, Firefox and Safari.');
+  if (Notification.permission==='denied') return put('Notifications from Road to 9 are blocked on this device. To get reminders, allow them in your browser or phone settings first.');
+  let at = null;
+  try { const sub = await remindSub(); if (sub){ const {data, error} = await sb.rpc('my_reminder', {p_endpoint: sub.endpoint}); if (error) throw error; at = data; } }
+  catch(e){ return put('Connect to the internet to change your reminder.'); }
+  put(`<p style="margin:0 0 8px">One reminder a day at the time you pick (UK time), only on study days and only if you haven’t studied yet. It never says what you’re studying. If you stop using Road to 9 for two weeks, the reminders stop too.</p>
+    <div class="row"><label for="rtime">Time</label><select id="rtime">${REMIND_TIMES.map(m => `<option value="${m}"${m===(at || 1020) ? ' selected' : ''}>${rClock(m)}</option>`).join('')}</select>
+    ${at ? '<button type="button" class="btn ghost" id="roff">Switch off</button>' : '<button type="button" class="btn" id="ron">Switch on</button>'}</div>
+    ${at ? `<p class="small" style="margin:8px 0 0">✓ On for this device, at ${rClock(at)}.</p>` : ''}`);
+  const time = () => +$('#rtime').value;
+  if ($('#ron')) $('#ron').onclick = async () => { const t = time(), b = $('#ron'); b.disabled = true; fillRemind(await remindOn(t)); };
+  if ($('#roff')) $('#roff').onclick = async () => { $('#roff').disabled = true; await remindOff(); fillRemind('Reminders are off on this device.'); };
+  if (at) $('#rtime').onchange = async () => { const err = await remindSave(await remindSub(), time()); fillRemind(err ? '⚠ That didn’t save. Try again.' : ''); };
+}
+const remindSave = async (sub, at) => { const k = sub.toJSON().keys; return (await sb.rpc('save_reminder', {p_endpoint: sub.endpoint, p_p256dh: k.p256dh, p_auth: k.auth, p_at: at})).error; };
+async function remindOn(at){
+  try {
+    if (await Notification.requestPermission() !== 'granted') return 'No problem, reminders stay off.';   // asked only after a tap on Switch on
+    const url = sb.functions.url || (SB_URL + '/functions/v1');
+    const {key} = await (await fetch(url + '/remind')).json();
+    await navigator.serviceWorker.register('/app/sw.js', {scope: '/app/'}); const reg = await navigator.serviceWorker.ready;
+    const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe();
+    const raw = Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
+    const sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: raw});
+    const err = await remindSave(sub, at); if (err){ await sub.unsubscribe(); throw err; }
+    const r = await callFn('remind', {endpoint: sub.endpoint});
+    return r && r.ok ? 'You should see a first notification in a moment.' : 'Saved, but the first notification didn’t go out. If you get none tomorrow, tell us at hello@roadto9.com.';
+  } catch(e){ return '⚠ That didn’t work on this device. Check you’re online and try again.'; }
+}
+async function remindOff(){
+  try { const sub = await remindSub(); if (!sub) return; await sb.rpc('drop_reminder', {p_endpoint: sub.endpoint}); await sub.unsubscribe(); } catch(e){}
+}
+
 async function callFn(name, body){
   if (DEMO) return {error: 'Not in the test drive. In your own account this works.'};
   if (!sb || !sb.functions) return {error: 'Not available.'};
@@ -4040,6 +4123,7 @@ async function signOut(){
   signingOut = true; stopTimer(); current = null;   // a session in progress stays online, to pick up after signing in again
   try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); } catch(e){}   // nothing left behind on a shared computer
   if (liveChannel) sb.removeChannel(liveChannel);
+  await Promise.race([remindOff(), new Promise(r => setTimeout(r, 3000))]);   // no reminders on a device nobody is signed in on
   await sb.auth.signOut().catch(() => {});
   location.hash = ''; location.reload();
 }
@@ -4174,7 +4258,10 @@ function renderOnboarding(){
         <details><summary>How?</summary><p class="small"><b>Outlook</b> (most school accounts): Settings → Mail → Junk email → Safe senders → Add, then type hello@roadto9.com.<br>
           <b>Gmail</b>: add hello@roadto9.com to your contacts. <b>iPhone Mail</b>: open one of our emails, tap our name, then Add to Contacts.</p></details>
         <p class="small muted" style="margin:0">Apart from sign-in links, we send you one email two days from now if you haven't started yet. That's it.</p></div>
-      
+      ${isPhone() && !onHomeScreen() ? `<div class="obsafe" id="obhome"><h2>Put Road to 9 on your home screen</h2>
+        <p>It opens like an app, with nothing to download. You can also do this later from Settings.</p>
+        ${homeScreenSteps()}
+        ${REMIND_READY ? `<p class="small muted" style="margin:0">Want one reminder a day? Switch it on in Settings${isIOS() ? ', once you’re in the home screen app' : ''}. It’s off unless you do.</p>` : ''}</div>` : ''}
       <div class="obnav"><button class="btn ghost" id="obback">Back</button><button class="btn primary" id="obnext">Let’s go</button></div>`;
   }
   $('#view').innerHTML = `<div class="ob">${steps}${body}</div>`;

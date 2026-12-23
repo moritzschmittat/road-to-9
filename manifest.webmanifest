@@ -4,7 +4,7 @@
   "description": "The GCSE revision planner. We do the planning, you do the learning.",
   "start_url": "/app/#study",
   "scope": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#06111d",
   "theme_color": "#06111d",
   "icons": [

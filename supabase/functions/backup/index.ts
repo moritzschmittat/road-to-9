@@ -30,6 +30,16 @@ function mailer() {
   const pass = Deno.env.get("SMTP_PASS");
   return pass ? nodemailer.createTransport({ host: Deno.env.get("SMTP_HOST") ?? "gukm1088.siteground.biz", port: 465, secure: true, auth: { user: "hello@roadto9.com", pass } }) : null;
 }
+// Sends the email, then a separate copy to hello@ so Moritz can see what went out, to whom and when (a Gmail filter files it).
+// deno-lint-ignore no-explicit-any
+async function sendWithCopy(mail: any, m: { from: string; to: string; subject: string; text: string; html?: string }) {
+  await mail.sendMail(m);
+  const at = new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" });
+  try {
+    await mail.sendMail({ from: '"Road to 9 sent mail" <hello@roadto9.com>', to: "hello@roadto9.com", subject: `[Sent copy] ${m.subject}`,
+      text: `Sent to: ${m.to}\nWhen: ${at} (UK)\n\n----------\n\n${m.text}` });
+  } catch (e) { console.error("copy failed", e); }   // the student's email has gone; a missing copy changes nothing for them
+}
 const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 
 // Once, 2 days after finishing setup: if the student hasn't done a single session yet, one email saying the plan is ready.
@@ -52,7 +62,7 @@ async function firstNudge(svc: any, users: any[], progress: any[]) {
     if ((d.log ?? []).some((l: { t: string }) => ["learn", "review", "quick", "paper"].includes(l.t))) continue;   // already studying
     const name = String(st.name ?? "").trim().split(/\s+/)[0].slice(0, 30);
     try {
-      await mail.sendMail({
+      await sendWithCopy(mail, {
         from: '"Road to 9" <hello@roadto9.com>', to: u.email,
         subject: "Your first Road to 9 session is ready",
         text: `Hi${name ? " " + name : ""},\n\nYou've set up Road to 9 and your plan is ready.\n\n` +
@@ -103,7 +113,7 @@ async function lateNudge(svc: any, users: any[], progress: any[]) {
       // marked first: if the mark fails nothing is sent, so nobody can get it twice
       const { error } = await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), first_nudge_at: new Date().toISOString() } });
       if (error) throw error;
-      await mail.sendMail({
+      await sendWithCopy(mail, {
         from: '"Moritz, Road to 9" <hello@roadto9.com>', to: u.email, subject: "Your Road to 9 plan is still here",
         text: `Hi${name ? " " + name : ""},\n\n${p1}\n\n${p2}\n\nOpen my plan: ${APP}\n\n${p3}\n\n${p4}\n\nMoritz\nRoad to 9`,
         html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:8px;color:#13202b;line-height:1.5">
@@ -148,7 +158,7 @@ async function tidy(svc: any, users: any[], progress: any[]) {
     if (!mail) break;   // no warning can go out, so nobody gets nearer to deletion
     const on = new Date(now + WARN_DAYS * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
     try {
-      await mail.sendMail({
+      await sendWithCopy(mail, {
         from: '"Road to 9" <hello@roadto9.com>', to: u.email,
         subject: "Your Road to 9 account will be deleted on " + on,
         text: `Hello,\n\nYou haven't used Road to 9 for almost a year, so we'll delete your account and your planner on ${on}.\n\n` +

@@ -189,6 +189,17 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3s. Phone: home screen, code sign-in, reminders (23 Dec 2026)
+
+- manifest display is standalone: iPhones only allow web notifications from a home screen app. That app has its own storage and
+  email links open in Safari, so when it runs standalone the sign-in screen takes the emailed code or the pasted link (codeForm;
+  also unwraps Outlook safe links). The Supabase "Magic link" template must contain {{ .Token }} (supabase/email/magic-link.html).
+- End of setup (phones only) and Settings show how to add the icon (homeScreenSteps; Android's own install window when offered).
+- Reminders: one a day at a chosen time (07:00 to 21:00 UK), per device, off by default, text never says what is studied; skipped on days off,
+  skipped days and once something is done today; stop after two weeks without a session. Migration 017, function remind, app/sw.js.
+  HIDDEN until migration 017 is applied: then set REMIND_READY = true and update privacy.html, how.html and the DPIA addendum list.
+- Automatic emails (not sign-in links) are also copied to hello@ as "[Sent copy] ..." (sendWithCopy in the backup function).
+
 ## 3r. One-off reminder, 28 Dec 2026
 
 - lateNudge in the backup function: students who set up before 20 Dec 2026 and haven't studied get one personal email,
