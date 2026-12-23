@@ -189,6 +189,12 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - Not in the nightly backup; the history can't be rebuilt for accounts deleted later, so it's only as complete as
   the rows saved each night.
 
+## 3r. One-off reminder, 28 Dec 2026
+
+- lateNudge in the backup function: students who set up before 20 Dec 2026 and haven't studied get one personal email,
+  signed Moritz, on the first nightly run from 28 Dec (last try 31 Dec). At most 6, else nothing is sent. Same mark as the
+  automatic email (first_nudge_at), so nobody gets both. The function can be cleaned up after 31 Dec.
+
 ## 3q. Today rows: Do this now, Not today, Mute (22 Dec 2026)
 
 - Each planned row in Today has three buttons. "Not today" is the old × (takes the session off today). "Mute" (one-topic

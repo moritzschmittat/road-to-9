@@ -20,6 +20,9 @@ const NUDGE_WITHIN = 30;   // ...and not later than this: one "your first sessio
 const MAX_NUDGE = 30;      // safety: at most this many a night
 const NUDGE_FROM = "2026-12-20";   // only setups finished from this day on (the email started on 22 Dec 2026)
 
+const LATE_ON = "2026-12-28", LATE_UNTIL = "2026-12-31";   // one-off reminder for setups before NUDGE_FROM: first night, last night
+const MAX_LATE = 6;        // the group was 6 students on 23 Dec 2026; more than that means something is wrong, so nothing is sent
+
 // Email goes out through Resend when RESEND_KEY is set (better delivery to school Outlook), else SiteGround as before.
 function mailer() {
   const rk = Deno.env.get("RESEND_KEY");
@@ -71,6 +74,49 @@ async function firstNudge(svc: any, users: any[], progress: any[]) {
     } catch (e) { console.error("nudge: email failed", e); }
   }
   console.log(`nudge: sent ${sent}`);
+}
+
+// One-off, 28 Dec 2026: students who set up before the automatic email existed and still haven't studied get one personal
+// reminder. Uses the same mark (first_nudge_at), so nobody ever gets both emails or the same one twice.
+// deno-lint-ignore no-explicit-any
+async function lateNudge(svc: any, users: any[], progress: any[]) {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+  if (today < LATE_ON || today > LATE_UNTIL) return;
+  const mail = mailer(); if (!mail) return;
+  const admins = (Deno.env.get("ADMIN_EMAILS") ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+  const doc = new Map(progress.map((p: { user_id: string; doc: any }) => [p.user_id, p.doc]));
+  const list = users.filter((u) => {
+    if (!u.email || admins.includes(u.email.toLowerCase()) || u.app_metadata?.first_nudge_at) return false;
+    const d = doc.get(u.id), st = d?.settings;
+    if (!st?.onboarded || !st.startedOn || st.startedOn >= NUDGE_FROM) return false;
+    return !(d.log ?? []).some((l: { t: string }) => ["learn", "review", "quick", "paper"].includes(l.t));
+  });
+  if (list.length > MAX_LATE) { console.error(`late nudge: ${list.length} students, more than expected, nothing sent`); return; }
+  let sent = 0;
+  for (const u of list) {
+    const name = String(doc.get(u.id).settings.name ?? "").trim().split(/\s+/)[0].slice(0, 30);
+    const p1 = "You set up Road to 9 a few weeks ago, and your plan is still there with your subjects and ratings saved.";
+    const p2 = "If you'd like to try it over the holidays, start with one session. It covers one topic and takes about 20 to 45 minutes. You rate how it went, and the plan picks what comes next.";
+    const p3 = "If something put you off or didn't make sense, reply and tell me. Only a few people are using it so far, so I can still change things.";
+    const p4 = "This is the only reminder I'll send.";
+    try {
+      // marked first: if the mark fails nothing is sent, so nobody can get it twice
+      const { error } = await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), first_nudge_at: new Date().toISOString() } });
+      if (error) throw error;
+      await mail.sendMail({
+        from: '"Moritz, Road to 9" <hello@roadto9.com>', to: u.email, subject: "Your Road to 9 plan is still here",
+        text: `Hi${name ? " " + name : ""},\n\n${p1}\n\n${p2}\n\nOpen my plan: ${APP}\n\n${p3}\n\n${p4}\n\nMoritz\nRoad to 9`,
+        html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:8px;color:#13202b;line-height:1.5">
+  <p>Hi${name ? " " + esc(name) : ""},</p><p>${p1}</p><p>${p2}</p>
+  <p style="margin:22px 0"><a href="${APP}" style="display:inline-block;background:#1f45d6;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold">Open my plan</a></p>
+  <p>${p3}</p><p>${p4}</p><p>Moritz<br>Road to 9</p>
+  <p style="font-size:12px;color:#566775;margin-top:22px">Road to 9 is run by Schmittat Ltd. Questions: hello@roadto9.com</p>
+</div>`,
+      });
+      sent++;
+    } catch (e) { console.error("late nudge: failed", e); }
+  }
+  console.log(`late nudge: sent ${sent}`);
 }
 
 // After the nightly backup: warn, then delete, accounts nobody has used for 12 months.
@@ -192,5 +238,6 @@ Deno.serve(async (req) => {
   // The backup is safely made; now the 12-month clean-up (never stops the backup from being returned).
   try { await tidy(svc, raw, progress ?? []); } catch (e) { console.error("tidy failed", e); }
   try { await firstNudge(svc, raw, progress ?? []); } catch (e) { console.error("nudge failed", e); }
+  try { await lateNudge(svc, raw, progress ?? []); } catch (e) { console.error("late nudge failed", e); }
   return new Response(out, { headers: { "Content-Type": "application/octet-stream", "Cache-Control": "no-store" } });
 });
