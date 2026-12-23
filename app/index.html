@@ -3965,7 +3965,7 @@ document.addEventListener('click', async e => { const b = e.target.closest && e.
   const a = installAsk; installAsk = null; a.prompt(); const r = await a.userChoice.catch(() => null); b.hidden = true;
   if (r && r.outcome==='accepted') b.insertAdjacentHTML('afterend', '<p class="small" role="status">✓ Added. Look for the Road to 9 icon.</p>'); });
 
-const REMIND_READY = false;   // set to true once migration 017 is applied
+const REMIND_READY = true;   // needs migration 017 and the edge function "remind"
 const REMIND_TIMES = Array.from({length: 29}, (_, i) => 420 + i*30);   // 07:00 to 21:00, nothing at night
 const rClock = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
 const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -4129,7 +4129,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-23 18:33';
+const APP_VER = '2026-12-23 18:47';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

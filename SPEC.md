@@ -197,7 +197,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - End of setup (phones only) and Settings show how to add the icon (homeScreenSteps; Android's own install window when offered).
 - Reminders: one a day at a chosen time (07:00 to 21:00 UK), per device, off by default, text never says what is studied; skipped on days off,
   skipped days and once something is done today; stop after two weeks without a session. Migration 017, function remind, app/sw.js.
-  HIDDEN until migration 017 is applied: then set REMIND_READY = true and update privacy.html, how.html and the DPIA addendum list.
+  Live since 23 Dec 2026 (REMIND_READY).
 - Automatic emails (not sign-in links) are also copied to hello@ as "[Sent copy] ..." (sendWithCopy in the backup function).
 
 ## 3r. One-off reminder, 28 Dec 2026
