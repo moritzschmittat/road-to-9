@@ -724,7 +724,12 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .tgtbox{justify-items:end}.tline{margin:8px 0 0}
 .pmarks{display:grid;gap:6px;background:var(--sunk);border-radius:12px;padding:12px 14px}
 .icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow .small{flex:1 1 260px}
-.firstlook{display:grid;gap:12px;padding:16px;border:2px solid var(--accent);border-radius:14px;margin-top:12px}.firstlook p{margin:0}
+.firstlook{display:grid;gap:16px;padding:18px 20px 20px;background:var(--sunk);border-radius:12px;margin-top:12px}.firstlook p{margin:3px 0 0}.firstlook h3{font-size:20px}
+.flcol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.flcol button{border:0;border-radius:10px;min-height:56px;font-size:15px;font-weight:800;cursor:pointer}
+.flcol button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sunk),0 0 0 6px var(--ink)}
+@media (hover:hover){.flcol button:hover{filter:brightness(1.06)}}
+.flhint{min-height:46px;display:inline-flex;align-items:center}.flskip{margin-left:auto;gap:8px;flex-wrap:wrap}.firstlook .btn.ghost{background:var(--surface)}
+@media (max-width:560px){.firstlook{padding:16px 14px}.flcol{grid-template-columns:1fr}.flcol button{min-height:48px}.flskip{margin-left:0}}
 .flrow{gap:8px;flex-wrap:wrap;align-items:center}
 .restnote{flex-basis:100%;margin:0;padding:8px 12px;border-radius:10px;background:var(--sunk);color:var(--ink)}
 .timer.brk{border:2px solid #ff9f43}.timer.brk .clock{color:#ff9f43}.brkover{margin:0;color:#ff9f43;font-weight:700}
@@ -2987,12 +2992,12 @@ function sessionHTML(){
   if (isLearn && st.st==='unrated'){   // first look: one tap for the whole topic, then study it (points are rated after the session)
     const allIn = first.p.every((_, j) => cur.pr[pk(first.id, j)] != null);
     return `<section class="session ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>
-      <div class="firstlook"><div class="eyebrow">First look · about a minute</div>
-        <p>You haven’t rated this topic yet. How well do you know it right now? Tap one colour for the whole topic. You rate each spec point after the session.</p>
-        <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
-        ${first.p.length ? pointsHTML(first) : ''}
-        <div class="row flrow"><button class="btn primary" id="flgo" ${allIn ? '' : 'disabled'}>Start studying</button>
-          <button class="btn ghost" data-flskip="later">Not taught yet</button><button class="btn ghost" data-flskip="off">Not on my course</button></div></div></section>`;
+      <div class="firstlook"><div><h3 id="flq">First, how well do you know this topic?</h3>
+          <p class="muted">Tap a colour. A quick guess is fine: you rate each point after the session.</p></div>
+        <div class="allrow flcol" data-id="${first.id}" role="group" aria-labelledby="flq">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.length > 0 && first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}">${LVNAME[v]}</button>`).join('')}</div>
+        <div class="row flrow">${allIn ? '<button class="btn primary" id="flgo">Start studying</button>' : '<b class="flhint">Tap a colour to start</b>'}
+          <span class="row flskip"><button class="btn ghost" data-flskip="later">Not taught yet</button><button class="btn ghost" data-flskip="off">Not on my course</button></span></div></div>
+      ${first.p.length ? pointsHTML(first) : ''}</section>`;
   }
   if (isLearn){
     head = `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`;
