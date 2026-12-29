@@ -306,3 +306,5 @@ section.launch + section{border-top:1px solid var(--line)}
 .hero h1{white-space:nowrap}
 @media (min-width:861px){.hero .grid{grid-template-columns:auto minmax(0,1fr);gap:clamp(36px,5vw,64px)}.hero .grid > :first-child{max-width:min(560px,50vw)}.hero h1{font-size:clamp(40px,4.9vw,56px)}}
 @media (max-width:400px){.hero h1{font-size:clamp(26px,9vw,34px)}}
+/* a hidden table ignores width:1px and would widen the page on phones */
+table.sr-only{display:block;left:0;contain:strict}

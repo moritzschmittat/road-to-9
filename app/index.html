@@ -1206,6 +1206,8 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 /* phones: the month shows the day and the minutes; the goal and the holiday are one tap away */
 @media (max-width:520px){:root .mday .mc small,:root .mday .mhol{display:none}:root .mday .mc b{font-size:var(--t-small)}:root .mday{min-height:50px;overflow:hidden}}
 @media (max-width:350px){:root nav a{padding:8px 4px}:root nav{padding:3px}:root .mday{padding:4px 1px}:root .mday .mc b{font-size:var(--t-tiny)}:root .tdk{white-space:normal}:root .tdl1{flex-wrap:wrap;gap:0 10px}:root .gcard{min-width:0}:root .ggrid{grid-template-columns:minmax(0,1fr)}}
+/* finished, skipped or day off: buttons the size of Add topic */
+:root .offbtns .btn{padding:10px 13px;min-height:46px}
 </style>
 </head>
 <body>
@@ -2947,11 +2949,11 @@ function renderNext(){
     dayDone = reached && !restDay && !info.skippedDay && !info.stoppedEarly && !window.__anyway;
     if (dayDone){ /* goal reached: no card, only today's list with everything ticked and Add topic */ }
     else if ((restDay || reached) && !window.__anyway){
-      html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">${restDay?'Day off':'Done for today'}</div>
+      html += `<section class="session">${STUDY_H}<div class="head">${restDay && !info.skippedDay ? '<div class="eyebrow">Day off</div>' : ''}
         <h2 class="topic">${info.skippedDay ? 'Skipped today.' : info.stoppedEarly ? 'Finished for today.' : restDay ? esc(info.label)+'.' : 'Goal reached.'}</h2>
         <p class="muted" style="margin:0">${info.skippedDay ? 'No problem. Anything that was due today moves to the front of the queue next time you study.' : info.stoppedEarly ? `You studied ${fmtMin(done)} today.` : restDay ? 'No revision planned today. Enjoy it.' : `You studied ${fmtMin(done)} today. Your brain stores it while you rest.`}</p></div>
-        <div class="row">${info.skippedDay || info.stoppedEarly ? `<button class="btn small" id="ovundo2">${info.skippedDay ? 'Undo, I can study today' : 'Undo, I can study more'}</button>` : restDay
-          ? `<span class="small muted">Skip it and study instead:</span><button class="btn primary small" data-ov="45">45 min</button><button class="btn small" data-ov="90">1h 30m</button><button class="btn small" data-ov="135">2h 15m</button>`
+        <div class="row offbtns">${info.skippedDay || info.stoppedEarly ? `<button class="btn" id="ovundo2">${info.skippedDay ? 'Undo, I can study today' : 'Undo, I can study more'}</button>` : restDay
+          ? `<span class="small muted">Skip it and study instead:</span><button class="btn primary" data-ov="45">45 min</button><button class="btn" data-ov="90">1h 30m</button><button class="btn" data-ov="135">2h 15m</button>`
           : `<span class="moreq">In the mood for more?</span>${quickNext() ? '<button class="btn primary" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>
           <div class="inmore"><p class="small muted" style="margin:0">Or pick a subject, then a topic by how confident you feel:</p>${pickerHTML()}</div><div>`}</div></section>`;
     } else {
@@ -4565,7 +4567,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 22:23';
+const APP_VER = '2026-12-29 22:30';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
