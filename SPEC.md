@@ -226,7 +226,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   or not. The selected row carries one button, Mute: just
   today (off today's plan, `notToday`), 3 days, 1 week or 2 weeks;
   Can't study today sits beside Add topic (was Add more) and Add multi-topic. Study keeps Start, Finish and rate, Practise with AI (what you do with the topic; Plan is about when).
-- A multi-topic session works the same way: Timer, Finish and rate, Practise with AI, plus Edit topics and Stop without saving; timer,
+- A multi-topic session works the same way: Timer, Finish and rate, Practise with AI, plus Edit topics; its row in the plan has Remove (nothing saved,
+  with Undo) instead of Mute, and tapping another topic pauses it; timer,
   rating and AI open below both cards.
 - The list keeps its order while the student looks around (`frozen`, the rest of the day waits in `extraQ`, `selectPlan`). It's planned again
   when something really changes (muting, a different study time).
@@ -269,7 +270,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   Topics marked "Not on my course" are left out. Changing the subject clears the ticks.
 - Start now (no limit, 30, 60 or 90 min; the clock counts up) or Already done (today or yesterday, minutes typed in; goes straight to
   rating, and a session that was open waits, paused, and comes back afterwards).
-- During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Practise with AI, Edit topics, Stop without saving (two taps).
+- During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Practise with AI, Edit topics.
 - Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
   leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
 - Journal box on the rating screen: one note, kept with the session, shown under "From last time" and in the history of every topic
