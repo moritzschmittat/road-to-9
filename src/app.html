@@ -981,6 +981,7 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .gfeel{font-size:12px;font-weight:700;color:var(--muted);margin-left:6px;white-space:nowrap}
 .popnotes{position:fixed;left:50%;transform:translateX(-50%);z-index:80;display:grid;gap:8px;width:min(420px,calc(100vw - 32px));pointer-events:none}
 .popnote{all:unset;pointer-events:auto;cursor:pointer;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;box-shadow:0 14px 34px -12px rgba(0,0,0,.55);animation:popin .25s ease;transition:opacity .4s ease,transform .4s ease}
+.popnote.withundo{display:flex;align-items:center;gap:12px;cursor:default}.popnote.withundo span{flex:1;min-width:0}.popnote.withundo button{all:unset;cursor:pointer;flex:none;font-weight:800;font-size:14px;padding:7px 12px;border-radius:var(--btn-r);border:1.5px solid currentColor}.popnote.withundo button:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}.popnote.withundo button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .popnote.out{opacity:0;transform:translateY(-6px)}
 @keyframes popin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .gswitch{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.4}
@@ -2465,12 +2466,13 @@ function startFriendWatch(){
   loadGroups().then(() => { if (G.loaded) friendSeen = friendNow(); });
   gpoll = setInterval(tick, DEMO ? 20000 : 60000);
 }
-function popNote(html){   // a short note under the menu, gone after 7 seconds or on tap
+function popNote(html, undo){   // a short note under the menu, gone after 7 seconds or on tap; with undo: an Undo button, and 10 seconds
   let box = document.getElementById('popnotes');
   if (!box){ document.body.insertAdjacentHTML('beforeend', '<div id="popnotes" class="popnotes" aria-live="polite"></div>'); box = document.getElementById('popnotes'); }
   const hdr = document.querySelector('header.top'); box.style.top = ((hdr ? hdr.getBoundingClientRect().bottom : 60) + 8) + 'px';
-  const el = document.createElement('button'); el.type = 'button'; el.className = 'popnote'; el.innerHTML = html; el.title = 'Close';
-  el.onclick = () => el.remove(); box.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 7000);
+  const el = document.createElement(undo ? 'div' : 'button'); if (!undo) el.type = 'button'; el.className = 'popnote' + (undo ? ' withundo' : ''); el.innerHTML = undo ? `<span>${html}</span><button type="button">Undo</button>` : html; el.title = undo ? '' : 'Close';
+  if (undo) el.querySelector('button').onclick = e => { e.stopPropagation(); el.remove(); undo(); };
+  el.onclick = () => el.remove(); box.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, undo ? 10000 : 7000);
 }
 function renderGroups(){
   if (!groupsReady()){ $('#view').innerHTML = `<section class="panel"><h2>Groups</h2><p class="muted">Groups need you to be signed in and online.</p></section>`; return; }
@@ -3288,23 +3290,36 @@ function muteRowHTML(c, row){   // row: asked from a row in Today's list, so the
     <div class="row">${[[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}"${row ? ` data-mid="${c.id}"` : ''}>${l}</button>`).join('')}</div>
     <p class="small muted" style="margin:0">To unmute it, open Study something else: muted topics are in the first column.</p></div>`;
 }
+// Undo for a mute: the topic comes back where it was. open: it was the session on screen, so that returns too (timer paused, notes kept),
+// unless another session has been started since.
+function muteUndo(id, open){
+  const t = todayStr(), was = (S.settings.mute || {})[id], ov = (S.settings.overrides || {})[t], i = extraDay===t ? extraQ.findIndex(x => (x.cards||[]).length===1 && x.cards[0]===id) : -1, q = i >= 0 && !open ? extraQ[i] : null;
+  if (open && timer.running) stopTimer();
+  const ses = open ? {cur:current, used:timer.used, total:timer.total, rang:timer.rang} : null;
+  return () => {
+    const y = window.scrollY, mu = S.settings.mute = S.settings.mute || {}; if (was) mu[id] = was; else delete mu[id];
+    if (q && extraDay===t && !extraQ.includes(q)){ extraQ.splice(Math.min(i, extraQ.length), 0, q); const o = Object.assign({}, S.settings.overrides || {}); if (ov==null) delete o[t]; else o[t] = ov; S.settings.overrides = o; }
+    if (ses && !timerOpen() && !(current && (current.note || '').trim())){ if (justRated) justRated.hold = false; current = ses.cur; current.tab = ses.used ? 'timer' : null; brk = {end:0, h:null, over:false}; timer.total = ses.total; timer.used = timer.base = ses.used; timer.rang = ses.rang; timer.running = false; }
+    save(true); render(); window.scrollTo(0, ses ? 0 : y);
+  };
+}
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-mute]'), u = e.target.closest('[data-unmute]');
   if (m && m.dataset.mid && CARD[m.dataset.mid]){   // from a row in Today's list: the open session carries on
-    const id = m.dataset.mid, n = +m.dataset.mute, t = todayStr(), y = window.scrollY; S.settings.mute = S.settings.mute || {};
+    const id = m.dataset.mid, n = +m.dataset.mute, t = todayStr(), y = window.scrollY, undo = muteUndo(id); S.settings.mute = S.settings.mute || {};
     Object.keys(S.settings.mute).forEach(k => { if (S.settings.mute[k] <= t) delete S.settings.mute[k]; });
     S.settings.mute[id] = addDays(t, n); muteRowId = null;
     const qn = extraDay===t ? extraQ.find(x => (x.cards||[]).length===1 && x.cards[0]===id) : null;   // added with Add more: today's time shrinks back
     if (qn){ const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t)); extraQ = extraQ.filter(x => x !== qn); setTodayMins(Math.max(planDoneOn(t), base - (qn.mins || 45))); }
     else save(true);
     render(); window.scrollTo(0, y);
-    popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`);
+    popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`, undo);
   } else if (m && current && current.cards && current.cards.length===1){
-    const id = current.cards[0], n = +m.dataset.mute; S.settings.mute = S.settings.mute || {};
+    const id = current.cards[0], n = +m.dataset.mute, undo = muteUndo(id, true); S.settings.mute = S.settings.mute || {};
     Object.keys(S.settings.mute).forEach(k => { if (S.settings.mute[k] <= todayStr()) delete S.settings.mute[k]; });   // tidy old ones
     S.settings.mute[id] = addDays(todayStr(), n);
     current = null; save(true); render(); window.scrollTo({top:0, behavior:'smooth'});
-    popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`);
+    popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`, undo);
   } else if (u){
     delete (S.settings.mute || {})[u.dataset.unmute];
     const y = window.scrollY; save(true); render(); window.scrollTo(0, y);
