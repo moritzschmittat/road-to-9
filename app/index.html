@@ -4075,7 +4075,7 @@ function weekHTML(){
       <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span></span>
         <div class="wk-meta"><div class="wk-l">${esc(info.label)}</div><div class="wk-time">${info.target ? (d <= today && dm ? `${fmtMin(dm)} of ${fmtMin(info.target)}` : fmtMin(info.target)) : (dm ? fmtMin(dm) : 'No study time')}</div>${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
         ${d >= today ? (info.override
-          ? `<button class="wk-ov" data-wkov="${d}" data-n="">Undo change</button>`
+          ? `<button class="wk-ov" data-wkov="${d}" data-n="">${info.skippedDay ? 'Undo skip' : 'Undo change'}</button>`
           : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
       <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul></div>`;
   }).join('');
@@ -4426,7 +4426,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 16:51';
+const APP_VER = '2026-12-29 17:03';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
