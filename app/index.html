@@ -1012,11 +1012,11 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .spanel .rategrid.one > .rateitem{background:none;padding:0}   /* one topic: no grey box inside the blue one; several keep a box each */
 @media (max-width:600px){.spanel{padding:14px}}
 .session > *{transition:opacity .15s ease,filter .15s ease}
-.session.dim > :not(.sbtns):not(.spanel){opacity:.35;filter:grayscale(1)}
+.session.dim > :not(.sbtns):not(.spanel):not(.nextup){opacity:.35;filter:grayscale(1)}
 @media (prefers-reduced-motion:reduce){.session > *{transition:none}}
 .session .rategrid{margin:0}
 .rateitem .minsrow{margin-top:4px}
-.nextup{font-size:18px;margin:0}   /* inside the card, same as the other card titles */
+.savedwas .nextup{display:none}.todayl > .row:first-child h2{font-size:20px;margin:0}.nextup{font-size:20px;margin:0}   /* inside the card, same as the other card titles */
 .sbtns{flex-wrap:wrap;gap:8px}
 .session .chooser{margin:0}
 .wk-go{all:unset;cursor:pointer;display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -1135,6 +1135,7 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .spanel{container-type:inline-size}
 @media (min-width:1000px){
   .main.side{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+  .main.side > .todayl{padding:22px 20px}
   .main.side > *{margin-top:0}.main.side > .chooser{grid-column:1 / -1}
   .main.side .td{grid-template-columns:auto minmax(0,1fr)}.main.side .tdbtn{grid-column:2}.main.side .tdbtn .btn.small{padding:6px 10px}
   .main.side .session .topic{font-size:clamp(28px,2.7vw,36px)}
@@ -1958,8 +1959,8 @@ function todayListHTML(){
     .concat(current ? [`<li class="td now"><span class="tdmark" aria-label="Now">▶</span><div><span class="tdk">Now · ${esc(sessLabel(current).k)}</span><span class="tds">${sub(current)}</span><span class="tdt">${topics(current)}</span></div></li>`] : [])
     .concat(queued.map((n, i) => nextRow(n, `data-qpick="${i}"`, `data-qdrop="${i}"`)))
     .concat(rest.map((n, i) => nextRow(n, `data-pick="${i}"`, `data-drop="${i}"`)));
-  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Today'}</h2>
-    <span class="small muted">${doneMin ? fmtMin(doneMin) + ' done' : 'Nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
+  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
+    <span class="small muted">${dayDone ? '' : 'Today · '}${doneMin ? fmtMin(doneMin) + ' done' : dayDone ? 'Nothing done yet' : 'nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add more'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Multi-topic session</button>'}</div>
     ${addOpen ? `<div class="spanel addp"><h2>Add more</h2>${dayDone ? `<div class="row">${quickNext() ? '<button class="btn" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>` : ''}
@@ -2812,7 +2813,7 @@ function renderNext(){
   // just saved: the topic card stays, greyed out, with when the topic comes back, until "Next topic"
   if (current && justRated) justRated.hold = false;
   const hold = !current && justRated && justRated.hold && justRated.d===today && justRated.shot && S.log.length && S.log[S.log.length - 1].at===justRated.at;
-  if (hold) html += `<section class="session saved">${justRated.multi ? '' : `<div class="savedwas" inert>${justRated.shot}</div>`}${justRatedHTML()}</section>`;
+  if (hold) html += `<section class="session saved">${STUDY_H}${justRated.multi ? '' : `<div class="savedwas" inert>${justRated.shot}</div>`}${justRatedHTML()}</section>`;
   else {
   if (!current){ const q = nextQueued(); if (q){ current = {...q, phase:'work', ratings:{}, pr:{}}; resetTimer(); } }
   if (!current){
@@ -2821,7 +2822,7 @@ function renderNext(){
     dayDone = reached && !restDay && !info.skippedDay && !info.stoppedEarly && !window.__anyway;
     if (dayDone){ /* goal reached: no card, only today's list with everything ticked and Add more */ }
     else if ((restDay || reached) && !window.__anyway){
-      html += `<section class="session"><div class="head"><div class="eyebrow">${restDay?'Day off':'Done for today'}</div>
+      html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">${restDay?'Day off':'Done for today'}</div>
         <h2 class="topic">${info.skippedDay ? 'Skipped today.' : info.stoppedEarly ? 'Finished for today.' : restDay ? esc(info.label)+'.' : 'Goal reached.'}</h2>
         <p class="muted" style="margin:0">${info.skippedDay ? 'No problem. Anything that was due today moves to the front of the queue next time you study.' : info.stoppedEarly ? `You studied ${fmtMin(done)} today.` : restDay ? 'No revision planned today. Enjoy it.' : `You studied ${fmtMin(done)} today. Your brain stores it while you rest.`}</p></div>
         <div class="row">${info.skippedDay || info.stoppedEarly ? `<button class="btn small" id="ovundo2">${info.skippedDay ? 'Undo, I can study today' : 'Undo, I can study more'}</button>` : restDay
@@ -2832,7 +2833,7 @@ function renderNext(){
       const plan = window.__anyway ? [] : restOfToday(Math.max(0, info.target - done));
       const n = mixDay(plan, startKind(today))[0] || pickNext();
       if (!n){
-        html += `<section class="session"><div class="head"><div class="eyebrow">Nothing scheduled</div><h2 class="topic">Rate your topics to get started.</h2>
+        html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">Nothing scheduled</div><h2 class="topic">Rate your topics to get started.</h2>
           <p class="muted" style="margin:0">Every rated topic you haven't mastered becomes a session. Open a subject and rate a few topics.</p></div>
           <div class="row"><a class="btn primary" href="#study-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-choose="1">Choose a different topic</button></div></section>`;
       } else {
@@ -2891,7 +2892,7 @@ const PAPER_HOW = `<details class="howto"><summary title="How to do a past-paper
 function paperHTML(){
   const cur = current;
   const subj = SUBJ[current.sid];
-  return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head">
+  return `<section class="session ${sessCls()}">${STUDY_H}<div class="head">
     <div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div><h2 class="topic">Exam practice</h2><div class="sec">${esc(subj.board)}</div></div>
         ${sessButtons([], true, PAPER_HOW)}
     ${pastOf(subj.id) ? `<p class="small" style="margin:0">${ppLink(subj.id)} and mark schemes for ${esc(subj.board)} (opens the exam board’s site)</p>` : ''}
@@ -2918,7 +2919,7 @@ function sessionHTML(){
   let head, body;
   if (isLearn && st.st==='unrated'){   // first look: one tap for the whole topic, then study it (points are rated after the session)
     const allIn = first.p.every((_, j) => cur.pr[pk(first.id, j)] != null);
-    return `<section class="session ${sessCls()}">${nextUpHTML()}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>
+    return `<section class="session ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>
       <div class="firstlook"><div class="eyebrow">First look · about a minute</div>
         <p>You haven’t rated this topic yet. How well do you know it right now? Tap one colour for the whole topic. You rate each spec point after the session.</p>
         <div class="allrow" data-id="${first.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Whole topic:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
@@ -2957,7 +2958,7 @@ function sessionHTML(){
   foot = sessButtons(cards, false, howto, ratePanel);
   const todos = cards.filter(c => fromLast(c.id));
   const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="todoshow"><div class="eyebrow">From last time</div>${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
-  return `<section class="session ${sessCls()}">${nextUpHTML()}${head}${body + todoBlock}${foot}</section>`;
+  return `<section class="session ${sessCls()}">${STUDY_H}${head}${body + todoBlock}${foot}</section>`;
 }
 
 /* ---------- Multi-topic session ----------
@@ -3033,7 +3034,7 @@ function multiHTML(){
   const cur = current, sb2 = SUBJ[CARD[cur.cards[0]].sid], subj = `<div class="subj">${icon(sb2.id,18)}${esc(sb2.name)}</div>`;
   if (TAB()==='rate'){
     const left = cur.cards.filter(id => !cur.off[id] && cur.lv[id]==null).length, none = cur.cards.every(id => cur.off[id]);
-    return `<section class="session mts"><div class="head"><div class="toprow"><h2 class="topic">How did it go?</h2><div class="trr">${subj}</div></div>
+    return `<section class="session mts">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">How did it go?</h2><div class="trr">${subj}</div></div>
         <div class="sec">How would you do on an exam question about each topic tomorrow? One tap per topic. The outline shows where it was before.</div></div>
       <div class="mtrate">${cur.cards.map(id => { const c = CARD[id], was = mtLvl(id), off = cur.off[id];
         return `<div class="mtr${off ? ' off' : ''}"><b>${esc(c.n)}</b><button type="button" class="mtoff" data-mtoff="${id}">${off ? 'Not covered · undo' : 'Not covered'}</button>
@@ -3042,7 +3043,7 @@ function multiHTML(){
       ${minsRowHTML()}
       <div class="row mtfoot"><button type="button" class="btn ghost" id="mtback">${cur.logged ? 'Back' : 'Back to the timer'}</button><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div></section>`;
   }
-  return `<section class="session mts"><div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
+  return `<section class="session mts">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${timerHTML()}
     <div class="mtcopyrow">${mtKey()}<button type="button" class="btn${TAB()==='ai' ? ' on' : ''}" id="mtai" aria-expanded="${TAB()==='ai'}">Practise with AI</button></div>${TAB()==='ai' ? `<div class="spanel">${aiHTML()}</div>` : ''}
     <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
@@ -3203,15 +3204,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     try { navigator.clipboard.writeText(aiPrompt(aiNow())).then(ok, no); } catch(x){ no(); } }
 });
 
-// "Next up: 30 min revision" above the session ("Now: …" once the timer has started)
-function nextUpHTML(){
-  const n = current;
-  const m = n.mins || (n.cm ? Object.values(n.cm).reduce((a,b) => a+b, 0) : 45);
-  const what = n.type==='paper' ? 'past paper' : n.type==='learn' ? (cs(n.cards[0]).st==='unrated' ? 'first look' : 'revision') : n.type==='quick' ? 'quick refresher' : 'refresher';
-  const many = n.type!=='paper' && n.cards.length > 1 ? ` · ${n.cards.length} topics` : '';
-  const of = n.of ? ` · ${n.of[0]} of ${n.of[1]}` : '';
-  return `<h2 class="nextup">${timerOpen() ? 'Now' : 'Next up'}: ${m} min ${what}${many}${of}</h2>`;
-}
+// the title of the left card; the right one is "Plan" (Moritz, 29 Dec 2026). The session's length is in the plan's Now row.
+const STUDY_H = '<h2 class="nextup">Study</h2>';
 const timerOpen = () => timer.running || timer.used > 0;
 // The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
@@ -4453,7 +4447,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 17:27';
+const APP_VER = '2026-12-29 17:38';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -4910,7 +4904,7 @@ function renderGuide(){
 
 /* three pointers on Sam's planner, after the guided start */
 const GTIPS = [
-  ['This is what Sam should do now. It changes after every session.', () => document.querySelector('#view .session .nextup')],
+  ['This is what Sam should do now. It changes after every session.', () => document.querySelector('#view .session .head')],
   ['Start the timer, then Finish and rate. The rating decides when the topic comes back.', () => document.querySelector('#view .session .sbtns')],
   ['Sam’s week, planned ahead. It shifts as Sam rates. Try Do this now on any box.', () => { const d = document.querySelector('#view .wk-day'); return d && d.closest('section.panel'); }]];
 function placeTip(){

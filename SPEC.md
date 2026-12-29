@@ -222,7 +222,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 
 ## 3w. Study side by side (29 Dec 2026)
 
-- From 1000px wide the open session (left, wider) and Today (right) sit next to each other; below that they stack as before. When the
+- The cards are titled Study and Plan ("Next up: 45 min revision" is gone; the length is in the plan's Now row).
+- From 1000px wide the open session (left, wider) and Plan (right) sit next to each other; below that they stack as before. When the
   day is done, Today takes the full width. This replaces "session full width, today below" (14 Nov). Topic pickers use fewer columns
   when their box is narrow (container queries).
 - The mute message has Undo (10 s): brings back the topic, its place in today's list and minutes, and the open session with its timer.
