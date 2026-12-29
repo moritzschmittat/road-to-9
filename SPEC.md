@@ -220,6 +220,13 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - The row stays for the rest of that visit on topics rated with it (boardQuick), so a slip can be put right; it is gone
   when the student comes back. Rating single points on the board works as before.
 
+## 3w. Study side by side (29 Dec 2026)
+
+- From 1000px wide the open session (left, wider) and Today (right) sit next to each other; below that they stack as before. When the
+  day is done, Today takes the full width. This replaces "session full width, today below" (14 Nov). Topic pickers use fewer columns
+  when their box is narrow (container queries).
+- The mute message has Undo (10 s): brings back the topic, its place in today's list and minutes, and the open session with its timer.
+
 ## 3v. Website update (29 Dec 2026)
 
 - Homepage: sections on Practise with AI and multi-topic sessions, a "Small things that help" grid (reminders, home screen, carrying on,

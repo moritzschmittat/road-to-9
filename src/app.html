@@ -1131,6 +1131,17 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 :root .seg{border-radius:15px!important}
 /* the tiny ones (about 24px high) take 8px: with 12px they would turn into round pills */
 :root .wk-go,:root .wk-ov,:root .allin button,:root .wkzoom button,:root .more > summary{border-radius:8px!important}:root .wkzoom{border-radius:11px!important}
+/* laptop: the open session and today's list side by side (Moritz, 29 Dec 2026); stacked below 1000px */
+.spanel{container-type:inline-size}
+@media (min-width:1000px){
+  .main.side{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+  .main.side > *{margin-top:0}.main.side > .chooser{grid-column:1 / -1}
+  .main.side .td{grid-template-columns:auto minmax(0,1fr)}.main.side .tdbtn{grid-column:2}.main.side .tdbtn .btn.small{padding:6px 10px}
+  .main.side .session .topic{font-size:clamp(28px,2.7vw,36px)}
+  :root .main.side .sbtns .btn.tabbtn{padding:10px 14px}.main.side .session > .row.sbtns{padding-right:0}
+}
+@container (max-width:760px){.moretab{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@container (max-width:380px){.moretab{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2796,7 +2807,7 @@ function renderNext(){
   let html = '';
 
   html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + html;
-  html += '<div class="cols"><div class="main">';
+  html += '<div class="cols"><div class="main side">';
   dayDone = false;
   // just saved: the topic card stays, greyed out, with when the topic comes back, until "Next topic"
   if (current && justRated) justRated.hold = false;
@@ -2833,6 +2844,7 @@ function renderNext(){
   if (!current && choosing) html += chooserHTML();
   if (current) html += sessionHTML();
   }
+  if (dayDone && !current) html = html.replace('<div class="main side">', '<div class="main">');   // only today's list: full width
   planToday(info);
   html += todayListHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
   $('#view').innerHTML = html;
