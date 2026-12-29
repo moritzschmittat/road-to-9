@@ -719,12 +719,11 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .pmarks{display:grid;gap:6px;background:var(--sunk);border-radius:12px;padding:12px 14px}
 .icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow span.small{flex:1 1 260px}
 .firstlook{display:grid;gap:16px;padding:18px 20px 20px;background:var(--sunk);border-radius:12px;margin-top:12px}.firstlook p{margin:3px 0 0}.firstlook h3{font-size:20px}
+.muteor{margin:10px 0 0;font-weight:700}
 .flcol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.flcol button{border:0;border-radius:10px;min-height:56px;font-size:15px;font-weight:800;cursor:pointer}
 .flcol button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sunk),0 0 0 6px var(--ink)}
 @media (hover:hover){.flcol button:hover{filter:brightness(1.06)}}
-.flhint{min-height:46px;display:inline-flex;align-items:center}.flskip{margin-left:auto;gap:8px;flex-wrap:wrap}.firstlook .btn.ghost{background:var(--surface)}
-@media (max-width:560px){.firstlook{padding:16px 14px}.flcol{grid-template-columns:1fr}.flcol button{min-height:48px}.flskip{margin-left:0}}
-.flrow{gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:560px){.firstlook{padding:16px 14px}.flcol{grid-template-columns:1fr}.flcol button{min-height:48px}}
 .restnote{flex-basis:100%;margin:0;padding:8px 12px;border-radius:10px;background:var(--sunk);color:var(--ink)}
 .timer.brk{border:2px solid #ff9f43}.timer.brk .clock{color:#ff9f43}.brkover{margin:0;color:#ff9f43;font-weight:700}
 .tl-tog.rdot i{width:10px;height:10px;border-radius:50%}
@@ -1154,7 +1153,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .btn:not(.primary),:root .cardrow .ctrl button,:root .bch-f .ctrl button,:root .more > summary,:root .chf button,:root .mtpills button,:root .feelpick button,:root .obtx,:root .obchips .chip,:root .wk-ov,:root .wk-go,:root .hbtn{
   background:var(--surface);border:1px solid var(--item);color:var(--ink);box-shadow:none}
 @media (hover:hover){:root .btn:not(.primary):not(:disabled):hover,:root .wk-ov:hover,:root .wk-go:hover,:root .mtopt:hover,:root .td[data-sel]:not(.now):hover,:root .spadd:hover{border-color:var(--ink);color:var(--ink)}:root .wk-go:hover{background:var(--surface)}}
-:root .btn.danger{color:var(--red)}
+:root .btn.danger{color:var(--red)}:root .btn.tabbtn:disabled{opacity:.4}
 :root details.howto .q,:root .tip summary{border:1px solid var(--item)}
 :root .demobar .btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
 /* chosen */
@@ -2012,7 +2011,7 @@ function todayListHTML(){
 // Mute and Can't study today: opened from the plan
 function planPanelHTML(){
   const box = (h, intro, x) => `<div class="popwrap fp"><div class="spanel"><h2>${h}</h2><p class="small muted spintro">${intro}</p>${x || ''}</div></div>`;
-  if (current && TAB()==='mute' && (current.type==='paper' || current.cards.length===1)) return box('Mute', 'Want a break from this one? Pick how long it stays out of your plan. It comes back by itself after that.', muteRowHTML());
+  if (current && TAB()==='mute' && (current.type==='paper' || current.cards.length===1)) return box('Mute', 'Take this one out of your plan, for a while or altogether.', muteRowHTML());
   if (current && TAB()==='skip') return box(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.');
   return addOpen ? addPanelHTML() : '';
 }
@@ -3055,19 +3054,15 @@ function sessionHTML(){
   const st = cs(first.id);
   const kindLabel = isLearn ? (st.st==='learning' ? 'Revise again' : 'Revise') : 'Refresh';
   let head, body;
-  if (isLearn && st.st==='unrated'){   // first look: one tap for the whole topic, then study it (points are rated after the session)
-    const allIn = first.p.every((_, j) => cur.pr[pk(first.id, j)] != null);
-    return `<section class="session ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>
-      <div class="firstlook"><div><h3 id="flq">First, how well do you know this topic?</h3>
+  // first look: one tap on a colour rates the whole topic, then it's a normal session (points are rated after it). The question stays until
+  // the session is started, so the colour can still be changed; the buttons below are greyed out until there is one
+  const unr = isLearn && st.st==='unrated', ask = isLearn && (unr || (cur.fl && !timerOpen() && !cur.tab));
+  const askHTML = ask ? `<div class="firstlook"><div><h3 id="flq">First, how well do you know this topic?</h3>
           <p class="muted">Tap a colour. A quick guess is fine: you rate each point after the session.</p></div>
-        <div class="allrow flcol" data-id="${first.id}" role="group" aria-labelledby="flq">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${first.p.length > 0 && first.p.every((_, j) => (cur.pr)[pk(first.id, j)]===v)}">${LVNAME[v]}</button>`).join('')}</div>
-        <div class="row flrow">${allIn ? '<button class="btn primary" id="flgo">Start studying</button>' : '<b class="flhint">Tap a colour to start</b>'}
-          <span class="row flskip"><button class="btn ghost" data-flskip="later">Not taught yet</button><button class="btn ghost" data-flskip="off">Not on my course</button></span></div></div>
-      ${first.p.length ? pointsHTML(first) : ''}</section>`;
-  }
+        <div class="allrow flcol" data-id="${first.id}" role="group" aria-labelledby="flq">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${!unr && snap(st.lvl)===v}">${LVNAME[v]}</button>`).join('')}</div></div>` : '';
   if (isLearn){
     head = `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`;
-    body = `${first.p.length ? '<div>' + pointsHTML(first) + '</div>' : ''}
+    body = `${askHTML}${first.p.length ? '<div>' + pointsHTML(first) + '</div>' : ''}
       <details class="howto"><summary title="How to spend the ${cur.mins || 45} minutes"><span class="q" aria-hidden="true">?</span><span class="sr">How to spend the ${cur.mins || 45} minutes</span></summary><ol class="steps">${((cur.mins||45) <= SHORT_REV ? LEARN_SHORT : (cur.mins||45) < 45 ? LEARN_AGAIN : (LEARN[first.k]||LEARN.content)).map(([a,b]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol></details>`;
   } else {
     const one = cards.length === 1;
@@ -3093,7 +3088,7 @@ function sessionHTML(){
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}` : '';
-  foot = sessButtons(cards, false, howto, ratePanel);
+  foot = sessButtons(cards, false, howto, ratePanel, unr);
   const todos = cards.filter(c => fromLast(c.id));
   const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="todoshow"><div class="eyebrow">From last time</div>${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
   return `<section class="session ${sessCls()}">${STUDY_H}${head}${body + todoBlock}${foot}</section>`;
@@ -3344,9 +3339,9 @@ const timerOpen = () => timer.running || timer.used > 0;
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
 const TAB = () => current && current.tab || null;
 const sessCls = () => TAB()==='skip' ? 'off' : ['rate','mute'].includes(TAB()) ? 'dim' : '';
-function sessButtons(cards, paper, howto, ratePanel){
+function sessButtons(cards, paper, howto, ratePanel, wait){   // wait: greyed out until a new topic has its first colour
   const started = timerOpen(), t = TAB();   // all look the same; the open one has a border
-  const tab = (id, label, k) => `<button class="btn tabbtn${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}">${label}</button>`;
+  const tab = (id, label, k) => `<button class="btn tabbtn${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}" ${wait ? 'disabled title="Tap a colour first"' : ''}>${label}</button>`;
   // every tab's box: a heading, one muted line, then its content (the same as Add topic)
   // an intro with a key can be closed for good (kept in settings, so it stays closed on every device)
   const boxTop = (h, intro, key) => { const hide = key && (S.settings.hide || {})[key];
@@ -3417,7 +3412,10 @@ function muteRowHTML(){   // just today: off today's plan (a past paper can only
   const c = current.type==='paper' ? null : CARD[current.cards[0]];
   return `<div class="muterow"><p class="small" style="margin:0">Mute <b>${esc(c ? c.n : SUBJ[current.sid].name + ' past paper')}</b> for:</p>
     <div class="row"><button type="button" class="btn small" id="nottoday">Just today</button>${c ? [[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}">${l}</button>`).join('') : ''}</div>
-    ${c ? '<p class="small muted" style="margin:0">To unmute it, open Add topic: topics muted for longer than today are in the first column.</p>' : ''}</div>`;
+    ${c ? `<p class="small muted" style="margin:0">It comes back by itself after that. To unmute it sooner, open Add topic: topics muted for longer than today are in the Muted column.</p>
+    <p class="small muteor">Or tell us why it can’t be in your plan:</p>
+    <div class="row">${todayStr() < laterCut() ? '<button type="button" class="btn small" data-flskip="later">Not taught yet</button>' : ''}<button type="button" class="btn small" data-flskip="off">Not on my course</button></div>
+    <p class="small muted" style="margin:0">${todayStr() < laterCut() ? 'Not taught yet: we ask every 2 weeks if you’ve covered it. ' : ''}Not on my course: it stays out, and doesn’t count in Stats.</p>` : ''}</div>`;
 }
 // Undo for a mute: the topic is back in Study with its timer (paused) and notes, and the plan as it was, unless another session has been started since.
 function muteUndo(id){
@@ -3827,12 +3825,12 @@ function bindNext(){
   const keep = f => { const y = window.scrollY; f(); render(); window.scrollTo(0, y); };
   document.querySelectorAll('#view .pr').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => keep(() => { current.pr[g.dataset.k] = +b.dataset.v; })));
   document.querySelectorAll('#view .allrow').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => keep(() => {
-    const c = CARD[g.dataset.id]; c.p.forEach((_,i) => current.pr[pk(c.id,i)] = +b.dataset.all); })));
+    const c = CARD[g.dataset.id], v = +b.dataset.all; c.p.forEach((_,i) => current.pr[pk(c.id,i)] = v);
+    if (g.classList.contains('flcol')){ c.p.forEach((_, i) => S.pts[pk(c.id, i)] = v); current.fl = true; setRating(c.id, v); } })));   // first look: that's the rating, the buttons come alive
   on('save', () => doSave());
-  on('flgo', () => { const c = CARD[current.cards[0]]; if (!c.p.every((_, j) => current.pr[pk(c.id, j)] != null)) return;
-    c.p.forEach((_, j) => S.pts[pk(c.id, j)] = current.pr[pk(c.id, j)]); current.fl = true;
-    setRating(c.id, deriveR(c.p.map((_, j) => current.pr[pk(c.id, j)]))); });   // now a normal topic: the session carries on
-  document.querySelectorAll('#view [data-flskip]').forEach(b => b.onclick = () => { setRating(current.cards[0], b.dataset.flskip); current = null; save(); });
+  document.querySelectorAll('#view [data-flskip]').forEach(b => b.onclick = () => { const id = current.cards[0], v = b.dataset.flskip, card = S.cards[id] ? clone(S.cards[id]) : null, rh = S.rh[id] ? clone(S.rh[id]) : null, back = muteUndo(id);
+    current = null; frozen = null; setRating(id, v); window.scrollTo({top:0, behavior:'smooth'});
+    popNote(`<b>${esc(CARD[id].n)}</b> is out of your plan: ${v==='later' ? 'not taught yet' : 'not on your course'}.`, () => { if (card) S.cards[id] = card; else delete S.cards[id]; if (rh) S.rh[id] = rh; else delete S.rh[id]; back(); }); });
   document.querySelectorAll('#view [data-quick]').forEach(b => b.onclick = () => { if (!startQuick()){ b.textContent = 'Nothing to refresh yet'; b.disabled = true; } });
 }
 // what the student left for themselves last time on a topic: the to-do and the latest journal entry
@@ -4139,7 +4137,7 @@ function sessLabel(n){
   const c = CARD[n.cards[0]];
   if (n.multi) return {k:'Multi-topic session' + (n.nolimit || !n.mins ? '' : ` · ${Math.round(n.mins)} min`), s:SUBJ[c.sid].name, t:nTopics(n.cards.length)};
   if (n.type==='review' || n.type==='quick'){ const subs = [...new Set(n.cards.map(id => SUBJ[CARD[id].sid].name))]; const m = n.cm ? n.cards.reduce((a,id) => a + (n.cm[id] != null ? n.cm[id] : refMin(id)), 0) : n.mins != null ? n.mins : n.cards.reduce((a,id) => a + refMin(id), 0); return {k:`${n.type==='quick' ? 'Quick refresher' : 'Refresher'} · ${m} min`, s:subs.join(', '), t:n.cards.map(id => CARD[id].n).join(' · ')}; }
-  return {k: (cs(c.id).st==='unrated' ? 'First look' : cs(c.id).st==='learning' ? 'Revise again' : 'Revise') + ' · ' + (n.mins || 45) + ' min', s:SUBJ[c.sid].name, t:c.n};
+  return {k: (cs(c.id).st==='unrated' || n.fl ? 'First look' : cs(c.id).st==='learning' ? 'Revise again' : 'Revise') + ' · ' + (n.mins || 45) + ' min', s:SUBJ[c.sid].name, t:c.n};
 }
 /* what's inside a session, shown when you open it */
 function sessDetail(n){
@@ -4535,7 +4533,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 21:09';
+const APP_VER = '2026-12-29 21:15';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
