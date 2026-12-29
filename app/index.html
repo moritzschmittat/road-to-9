@@ -1122,6 +1122,14 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 /* iPhone/iPad: iOS zooms in on any text box under 16px when it is tapped. Giving them 16px there stops that
    without locking the viewport (a locked viewport kept the portrait width after turning an iPad sideways). */
 @supports (-webkit-touch-callout:none){input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{font-size:16px!important}}
+/* one corner radius for every button. A switch (.seg) is 3px bigger outside, so its inner buttons match too.
+   Not included: the colour squares for spec points, plain text links, the round ? and x, the menu and the day/night switch. */
+:root{--btn-r:12px}
+:root .btn,:root .mtpills button,:root .chf button,:root .obchips .chip,:root .tl-tog,:root .feel,:root .wk-go,:root .wk-ov,:root .allin button,:root .mtopt,:root .mtlv button,
+:root .seg button,:root .wkzoom button,:root .studybtn,:root .moremenu button,:root .more > summary{border-radius:var(--btn-r)!important}
+:root .seg{border-radius:15px!important}
+/* the tiny ones (about 24px high) take 8px: with 12px they would turn into round pills */
+:root .wk-go,:root .wk-ov,:root .allin button,:root .wkzoom button,:root .more > summary{border-radius:8px!important}:root .wkzoom{border-radius:11px!important}
 </style>
 </head>
 <body>
@@ -4418,7 +4426,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 16:36';
+const APP_VER = '2026-12-29 16:41';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
