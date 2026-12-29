@@ -1165,10 +1165,11 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .td{border:1px solid transparent}:root .tdmark{border:2px solid var(--item)}:root .td.done .tdmark{border:0}:root .td.now .tdmark{border-color:var(--accent)}
 /* calendar: each session is an item in its day's box, its confidence is the square at the top right */
 :root .wk-s{padding:9px 11px 10px;font-size:13px}:root .wk-s .wk-k{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}:root .wk-s .wk-k .rag{width:13px;height:13px;border-radius:4px}
-.wk-k > .rag,.wk-rags{margin-left:auto}.wk-rags{display:inline-flex;gap:3px}:root .wk-day{padding:12px}:root .sd{border-top:1px solid var(--line)}
+.wk-k > .rag,.wk-rags{margin-left:auto}.wk-rags{display:inline-flex;gap:3px}:root .sd-pts.nomin li{grid-template-columns:auto minmax(0,1fr)}:root .wk-day{padding:12px}:root .sd{border-top:1px solid var(--line)}
 :root .wk-go{padding:3px 9px;margin-top:7px}:root .wk-day.is-today .wk-meta{color:var(--ink)}
 /* small squares and month days: a plain line where nothing is rated or planned yet */
 :root .hc:not(.y):not(.n),:root .hc-k:not(.y):not(.n),:root .cell.lv-x,:root .cellkey.lv-x{border:1.5px solid var(--item)}:root .mday.fut{border:1px solid var(--line)}:root .mtmuted .mth{border:0}
+:root .gs.mine{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}.gsk .rag{margin-left:auto}.guide h1:focus{outline:none}
 :root .resg{border:0;background:var(--box)}
 /* Settings and setup: your subjects first, the rest below as buttons */
 .sprows{display:grid;gap:8px;margin-top:12px}.sprow{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:9px 16px}
@@ -4141,8 +4142,9 @@ function sessDetail(n){
   if (n.type==='paper') return `<div class="sd">${esc(SUBJ[n.sid].board)}: 45 minutes of a past paper in exam conditions, then mark it.</div>`;
   if (n.type==='learn' || n.cards.length===1){ const c = CARD[n.cards[0]];   // a refresher of one topic shows its spec points too
     return `<div class="sd"><div class="sd-sec">${esc(c.sec)}</div><ul class="sd-pts">${c.p.map((p,i) => `<li><i class="rag ${lvClass(ptLvl(c,i))}"></i><span class="code">${esc(p.c)}</span><span>${esc(p.t)}</span></li>`).join('')}</ul></div>`; }
+  // a multi-topic session: only its total time is known, so no minutes per topic
   const mixed = new Set(n.cards.map(id => CARD[id].sid)).size > 1;   // the box already names the subject: only older packs across subjects repeat it
-  return `<div class="sd"><ul class="sd-pts">${n.cards.map(id => { const c = CARD[id]; return `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span class="code">${n.cm && n.cm[id] != null ? n.cm[id] : refMin(id)} min</span><span>${mixed ? `${icon(c.sid,13)} ${esc(SUBJ[c.sid].name)} · ` : ''}${esc(c.n)}</span></li>`; }).join('')}</ul></div>`;
+  return `<div class="sd"><ul class="sd-pts${n.multi ? ' nomin' : ''}">${n.cards.map(id => { const c = CARD[id]; return `<li><i class="rag ${lvClass(cs(id).lvl)}"></i>${n.multi ? '' : `<span class="code">${n.cm && n.cm[id] != null ? n.cm[id] : refMin(id)} min</span>`}<span>${mixed ? `${icon(c.sid,13)} ${esc(SUBJ[c.sid].name)} · ` : ''}${esc(c.n)}</span></li>`; }).join('')}</ul></div>`;
 }
 function papersOn(d){ const out = []; CURRICULUM.forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock===d) out.push({k:'mock', sid:sb.id, n:q.n}); if (q.exam===d) out.push({k:'exam', sid:sb.id, n:q.n}); })); return out.sort((a,b) => a.k < b.k ? -1 : 1); }
 let wkPlans = [];   // the planned boxes in the week calendar, for "Do this now"
@@ -4946,8 +4948,8 @@ function renderGuide(){
     const P = demoPlan;
     body = `<h1>Sam’s schedule, starting today</h1>
       <p class="glead">Weakest topics first, across all five subjects. The topics you rated are marked.</p>
-      <div class="gdays">${P.days.map((d, i) => `<div class="gday"><div class="gdh">Day ${i + 1} · ${fmtMin(d.mins)}</div>${d.s.map(x => `<div class="gs${x.mine ? ' mine' : ''}" style="border-left-color:var(--${x.lv==null ? 'grey' : lvClass(x.lv).replace('lv-', 'lv')})">
-        <div class="gsk">${esc(x.k)}${x.mine ? '<span class="gtag">You rated</span>' : ''}</div><div class="gst">${esc(x.t)}</div><div class="small muted">${esc(x.sub)}</div></div>`).join('')}</div>`).join('')}</div>
+      <div class="gdays">${P.days.map((d, i) => `<div class="gday"><div class="gdh">Day ${i + 1} · ${fmtMin(d.mins)}</div>${d.s.map(x => `<div class="gs${x.mine ? ' mine' : ''}">
+        <div class="gsk">${esc(x.k)}${x.mine ? '<span class="gtag">You rated</span>' : ''}<i class="rag ${lvClass(x.lv)}"></i></div><div class="gst">${esc(x.t)}</div><div class="small muted">${esc(x.sub)}</div></div>`).join('')}</div>`).join('')}</div>
       <section class="panel"><h2>Your three topics</h2><ul class="gmine">${GUIDE_CARDS.map(id => { const v = P.then[id], d = P.first[id], nm = LVNAME[snap(v)].toLowerCase();
         const later = ', so weaker topics across all five subjects go first.';
         const why = d == null ? `Not in the first four weeks: you rated it ${nm}${later}` : `First comes up on day ${d}: you rated it ${nm}${d > 3 ? later : '.'}`;

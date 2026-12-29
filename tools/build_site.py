@@ -233,6 +233,7 @@ def home():
       <li>Can’t study today? One tap, and everything planned moves on.</li>
       <li>Want to get ahead? Tap any planned topic to see it and start it straight away, or add more to today.</li>
       <li>Tired of a topic? Mute it for today, a few days or up to 2 weeks. It comes back by itself.</li>
+      <li>Not been taught something yet? One tap keeps it out of the plan until you have.</li>
       <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
       <li>A journal and a to-do for each topic, waiting for you next time.</li>
     </ul>
