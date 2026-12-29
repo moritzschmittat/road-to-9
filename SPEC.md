@@ -220,6 +220,22 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - The row stays for the rest of that visit on topics rated with it (boardQuick), so a slip can be put right; it is gone
   when the student comes back. Rating single points on the board works as before.
 
+## 3t. Multi-topic session (29 Dec 2026)
+
+- A student's wish: test yourself on about 10 topics with ChatGPT and log it as one session. Button beside Add more under Today.
+- One subject per session (Moritz). Topics are listed like the subject page in Stats: a card per section, tick boxes, current level.
+  Topics marked "Not on my course" are left out. Changing the subject clears the ticks.
+- Start now (no limit, 30, 60 or 90 min; the clock counts up) or Already done (today or yesterday, minutes typed in; goes straight to
+  rating, and a session that was open waits, paused, and comes back afterwards).
+- During: tick topics off (optional), Copy list (topics and spec points as text), Edit topics, Stop without saving (two taps).
+- Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
+  leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
+- Counts towards the day's goal with the real minutes. Ticked topics leave today's plan.
+- A never-studied topic counts as learned and goes to refreshers; weak or very weak ones get their own revise session (`rateCard`).
+- Stored as ONE log entry: `t:'review', multi:true` (plus `logged:true` for Already done), minutes split evenly in `cm`. The server's
+  counts, nudges and reminders know type review, so nothing changed there.
+- Groups see only the subject while it runs, not a topic.
+
 ## 3o. Done for today (22 Dec 2026)
 
 - When nothing is left on today's list (goal reached, nothing queued), the Saved box's button reads "Done for today"
