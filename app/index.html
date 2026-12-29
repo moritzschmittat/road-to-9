@@ -1165,7 +1165,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .td{border:1px solid transparent}:root .tdmark{border:2px solid var(--item)}:root .td.done .tdmark{border:0}:root .td.now .tdmark{border-color:var(--accent)}
 /* calendar: each session is an item in its day's box, its confidence is the square at the top right */
 :root .wk-s{padding:9px 11px 10px;font-size:13px}:root .wk-s .wk-k{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}:root .wk-s .wk-k .rag{width:13px;height:13px;border-radius:4px}
-.wk-k .rag:first-of-type{margin-left:auto}:root .wk-day{padding:12px}:root .sd{border-top:1px solid var(--line)}
+.wk-k > .rag,.wk-rags{margin-left:auto}.wk-rags{display:inline-flex;gap:3px}:root .wk-day{padding:12px}:root .sd{border-top:1px solid var(--line)}
 :root .wk-go{padding:3px 9px;margin-top:7px}:root .wk-day.is-today .wk-meta{color:var(--ink)}
 /* small squares and month days: a plain line where nothing is rated or planned yet */
 :root .hc:not(.y):not(.n),:root .hc-k:not(.y):not(.n),:root .cell.lv-x,:root .cellkey.lv-x{border:1.5px solid var(--item)}:root .mday.fut{border:1px solid var(--line)}:root .mtmuted .mth{border:0}
@@ -4141,7 +4141,8 @@ function sessDetail(n){
   if (n.type==='paper') return `<div class="sd">${esc(SUBJ[n.sid].board)}: 45 minutes of a past paper in exam conditions, then mark it.</div>`;
   if (n.type==='learn' || n.cards.length===1){ const c = CARD[n.cards[0]];   // a refresher of one topic shows its spec points too
     return `<div class="sd"><div class="sd-sec">${esc(c.sec)}</div><ul class="sd-pts">${c.p.map((p,i) => `<li><i class="rag ${lvClass(ptLvl(c,i))}"></i><span class="code">${esc(p.c)}</span><span>${esc(p.t)}</span></li>`).join('')}</ul></div>`; }
-  return `<div class="sd"><ul class="sd-pts">${n.cards.map(id => { const c = CARD[id]; return `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span class="code">${n.cm && n.cm[id] != null ? n.cm[id] : refMin(id)} min</span><span>${icon(c.sid,13)} ${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</span></li>`; }).join('')}</ul></div>`;
+  const mixed = new Set(n.cards.map(id => CARD[id].sid)).size > 1;   // the box already names the subject: only older packs across subjects repeat it
+  return `<div class="sd"><ul class="sd-pts">${n.cards.map(id => { const c = CARD[id]; return `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span class="code">${n.cm && n.cm[id] != null ? n.cm[id] : refMin(id)} min</span><span>${mixed ? `${icon(c.sid,13)} ${esc(SUBJ[c.sid].name)} · ` : ''}${esc(c.n)}</span></li>`; }).join('')}</ul></div>`;
 }
 function papersOn(d){ const out = []; CURRICULUM.forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock===d) out.push({k:'mock', sid:sb.id, n:q.n}); if (q.exam===d) out.push({k:'exam', sid:sb.id, n:q.n}); })); return out.sort((a,b) => a.k < b.k ? -1 : 1); }
 let wkPlans = [];   // the planned boxes in the week calendar, for "Do this now"
@@ -4167,7 +4168,7 @@ function weekHTML(){
       const go = !planned ? '' : now ? '<button class="wk-go" data-wknow="1">Do this now</button>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;   // the current one just takes you to it
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
-      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : v==null ? '' : `<i class="rag ${lvClass(snap(v))}"></i>`}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div></summary>${sessDetail(n)}</details>${back}${go}</li>`; };   // every box opens to show its spec points
+      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? `<span class="wk-rags">${r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('')}</span>` : v==null ? '' : `<i class="rag ${lvClass(snap(v))}"></i>`}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div></summary>${sessDetail(n)}</details>${back}${go}</li>`; };   // every box opens to show its spec points
     // refresher packs are listed card by card
     const split = (n, r) => ((n.type==='review' || n.type==='quick') && n.cards.length > 1 && !n.multi
       ? n.cards.map((id, i) => { const m = n.cm && n.cm[id] != null ? n.cm[id] : refMin(id); return {n:{type:n.type, cards:[id], mins:m, cm:{[id]:m}}, r: r && r[i] != null ? [r[i]] : null}; })
@@ -4530,7 +4531,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 21:27';
+const APP_VER = '2026-12-29 21:29';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
