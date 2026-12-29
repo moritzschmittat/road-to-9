@@ -229,6 +229,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - A multi-topic session works the same way: Timer, Finish and rate, Practise with AI, plus Edit topics; its row in the plan has Remove (nothing saved,
   with Undo) instead of Mute, and tapping another topic pauses it; timer,
   rating and AI open below both cards.
+- While rating, Plan is greyed out and can't be clicked (`inert`). Close without saving, beside Save, closes the rating: the session stays,
+  paused, with the picks and notes so far, and Plan is usable again.
 - The list keeps its order while the student looks around (`frozen`, the rest of the day waits in `extraQ`, `selectPlan`). It's planned again
   when something really changes (muting, a different study time).
 - A session that was started and then left is paused in the list (`held`: time, ratings, notes) and survives a reload.

@@ -1147,6 +1147,7 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .tdmark,.td.done .tdmark{width:26px;height:26px;font-size:15px}.td.now .tdmark{font-size:10px}.td.next .tdmark{font-size:8px}
 .td[data-sel]{cursor:pointer}@media (hover:hover){.td[data-sel]:hover{border-color:var(--accent);border-style:solid}}.td[data-sel]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .td.now{box-shadow:inset 0 0 0 1px var(--accent)}
+.todayl.locked{opacity:.45;filter:grayscale(1)}
 .td{position:relative}.tdact{position:absolute;right:11px;bottom:8px}.td.now:has(.tdact) .tdt{padding-right:80px}.td.now:has(.tdact) .tdt{min-height:30px;display:flex;align-items:center;margin-top:1px}.tdact .btn.small{padding:3px 10px;font-size:13px;border-radius:8px!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:8px}.tdadd .btn{padding:10px 13px;font-size:15px}
 @container (max-width:760px){.moretab{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @container (max-width:380px){.moretab{grid-template-columns:1fr}}
@@ -1968,7 +1969,7 @@ function todayListHTML(){
       return row('done', ['✓', 'Done'], `${esc(at)}${at ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}`, n); })
     .concat(seq.map((n, i) => n===current ? row('now', ['▶', 'Showing in Study'], `${started(n) ? 'Now · ' : ''}${esc(sessLabel(n).k)}`, n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `Paused at ${clockText(n.held.used)} · ` : ''}${esc(sessLabel(n).k)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
-  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
+  return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
     <span class="small muted">${dayDone ? '' : 'Today · '}${doneMin ? fmtMin(doneMin) + ' done' : dayDone ? 'Nothing done yet' : 'nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
@@ -3024,7 +3025,7 @@ function sessionHTML(){
   // the "?" (how to spend the time) sits at the end of the button row
   const howto = (body.match(/<details class="howto">[\s\S]*?<\/details>/) || [''])[0]; body = body.replace(howto, '');
   const journalBox = `<label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Blurted cell structure, did 4 exam questions (11/14), kept mixing up mitosis and meiosis">${esc(cur.note||'')}</textarea></label>`;
-  const saveRow = `${minsRowHTML()}<div class="row end"><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
+  const saveRow = `${minsRowHTML()}<div class="row end"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
         <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
@@ -3116,7 +3117,7 @@ function multiHTML(){
           ${off ? '' : `<div class="mtlv" role="group" aria-label="${esc(c.n)}">${LV.map(v => `<button type="button" class="${was===v ? 'was' : ''}" style="--c:var(--lv${lvCls(v)});--ci:${v===1 || v===3 ? '#fff' : 'var(--cell-ink)'}" data-mtlv="${v}" data-id="${id}" aria-pressed="${cur.lv[id]===v}"${was===v ? ` title="${LVNAME[v]} before"` : ''}>${LVNAME[v]}</button>`).join('')}</div>`}</div>`; }).join('')}</div>
       <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. ChatGPT test, 34 out of 50. Kept mixing up two formulas.">${esc(cur.note||'')}</textarea><span class="small muted">Saved with every topic you covered, so you see it next time each one comes up.</span></label>
       ${minsRowHTML()}
-      <div class="row end"><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div>`;
+      <div class="row end"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div>`;
   const btns = sessButtons(cur.cards, false, '', rate);
   return `<section class="session mts ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${mtKey()}
@@ -3694,6 +3695,9 @@ function bindNext(){
   document.querySelectorAll('#view [data-openadd]').forEach(b => b.onclick = () => { addOpen = true; render(); showPop(); });
   // tabs under the topic
   const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; addOpen = false; render(); window.scrollTo(0, y); showPop(); };
+  // closes the rating; the session stays, paused, with whatever was picked or written so far. One logged afterwards goes back to its topics
+  on('rateclose', () => { const back = document.getElementById('mtback'); if (back) return back.click();
+    const y = window.scrollY; current.tab = timerOpen() ? 'timer' : null; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0); showPop(); });
   on('nottoday', notToday); on('mtremove', notToday);
   on('mutebtn', () => setTab('mute'));
   on('aibtn', () => setTab('ai'));
@@ -4475,7 +4479,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 19:47';
+const APP_VER = '2026-12-29 19:49';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
