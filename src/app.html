@@ -470,7 +470,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .moretab{display:grid;grid-template-columns:repeat(var(--mtn,5),minmax(0,1fr));gap:10px;margin-top:4px}
 .mtcol{display:flex;flex-direction:column;gap:6px;min-width:0}
 .mth{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:8px 10px;border-radius:10px;background:var(--c);color:#0c1218}
-.mtcol.v3 .mth,.mtcol.v1 .mth{color:#fff}
+.mtcol.v3 .mth,.mtcol.v1 .mth{color:#fff}.mtcol.v0 .mth{color:var(--ink)}
 .mtmuted{--c:var(--line)}.mtmuted .mth{background:var(--sunk);color:var(--ink);border:1px dashed var(--line)}.mtm{cursor:default}.mtm .btn{justify-self:start;margin-top:4px}
 .mth b{font-size:13px}.mth span{font-size:12px;font-weight:800;white-space:nowrap}
 .mtopt{all:unset;cursor:pointer;display:grid;gap:1px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--surface);line-height:1.3}
@@ -2880,8 +2880,9 @@ function showSaved(){
 }
 /* Picking a topic yourself (Add topic, and "In the mood for more?" after the day's goal): one layout.
    Subject chips on top, then a column per confidence level with its session length, the weaker the longer.
-   Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong. */
-const MORE_MIN = {3:45, 2.5:30, 2:20, 1.5:10, 1:5};
+   Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong.
+   Topics not rated yet have a column of their own (0), in the order of the course, as long as there are any. */
+const MORE_MIN = {0:FIRST_LOOK, 3:45, 2.5:30, 2:20, 1.5:10, 1:5};
 let chooseOpen = null;   // the confidence column shown in full
 function pickerHTML(){
   const np = nextPlanned(), now = current && current.cards ? current.cards : [];
@@ -2889,15 +2890,16 @@ function pickerHTML(){
   const pool = CURRICULUM.flatMap(sb => sb.cards).filter(c => studyPlan(c.id) && !now.includes(c.id) && !qd.includes(c.id) && !muted(c.id));
   const mlist = muteList().filter(id => !chooseSid || CARD[id].sid===chooseSid);
   const n = sid => pool.filter(c => !sid || c.sid===sid).length;
-  const cols = [3, 2.5, 2, 1.5, 1].map(v => ({v, l: pool.filter(c => (!chooseSid || c.sid===chooseSid) && snap(cs(c.id).lvl)===v)
-    .sort((a, b) => (np[a.id] || '9999').localeCompare(np[b.id] || '9999') || a.n.localeCompare(b.n, 'en', {numeric: true}))}));
+  const lv = c => cs(c.id).lvl==null ? 0 : snap(cs(c.id).lvl);
+  const cols = [...(pool.some(c => !lv(c)) ? [0] : []), 3, 2.5, 2, 1.5, 1].map(v => ({v, l: pool.filter(c => (!chooseSid || c.sid===chooseSid) && lv(c)===v)
+    .sort((a, b) => (np[a.id] || '9999').localeCompare(np[b.id] || '9999') || (v ? a.n.localeCompare(b.n, 'en', {numeric: true}) : 0))}));
   return `<div class="chf" role="group" aria-label="Subject">${[null, ...CURRICULUM.map(x => x.id)].map(id => `<button type="button" class="${n(id) ? '' : 'z'}" data-chsub="${id || ''}" aria-pressed="${(chooseSid || null)===id}">${id ? icon(id, 15) + esc(SUBJ[id].name) : 'All subjects'}<span class="chn2">${n(id)}</span></button>`).join('')}</div>
-    <div class="moretab" style="--mtn:${mlist.length ? 6 : 5}">${mlist.length ? `<div class="mtcol mtmuted">
+    <div class="moretab" style="--mtn:${cols.length + (mlist.length ? 1 : 0)}">${mlist.length ? `<div class="mtcol mtmuted">
       <div class="mth"><b>Muted</b><span>${mlist.length}</span></div>
       ${mlist.map(id => `<div class="mtopt mtm"><b>${esc(CARD[id].n)}</b><span>${chooseSid ? '' : esc(SUBJ[CARD[id].sid].name) + ' · '}back on ${esc(fmtShort(S.settings.mute[id]))}</span><button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen===c.v, show = open ? c.l : c.l.slice(0, 3);
-      return `<div class="mtcol v${String(c.v).replace('.', '')}${open ? ' open' : ''}" style="--c:var(--${lvClass(c.v).replace('lv-', 'lv')})">
-      <div class="mth"><b>${LVNAME[c.v]}</b><span>${MORE_MIN[c.v]} min</span></div>
-      ${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}"><b>${esc(x.n)}</b><span>${chooseSid ? '' : esc(SUBJ[x.sid].name) + ' · '}${esc(nextLine(x.id).replace(/^Next: /, 'next: '))}</span></button>`).join('') : '<span class="mtnone">No topics here</span>'}
+      return `<div class="mtcol v${String(c.v).replace('.', '')}${open ? ' open' : ''}" style="--c:var(--${c.v ? lvClass(c.v).replace('lv-', 'lv') : 'sunk'})">
+      <div class="mth"><b>${c.v ? LVNAME[c.v] : 'Not rated'}</b><span>${MORE_MIN[c.v]} min</span></div>
+      ${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}"><b>${esc(x.n)}</b><span>${chooseSid ? '' : esc(SUBJ[x.sid].name) + ' · '}${esc(c.v ? nextLine(x.id).replace(/^Next: /, 'next: ') : x.sec || '')}</span></button>`).join('') : '<span class="mtnone">No topics here</span>'}
       ${c.l.length > 3 ? `<button type="button" class="mtall" data-mall="${c.v}" aria-expanded="${open}">${open ? 'Show fewer' : `All ${c.l.length}`}</button>` : ''}</div>`; }).join('')}</div>`;
 }
 function studyFor(id, mins){   // a topic picked from the table: the length follows the column it was picked from

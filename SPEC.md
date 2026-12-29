@@ -428,3 +428,4 @@ Four layers, always in this order. New parts of the app use these variables and 
 - Settings and setup, subjects: the ones taken are rows with their exam boards, the others buttons below in groups (SP_GROUPS). Still checkboxes underneath
   (data-subj, data-obsubj). A subject with several boards is not saved until one is picked (spOpen). Remove keeps ratings and notes, with Undo in Settings.
 - First look: the question is the heading, colours at full strength, "Tap a colour to start" until one is picked, then Start studying.
+- Add topic: a "Not rated" column (20 min first look, course order) in front of the five levels, only while there are unrated topics. A subject's count now always matches what is listed.
