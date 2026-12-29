@@ -719,7 +719,7 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .pmarks{display:grid;gap:6px;background:var(--sunk);border-radius:12px;padding:12px 14px}
 .icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow span.small{flex:1 1 260px}
 .firstlook{display:grid;gap:16px;padding:18px 20px 20px;background:var(--sunk);border-radius:12px;margin-top:12px}.firstlook p{margin:3px 0 0}.firstlook h3{font-size:20px}
-.muteor{margin:10px 0 0;font-weight:700}
+.spintro b{color:var(--ink)}.muteor{margin:10px 0 0;font-weight:700}
 .flcol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.flcol button{border:0;border-radius:10px;min-height:56px;font-size:15px;font-weight:800;cursor:pointer}
 .flcol button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sunk),0 0 0 6px var(--ink)}
 @media (hover:hover){.flcol button:hover{filter:brightness(1.06)}}
@@ -2011,7 +2011,7 @@ function todayListHTML(){
 // Mute and Can't study today: opened from the plan
 function planPanelHTML(){
   const box = (h, intro, x) => `<div class="popwrap fp"><div class="spanel"><h2>${h}</h2><p class="small muted spintro">${intro}</p>${x || ''}</div></div>`;
-  if (current && TAB()==='mute' && (current.type==='paper' || current.cards.length===1)) return box('Mute', 'Take this one out of your plan, for a while or altogether.', muteRowHTML());
+  if (current && TAB()==='mute' && (current.type==='paper' || current.cards.length===1)) return box('Mute', current.type==='paper' ? `Take the <b>${esc(SUBJ[current.sid].name)} past paper</b> out of today’s plan.` : `Take <b>${esc(CARD[current.cards[0]].n)}</b> out of your plan, for a while or altogether.`, muteRowHTML());
   if (current && TAB()==='skip') return box(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.');
   return addOpen ? addPanelHTML() : '';
 }
@@ -3410,7 +3410,7 @@ function startQuick(){
 let chooseSid = null;
 function muteRowHTML(){   // just today: off today's plan (a past paper can only be that); longer: out of the plan until then
   const c = current.type==='paper' ? null : CARD[current.cards[0]];
-  return `<div class="muterow"><p class="small" style="margin:0">Mute <b>${esc(c ? c.n : SUBJ[current.sid].name + ' past paper')}</b> for:</p>
+  return `<div class="muterow"><p class="small" style="margin:0;font-weight:700">Mute for:</p>
     <div class="row"><button type="button" class="btn small" id="nottoday">Just today</button>${c ? [[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}">${l}</button>`).join('') : ''}</div>
     ${c ? `<p class="small muted" style="margin:0">It comes back by itself after that. To unmute it sooner, open Add topic: topics muted for longer than today are in the Muted column.</p>
     <p class="small muteor">Or tell us why it can’t be in your plan:</p>
