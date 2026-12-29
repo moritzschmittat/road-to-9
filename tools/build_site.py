@@ -210,7 +210,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1980, 1126, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, practise with AI, mute the topic, study something else or skip the day", lazy=False)}
+  {shot('session', 1980, 1150, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI", lazy=False)}
 </div></section>
 {launch_card()}
 
@@ -231,8 +231,8 @@ def home():
     <ul class="ticks">
       <li>You set how long you can study each day, including holidays and days off.</li>
       <li>Can’t study today? One tap, and everything planned moves on.</li>
-      <li>Want to get ahead? Start any planned topic straight away, or add more to today.</li>
-      <li>Tired of a topic? Mute it for a few days or up to 2 weeks. It comes back by itself.</li>
+      <li>Want to get ahead? Tap any planned topic to see it and start it straight away, or add more to today.</li>
+      <li>Tired of a topic? Mute it for today, a few days or up to 2 weeks. It comes back by itself.</li>
       <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
       <li>A journal and a to-do for each topic, waiting for you next time.</li>
     </ul>
@@ -251,7 +251,7 @@ def home():
     </ul>
     <p class="muted small" style="margin-top:18px">Nothing is sent from Road to 9: you copy the text yourself, and it doesn’t have your name in it. AI can get things wrong, so check anything surprising. AI tools have their own age rules.</p>
   </div>
-  {shot('ai', 1708, 1266, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
+  {shot('ai', 1800, 1242, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
 </div></section>
 
 <section><div class="wrap split">
@@ -284,7 +284,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('rate', 2000, 1616, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
+  {shot('rate', 1980, 1420, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
   <div>
     <h2>Rate each topic, and the plan makes sure it sticks</h2>
     <ul class="ticks">
@@ -319,7 +319,7 @@ def home():
     <div class="card"><h3>Carry on where you stopped</h3><p>Closed the tab or changed device in the middle of a session? It’s waiting, with the timer paused.</p></div>
     <div class="card"><h3>Study alongside friends</h3><p>Make a small group. See who’s studying now, join in with one tap, and see who’s good at a topic. You choose what to share.</p></div>
     <div class="card"><h3>See where your time goes</h3><p>Hours per subject, the month at a glance, and every day’s sessions with one tap.</p></div>
-    <div class="card"><h3>Study something else</h3><p>Not in the mood for what’s planned? Pick a subject and how hard you want it. The plan adapts.</p></div>
+    <div class="card"><h3>Choose what you’re in the mood for</h3><p>Tap any topic in today’s plan to see it first, or add another by subject and how hard you want it. The plan adapts.</p></div>
   </div>
 </div></section>
 

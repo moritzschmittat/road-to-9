@@ -315,7 +315,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .aip{display:grid;gap:14px}.aip p{margin:0}.aip h2{margin:0;font-size:18px}#aitext{width:100%;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);resize:vertical}#aimsg:empty{display:none}#aimsg{color:var(--green);font-weight:700}#mtai{border:2px solid var(--accent)}
 .mtback li{align-items:center!important}.mtback li>.rag{margin-top:0!important}.mtback b{flex:1;min-width:0}.mtback li>span{white-space:nowrap;font-size:14px}
 @media (max-width:600px){.mttop .seg{order:3;flex-basis:100%}.mttop .seg button{flex:1;padding:9px 12px}.mtbar{display:grid;grid-template-columns:minmax(0,1fr)}.mtopts{justify-content:space-between}.mtbar .mtpills button{padding:8px 11px}#mtgo{margin:0;width:100%}
-  .tdadd .btn{flex:1 1 0;padding-left:8px;padding-right:8px}.session.mts > .mtfoot{display:grid;grid-template-columns:1fr 1fr}.mtfoot .btn{padding-left:8px;padding-right:8px}.mtfoot .primary{margin:0;grid-column:1/-1;grid-row:1;min-height:48px}.mtr{padding:10px 12px}}
+  .tdadd .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}.session.mts > .mtfoot{display:grid;grid-template-columns:1fr 1fr}.mtfoot .btn{padding-left:8px;padding-right:8px}.mtfoot .primary{margin:0;grid-column:1/-1;grid-row:1;min-height:48px}.mtr{padding:10px 12px}}
 /* subject board: one column per section, like the spreadsheet */
 :root{--lv1:#1e8a4c;--lv15:#8cc84b;--lv2:#f2cf1d;--lv25:#f39a1e;--lv3:#d63a3a;--lvx:var(--sunk);--cell-ink:#13202b}
 .bhead-top{display:flex;justify-content:flex-start;gap:16px 28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
@@ -657,10 +657,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .td.done .tds,.td.done .tdt{opacity:.75}
 .td.now{border-color:var(--accent)}.td.now .tdmark{border:2px solid var(--accent);color:var(--accent);font-size:14px}
 .td.next{border-style:dashed}
-.tdbtn{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.td > .tdmute{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
 .tdadd{margin-top:10px}.todayl .addp{margin-top:10px}
-@media (max-width:560px){.td{grid-template-columns:auto 1fr}.tdbtn{grid-column:2}.tdbtn .btn.small{padding:6px 9px}}
 .mutelist{display:grid;gap:6px;margin-top:8px}.mutei{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mutei > span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lg{display:inline-block;width:12px;height:12px;border-radius:3px}
 .lg.met{background:var(--green-soft);border:1px solid var(--green)}.lg.part{background:var(--blue-soft);border:1px solid var(--blue)}.lg.miss{background:var(--red-soft);border:1px solid var(--red)}.lg.off{background:var(--sunk);border:1px solid var(--line)}
@@ -1133,14 +1130,24 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 :root .wk-go,:root .wk-ov,:root .allin button,:root .wkzoom button,:root .more > summary{border-radius:8px!important}:root .wkzoom{border-radius:11px!important}
 /* laptop: the open session and today's list side by side (Moritz, 29 Dec 2026); stacked below 1000px */
 .spanel{container-type:inline-size}
+/* both cards are equally high, their buttons on one line at the bottom; panels open below, across the full width */
+.main.side{display:flex;flex-direction:column;gap:20px}.main.side > *{margin-top:0}.main.side > .session{order:1}.main.side > .popwrap.fs{order:2}.main.side > .todayl{order:3}.main.side > .popwrap.fp{order:4}.main > .popwrap{min-width:0}.main:not(.side) > .popwrap{margin-top:20px}
+.popwrap .spanel{padding:20px 22px}
 @media (min-width:1000px){
-  .main.side{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
-  .main.side > .todayl{padding:22px 20px}
-  .main.side > *{margin-top:0}.main.side > .chooser{grid-column:1 / -1}
-  .main.side .td{grid-template-columns:auto minmax(0,1fr)}.main.side .tdbtn{grid-column:2}.main.side .tdbtn .btn.small{padding:6px 10px}
+  .main.side{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch}
+  .main.side > .popwrap{grid-column:1 / -1}.main.side > .popwrap.fs{order:4}
+  .main.side > .todayl{padding:22px 20px;display:flex;flex-direction:column}.main.side > .session{display:flex;flex-direction:column}
+  .main.side .sbtns,.main.side .tdadd{margin-top:auto}.main.side .tdl{max-height:600px;overflow-y:auto;margin-bottom:14px}
   .main.side .session .topic{font-size:clamp(28px,2.7vw,36px)}
-  :root .main.side .sbtns .btn.tabbtn{padding:10px 14px}.main.side .session > .row.sbtns{padding-right:0}
+  :root .main.side .sbtns .btn.tabbtn{padding:10px 12px;font-size:15px}.main.side .session > .row.sbtns{padding-right:0;gap:6px}
 }
+/* today's list, compact: kind and subject on one line, the topic below */
+.tdl{gap:6px}.td{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 12px 9px}.td > div{gap:1px}.tdl1{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.tdk{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tds{font-size:12.5px;gap:5px;flex:none;flex-wrap:nowrap}.tdt{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+.tdmark,.td.done .tdmark{width:26px;height:26px;font-size:15px}.td.now .tdmark{font-size:10px}.td.next .tdmark{font-size:8px}
+.td[data-sel]{cursor:pointer}@media (hover:hover){.td[data-sel]:hover{border-color:var(--accent);border-style:solid}}.td[data-sel]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.td.now{box-shadow:inset 0 0 0 1px var(--accent)}
+.td{position:relative}.tdact{position:absolute;right:11px;bottom:8px}.td.now:has(.tdact) .tdt{padding-right:66px}.td.now:has(.tdact) .tdt{min-height:30px;display:flex;align-items:center;margin-top:1px}.tdact .btn.small{padding:3px 10px;font-size:13px;border-radius:8px!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:8px}.tdadd .btn{padding:10px 13px;font-size:15px}
 @container (max-width:760px){.moretab{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @container (max-width:380px){.moretab{grid-template-columns:1fr}}
 </style>
@@ -1949,26 +1956,83 @@ function todayListHTML(){
   const topics = n => n.type==='paper' ? 'Past paper' : n.multi ? nTopics(n.cards.length) : (n.cards||[]).filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(' · ');
   const doneMin = done.reduce((a, l) => a + (l.mins || 0), 0);
   const left = (current ? (current.mins || 45) : 0) + queued.concat(rest).reduce((a, n) => a + (n.mins || 45), 0);
-  // Mute is offered on one-topic sessions; its choices open under the row
-  const nextRow = (n, pick, drop) => { const mid = n.type!=='paper' && (n.cards||[]).length===1 && CARD[n.cards[0]] ? n.cards[0] : null, mo = mid && muteRowId===mid;
-    return `<li class="td next"><span class="tdmark" aria-hidden="true"></span><div><span class="tdk">${esc(sessLabel(n).k)}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div>
-      <span class="tdbtn"><button type="button" class="btn small ghost" ${pick}>Do this now</button><button type="button" class="btn small ghost" ${drop} title="Take this off today">Not today</button>${mid ? `<button type="button" class="btn small ghost${mo ? ' on' : ''}" data-mrow="${mid}" aria-expanded="${!!mo}">Mute</button>` : ''}</span>
-      ${mo ? `<div class="tdmute">${muteRowHTML(CARD[mid], true)}</div>` : ''}</li>`; };
+  // one line for kind and subject, one for the topic. Tapping a row shows that topic in Study, started or not.
+  const row = (cls, mark, k, n, attr, act) => `<li class="td ${cls}"${attr || ''}><span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span><div><span class="tdl1"><span class="tdk">${k}</span><span class="tds">${sub(n)}</span></span><span class="tdt">${topics(n)}</span></div>${act || ''}</li>`;
+  const others = queued.concat(rest), seq = others.slice(), started = n => n===current ? timerOpen() : !!n.held;
+  if (current) seq.splice(Math.min(current.slot || 0, seq.length), 0, current);
+  const one = current && current.type!=='paper' && !current.multi && current.cards.length===1;
+  const acts = current && !off && (one || current.type==='paper') ? `<span class="tdact"><button type="button" class="btn small ghost${TAB()==='mute' ? ' on' : ''}" id="mutebtn" aria-expanded="${TAB()==='mute'}">Mute</button></span>` : '';
+  planRows = seq;
   const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s, multi:l.multi}, at = l.logged ? '' : tm(l.at);
-      return `<li class="td done"><span class="tdmark" aria-label="Done">✓</span><div><span class="tdk">${esc(at)}${at ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}</span><span class="tds">${sub(n)}</span><span class="tdt">${topics(n)}</span></div></li>`; })
-    .concat(current ? [`<li class="td now"><span class="tdmark" aria-label="Now">▶</span><div><span class="tdk">Now · ${esc(sessLabel(current).k)}</span><span class="tds">${sub(current)}</span><span class="tdt">${topics(current)}</span></div></li>`] : [])
-    .concat(queued.map((n, i) => nextRow(n, `data-qpick="${i}"`, `data-qdrop="${i}"`)))
-    .concat(rest.map((n, i) => nextRow(n, `data-pick="${i}"`, `data-drop="${i}"`)));
+      return row('done', ['✓', 'Done'], `${esc(at)}${at ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}`, n); })
+    .concat(seq.map((n, i) => n===current ? row('now', ['▶', 'Showing in Study'], `${started(n) ? 'Now · ' : ''}${esc(sessLabel(n).k)}`, n, ' aria-current="true"', acts)
+      : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `Paused at ${clockText(n.held.used)} · ` : ''}${esc(sessLabel(n).k)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
   return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
     <span class="small muted">${dayDone ? '' : 'Today · '}${doneMin ? fmtMin(doneMin) + ' done' : dayDone ? 'Nothing done yet' : 'nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
-    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add more'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Multi-topic session</button>'}</div>
-    ${addOpen ? `<div class="spanel addp"><h2>Add more</h2>${dayDone ? `<div class="row">${quickNext() ? '<button class="btn" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>` : ''}
-      <p class="small muted" style="margin:0">${dayDone ? 'Or pick' : 'Pick'} a subject, then a topic by how confident you feel. ${current ? 'It’s added to today, after the session that’s open now.' : 'It starts straight away.'}</p>${pickerHTML()}</div>` : ''}</section>`;
+    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Can’t study any more today' : 'Can’t study today'}</button>` : ''}</div>
+</section>`;
 }
-/* "Add more" at the bottom of Today: the same picker as Study something else, but the topic is ADDED to today
-   (queued after the open session, and today's time grows by its length). With nothing open it starts straight away. */
-let addOpen = false, muteRowId = null, dayDone = false;   // dayDone: today's goal is reached and nothing is open
+// Mute and Can't study today: opened from the plan
+function planPanelHTML(){
+  const box = (h, intro, x) => `<div class="popwrap fp"><div class="spanel"><h2>${h}</h2><p class="small muted spintro">${intro}</p>${x || ''}</div></div>`;
+  if (current && TAB()==='mute' && (current.type==='paper' || current.cards.length===1)) return box('Mute', 'Want a break from this one? Pick how long it stays out of your plan. It comes back by itself after that.', muteRowHTML());
+  if (current && TAB()==='skip') return box(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.');
+  return addOpen ? addPanelHTML() : '';
+}
+let planRows = [], frozen = null;   // the sessions listed, in order; frozen: that order is kept while topics are only being looked at
+// Add topic: a panel below both cards, full width
+function addPanelHTML(){
+  return `<div class="popwrap fp"><div class="spanel addp"><h2>Add topic</h2>${dayDone ? `<div class="row">${quickNext() ? '<button class="btn" data-quick="1">Quick refresher · 5 min</button>' : ''}<button class="btn" data-extra="refresh">Refresh · about 20 min</button><button class="btn" data-more="45">45 min</button><button class="btn" data-more="60">1 hour</button></div>` : ''}
+      <p class="small muted" style="margin:0">${dayDone ? 'Or pick' : 'Pick'} a subject, then a topic by how confident you feel. ${current && timerOpen() ? 'It’s added to today’s plan, after the session that’s running.' : 'It’s added to today’s plan and shown in Study.'}</p>${pickerHTML()}</div></div>`;
+}
+/* Looking at, leaving and coming back to sessions. The open one is "current"; the others of today wait in extraQ, in the order listed.
+   A session that was started and then left keeps its time, ratings and notes (held) and shows as paused. */
+function parkState(c){ if (!c) return; if (timer.running) stopTimer(); if (timer.used > 0) c.held = {used:timer.used, total:timer.total, rang:timer.rang}; c.tab = null; }
+function openSession(n, slot){
+  if (n.type!=='paper') (n.cards || []).forEach(id => skipped.delete(id));
+  current = n.phase ? n : {...n, phase:'work', ratings:{}, pr:{}}; current.slot = slot || 0;
+  const h = current.held; delete current.held; studyingSince = null; resetTimer();
+  if (current.nolimit) timer.total = 150*60;
+  if (h){ timer.total = h.total; timer.used = timer.base = h.used; timer.rang = h.rang; if (!current.multi) current.tab = 'timer'; }
+}
+function dropLogging(){   // rating a session logged afterwards, or its saved box: bring back what was open before
+  if (justRated && justRated.hold){ justRated.hold = false; mtUnstash(justRated); }
+  if (current && current.stash) mtUnstash(current); else if (current && current.logged) current = null;
+}
+function selectPlan(i){
+  const n = planRows[i]; if (!n || n===current) return;
+  dropLogging(); const t = todayStr(), list = planRows.filter(x => !x.logged);
+  if (current && !list.includes(current)) list.unshift(current);
+  parkState(current); extraQ = list.filter(x => x !== n); extraDay = t; todayRest = []; frozen = {d:t, target:dayInfo(t).target};
+  addOpen = false; openSession(n, list.indexOf(n));
+  const y = window.scrollY; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0);
+}
+// about to open something that isn't in the list: a session that was started, or picked by the student, waits in the plan
+function leaveOpen(ids){
+  dropLogging(); const t = todayStr(), c = current; if (extraDay !== t){ extraQ = []; extraDay = t; }
+  if (c){ if (c.type!=='paper') c.cards.forEach(k => skipped.delete(k));
+    if (timerOpen() || (c.note||'').trim() || c.chosen || frozen){ parkState(c); extraQ.splice(Math.min(c.slot || 0, extraQ.length), 0, c); } }
+  stopTimer(); current = null; addOpen = false;
+  extraQ = extraQ.filter(n => n.held || !(n.cards||[]).length || n.cards.some(id => !(ids || []).includes(id)));
+}
+function notToday(){   // the topic shown in Study leaves today's plan, and its minutes leave today's time
+  const n = current, t = todayStr(); if (!n) return;
+  const was = {ov:S.settings.overrides, dr:S.settings.dropped, q:extraQ.slice(), fr:frozen};
+  if (timer.running) stopTimer(); const tm = {used:timer.used, total:timer.total, rang:timer.rang}; n.tab = null;
+  S.settings.dropped = {d:t, ids:[...droppedToday(), ...(n.type==='paper' ? ['paper:' + n.sid] : n.cards)]};
+  const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t)); current = null; resetTimer(); frozen = null;
+  const y = window.scrollY; setTodayMins(Math.max(planDoneOn(t), base - (n.mins || 45))); render(); window.scrollTo(0, y);
+  popNote(`<b>${esc(n.type==='paper' ? SUBJ[n.sid].name + ' past paper' : n.multi ? nTopics(n.cards.length) : CARD[n.cards[0]].n)}</b> is muted for today.`, () => {
+    if (was.ov) S.settings.overrides = was.ov; else S.settings.overrides = {}; if (was.dr) S.settings.dropped = was.dr; else delete S.settings.dropped;
+    if (!timerOpen()){ extraQ = was.q; extraDay = t; frozen = was.fr; current = n; resetTimer(); if (tm.used){ timer.used = timer.base = tm.used; timer.total = tm.total; timer.rang = tm.rang; n.tab = 'timer'; } }
+    const y2 = window.scrollY; save(true); render(); window.scrollTo(0, y2); });
+}
+document.addEventListener('click', e => { const r = e.target.closest && e.target.closest('#view [data-sel]'); if (r) selectPlan(+r.dataset.sel); });
+document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('#view [data-sel]'); if (r && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); selectPlan(+r.dataset.sel); } });
+/* "Add topic" under the plan: pick any topic by subject and confidence. It joins today's plan (which grows by its length) and is shown
+   in Study straight away, or waits its turn if a session is running. */
+let addOpen = false, dayDone = false;   // dayDone: today's goal is reached and nothing is open
 // change today's study time and keep the open session and the queue as they are (setOverride would redraw without them)
 function setTodayMins(n){ const t = todayStr(), o = Object.assign({}, S.settings.overrides||{}); o[t] = n; S.settings.overrides = o; window.__anyway = false; save(true); }
 function addToday(id, mins){
@@ -1976,16 +2040,20 @@ function addToday(id, mins){
   if (!current) return studyFor(id, mins);
   const t = todayStr();
   if (extraDay !== t){ extraQ = []; extraDay = t; }
-  extraQ.push(cs(id).st==='review' ? {type:'review', cards:[id], mins, cm:{[id]:mins}, chosen:true} : {type:'learn', cards:[id], mins, chosen:true});
+  const n = cs(id).st==='review' ? {type:'review', cards:[id], mins, cm:{[id]:mins}, chosen:true} : {type:'learn', cards:[id], mins, chosen:true};
+  if (frozen === null){ extraQ = extraQ.concat(todayRest || []); todayRest = []; }   // the plan as listed, then the new one
+  extraQ.push(n);
   const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
-  const y = window.scrollY; setTodayMins(base + mins); render(); window.scrollTo(0, y);
+  const y = window.scrollY; setTodayMins(base + mins); frozen = {d:t, target:dayInfo(t).target}; render();
+  if (!timerOpen()) selectPlan(planRows.indexOf(n)); window.scrollTo(0, timerOpen() ? y : 0);
   popNote(`<b>${esc(CARD[id].n)}</b> is added to today.`);
 }
 function planToday(info){
   const today = todayStr();
-  const q = extraDay===today ? extraQ.reduce((a, n) => a + (n.mins || 45), 0) : 0;   // sessions queued for today (Add more, extra refreshers)
+  const q = extraDay===today ? extraQ.reduce((a, n) => a + (n.mins || 45), 0) : 0;   // sessions queued for today (Add topic, extra refreshers)
   const left = Math.max(0, info.target - planDoneOn(today) - (current ? (current.mins || 45) : 0) - q);
-  todayRest = mixDay(restOfToday(left), startKind(today, current));
+  if (frozen && (frozen.d !== today || frozen.target !== info.target || !extraQ.length)) frozen = null;
+  todayRest = frozen ? [] : mixDay(restOfToday(left), startKind(today, current));
   todayPlanned = planDoneOn(today) + (current ? (current.mins || 45) : 0) + q + todayRest.reduce((a, n) => a + (n.mins || 45), 0);
 }
 
@@ -2430,8 +2498,7 @@ function bestTopic(sb){
 }
 function joinIn(u){
   const st = activeStudy(G.shares[u]); if (!st) return; const sb2 = mySubjFor(st.sid); if (!sb2) return;
-  if (timer.running) stopTimer();
-  if (current && current.type!=='paper') current.cards.forEach(k => skipped.delete(k));
+  leaveOpen();
   if (st.paper) current = {type:'paper', sid:sb2.id, cards:[], phase:'work', ratings:{}, pr:{}, chosen:true};
   else {
     const same = st.cid && sb2.id===st.sid && CARD[st.cid] && !['off'].includes(cs(st.cid).st);
@@ -2440,7 +2507,7 @@ function joinIn(u){
     current = pl && pl.type==='review' ? {type:'review', cards:[id], mins:m, cm:{[id]:m}, phase:'work', ratings:{}, pr:{}, chosen:true}
                                        : {type:'learn', cards:[id], mins:m, phase:'work', ratings:{}, pr:{}, chosen:true};
   }
-  choosing = false; resetTimer(); current.tab = 'timer'; current.joined = shareName(u);
+  resetTimer(); current.tab = 'timer'; current.joined = shareName(u);
   if (location.hash !== '#study') location.hash = '#study';
   toggleTimer(); window.scrollTo({top:0});
 }
@@ -2594,10 +2661,11 @@ function saveRun(){
   if (DEMO || !USER) return;
   if ((current && current.stash) || (!current && justRated && justRated.hold && justRated.stash)) return;   // another session is waiting, already saved: keep that copy
   try {
-    if (current && (timerOpen() || (current.note||'').trim())){
+    const held = extraDay===todayStr() ? extraQ.filter(n => n.held) : [];
+    if (current && (timerOpen() || (current.note||'').trim() || held.length)){
       const used = timer.running ? timer.base + Math.round((Date.now() - timer.t0)/1000) : timer.used;
       const c = Object.assign({}, current); delete c.restored;
-      localStorage.setItem(runKey(), JSON.stringify({at: Date.now(), d: current.day || todayStr(), current: c, used, total: timer.total, rang: timer.rang}));
+      localStorage.setItem(runKey(), JSON.stringify({at: Date.now(), d: current.day || todayStr(), current: c, used, total: timer.total, rang: timer.rang, ...(held.length ? {held} : {})}));
     } else localStorage.removeItem(runKey());
     runSavedAt = Date.now();
   } catch(e){}
@@ -2609,7 +2677,7 @@ let runSynced = false, runPushed = {sig: '', at: 0}, signingOut = false;
 function pushRun(force){
   if (DEMO || !USER || !sb || !runSynced || signingOut) return;
   let r = null; try { r = JSON.parse(localStorage.getItem(runKey()) || 'null'); } catch(e){}
-  const sig = r ? JSON.stringify(r.current) + '|' + (timer.running ? 1 : 0) : 'none', now = Date.now();
+  const sig = r ? JSON.stringify(r.current) + (r.held || []).length + '|' + (timer.running ? 1 : 0) : 'none', now = Date.now();
   if (!force && sig === runPushed.sig && (!r || !timer.running || now - runPushed.at < 60000)) return;
   if (sig === 'none' && runPushed.sig === 'none') return;
   runPushed = {sig, at: now};
@@ -2639,7 +2707,9 @@ function restoreRun(){
     if (ids.some(id => !CARD[id]) || (c.type==='paper' && !SUBJ[c.sid]) || Date.now() - r.at > 7*864e5){ localStorage.removeItem(runKey()); return; }
     current = Object.assign(c, {restored: r.at, day: r.d !== todayStr() ? r.d : (c.day || null)});
     timer.total = r.total || (current.mins||45)*60; timer.used = r.used || 0; timer.base = timer.used; timer.rang = !!r.rang; timer.running = false;
-    if (!current.tab) current.tab = 'timer';
+    if (!r.used && !(c.note||'').trim()) current.restored = null; else if (!current.tab) current.tab = 'timer';
+    const held = (r.held || []).filter(n => (n.cards||[]).every(id => CARD[id]) && (n.type!=='paper' || SUBJ[n.sid]));   // paused ones wait in today's list again
+    if (held.length){ if (r.d !== todayStr()) held.forEach(n => { n.day = n.day || r.d; }); extraQ = held; extraDay = todayStr(); }
   } catch(e){}
 }
 window.addEventListener('pagehide', () => { saveRun(); pushRun(true); });
@@ -2759,20 +2829,20 @@ function justRatedHTML(){
     <ul class="mtback">${j.cards.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9')).map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}" title="${LVNAME[snap(cs(id).lvl)]}"></i><b>${esc(CARD[id].n)}</b><span class="muted">${np[id] ? esc(backShort(np[id])) : cs(id).due > today ? 'after ' + esc(fmtShort(cs(id).due)) : 'not in the next 8 weeks'}</span></li>`).join('')}</ul>
     ${j.multi.off ? `<p class="small muted">${nTopics(j.multi.off)} not covered, so nothing changed for ${j.multi.off === 1 ? 'it' : 'them'}.</p>` : ''}
     <p class="small muted">That’s the plan right now. It shifts after every rating, so the days can still move.</p>
-    <div class="row end"><button class="btn primary" id="savednext">${j.stash ? 'Back to your open session' : moreToday() ? 'Next topic <span aria-hidden="true">→</span>' : 'Done for today'}</button></div></div>`;
+    <div class="row end"><button class="btn primary" id="savednext">${j.stash && j.stash.used ? 'Back to your open session' : j.stash || moreToday() ? 'Next topic <span aria-hidden="true">→</span>' : 'Done for today'}</button></div></div>`;
   return `<div class="savedbox" aria-live="polite"><h3>Saved. ${j.cards.length > 1 ? 'These topics come' : 'This topic comes'} back</h3>
     <ul>${j.cards.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span>${j.cards.length > 1 ? `<b>${esc(CARD[id].n)}</b> <span class="muted">${esc(SUBJ[CARD[id].sid].name)}</span><br>` : ''}${when(id)}</span></li>`).join('')}</ul>
     <p class="small muted">That’s the plan right now. It shifts after every rating, so the day can still move.</p>
     <div class="row end"><button class="btn primary" id="savednext">${moreToday() ? 'Next topic <span aria-hidden="true">→</span>' : 'Done for today'}</button></div></div>`;
 }
-// is anything still on today's list (queued with Add more, or planned and not yet done)? If not, the Saved box says "Done for today"
+// is anything still on today's list (queued with Add topic, or planned and not yet done)? If not, the Saved box says "Done for today"
 function moreToday(){
   const t = todayStr(), info = dayInfo(t);
   if (extraDay===t){ const done = new Set(S.log.filter(l => l.d===t).flatMap(l => l.c || [])); if (extraQ.some(n => !done.has(n.cards[0]))) return true; }
   return !((info.target===0 || planDoneOn(t) >= info.target) && !window.__anyway);
 }
 document.addEventListener('click', e => { if (e.target.closest('#savednext')){ justRated.hold = false; mtUnstash(justRated); render(); window.scrollTo({top:0, behavior:'smooth'}); } });
-/* Picking a topic yourself (Study something else, and "In the mood for more?" after the day's goal): one layout.
+/* Picking a topic yourself (Add topic, and "In the mood for more?" after the day's goal): one layout.
    Subject chips on top, then a column per confidence level with its session length, the weaker the longer.
    Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong. */
 const MORE_MIN = {3:45, 2.5:30, 2:20, 1.5:10, 1:5};
@@ -2795,17 +2865,21 @@ function pickerHTML(){
       ${c.l.length > 3 ? `<button type="button" class="mtall" data-mall="${c.v}" aria-expanded="${open}">${open ? 'Show fewer' : `All ${c.l.length}`}</button>` : ''}</div>`; }).join('')}</div>`;
 }
 function studyFor(id, mins){   // a topic picked from the table: the length follows the column it was picked from
-  if (current && current.type!=='paper') current.cards.forEach(k => skipped.delete(k));
+  leaveOpen([id]);
   current = cs(id).st==='review' ? {type:'review', cards:[id], mins, cm:{[id]:mins}, phase:'work', ratings:{}, pr:{}, chosen:true}
                                  : {type:'learn', cards:[id], mins, phase:'work', ratings:{}, pr:{}, chosen:true};
-  choosing = false; chooseOpen = null; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'});
+  chooseOpen = null; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'});
 }
+let popPanel = '';   // the open tab's box (timer, rating, AI, mute): below both cards, full width
+const showPop = () => { const el = document.querySelector('#view .popwrap'); if (!el) return; const r = el.getBoundingClientRect(), hd = document.querySelector('header.top'), top = (hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0) + 12;
+  if (r.bottom > innerHeight - 12) window.scrollBy({top: Math.max(0, Math.min(r.bottom - innerHeight + 12, r.top - top)), behavior: 'smooth'}); };
 function renderNext(){
   const today = todayStr(); const info = dayInfo(today); const done = doneOn(today);
   const s = S.settings;
   if (mt && mt.cur !== current) mt = null;   // something else was started meanwhile
   if (mt && !calView){ $('#view').innerHTML = mtPickHTML(); return; }
-  let html = '';
+  let html = ''; popPanel = '';
+  const tdl = document.querySelector('#view .tdl'), tdlY = tdl ? tdl.scrollTop : 0;
 
   html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + html;
   html += '<div class="cols"><div class="main side">';
@@ -2815,12 +2889,12 @@ function renderNext(){
   const hold = !current && justRated && justRated.hold && justRated.d===today && justRated.shot && S.log.length && S.log[S.log.length - 1].at===justRated.at;
   if (hold) html += `<section class="session saved">${STUDY_H}${justRated.multi ? '' : `<div class="savedwas" inert>${justRated.shot}</div>`}${justRatedHTML()}</section>`;
   else {
-  if (!current){ const q = nextQueued(); if (q){ current = {...q, phase:'work', ratings:{}, pr:{}}; resetTimer(); } }
+  if (!current){ const q = nextQueued(); if (q) openSession(q, 0); }
   if (!current){
     const restDay = info.target===0;
     const reached = planDoneOn(today)>=info.target && info.target>0;
     dayDone = reached && !restDay && !info.skippedDay && !info.stoppedEarly && !window.__anyway;
-    if (dayDone){ /* goal reached: no card, only today's list with everything ticked and Add more */ }
+    if (dayDone){ /* goal reached: no card, only today's list with everything ticked and Add topic */ }
     else if ((restDay || reached) && !window.__anyway){
       html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">${restDay?'Day off':'Done for today'}</div>
         <h2 class="topic">${info.skippedDay ? 'Skipped today.' : info.stoppedEarly ? 'Finished for today.' : restDay ? esc(info.label)+'.' : 'Goal reached.'}</h2>
@@ -2835,20 +2909,20 @@ function renderNext(){
       if (!n){
         html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">Nothing scheduled</div><h2 class="topic">Rate your topics to get started.</h2>
           <p class="muted" style="margin:0">Every rated topic you haven't mastered becomes a session. Open a subject and rate a few topics.</p></div>
-          <div class="row"><a class="btn primary" href="#study-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-choose="1">Choose a different topic</button></div></section>`;
+          <div class="row"><a class="btn primary" href="#study-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-openadd="1">Choose a topic</button></div></section>`;
       } else {
         current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}};
         resetTimer();
       }
     }
   }
-  if (!current && choosing) html += chooserHTML();
   if (current) html += sessionHTML();
   }
   if (dayDone && !current) html = html.replace('<div class="main side">', '<div class="main">');   // only today's list: full width
   planToday(info);
-  html += todayListHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
+  html += todayListHTML() + (popPanel ? `<div class="popwrap fs">${popPanel}</div>` : '') + planPanelHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
   $('#view').innerHTML = html;
+  { const l = document.querySelector('#view .tdl'); if (l) l.scrollTop = tdlY; }
   bindNext();
 }
 
@@ -2993,7 +3067,7 @@ function mtPickHTML(){
       ${mt.edit ? '' : `<div class="seg" role="group" aria-label="When">${pill('data-mtmode="now"', !done, 'Start now')}${pill('data-mtmode="done"', done, 'Already done')}</div>`}
       <button type="button" class="btn small ghost mtx" id="mtclose" aria-label="Close">×</button></div>
     <p class="muted">${mt.edit ? 'Tick the topics you’re covering. The timer keeps going.' : done ? 'Studied somewhere else, for example with ChatGPT or on paper? Tick what you covered, then rate each topic.' : 'Pick a subject, then tick the topics you want to cover. Study or test yourself however you like, then rate each topic at the end.'}</p>
-    ${busy ? `<p class="small restnote">You have a session open (${esc(sessLabel(current).t)}, ${clockText(timer.used)}). Starting this one closes it without saving.</p>` : ''}
+    ${busy ? `<p class="small restnote">You have a session open (${esc(sessLabel(current).t)}, ${clockText(timer.used)}). Starting this one pauses it; it stays in your plan.</p>` : ''}
     ${mt.edit ? '' : `<div class="mtpills" role="group" aria-label="Subject">${CURRICULUM.map(x => pill(`data-mtsub="${x.id}"`, x.id===mt.sid, icon(x.id, 16) + esc(x.name))).join('')}</div>`}
     ${mtKey()}
     <div class="mtsecs">${secs.map((g, i) => { const k = g.cards.filter(c => mt.on.has(c.id)).length;
@@ -3017,11 +3091,11 @@ function mtStart(){
   const m = mt, base = {type:'review', multi:true, cards:ids, phase:'work', ratings:{}, pr:{}, lv:{}, off:{}, tick:{}, chosen:true};
   if (m.mode==='done'){
     let stash = null;
-    if (current && (timerOpen() || (current.note||'').trim())){ stopTimer(); saveRun(); stash = {cur:current, used:timer.used, total:timer.total, rang:timer.rang}; }
+    if (current && !current.logged){ stopTimer(); saveRun(); stash = {cur:current, used:timer.used, total:timer.total, rang:timer.rang}; }
     m.cur = null; current = {...base, logged:true, mins:m.mins, actual:m.mins, back:m, note:m.note || '', ...(m.yday ? {day:addDays(todayStr(), -1)} : {}), ...(stash ? {stash} : {})};
     mt = null; resetTimer(); current.tab = 'rate'; render();
   } else {
-    if (current && current.type!=='paper') current.cards.forEach(k => skipped.delete(k));
+    leaveOpen(ids);
     current = {...base, mins:m.len || 45, ...(m.len ? {} : {nolimit:true})};   // no limit: planned as 45 minutes until it's saved with the real time
     mt = null; resetTimer(); if (current.nolimit) timer.total = 150*60;
     toggleTimer();
@@ -3045,7 +3119,7 @@ function multiHTML(){
   }
   return `<section class="session mts">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${timerHTML()}
-    <div class="mtcopyrow">${mtKey()}<button type="button" class="btn${TAB()==='ai' ? ' on' : ''}" id="mtai" aria-expanded="${TAB()==='ai'}">Practise with AI</button></div>${TAB()==='ai' ? `<div class="spanel">${aiHTML()}</div>` : ''}
+    <div class="mtcopyrow">${mtKey()}<button type="button" class="btn${TAB()==='ai' ? ' on' : ''}" id="mtai" aria-expanded="${TAB()==='ai'}">Practise with AI</button></div>${(popPanel = TAB()==='ai' ? `<div class="spanel">${aiHTML()}</div>` : '', '')}
     <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
       ${g.cards.map(c => `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
     <div class="row mtfoot"><button type="button" class="btn ghost" id="mtstop">Stop without saving</button><button type="button" class="btn" id="mtedit">Edit topics</button><button type="button" class="btn primary" id="mtfin">Finish and rate</button></div></section>`;
@@ -3060,6 +3134,7 @@ function mtSave(){
   const each = Math.max(1, Math.round(mins / ids.length));
   S.log.push({d:day, at, t:'review', s:CARD[ids[0]].sid, c:ids, r:ids.map(id => cur.lv[id]), mins, plan:mins, cm:Object.fromEntries(ids.map(id => [id, each])), prev, prevPts, multi:true, ...(cur.logged ? {logged:true} : {})});
   if (extraDay===todayStr()) extraQ = extraQ.filter(n => !(n.cards||[]).length || n.cards.some(id => !ids.includes(id)));   // queued for today and covered now
+  if (cur.stash && !cur.stash.used && (cur.stash.cur.cards||[]).length && cur.stash.cur.cards.every(id => ids.includes(id))) delete cur.stash;   // it was waiting to be studied and is covered now
   justRated = {at, d:todayStr(), cards:ids, shot:'multi', hold:true, multi:{sid:CARD[ids[0]].sid, mins, off:cur.cards.length - ids.length}, ...(cur.stash ? {stash:cur.stash} : {})};
   current = null; window.__anyway = false; stopTimer(); timer.used = timer.base = 0; save(); window.scrollTo(0, 0);
 }
@@ -3090,7 +3165,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     render(); window.scrollTo(0, 0); }
   else if (b.id==='mtedit'){ mt = {mode:'now', edit:true, sid:CARD[current.cards[0]].sid, on:new Set(current.cards), cur:current}; render(); window.scrollTo(0, 0); }
   else if (b.id==='mtstop'){ if (!d.sure){ d.sure = '1'; b.textContent = 'Tap again to stop'; return; } stopTimer(); current = null; resetTimer(); render(); window.scrollTo(0, 0); }
-  else if (b.id==='mtai'){ current.tab = TAB()==='ai' ? null : 'ai'; keep(); }
+  else if (b.id==='mtai'){ current.tab = TAB()==='ai' ? null : 'ai'; addOpen = false; keep(); showPop(); }
   else if (d.mtoff){ if (current.off[d.mtoff]) delete current.off[d.mtoff]; else current.off[d.mtoff] = 1; keep(); }
   else if (d.mtlv){ current.lv[d.id] = +d.mtlv; keep(); }
   else if (b.id==='mtsave') mtSave(); });
@@ -3210,27 +3285,23 @@ const timerOpen = () => timer.running || timer.used > 0;
 // The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
 const TAB = () => current && current.tab || null;
-const sessCls = () => TAB()==='skip' ? 'off' : ['rate','mute','choose'].includes(TAB()) ? 'dim' : '';
+const sessCls = () => TAB()==='skip' ? 'off' : ['rate','mute'].includes(TAB()) ? 'dim' : '';
 function sessButtons(cards, paper, howto, ratePanel){
-  const started = timerOpen(), t = TAB(), off = t==='skip';   // all look the same; the open one has a border
-  const skip = off ? 'Undo' : doneOn(todayStr()) ? 'Can’t study any more today' : 'Can’t study today';
+  const started = timerOpen(), t = TAB();   // all look the same; the open one has a border
   const tab = (id, label, k) => `<button class="btn tabbtn${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}">${label}</button>`;
-  // every tab's box: a heading, one muted line, then its content (the same as Study something else)
+  // every tab's box: a heading, one muted line, then its content (the same as Add topic)
   // an intro with a key can be closed for good (kept in settings, so it stays closed on every device)
   const boxTop = (h, intro, key) => { const hide = key && (S.settings.hide || {})[key];
     return `<h2>${h}</h2>${intro && !hide ? `<p class="small muted spintro${key ? ' closable' : ''}">${intro}${key ? `<button type="button" class="introx" data-hideintro="${key}" aria-label="Close this note for good" title="Don’t show this again">×</button>` : ''}</p>` : ''}`; };
   const these = cards.length > 1 ? 'these' : 'this';
   const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.', 'timerIntro') + timerHTML()
     : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
-    : t==='mute' && cards.length===1 ? boxTop('Mute', 'Want a break from this topic? Pick how long it stays out of your plan. It comes back by itself after that.') + muteRowHTML(cards[0])
     : t==='ai' && !paper ? aiHTML()
-    : t==='choose' ? chooserHTML()
-    : off ? `<div class="skipnote">${boxTop(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.')}</div>` : '';
+    : '';
+  popPanel = panel ? `<div class="spanel">${panel}</div>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
-    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="aibtn"', 'Practise with AI', 'ai') + (cards.length===1 ? tab('id="mutebtn"', 'Mute', 'mute') : '')}
-    ${tab('data-choose="1"', 'Study something else', 'choose')}
-    <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button></div>
-    ${panel ? `<div class="spanel">${panel}</div>` : ''}`;
+    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="aibtn"', 'Practise with AI', 'ai')}
+    </div>`;
 }
 
 function allRated(cards){ return cards.every(c => c.p.every((_,i) => current.pr[pk(c.id,i)]!=null)); }
@@ -3283,48 +3354,31 @@ function startQuick(){
   resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); return true;
 }
 /* pick any topic yourself */
-let choosing = false, chooseSid = null;
-// Study something else: every topic in the plan, filtered by subject and by how confident you are, A to Z.
-// "Easy Maths today" = Maths + Strong.
-function chooserHTML(){
-  return `<section class="panel chooser" id="chooser"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h2>Study something else</h2><button class="btn small ghost" id="chclose">Cancel</button></div>
-    <p class="small muted" style="margin:0">Pick a subject, then a topic by how confident you feel. Whatever was planned stays in your week.</p>
-    ${pickerHTML()}</section>`;
+let chooseSid = null;
+function muteRowHTML(){   // just today: off today's plan (a past paper can only be that); longer: out of the plan until then
+  const c = current.type==='paper' ? null : CARD[current.cards[0]];
+  return `<div class="muterow"><p class="small" style="margin:0">Mute <b>${esc(c ? c.n : SUBJ[current.sid].name + ' past paper')}</b> for:</p>
+    <div class="row"><button type="button" class="btn small" id="nottoday">Just today</button>${c ? [[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}">${l}</button>`).join('') : ''}</div>
+    ${c ? '<p class="small muted" style="margin:0">To unmute it, open Add topic: topics muted for longer than today are in the first column.</p>' : ''}</div>`;
 }
-function muteRowHTML(c, row){   // row: asked from a row in Today's list, so the choice mutes that topic, not the open session
-  return `<div class="muterow"><p class="small" style="margin:0">Mute <b>${esc(c.n)}</b> for:</p>
-    <div class="row">${[[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}"${row ? ` data-mid="${c.id}"` : ''}>${l}</button>`).join('')}</div>
-    <p class="small muted" style="margin:0">To unmute it, open Study something else: muted topics are in the first column.</p></div>`;
-}
-// Undo for a mute: the topic comes back where it was. open: it was the session on screen, so that returns too (timer paused, notes kept),
-// unless another session has been started since.
-function muteUndo(id, open){
-  const t = todayStr(), was = (S.settings.mute || {})[id], ov = (S.settings.overrides || {})[t], i = extraDay===t ? extraQ.findIndex(x => (x.cards||[]).length===1 && x.cards[0]===id) : -1, q = i >= 0 && !open ? extraQ[i] : null;
-  if (open && timer.running) stopTimer();
-  const ses = open ? {cur:current, used:timer.used, total:timer.total, rang:timer.rang} : null;
+// Undo for a mute: the topic is back in Study with its timer (paused) and notes, and the plan as it was, unless another session has been started since.
+function muteUndo(id){
+  const was = (S.settings.mute || {})[id], q = extraQ.slice(), fr = frozen, day = extraDay; if (timer.running) stopTimer();
+  const ses = {cur:current, used:timer.used, total:timer.total, rang:timer.rang};
   return () => {
-    const y = window.scrollY, mu = S.settings.mute = S.settings.mute || {}; if (was) mu[id] = was; else delete mu[id];
-    if (q && extraDay===t && !extraQ.includes(q)){ extraQ.splice(Math.min(i, extraQ.length), 0, q); const o = Object.assign({}, S.settings.overrides || {}); if (ov==null) delete o[t]; else o[t] = ov; S.settings.overrides = o; }
-    if (ses && !timerOpen() && !(current && (current.note || '').trim())){ if (justRated) justRated.hold = false; current = ses.cur; current.tab = ses.used ? 'timer' : null; brk = {end:0, h:null, over:false}; timer.total = ses.total; timer.used = timer.base = ses.used; timer.rang = ses.rang; timer.running = false; }
-    save(true); render(); window.scrollTo(0, ses ? 0 : y);
+    const mu = S.settings.mute = S.settings.mute || {}; if (was) mu[id] = was; else delete mu[id];
+    if (!timerOpen() && !(current && (current.note || '').trim())){ if (justRated) justRated.hold = false; extraQ = q; extraDay = day; frozen = fr;
+      current = ses.cur; current.tab = ses.used ? 'timer' : null; brk = {end:0, h:null, over:false}; timer.total = ses.total; timer.used = timer.base = ses.used; timer.rang = ses.rang; timer.running = false; }
+    save(true); render(); window.scrollTo(0, 0);
   };
 }
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-mute]'), u = e.target.closest('[data-unmute]');
-  if (m && m.dataset.mid && CARD[m.dataset.mid]){   // from a row in Today's list: the open session carries on
-    const id = m.dataset.mid, n = +m.dataset.mute, t = todayStr(), y = window.scrollY, undo = muteUndo(id); S.settings.mute = S.settings.mute || {};
-    Object.keys(S.settings.mute).forEach(k => { if (S.settings.mute[k] <= t) delete S.settings.mute[k]; });
-    S.settings.mute[id] = addDays(t, n); muteRowId = null;
-    const qn = extraDay===t ? extraQ.find(x => (x.cards||[]).length===1 && x.cards[0]===id) : null;   // added with Add more: today's time shrinks back
-    if (qn){ const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t)); extraQ = extraQ.filter(x => x !== qn); setTodayMins(Math.max(planDoneOn(t), base - (qn.mins || 45))); }
-    else save(true);
-    render(); window.scrollTo(0, y);
-    popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`, undo);
-  } else if (m && current && current.cards && current.cards.length===1){
-    const id = current.cards[0], n = +m.dataset.mute, undo = muteUndo(id, true); S.settings.mute = S.settings.mute || {};
+  if (m && current && current.cards && current.cards.length===1){
+    const id = current.cards[0], n = +m.dataset.mute, undo = muteUndo(id); S.settings.mute = S.settings.mute || {};
     Object.keys(S.settings.mute).forEach(k => { if (S.settings.mute[k] <= todayStr()) delete S.settings.mute[k]; });   // tidy old ones
     S.settings.mute[id] = addDays(todayStr(), n);
-    current = null; save(true); render(); window.scrollTo({top:0, behavior:'smooth'});
+    current = null; frozen = null; save(true); render(); window.scrollTo({top:0, behavior:'smooth'});
     popNote(`<b>${esc(CARD[id].n)}</b> is muted until ${esc(fmtShort(S.settings.mute[id]))}.`, undo);
   } else if (u){
     delete (S.settings.mute || {})[u.dataset.unmute];
@@ -3640,12 +3694,13 @@ function bindNext(){
   // zoom: how many days sit side by side; the first day shown stays the same
   document.querySelectorAll('#view [data-wkdays]').forEach(b => b.onclick = () => { const first = weekOffset*wkDays(), y = window.scrollY;
     S.settings.wkDays = +b.dataset.wkdays; weekOffset = Math.floor(first / wkDays()); save(true); render(); window.scrollTo(0, y); });
-  document.querySelectorAll('#view [data-choose]').forEach(b => b.onclick = () => { if (current) return setTab('choose'); choosing = !choosing; const y = window.scrollY; render(); window.scrollTo(0, y); const el = $('#chooser'); if (el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  document.querySelectorAll('#view [data-openadd]').forEach(b => b.onclick = () => { addOpen = true; render(); showPop(); });
   // tabs under the topic
-  const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; render(); window.scrollTo(0, y); };
+  const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; addOpen = false; render(); window.scrollTo(0, y); showPop(); };
+  on('nottoday', notToday);
   on('mutebtn', () => setTab('mute'));
   on('aibtn', () => setTab('ai'));
-  on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; toggleTimer(); } else setTab('timer'); });
+  on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; addOpen = false; toggleTimer(); showPop(); } else setTab('timer'); });
   on('tpause', toggleTimer);
   on('tbreak', () => startBreak(5));
   on('tbrend', () => endBreak());
@@ -3658,29 +3713,13 @@ function bindNext(){
     window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off - 12), behavior: 'smooth'}); });
   document.querySelectorAll('#view [data-wkpick]').forEach(b => b.onclick = () => {
     const n = wkPlans[+b.dataset.wkpick]; if (!n) return;
-    extraQ = extraQ.filter(x => x !== n);
-    if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
-    current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; choosing = false;
-    resetTimer(); if (route()==='cal') location.hash = '#study'; else render(); window.scrollTo({top:0, behavior:'smooth'}); });
-  { const cc = $('#chclose'); if (cc) cc.onclick = () => { choosing = false; chooseOpen = null; if (current) current.tab = null; render(); };
-  }
-  document.querySelectorAll('#view [data-pick]').forEach(b => b.onclick = () => {
-    const n = todayRest[+b.dataset.pick]; if (!n) return;
-    if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
-    current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
+    const at = planRows.indexOf(n); if (at >= 0) selectPlan(at); else { leaveOpen(n.cards); openSession(n, 0); }
+    if (route()==='cal') location.hash = '#study'; else render(); window.scrollTo({top:0, behavior:'smooth'}); });
   on('anyway', () => { window.__anyway = true; render(); });
   on('ovundo', () => setOverride(todayStr(), null));
   document.querySelectorAll('#view [data-mpick]').forEach(b => b.onclick = () => (b.closest('.addp') ? addToday : studyFor)(b.dataset.mpick, +b.dataset.mmin));
   { const ap = document.querySelector('#view .addp'); if (ap) ap.addEventListener('click', e => { if (e.target.closest('[data-quick],[data-more],[data-extra]')) addOpen = false; }, true); }
-  on('addmore', () => { const y = window.scrollY; addOpen = !addOpen; chooseOpen = null; render(); window.scrollTo(0, y); const el = document.querySelector('.addp'); if (el) el.scrollIntoView({behavior:'smooth', block:'nearest'}); });
-  document.querySelectorAll('#view [data-mrow]').forEach(b => b.onclick = () => { const y = window.scrollY; muteRowId = muteRowId===b.dataset.mrow ? null : b.dataset.mrow; render(); window.scrollTo(0, y); });
-  // sessions added with Add more: start one now, or take it off today again (today's time shrinks back)
-  document.querySelectorAll('#view [data-qpick]').forEach(b => b.onclick = () => { const n = extraQ[+b.dataset.qpick]; if (!n) return;
-    extraQ = extraQ.filter(x => x !== n); if (current && current.type!=='paper') current.cards.forEach(id => skipped.delete(id));
-    current = {...n, phase:'work', ratings:{}, pr:{}}; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'}); });
-  document.querySelectorAll('#view [data-qdrop]').forEach(b => b.onclick = () => { const n = extraQ[+b.dataset.qdrop]; if (!n) return;
-    const t = todayStr(), base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t)), y = window.scrollY;
-    extraQ = extraQ.filter(x => x !== n); setTodayMins(Math.max(planDoneOn(t), base - (n.mins || 45))); render(); window.scrollTo(0, y); });
+  on('addmore', () => { const y = window.scrollY; addOpen = !addOpen; chooseOpen = null; if (addOpen && current && !['rate','skip'].includes(current.tab)) current.tab = null; render(); window.scrollTo(0, y); if (addOpen) showPop(); });
   document.querySelectorAll('#view [data-mall]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseOpen = chooseOpen===+b.dataset.mall ? null : +b.dataset.mall; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-chsub]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseSid = b.dataset.chsub || null; chooseOpen = null; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-more]').forEach(b => b.onclick = () => {
@@ -3696,14 +3735,6 @@ function bindNext(){
   document.querySelectorAll('#view [data-addsess]').forEach(b => b.onclick = () => { const t = todayStr(); const keep = current;
     const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
     setOverride(t, base + (+b.dataset.addsess || 45)); if (keep) { current = keep; render(); } });
-  // × on a session in Today's sessions: drop it from today and take its minutes off today's total
-  document.querySelectorAll('#view [data-drop]').forEach(b => b.onclick = () => {
-    const t = todayStr(); const isNow = b.dataset.drop === 'now'; const n = isNow ? current : todayRest[+b.dataset.drop]; if (!n) return;
-    const ids = n.type === 'paper' ? ['paper:' + n.sid] : n.cards;
-    S.settings.dropped = {d: t, ids: [...droppedToday(), ...ids]};
-    const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
-    const keep = isNow ? null : current; if (isNow) { current = null; resetTimer(); }
-    setOverride(t, Math.max(planDoneOn(t), base - (n.mins || 45))); if (keep) { current = keep; render(); } });
   on('ovundo2', () => setOverride(todayStr(), null));
   document.querySelectorAll('#view [data-taught]').forEach(b => b.onclick = () => unpark(b.dataset.taught));
   on('parklater', () => { S.settings.laterAsked = todayStr(); save(); });
@@ -3716,7 +3747,7 @@ function bindNext(){
       if (inf.target > 0 && dn < inf.target){ current.skipOv = {was: (S.settings.overrides||{})[t] ?? null}; setOv(dn); }   // stop short of today's goal
       if (extraQ.length){ current.skipQ = extraQ; extraQ = []; }
       current.tab = 'skip'; }
-    render(); window.scrollTo(0, y); });
+    addOpen = false; render(); window.scrollTo(0, y); showPop(); });
   document.querySelectorAll('#view [data-ov]').forEach(b => b.onclick = () => setOverride(todayStr(), +b.dataset.ov));
   on('swap', () => { if (current.type==='paper') skipped.add('paper:'+current.sid); current.cards.forEach(id => skipped.add(id)); current=null; render(); });
   { const nt = document.getElementById('note'); if (nt) nt.oninput = () => { if (current) current.note = nt.value; }; }
@@ -3905,10 +3936,10 @@ function studyPlan(id){
 function studyBtn(id){ const p = studyPlan(id); return p ? `<button class="btn small studybtn" data-study="${id}">${p.label}</button>` : ''; }
 function studyNow(id){
   const p = studyPlan(id); if (!p) return;
-  if (current && current.type!=='paper') current.cards.forEach(k => skipped.delete(k));
+  leaveOpen([id]);
   current = p.type==='review' ? {type:'review', cards:[id], mins:p.mins, cm:{[id]:p.mins}, phase:'work', ratings:{}, pr:{}, chosen:true}
                               : {type:'learn', cards:[id], mins:p.mins, phase:'work', ratings:{}, pr:{}, chosen:true};
-  choosing = false; resetTimer();
+  resetTimer();
   if (location.hash !== '#study') location.hash = '#study'; else render();
   window.scrollTo({top:0});
 }
@@ -4447,7 +4478,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 17:40';
+const APP_VER = '2026-12-29 18:09';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -4906,7 +4937,7 @@ function renderGuide(){
 const GTIPS = [
   ['This is what Sam should do now. It changes after every session.', () => document.querySelector('#view .session .head')],
   ['Start the timer, then Finish and rate. The rating decides when the topic comes back.', () => document.querySelector('#view .session .sbtns')],
-  ['Sam’s week, planned ahead. It shifts as Sam rates. Try Do this now on any box.', () => { const d = document.querySelector('#view .wk-day'); return d && d.closest('section.panel'); }]];
+  ['Sam’s plan for today. Tap any topic to see it in Study. The Calendar tab shows the days ahead.', () => document.querySelector('#view .todayl')]];
 function placeTip(){
   document.querySelectorAll('.gring').forEach(e => e.classList.remove('gring'));
   let tip = $('#gtip');
