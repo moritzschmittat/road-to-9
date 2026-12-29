@@ -210,7 +210,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1216, 1382, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, practise with AI, mute the topic, study something else or skip the day", lazy=False)}
+  {shot('session', 1980, 1126, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, practise with AI, mute the topic, study something else or skip the day", lazy=False)}
 </div></section>
 {launch_card()}
 
