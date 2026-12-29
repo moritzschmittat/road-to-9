@@ -312,6 +312,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .mtlv button[aria-pressed="true"]{background:var(--c);color:var(--ci);border-color:var(--ink)}
 @container (min-width:760px){.mtr{grid-template-columns:minmax(0,1fr) minmax(0,520px) 130px}.mtlv{grid-column:2;grid-row:1}.mtoff{grid-column:3}.mtlv button{font-size:13px}}
 .session.mts > .mtfoot:last-child{gap:8px;padding-right:0;width:100%;max-width:none;justify-self:stretch}.mttop .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}#mtstop{font-size:14px}.mtfoot .primary{margin-left:auto}
+.aip{display:grid;gap:14px}.aip p{margin:0}.aip h2{margin:0;font-size:18px}#aitext{width:100%;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);resize:vertical}#aimsg:empty{display:none}#aimsg{color:var(--green);font-weight:700}#mtai{border:2px solid var(--accent)}
 .mtback li{align-items:center!important}.mtback li>.rag{margin-top:0!important}.mtback b{flex:1;min-width:0}.mtback li>span{white-space:nowrap;font-size:14px}
 @media (max-width:600px){.mttop .seg{order:3;flex-basis:100%}.mttop .seg button{flex:1;padding:9px 12px}.mtbar{display:grid;grid-template-columns:minmax(0,1fr)}.mtopts{justify-content:space-between}.mtbar .mtpills button{padding:8px 11px}#mtgo{margin:0;width:100%}
   .tdadd .btn{flex:1 1 0;padding-left:8px;padding-right:8px}.session.mts > .mtfoot{display:grid;grid-template-columns:1fr 1fr}.mtfoot .btn{padding-left:8px;padding-right:8px}.mtfoot .primary{margin:0;grid-column:1/-1;grid-row:1;min-height:48px}.mtr{padding:10px 12px}}
@@ -3021,13 +3022,11 @@ function multiHTML(){
   }
   return `<section class="session mts"><div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${timerHTML()}
-    <div class="mtcopyrow">${mtKey()}<button type="button" class="btn small ghost" id="mtcopy" title="Copies the topics and their spec points, to paste into ChatGPT for example">Copy list</button></div>
+    <div class="mtcopyrow">${mtKey()}<button type="button" class="btn${TAB()==='ai' ? ' on' : ''}" id="mtai" aria-expanded="${TAB()==='ai'}">Practise with AI</button></div>${TAB()==='ai' ? `<div class="spanel">${aiHTML()}</div>` : ''}
     <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
       ${g.cards.map(c => `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
     <div class="row mtfoot"><button type="button" class="btn ghost" id="mtstop">Stop without saving</button><button type="button" class="btn" id="mtedit">Edit topics</button><button type="button" class="btn primary" id="mtfin">Finish and rate</button></div></section>`;
 }
-const mtListText = () => { const s = SUBJ[CARD[current.cards[0]].sid];
-  return `${s.name} (${s.board})\n\n` + current.cards.map((id, i) => `${i+1}. ${CARD[id].n}\n` + CARD[id].p.map(p => `   - ${p.c ? p.c + ' ' : ''}${p.t}`).join('\n')).join('\n\n'); };
 function mtSave(){
   const cur = current, ids = cur.cards.filter(id => !cur.off[id]); if (!ids.length || ids.some(id => cur.lv[id]==null)) return;
   const day = cur.day || todayStr(), at = new Date().toISOString(), prev = {}, prevPts = {}, mins = actualMins(); keepNote(at);   // one note for the session: every topic in it shows it
@@ -3068,10 +3067,119 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     render(); window.scrollTo(0, 0); }
   else if (b.id==='mtedit'){ mt = {mode:'now', edit:true, sid:CARD[current.cards[0]].sid, on:new Set(current.cards), cur:current}; render(); window.scrollTo(0, 0); }
   else if (b.id==='mtstop'){ if (!d.sure){ d.sure = '1'; b.textContent = 'Tap again to stop'; return; } stopTimer(); current = null; resetTimer(); render(); window.scrollTo(0, 0); }
-  else if (b.id==='mtcopy'){ navigator.clipboard.writeText(mtListText()).then(() => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy list'; }, 2500); }, () => { b.textContent = 'Copying is blocked here'; }); }
+  else if (b.id==='mtai'){ current.tab = TAB()==='ai' ? null : 'ai'; keep(); }
   else if (d.mtoff){ if (current.off[d.mtoff]) delete current.off[d.mtoff]; else current.off[d.mtoff] = 1; keep(); }
   else if (d.mtlv){ current.lv[d.id] = +d.mtlv; keep(); }
   else if (b.id==='mtsave') mtSave(); });
+
+/* ---------- Practise with AI ----------
+   Builds a prompt the student pastes into whichever AI they use. Nothing is sent from here and no AI runs in Road to 9.
+   It holds the subject, exam board, topics, spec points and how confident they feel; never a name, notes or marks.
+   Three kinds: explain, quiz, exam. The ending asks for ratings in our five levels, in the order of the rating screen. */
+const AI_KINDS = [['explain','Explain to me','Goes through it step by step in plain words, starting with what you feel least sure about, and checks you’ve got it.'],
+  ['quiz','Quiz','Quick questions with short answers. What you get wrong comes back later.'],
+  ['exam','Exam questions','Questions like the real paper, with marks, marked strictly.']];
+let aiKind = null, aiSee = false;   // the kind picked (null: a suggestion that fits the session), and whether the prompt is shown
+const aiFam = sid => /^(bio|chem|phys)/.test(sid) ? 'sci' : /^(maths|fm|addm)/.test(sid) ? 'maths' : /^hist/.test(sid) ? 'hist' : /^geog/.test(sid) ? 'geog' : /^rs/.test(sid) ? 'rs' : /^englit/.test(sid) ? 'lit'
+  : /^englang/.test(sid) ? 'lang' : /^(fre|ger|spa)/.test(sid) ? 'mfl' : /^(lat|grk)/.test(sid) ? 'cla' : /^mus/.test(sid) ? 'mus' : /^cs/.test(sid) ? 'cs' : 'gen';
+const aiTiered = sb2 => /^(bio|chem|phys|maths|fre|ger|spa)/.test(sb2.id) && (!/IGCSE/.test(sb2.board) || sb2.id==='maths');
+const AI_MPQ = {sci:3, maths:4, cs:4, mus:4, mfl:4, gen:4, cla:5, hist:7, geog:6, rs:6, lit:12, lang:15};   // about how many minutes one exam question takes
+// what the questions look like, and what to watch when marking, per kind of subject
+const AI_Q = {
+  sci:'Mix multiple choice, short answers, calculations, required practicals and longer explanations.',
+  maths:'Mix short skills questions with longer problems in context. Use numbers that work out properly.',
+  cs:'Mix short answers, trace tables, reading and fixing short pieces of code, and writing small programs or algorithms.',
+  hist:'Mix the question types of this exam board: describing, explaining causes and consequences, how useful a source is or how interpretations differ, and judgement essays. If you write a source for practice, say that you made it up.',
+  geog:'Mix short answers, questions on data, graphs or maps that you describe in words, explaining processes, and longer answers that need a named example or case study.',
+  rs:'Mix short knowledge questions, explaining beliefs and practices with a reference to a source of wisdom, and evaluation questions on a statement with different points of view.',
+  lit:'Ask essay questions like the real ones, and shorter ones on a character, theme, method or context. I can answer a long question with a plan and one full paragraph.',
+  lang:'For reading questions, write a short original passage yourself first. For writing questions, give me a task with a purpose, audience and form. I can answer long tasks with a plan and one or two paragraphs.',
+  mfl:'Mix vocabulary, grammar, translation both ways, short reading texts that you write yourself, short writing tasks and conversation questions. Ask some of them in the language.',
+  cla:'Mix vocabulary, endings and grammar, and short sentences to translate that you write with common GCSE words. For set texts, ask me about content, style and context.',
+  mus:'You can’t play me music, so ask about structure, melody, harmony, instruments, technology and context, and how to write about them. Don’t write out lyrics.',
+  gen:'Mix multiple choice, short answers and longer explanations.'};
+const AI_M = {
+  sci:'In calculations, give marks for working, and check units and significant figures. Work out the answer yourself step by step before you mark mine.',
+  maths:'Give marks for method as well as the answer. Work out the answer yourself step by step before you mark mine. If I only write the answer, ask to see my working.',
+  cs:'Check code line by line before you mark it. Accept any solution that works.',
+  hist:'Reward precise facts, clear explanation and a judgement I back up. Tell me which of these was missing.',
+  geog:'Reward correct terms, clear explanation and specific facts about places. Tell me which of these was missing.',
+  rs:'Reward accurate teachings, clear explanation and balanced argument. Be fair to every view, and never mark me down for my own opinion.',
+  lit:'Reward a clear argument, short quotations that fit, comments on the writer’s methods, and context where the exam asks for it. Never invent a quotation: only use one if you are certain it is exact, otherwise ask me for one.',
+  lang:'For reading, reward evidence and explanation. For writing, reward ideas, structure, vocabulary, spelling and punctuation, and show me one sentence of mine you would improve.',
+  mfl:'Correct every mistake briefly and tell me the rule. Give your feedback in English.',
+  cla:'Check every ending. Never invent lines from a set text: if you need the text, ask me to paste it.',
+  mus:'Reward correct musical terms and specific details from the piece.',
+  gen:'Reward correct terms and clear explanation.'};
+function aiPlan(kind){   // how many questions, and how they are shared out: more for the topics that feel weaker
+  const cur = current, ids = cur.cards, fam = aiFam(CARD[ids[0]].sid), n = ids.length;
+  const w = ids.map(id => { const v = mtLvl(id); return v==null || v===2.5 ? 2 : v===3 ? 3 : 1; }), sum = w.reduce((a, b) => a + b, 0), pts = ids.reduce((a, id) => a + Math.max(1, CARD[id].p.length), 0);
+  const mins = cur.nolimit ? null : cur.mins || 45, mpq = kind==='quiz' ? 1 : AI_MPQ[fam];
+  let q = mins ? Math.floor(mins / mpq) : Math.min(kind==='quiz' ? sum*2 : sum, Math.floor(60 / mpq));
+  q = Math.max(kind==='exam' && mpq >= 12 ? 1 : 3, Math.min(q, Math.max(kind==='quiz' ? 12 : 6, pts * (kind==='quiz' ? 4 : 3)), 40));
+  if (q < n) return {q, each:null, mins, fam};
+  const each = ids.map(() => 1); for (let left = q - n; left > 0; left--){ let b = 0; each.forEach((c, i) => { if (w[i]/c > w[b]/each[b]) b = i; }); each[b]++; }
+  return {q, each, mins, fam};
+}
+function aiPrompt(kind){
+  const cur = current, ids = cur.cards, sb2 = SUBJ[CARD[ids[0]].sid], one = ids.length === 1, P = aiPlan(kind), qn = k => k + (k === 1 ? ' question' : ' questions');
+  const lv = v => v==null ? 'not rated yet' : LVNAME[snap(v)]==='OK' ? 'OK' : LVNAME[snap(v)].toLowerCase();
+  const gcse = /GCSE/.test(sb2.board) || !/Level|FSMQ/.test(sb2.board), exam = `${sb2.name} (${sb2.board})`, higher = ids.some(id => CARD[id].p.some(p => /\[H\]/.test(p.t)));
+  const li = a => a.filter(Boolean).map(x => '- ' + x).join('\n'), topics = one ? 'topic' : 'topics', out = [];
+  out.push(`You are my ${gcse ? 'GCSE ' : ''}${sb2.name} ${kind==='exam' ? 'examiner' : 'tutor'}. I am preparing for the exam in ${exam}.${aiTiered(sb2) ? ' I take the Higher tier. If I tell you I take Foundation, leave out everything that is Higher only.' : ''} ${
+    kind==='explain' ? `Teach me the ${topics} below.` : kind==='quiz' ? `Quiz me on the ${topics} below.` : `Test me with exam-style questions on the ${topics} below.`}`);
+  const stop = 'Ask one question at a time, then stop and wait for my answer. Never answer for me.';
+  const only = P.fam==='mfl' ? `Stay on the ${topics} below, with words and grammar at the level of this exam.${higher ? ' Points marked [H] are for Higher tier only.' : ''}` : `Stay within the spec points listed below.${higher ? ' Points marked [H] are for Higher tier only.' : ''}`;
+  const share = one ? (CARD[ids[0]].p.length < 2 ? 'Cover different parts of the topic.' : 'Ask more about the spec points I feel weaker in.') : P.each ? 'The number for each topic is next to its name. Mix the topics up.' : 'Start with the topics I feel least confident about. One question can cover more than one topic.';
+  const unsure = 'If you are not sure about a fact or a mark, say so instead of guessing.';
+  if (kind==='explain') out.push('HOW TO TEACH ME\n' + li([
+    P.mins ? `I have about ${P.mins} minutes.` : '', one ? (CARD[ids[0]].p.length < 2 ? 'Go through the topic in small parts, one at a time.' : 'Go through the spec points one at a time, starting with the ones I feel least confident about.') : 'Go through one topic at a time, starting with the one I feel least confident about.',
+    'First ask me what I already know about it. Then explain what I’m missing or got wrong.',
+    'Use short steps and plain words, with an example. Also teach me the exact terms the exam wants.',
+    P.fam==='mfl' ? 'Explain in English, with example sentences in the language and their translation.' : P.fam==='maths' ? 'Show one worked example step by step, then give me a similar one to try.' : '',
+    'Then check that I’ve got it with two or three short questions. ' + stop, 'If I get something wrong, explain it in a different way and ask me again.', only,
+    P.fam==='lit' ? 'Never invent a quotation: only use one if you are certain it is exact, otherwise ask me for one.' : P.fam==='cla' ? 'Never invent lines from a set text: if you need the text, ask me to paste it.' : P.fam==='mus' ? 'Don’t write out lyrics.' : '', unsure.replace(' or a mark', '')]));
+  else if (kind==='quiz') out.push('HOW TO RUN THE QUIZ\n' + li([
+    `Ask ${qn(P.q)} in total. ${share}`, stop, 'Keep the questions quick: multiple choice, true or false, or an answer of a few words. No long questions.',
+    P.fam==='mfl' ? 'Mix words, grammar and short sentences to translate, both ways.' : P.fam==='maths' ? 'Use numbers I can work with quickly.' : P.fam==='cla' ? 'Mix words, endings and very short sentences to translate.' : '',
+    'Tell me straight away if I’m right. If I’m wrong, give the right answer and one sentence that explains it.', 'Ask me again later about everything I got wrong, in different words. Those repeats don’t count towards the total.', only,
+    P.fam==='lit' ? 'Never invent a quotation: only use one if you are certain it is exact.' : P.fam==='mus' ? 'You can’t play me music, and don’t write out lyrics.' : '', unsure.replace(' or a mark', '')]));
+  else out.push('HOW TO RUN THE TEST\n' + li([
+      `Ask ${qn(P.q)} in total. ${share}`, one ? '' : 'Don’t tell me which topic a question is from.', stop, `Write questions in the style of the real ${sb2.board} papers and show the marks, for example [3 marks]. ${AI_Q[P.fam]}`, only,
+      ['sci','maths','geog','cs','gen'].includes(P.fam) ? 'If a question needs a graph or diagram, describe it clearly in words.' : '']),
+    'HOW TO MARK\n' + li(['After each answer, give my mark, for example 2/3.', 'Mark strictly, like a real mark scheme. Only give a mark for what I actually wrote.', AI_M[P.fam],
+      `Tell me in one or two sentences what I missed, then show ${['lit','lang','hist','rs'].includes(P.fam) ? 'a better version of one part of my answer' : 'a full-mark answer'}.`,
+      'If I say "I don’t know", give me one hint and let me try once more, for half the marks at most.', unsure]));
+  out.push((one ? 'MY TOPIC AND HOW CONFIDENT I FEEL' : 'MY TOPICS AND HOW CONFIDENT I FEEL') + '\n\n' + ids.map((id, i) => { const c = CARD[id];
+    return `${one ? '' : (i + 1) + '. '}${c.n} (${lv(mtLvl(id))}${!one && P.each && kind!=='explain' ? ', ' + qn(P.each[i]) : ''})\n` + c.p.map((p, j) => `   - ${p.c ? p.c + ' ' : ''}${p.t}${one && ptLvl(c, j)!=null ? ` (${lv(ptLvl(c, j))})` : ''}`).join('\n'); }).join('\n\n'));
+  out.push('WHEN WE FINISH, OR WHEN I SAY "STOP"\n' + [kind==='explain' ? 'Tell me what I understand well now and what I still mix up.' : kind==='quiz' ? 'Give me my score.' : 'Give me my total mark.',
+    one && CARD[ids[0]].p.length < 2 ? 'Rate me on this topic with exactly one of these: very weak, weak, OK, strong, very strong. Be honest rather than kind.' : `List my ${one ? 'spec points' : 'topics'} in the order above. Rate each one with exactly one of these: very weak, weak, OK, strong, very strong. Be honest rather than kind. Write "not covered" if we didn’t get to it.`,
+    'Give me one or two sentences I can paste into my revision journal: how it went and what to work on.', ...(one ? ['Give me one thing to do before I come back to this topic.'] : [])].map((x, i) => `${i + 1}. ${x}`).join('\n'));
+  out.push(kind==='explain' ? 'Start now: ask me what I already know.' : 'Start now with question 1.');
+  return out.join('\n\n').replace(/’/g, "'");
+}
+// the suggestion: a multi-topic session is usually a test; something new or weak is explained first; a refresher is a quiz
+const aiNow = () => aiKind || (current.multi ? 'exam' : current.type==='learn' ? (mtLvl(current.cards[0])==null || mtLvl(current.cards[0]) >= 2.5 ? 'explain' : 'exam') : 'quiz');
+function aiHTML(){
+  const k = aiNow(), P = aiPlan(k), d = AI_KINDS.find(x => x[0]===k)[2];
+  return `<div class="aip"><h2>Practise with AI</h2><p class="small muted">Copy a prompt for ${current.cards.length > 1 ? 'these topics' : 'this topic'} and paste it into the AI you use, such as ChatGPT, Claude or Gemini.</p>
+    <div class="mtpills" role="group" aria-label="Kind of practice">${AI_KINDS.map(([v, l]) => `<button type="button" data-aik="${v}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
+    <p>${d}${k==='explain' ? '' : ` <b>${P.q} question${P.q===1 ? '' : 's'}</b>${P.mins ? ` for about ${P.mins} minutes` : ''}.`}</p>
+    <div class="row"><button type="button" class="btn primary" id="aicopy">Copy prompt</button><button type="button" class="btn ghost" id="aisee" aria-expanded="${aiSee}">${aiSee ? 'Hide the prompt' : 'See the prompt'}</button>${timerOpen() ? '' : '<button type="button" class="btn ghost" id="aistart">Start the timer</button>'}</div>
+    <div id="aimsg" class="small" role="status"></div>
+    ${aiSee ? `<textarea id="aitext" readonly rows="14" aria-label="The prompt">${esc(aiPrompt(k))}</textarea>` : ''}
+    <p class="small muted">AI can mark wrongly or make things up, so check anything surprising in your book or notes. The prompt has your topics and how confident you feel, not your name, and Road to 9 sends nothing. AI tools have their own age rules; some need a parent’s OK if you’re under 18.</p></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#view .aip button'); if (!b || !current) return;
+  const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
+  if (b.dataset.aik){ aiKind = b.dataset.aik; keep(); }
+  else if (b.id==='aisee'){ aiSee = !aiSee; keep(); }
+  else if (b.id==='aistart') toggleTimer();
+  else if (b.id==='aicopy'){ const say = t => { const m = document.getElementById('aimsg'); if (m) m.textContent = t; };
+    const ok = () => { b.textContent = 'Copied ✓'; say(`Now paste it into your AI.${timerOpen() ? '' : ' Start the timer so your time counts.'} When you’ve finished, come back and press Finish and rate: the AI’s ratings use the same five levels.`); setTimeout(() => { b.textContent = 'Copy prompt'; }, 2500); };
+    const no = () => { if (!aiSee){ aiSee = true; keep(); } const t = document.getElementById('aitext'); if (t){ t.focus(); t.select(); } const m = document.getElementById('aimsg'); if (m) m.textContent = 'Your browser didn’t allow copying. The prompt is selected below: copy it from there.'; };
+    try { navigator.clipboard.writeText(aiPrompt(aiNow())).then(ok, no); } catch(x){ no(); } }
+});
 
 // "Next up: 30 min revision" above the session ("Now: …" once the timer has started)
 function nextUpHTML(){
@@ -3088,7 +3196,7 @@ const timerOpen = () => timer.running || timer.used > 0;
 const TAB = () => current && current.tab || null;
 const sessCls = () => TAB()==='skip' ? 'off' : ['rate','mute','choose'].includes(TAB()) ? 'dim' : '';
 function sessButtons(cards, paper, howto, ratePanel){
-  const started = timerOpen(), t = TAB(), off = t==='skip';   // all five look the same; the open one has a border
+  const started = timerOpen(), t = TAB(), off = t==='skip';   // all look the same; the open one has a border
   const skip = off ? 'Undo' : doneOn(todayStr()) ? 'Can’t study any more today' : 'Can’t study today';
   const tab = (id, label, k) => `<button class="btn tabbtn${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}">${label}</button>`;
   // every tab's box: a heading, one muted line, then its content (the same as Study something else)
@@ -3099,10 +3207,11 @@ function sessButtons(cards, paper, howto, ratePanel){
   const panel = t==='timer' ? boxTop('Timer', 'Counts up from Start. It keeps going if you run over, and records the time you really spent.', 'timerIntro') + timerHTML()
     : t==='rate' && ratePanel ? boxTop('Finish and rate', `How would you do on an exam question about ${these} tomorrow?`) + ratePanel
     : t==='mute' && cards.length===1 ? boxTop('Mute', 'Want a break from this topic? Pick how long it stays out of your plan. It comes back by itself after that.') + muteRowHTML(cards[0])
+    : t==='ai' && !paper ? aiHTML()
     : t==='choose' ? chooserHTML()
     : off ? `<div class="skipnote">${boxTop(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.')}</div>` : '';
   return `<div class="row sbtns">${tab('id="tgo"', started ? 'Timer' : 'Start', 'timer')}
-    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + (cards.length===1 ? tab('id="mutebtn"', 'Mute', 'mute') : '')}
+    ${paper ? '' : tab('id="finish"', 'Finish and rate', 'rate') + tab('id="aibtn"', 'Practise with AI', 'ai') + (cards.length===1 ? tab('id="mutebtn"', 'Mute', 'mute') : '')}
     ${tab('data-choose="1"', 'Study something else', 'choose')}
     <button class="btn tabbtn${off ? ' on' : ''}" id="skipday">${skip}</button></div>
     ${panel ? `<div class="spanel">${panel}</div>` : ''}`;
@@ -3506,6 +3615,7 @@ function bindNext(){
   // tabs under the topic
   const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; render(); window.scrollTo(0, y); };
   on('mutebtn', () => setTab('mute'));
+  on('aibtn', () => setTab('ai'));
   on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; toggleTimer(); } else setTab('timer'); });
   on('tpause', toggleTimer);
   on('tbreak', () => startBreak(5));

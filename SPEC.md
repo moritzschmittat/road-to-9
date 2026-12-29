@@ -220,6 +220,19 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - The row stays for the rest of that visit on topics rated with it (boardQuick), so a slip can be put right; it is gone
   when the student comes back. Rating single points on the board works as before.
 
+## 3u. Practise with AI (29 Dec 2026)
+
+- A tab on every one-topic session and a button in a multi-topic session (it replaced Copy list). Copies a prompt; no AI runs in
+  Road to 9 and nothing is sent. The prompt holds subject, board, topics, spec points and levels; no name, notes, marks or target.
+- Kinds: Explain to me, Quiz, Exam questions. Suggested: exam for multi-topic, explain for new or weak topics, quiz for refreshers.
+- Number of questions comes from the session's length and the kind of subject (`AI_MPQ`), shared out by confidence (very weak 3 : weak or
+  not rated 2 : OK or better 1). No limit: about an hour at most.
+- Question and marking rules per subject family (`AI_Q`, `AI_M`): no invented quotations in English Literature, no invented set text
+  lines in Latin and Greek, own reading passages in languages, and so on.
+- Higher tier is assumed for tiered subjects, like the rest of the planner; the prompt says what to do if the student takes Foundation.
+- The ending asks for ratings in the five levels: per topic for several topics, per spec point for one, matching the rating screens,
+  plus a journal line. The panel says AI can be wrong and that AI tools have their own age rules.
+
 ## 3t. Multi-topic session (29 Dec 2026)
 
 - A student's wish: test yourself on about 10 topics with ChatGPT and log it as one session. Button beside Add more under Today.
@@ -227,7 +240,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   Topics marked "Not on my course" are left out. Changing the subject clears the ticks.
 - Start now (no limit, 30, 60 or 90 min; the clock counts up) or Already done (today or yesterday, minutes typed in; goes straight to
   rating, and a session that was open waits, paused, and comes back afterwards).
-- During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Copy list (topics and spec points as text), Edit topics, Stop without saving (two taps).
+- During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Practise with AI, Edit topics, Stop without saving (two taps).
 - Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
   leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
 - Journal box on the rating screen: one note, kept with the session, shown under "From last time" and in the history of every topic
