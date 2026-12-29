@@ -429,3 +429,4 @@ Four layers, always in this order. New parts of the app use these variables and 
   (data-subj, data-obsubj). A subject with several boards is not saved until one is picked (spOpen). Remove keeps ratings and notes, with Undo in Settings.
 - First look: the question is the heading, colours at full strength, The colour is the rating: no Start studying button, the normal buttons are there but greyed out until a colour is tapped. It can be changed until the session starts. Not taught yet and Not on my course are in the Mute panel, for every topic, with Undo.
 - Add topic: a "Not rated" column (20 min first look, course order) in front of the five levels, only while there are unrated topics. A subject's count now always matches what is listed.
+- The Plan card has no "done / to go" line: time done today is in Stats.

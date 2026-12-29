@@ -1988,8 +1988,6 @@ function todayListHTML(){
   const tm = at => at ? new Date(at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : '';
   const sub = n => n.type==='paper' ? (SUBJ[n.sid] ? icon(n.sid,15) + esc(SUBJ[n.sid].name) : '') : [...new Set((n.cards||[]).filter(id => CARD[id]).map(id => CARD[id].sid))].map(x => icon(x,15) + esc(SUBJ[x].name)).join(', ');
   const topics = n => n.type==='paper' ? 'Past paper' : n.multi ? nTopics(n.cards.length) : (n.cards||[]).filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(' · ');
-  const doneMin = done.reduce((a, l) => a + (l.mins || 0), 0);
-  const left = (current ? (current.mins || 45) : 0) + queued.concat(rest).reduce((a, n) => a + (n.mins || 45), 0);
   // one line for kind and subject, one for the topic. Tapping a row shows that topic in Study, started or not.
   const row = (cls, mark, k, n, attr, act, more) => `<li class="td ${cls}"${attr || ''}><span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span><div><span class="tdl1"><span class="tdk">${k}</span><span class="tds">${sub(n)}</span></span><span class="tdt">${topics(n)}</span>${more || ''}</div>${act || ''}</li>`;
   const others = queued.concat(rest), seq = others.slice(), started = n => n===current ? timerOpen() : !!n.held;
@@ -2002,8 +2000,7 @@ function todayListHTML(){
       return row(isJust(l) ? 'done just' : 'done', ['✓', 'Done'], `${esc(at)}${at ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}`, n, '', '', isJust(l) ? justRatedHTML() : ''); })
     .concat(seq.map((n, i) => n===current ? row('now', ['▶', 'Showing in Study'], `${started(n) ? 'Now · ' : ''}${esc(sessLabel(n).k)}`, n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `Paused at ${clockText(n.held.used)} · ` : ''}${esc(sessLabel(n).k)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
-  return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
-    <span class="small muted">${dayDone ? '' : 'Today · '}${doneMin ? fmtMin(doneMin) + ' done' : dayDone ? 'Nothing done yet' : 'nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
+  return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
 </section>`;
