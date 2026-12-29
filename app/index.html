@@ -2100,7 +2100,6 @@ function addToday(id, mins){
   const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
   const y = window.scrollY; setTodayMins(base + mins); frozen = {d:t, target:dayInfo(t).target}; render();
   if (!timerOpen()) selectPlan(planRows.indexOf(n)); window.scrollTo(0, timerOpen() ? y : 0);
-  popNote(`<b>${esc(CARD[id].n)}</b> is added to today.`);
 }
 function planToday(info){
   const today = todayStr();
@@ -4566,7 +4565,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 22:01';
+const APP_VER = '2026-12-29 22:06';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

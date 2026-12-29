@@ -2100,7 +2100,6 @@ function addToday(id, mins){
   const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t));
   const y = window.scrollY; setTodayMins(base + mins); frozen = {d:t, target:dayInfo(t).target}; render();
   if (!timerOpen()) selectPlan(planRows.indexOf(n)); window.scrollTo(0, timerOpen() ? y : 0);
-  popNote(`<b>${esc(CARD[id].n)}</b> is added to today.`);
 }
 function planToday(info){
   const today = todayStr();
