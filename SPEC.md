@@ -411,3 +411,20 @@ A session that's started but not finished (topic, timer, notes, ratings so far) 
 - The rating step shows overall progress across all subjects (% of topics, time left), "Everything saves as you go", and a "done, nice work" line after each finished subject.
 - Unrated topics are planned as **first looks** (20 min, `FIRST_LOOK`): the session opens with a one-tap rating of the whole topic (or Not taught yet / Not on my course), with its spec points shown to read, then carries on as a normal revise session. In the subject balance an unrated topic weighs 1.5 and sorts just after OK topics.
 - Why: on 14 Dec, 7 of 9 students who finished setup had rated little or nothing, so their plans were empty; only the two who rated nearly everything were studying.
+
+## 3y. One look for every box (29 Dec 2026)
+Four layers, always in this order. New parts of the app use these variables and nothing else (see the block "Four layers, everywhere" at the end of the styles).
+
+| Layer | Variables | Look | Used for |
+|---|---|---|---|
+| Page | --bg | blue-grey / near black | only cards sit on it |
+| Card | --surface, --line, --shadow, --r | white / navy, thin line, soft shadow | one theme, one heading |
+| Box | --box, --r-box | light grey / lighter navy, no line | groups things in a card, never a box in a box |
+| Item | --surface, --item, --r-item | like a card with a clear line | anything you fill in, pick or tap, and all plain buttons |
+
+- A coloured line plus --accent-soft = chosen (or today in the calendar). Nothing else gets a coloured line, except the chart switches in Stats (the line's own colour).
+- No dashed lines. Red to green only for confidence (Stats month: goal met / missed).
+- Calendar: sessions are items in the day's box, with a confidence square at the top right instead of a stripe on the left.
+- Settings and setup, subjects: the ones taken are rows with their exam boards, the others buttons below in groups (SP_GROUPS). Still checkboxes underneath
+  (data-subj, data-obsubj). A subject with several boards is not saved until one is picked (spOpen). Remove keeps ratings and notes, with Undo in Settings.
+- First look: the question is the heading, colours at full strength, "Tap a colour to start" until one is picked, then Start studying.

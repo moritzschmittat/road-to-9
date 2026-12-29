@@ -220,12 +220,7 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:13px}
 .wk-ex.exam{background:var(--lv3);color:#fff}
 .wk-day ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .wk-s{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:7px;padding:5px 6px;font-size:12px;min-width:0}
-.wk-s.t-review{border-left-color:var(--green)}
-.wk-s.t-paper{border-left-color:var(--amber)}
-.wk-s.planned{border-style:dashed;border-left-style:solid;background:transparent}
-.wk-s:not(.planned){background:var(--revbg)}
 /* refreshers: a brighter box so they stand out from revise sessions */
-.wk-s.t-review,.wk-s.t-quick,.wk-s.planned.t-review,.wk-s.planned.t-quick{background:var(--refbg)}
 .wk-k{font-weight:700;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;gap:3px;align-items:center;flex-wrap:wrap}
 .wk-k .rag{width:8px;height:8px}
 .wk-sub{font-weight:700}
@@ -243,7 +238,6 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:13px}
 .minf input{all:unset;width:3.2ch;field-sizing:content;min-width:1ch;max-width:4ch;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);-moz-appearance:textfield}
 .minf input::-webkit-inner-spin-button,.minf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .minf i{font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}
-:root[data-theme="dark"] .minf{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)}
 :root .minf input,:root[data-theme] .minf input{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0;outline:none}
 @media (max-width:640px){.grid7{grid-template-columns:repeat(4,minmax(0,1fr))}}
 input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-width:0;width:100%}
@@ -295,11 +289,11 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .mtsecs{columns:4 250px;column-gap:14px}.mtsecs .mtsec{break-inside:avoid;margin:0 0 14px}
 .mtsec{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
 .mtsec header{display:flex;align-items:center;gap:8px;padding:10px 6px 10px 14px;border-bottom:2px solid var(--ink)}.mtsec header > :first-child{flex:1;min-width:0}
-.mtsec h2{font-size:17px;line-height:1.25;margin:0}.mtsec header .on{color:var(--green);font-weight:700}
+.mtsec h2{font-size:17px;line-height:1.25;margin:0}.mtsec header .on{color:var(--accent);font-weight:700}
 .mtsec header button{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 8px;white-space:nowrap;cursor:pointer}
 .mtrow{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px;border-top:1px solid var(--line);cursor:pointer;font-weight:600;font-size:15px;line-height:1.25}.mtsec header + .mtrow{border-top:0}
 .mtrow input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}.mtrow span{flex:1;min-width:0;overflow-wrap:anywhere}
-.mtrow:has(input:checked){background:var(--green-soft)}.mtrow.plain{cursor:default}.mtrow em{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}.mtrow:has(input:checked) em{color:var(--green)}
+.mtrow:has(input:checked){background:var(--accent-soft)}.mtrow.plain{cursor:default}.mtrow em{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}.mtrow:has(input:checked) em{color:var(--accent)}
 .mtsecs.run{columns:3 300px}.mtsecs.run .mtsec header{padding:12px 14px}
 .mtbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:0 -18px -18px;padding:14px 18px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
 .mtopts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#mtgo{margin-left:auto;min-height:46px}
@@ -723,7 +717,7 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .paph .tgt{margin-left:auto;display:inline-flex;align-items:center;gap:6px}.tgtsel{width:auto;min-width:76px;padding:4px 8px}
 .tgtbox{justify-items:end}.tline{margin:8px 0 0}
 .pmarks{display:grid;gap:6px;background:var(--sunk);border-radius:12px;padding:12px 14px}
-.icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow .small{flex:1 1 260px}
+.icsrow{gap:10px;align-items:center;margin:6px 0 10px}.icsrow span.small{flex:1 1 260px}
 .firstlook{display:grid;gap:16px;padding:18px 20px 20px;background:var(--sunk);border-radius:12px;margin-top:12px}.firstlook p{margin:3px 0 0}.firstlook h3{font-size:20px}
 .flcol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.flcol button{border:0;border-radius:10px;min-height:56px;font-size:15px;font-weight:800;cursor:pointer}
 .flcol button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--sunk),0 0 0 6px var(--ink)}
@@ -752,7 +746,6 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .missbox{display:grid;gap:6px;margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px}
 .missbox .row{flex-wrap:nowrap;gap:8px}
 .missbox input{flex:1}
-.subjpick small.obmins{display:block;color:var(--accent);font-size:12px;margin-top:2px}
 .obnav.warn{flex-wrap:wrap}
 .obwarn{flex-basis:100%;border:2px solid var(--accent);border-radius:14px;padding:12px 14px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .obwarn p{margin:0;flex:1 1 300px}.obwb{display:flex;gap:8px;flex-wrap:wrap}
@@ -813,15 +806,6 @@ body.signedout .top .brand{visibility:hidden}
 .login form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
 .login input[type=email]{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .login .note{font-size:14px}
-.subjpick{columns:260px;column-gap:8px;margin-top:10px}
-.subjpick>label,.subjpick>.sgroup{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}
-.subjpick label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
-.subjpick input{width:18px;height:18px;flex:none}
-.subjpick small{display:block;color:var(--muted)}
-.subjpick .sgroup{display:grid;gap:0;padding:10px 12px 4px;border:1px solid var(--line);border-radius:14px;align-content:start}
-.subjpick .sgh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding-bottom:4px}.subjpick .sgh small{flex-basis:100%;margin-left:26px}
-.subjpick .sgroup label{border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0 9px 26px}
-.subjpick .sgb{font-weight:600}
 .danger{border:1px solid var(--lv3);color:var(--lv3);background:transparent}
 .invlinks{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .invlinks li{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--revbg)}
@@ -888,7 +872,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--navy-2)}
 .obpoints{margin:0;padding-left:20px;display:grid;gap:9px;color:var(--muted);font-size:16px}
 .obpoints li::marker{color:var(--accent)}
 .obhow li::marker{font-weight:700;color:var(--accent)}
-.obsec,.oblegend,.subjpick label{border-radius:14px}
+.obsec,.oblegend{border-radius:14px}
 
 /* signed out: dark, like the logo */
 body.signedout{--bg:#050c14;--surface:rgba(16,30,46,.72);--revbg:rgba(255,255,255,.04);--sunk:#132233;--ink:#eef3f8;--muted:#9fb0c2;--line:rgba(255,255,255,.1);--accent:#b6f738;
@@ -909,22 +893,16 @@ body.signedout .foot a,body.signedout .foot{color:var(--muted)}
 /* ===== Dark everywhere (like the sign-in page) ===== */
 html[data-theme="dark"]{background:#050c14}
 html[data-theme="dark"] body{background:radial-gradient(1100px 560px at 50% -12%,rgba(182,247,56,.10),transparent 62%),radial-gradient(900px 700px at 0% 100%,rgba(31,90,150,.22),transparent 60%),#050c14;background-attachment:fixed;min-height:100vh}
-:root[data-theme="dark"]{--surface:rgba(14,27,42,.78);--revbg:rgba(255,255,255,.035);--sunk:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--muted:#9cadbf}
 :root[data-theme="dark"] .top{background:rgba(5,12,20,.72)}
-:root[data-theme="dark"] .panel,:root[data-theme="dark"] .ob{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 :root[data-theme="dark"] .ob{border-radius:26px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 :root[data-theme="dark"] .obnav{background:linear-gradient(to top,rgba(12,24,38,.96) 70%,transparent)}
-:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background-color:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13);color:var(--ink)}
 :root[data-theme="dark"] select option{background:#0c1724}
-:root[data-theme="dark"] .ob input:not([type]),:root[data-theme="dark"] .ob input[type=text],:root[data-theme="dark"] .ob input[type=email]{background:rgba(255,255,255,.05)}
 :root[data-theme="dark"] .brand b,:root[data-theme="dark"] .ob h1 span,:root[data-theme="dark"] .wm b{color:var(--lime)}
 :root[data-theme="dark"] .brand .mark{filter:drop-shadow(0 0 10px rgba(182,247,56,.35))}
 :root[data-theme="dark"] nav{background:rgba(255,255,255,.05)}
 :root[data-theme="dark"] nav a[aria-current="page"]{background:var(--lime);color:#050c14;box-shadow:0 6px 18px -8px rgba(182,247,56,.7)}
 :root[data-theme="dark"] .obsteps li.now span{background:var(--lime);border-color:var(--lime);color:#050c14}
 :root[data-theme="dark"] .obsteps li.done span{background:#1f5a96;border-color:#1f5a96;color:#fff}
-:root[data-theme="dark"] .btn.ghost{color:var(--ink);border-color:rgba(255,255,255,.16)}
-:root[data-theme="dark"] .btn:not(.primary):not(.ghost){background:rgba(255,255,255,.08);color:var(--ink)}
 :root[data-theme="dark"] a{color:var(--lime)}
 :root[data-theme="dark"] nav a{color:var(--muted)}
 :root[data-theme="dark"] nav a[aria-current="page"]{color:#050c14}
@@ -1044,10 +1022,6 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .acctgrid{gap:0 24px}
 .ggrid{gap:0 24px;margin-bottom:0}
 .wk{gap:10px}
-:root .sbtns .btn.tabbtn{background:var(--sunk);color:var(--ink);border:2px solid transparent;box-shadow:none;padding:10px 18px}
-:root[data-theme="dark"] .sbtns .btn.tabbtn{background:rgba(255,255,255,.08)}
-:root .sbtns .btn.tabbtn.on{border-color:var(--accent)}
-:root[data-theme="light"] .timer .btn{background:var(--surface);border:1px solid var(--line)}
 @media (min-width:700px){.wk{grid-template-columns:repeat(var(--wkn,4),minmax(0,1fr))}.wk-day{grid-template-columns:1fr;gap:6px;align-content:start}.wk-day ul{grid-template-columns:1fr}}
 .wkctl{gap:12px;flex-wrap:wrap;justify-content:flex-end}
 .wkzoom{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px 3px 3px 12px}
@@ -1151,6 +1125,66 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .tdact{position:absolute;right:11px;bottom:8px}.td.now:has(.tdact) .tdt{padding-right:80px}.td.now:has(.tdact) .tdt{min-height:30px;display:flex;align-items:center;margin-top:1px}.tdact .btn.small{padding:3px 10px;font-size:13px;border-radius:8px!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:8px}.tdadd .btn{padding:10px 13px;font-size:15px}
 @container (max-width:760px){.moretab{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @container (max-width:380px){.moretab{grid-template-columns:1fr}}
+/* ===== Four layers, everywhere (Moritz, 29 Dec 2026). Always in this order:
+   page (--bg)  >  card (--surface, thin line, shadow)  >  box (--box, no line)  >  item (--surface again, clear line --item).
+   A line around something = you can fill it in, pick it or tap it. A coloured line = chosen (or today). No dashed lines.
+   Red to green only ever means confidence. Never a box inside a box. New parts of the app use these variables, nothing else. ===== */
+:root,:root[data-theme="dark"]{--bg:#050c14;--surface:#0c1724;--box:#17283b;--line:#1f3145;--item:#46607a;--sunk:#22364b;--muted:#a3b4c5;--accent-soft:#22331a;--r:16px;--r-box:14px;--r-item:12px;--shadow:none}
+:root[data-theme="light"]{--bg:#dfe6ed;--surface:#ffffff;--box:#eaeff5;--line:#cfd8e0;--item:#a9b7c3;--sunk:#d9e1e9;--muted:#475866;--accent-soft:#e9eeff;--r:16px;--shadow:0 1px 2px rgba(19,32,43,.05),0 8px 22px -14px rgba(19,32,43,.25)}
+:root[data-theme="light"] nav{background:#cfd9e2}
+/* cards */
+:root .session,:root .panel,:root .tile,:root .spanel,:root .checkin,:root .hnext,:root .srow,:root .mcard,:root .bcol,:root .gsub,:root .optbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+:root .bcol-h,:root .mtsec header{border-bottom:1px solid var(--line)}
+/* these had a coloured edge */
+:root .panel.setup,:root .panel.prep,:root .prep,:root .chooser{border:1px solid var(--line)}:root .spanel > .chooser{border:0}
+/* boxes */
+:root .td,:root .rateitem,:root .timer,:root .todoshow,:root .todoin,:root .wk-day,:root .mtsec,:root .mtrate,:root .papsub,:root .pmarks,:root .firstlook,:root .thist,:root .resform,:root .obdone,:root .obwarn,:root .jcard,:root .restnote,
+:root .runl li,:root .tl,:root .gmembers li,:root .oblegend,:root .obsec,:root .oball,:root .obsafe,:root .obterms,:root .invlinks li,:root .helpbox,:root .mdetail,:root .wkunr,:root .grid7,:root .sprow{
+  background:var(--box);border:0;border-radius:var(--r-box);box-shadow:none}
+:root .grid7{padding:14px 16px 16px}:root .todoshow,:root .todoin{padding:12px 16px}:root .papsub{padding:14px 16px 16px}
+:root .spanel > .timer,:root .spanel .rategrid.one > .rateitem,:root .spanel > .helpbox{background:none;border-radius:0}
+:root .htodo,:root .missbox{background:none;border:0;padding:0}
+:root .paprows{display:grid;gap:8px}:root .paprows .paprow + .paprow{border-top:0;margin-top:0;padding-top:0}
+body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-box);padding:10px 16px}
+/* items */
+:root .bch-f .moremenu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}
+:root .ob{border-radius:var(--r)}.obnav{align-items:center}.gstudy i{flex:none}.sprow small small{font-size:1em}:root .resform{padding:16px 18px 18px}:root .gmembers li{padding:9px 14px}
+:root input:not([type=checkbox]):not([type=radio]):not([type=range]),:root select,:root textarea,:root .minf,:root .wk-s,:root .mtopt,:root .gs,:root .mocksub,:root #aitext{background-color:var(--surface);border:1px solid var(--item);border-radius:var(--r-item);color:var(--ink)}
+:root .minf input:not([type=checkbox]):not([type=radio]):not([type=range]){border:0;background:transparent;border-radius:0}
+:root .btn:not(.primary),:root .cardrow .ctrl button,:root .bch-f .ctrl button,:root .more > summary,:root .chf button,:root .mtpills button,:root .feelpick button,:root .obtx,:root .obchips .chip,:root .wk-ov,:root .wk-go,:root .hbtn{
+  background:var(--surface);border:1px solid var(--item);color:var(--ink);box-shadow:none}
+@media (hover:hover){:root .btn:not(.primary):not(:disabled):hover,:root .wk-ov:hover,:root .wk-go:hover,:root .mtopt:hover,:root .td[data-sel]:not(.now):hover,:root .spadd:hover{border-color:var(--ink);color:var(--ink)}:root .wk-go:hover{background:var(--surface)}}
+:root .btn.danger{color:var(--red)}
+:root details.howto .q,:root .tip summary{border:1px solid var(--item)}
+:root .demobar .btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+/* chosen */
+:root .btn.tabbtn.on,:root .btn.on,:root .cardrow .ctrl button[aria-pressed="true"],:root .bch-f .ctrl button[aria-pressed="true"],:root .chf button[aria-pressed="true"],:root .mtpills button[aria-pressed="true"],:root .feelpick button[aria-pressed="true"],:root .obtx[aria-pressed="true"],:root .obchips .chip[aria-pressed="true"]{
+  border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);color:var(--ink)}
+:root .btn.tabbtn{padding:11px 18px}
+:root .td.now,:root .tl.now,:root .wk-day.is-today{background:var(--accent-soft);border:0;outline:0;box-shadow:inset 0 0 0 2px var(--accent)}
+/* today's list */
+:root .td{border:1px solid transparent}:root .tdmark{border:2px solid var(--item)}:root .td.done .tdmark{border:0}:root .td.now .tdmark{border-color:var(--accent)}
+/* calendar: each session is an item in its day's box, its confidence is the square at the top right */
+:root .wk-s{padding:9px 11px 10px;font-size:13px}:root .wk-s .wk-k{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}:root .wk-s .wk-k .rag{width:13px;height:13px;border-radius:4px}
+.wk-k .rag:first-of-type{margin-left:auto}:root .wk-day{padding:12px}:root .sd{border-top:1px solid var(--line)}
+:root .wk-go{padding:3px 9px;margin-top:7px}:root .wk-day.is-today .wk-meta{color:var(--ink)}
+/* small squares and month days: a plain line where nothing is rated or planned yet */
+:root .hc:not(.y):not(.n),:root .hc-k:not(.y):not(.n),:root .cell.lv-x,:root .cellkey.lv-x{border:1.5px solid var(--item)}:root .mday.fut{border:1px solid var(--line)}:root .mtmuted .mth{border:0}
+:root .resg{border:0;background:var(--box)}
+/* Settings and setup: your subjects first, the rest below as buttons */
+.sprows{display:grid;gap:8px;margin-top:12px}.sprow{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:9px 16px}
+.sprow[hidden],.spadd[hidden],.spgrp[hidden],.sprow small[hidden],.spask[hidden]{display:none!important}
+.spn{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px}.spbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spb{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border:1px solid var(--item);border-radius:var(--btn-r);background:var(--surface);font-weight:600;font-size:14.5px;cursor:pointer}
+.spb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.spb:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}.spb:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.spone .spb{border:0;background:none;box-shadow:none;padding:0;cursor:default;color:var(--muted)}.spone .spb:has(input:checked){background:none;box-shadow:none}.spone .spb input{display:none}
+.spask{font-weight:700;color:var(--accent);font-size:14.5px}.sprm{border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:42px}.sprm:hover{color:var(--ink)}
+.sprow > small{grid-column:2 / -1;color:var(--muted);line-height:1.45;padding-bottom:4px}
+.spempty{margin:12px 0 0;font-weight:700}.spaddh{margin:22px 0 0;font-size:17px}.spaddp{margin:3px 0 12px}
+.spgrps{display:grid;gap:8px}.spgrp{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:center}.spgrp > b{color:var(--muted);font-size:14.5px}.spgrp > div{display:flex;flex-wrap:wrap;gap:8px}
+.spadd{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px 0 12px;border:1px solid var(--item);border-radius:var(--btn-r);background:var(--surface);color:var(--ink);font-weight:600;font-size:14.5px}
+:root .missbox{margin-top:18px}
+@media (max-width:700px){.sprow{grid-template-columns:minmax(0,1fr) auto;padding:6px 14px 14px;gap:4px 10px}.sprow .spbs{grid-column:1 / -1;grid-row:2}.sprow .sprm{grid-column:2;grid-row:1}.spone.sprow{padding-bottom:8px}.sprow > small{grid-column:1 / -1}.spgrp{grid-template-columns:1fr;gap:6px}.spgrps{gap:14px}}
 </style>
 </head>
 <body>
@@ -2944,18 +2978,48 @@ const PAST_PAPERS = {
   lat:'https://www.ocr.org.uk/qualifications/past-paper-finder/',
   grk:'https://www.ocr.org.uk/qualifications/past-paper-finder/',
 };
-/* Subject picker: one box per subject; a subject with more than one exam board lists the boards inside its box,
-   and ticking one board unticks the others (nobody takes two Biology GCSEs). */
+/* Subject picker: the subjects you take are rows with their exam boards, all the others are buttons below, by group.
+   The ticks are still checkboxes (data-subj / data-obsubj), so Settings and setup read them as before. A subject with more than one
+   board that was just added waits in spOpen until a board is picked: nothing is saved for it until then. */
+const SP_GROUPS = [['Sciences', ['Biology','Chemistry','Physics','Computer Science']], ['Maths', ['Maths','Further Maths','Additional Maths']], ['English', ['English Language','English Literature']],
+  ['Humanities', ['History','Geography','Religious Studies']], ['Languages', ['French','Spanish','German','Latin','Classical Greek']], ['Creative and PE', ['Design and Technology','Music','Physical Education']]];
+const spOpen = new Set();
 function subjPickHTML(attr, chosen, extra){
-  const groups = []; const at = {};
-  ALL_SUBJECTS.forEach(x => { if (!(x.name in at)){ at[x.name] = groups.length; groups.push([]); } groups[at[x.name]].push(x); });
-  const box = (x, inner) => `<input type="checkbox" data-${attr}="${x.id}" ${chosen.includes(x.id) ? 'checked' : ''}>${inner}`;
-  return `<div class="subjpick">${groups.map(g => g.length===1
-    ? `<label>${box(g[0], `<span>${icon(g[0].id,16)} <b>${esc(g[0].name)}</b><small>${esc(g[0].board)}</small>${g[0].note ? `<small>${esc(g[0].note)}</small>` : ''}${extra ? extra(g[0]) : ''}</span>`)}</label>`
-    : `<div class="sgroup" role="group" aria-label="${esc(g[0].name)}: pick your exam board"><div class="sgh">${icon(g[0].id,16)} <b>${esc(g[0].name)}</b><small>Pick your exam board</small></div>${g.map(x => `<label>${box(x, `<span><b class="sgb">${esc(x.board)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ''}${extra ? extra(x) : ''}</span>`)}</label>`).join('')}</div>`).join('')}</div>`;
+  const names = [...new Set(ALL_SUBJECTS.map(x => x.name))], of = n => ALL_SUBJECTS.filter(x => x.name===n);
+  const grouped = SP_GROUPS.map(([g, l]) => [g, l.filter(n => names.includes(n))]), rest = names.filter(n => !SP_GROUPS.some(g => g[1].includes(n)));
+  if (rest.length) grouped.push(['Other', rest]);
+  const row = n => { const bs = of(n), on = bs.some(x => chosen.includes(x.id)), one = bs.length===1; if (on) spOpen.delete(n);
+    return `<div class="sprow ${one ? 'spone' : 'sgroup'}" data-spn="${esc(n)}" role="group" aria-label="${esc(n)}${one ? '' : ': exam board'}" ${on || spOpen.has(n) ? '' : 'hidden'}><span class="spn">${icon(bs[0].id,20)}${esc(n)}</span>
+      <div class="spbs">${bs.map(x => `<label class="spb"><input type="checkbox" data-${attr}="${x.id}" ${chosen.includes(x.id) ? 'checked' : ''}>${esc(x.board)}</label>`).join('')}${one ? '' : `<span class="spask" ${on ? 'hidden' : ''}>Pick your exam board</span>`}</div>
+      <button type="button" class="sprm" data-sprm="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button>
+      ${bs.map(x => x.note || extra ? `<small data-spnote="${x.id}" ${x.note ? 'data-n="1"' : ''} ${chosen.includes(x.id) || (!on && x.note) ? '' : 'hidden'}>${!one && x.note ? `<b>${esc(x.board)}:</b> ` : ''}${x.note ? esc(x.note) + ' ' : ''}${extra ? extra(x) : ''}</small>` : '').join('')}</div>`; };
+  return `<div class="subjpick" data-attr="${attr}"><p class="spempty" hidden>None yet. Tap your subjects below.</p><div class="sprows">${names.map(row).join('')}</div>
+    <h3 class="spaddh">Add a subject</h3><p class="small muted spaddp">Tap one and it moves up to your list.</p>
+    <div class="spgrps">${grouped.map(([g, l]) => `<div class="spgrp"><b>${esc(g)}</b><div>${l.map(n => `<button type="button" class="spadd" data-spadd="${esc(n)}">${icon(of(n)[0].id,17)}${esc(n)}</button>`).join('')}</div></div>`).join('')}</div></div>`;
 }
+function spSync(){ document.querySelectorAll('.subjpick').forEach(p => { let any = false;   // show what matches the ticks
+  p.querySelectorAll('.sprow').forEach(r => { const n = r.dataset.spn, on = !!r.querySelector('input:checked'), show = on || spOpen.has(n); any = any || show; r.hidden = !show;
+    const ask = r.querySelector('.spask'); if (ask) ask.hidden = on;
+    r.querySelectorAll('[data-spnote]').forEach(x => { x.hidden = on ? !r.querySelector(`input[data-${p.dataset.attr}="${x.dataset.spnote}"]`).checked : !x.dataset.n; });
+    p.querySelector(`[data-spadd="${CSS.escape(n)}"]`).hidden = show; });
+  p.querySelector('.spempty').hidden = any; p.querySelectorAll('.spgrp').forEach(g => g.hidden = ![...g.querySelectorAll('.spadd')].some(x => !x.hidden)); }); }
+const spWaiting = () => [...document.querySelectorAll('.subjpick .sprow:not([hidden])')].filter(r => !r.querySelector('input:checked')).map(r => r.dataset.spn);
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-spadd],[data-sprm]'); if (!t) return;
+  const n = t.dataset.spadd || t.dataset.sprm, pick = t.closest('.subjpick'), row = pick.querySelector(`.sprow[data-spn="${CSS.escape(n)}"]`), ins = [...row.querySelectorAll('input')], fire = x => x.dispatchEvent(new Event('change', {bubbles:true}));
+  const settings = pick.dataset.attr==='subj', find = q => document.querySelector(`.subjpick ${q}`);
+  if (t.dataset.spadd){ if (ins.length===1){ ins[0].checked = true; fire(ins[0]); } else { spOpen.add(n); spSync(); }
+    const r = find(`.sprow[data-spn="${CSS.escape(n)}"]`); if (r){ r.querySelector(ins.length===1 ? '.sprm' : 'input').focus({preventScroll:true}); const b = r.getBoundingClientRect(); if (b.top < 90 || b.bottom > innerHeight) r.scrollIntoView({block:'center', behavior:'smooth'}); } return; }
+  spOpen.delete(n); const was = ins.find(x => x.checked);
+  if (!was){ spSync(); return; }
+  const id = was.dataset[pick.dataset.attr]; was.checked = false; fire(was); spSync();
+  if (settings) popNote(`<b>${esc(n)}</b> is out of your plan. Your ratings and notes are kept.`, () => { const x = document.querySelector(`[data-subj="${id}"]`); if (x){ x.checked = true; x.dispatchEvent(new Event('change', {bubbles:true})); } else { S.settings.subjects = [...S.settings.subjects, id]; if (!timerOpen()) current = null; save(); } });
+});
 document.addEventListener('change', e => { const t = e.target;   // capture phase, so the savers below see the unticked sibling
-  if (t.matches && t.matches('.sgroup input[type=checkbox]') && t.checked) t.closest('.sgroup').querySelectorAll('input[type=checkbox]').forEach(x => { if (x !== t) x.checked = false; }); }, true);
+  if (!t.matches || !t.matches('.sprow input[type=checkbox]')) return;
+  const row = t.closest('.sprow');
+  if (t.checked){ spOpen.delete(row.dataset.spn); row.querySelectorAll('input').forEach(x => { if (x !== t) x.checked = false; }); }
+  else if (e.isTrusted) t.checked = true;   // tapping the chosen board again keeps it: Remove takes the subject out
+  spSync(); }, true);
 const pastOf = sid => PAST_PAPERS[sid] || (SUBJ[sid]||{}).past || '';
 const ppLink = sid => pastOf(sid) ? `<a href="${pastOf(sid)}" target="_blank" rel="noopener">Past papers</a>` : '';
 const PAPER_HOW = `<details class="howto"><summary title="How to do a past-paper session"><span class="q" aria-hidden="true">?</span><span class="sr">How to do a past-paper session</span></summary><ol class="steps"><li><div><b>Paper</b><span>Take the next past paper you haven't used. Do 45 minutes of it in exam conditions: closed book, phone away. Note where you got to.</span></div></li>
@@ -4106,8 +4170,7 @@ function weekHTML(){
       const go = !planned ? '' : now ? '<button class="wk-go" data-wknow="1">Do this now</button>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;   // the current one just takes you to it
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
-      const lc = v==null ? 'var(--grey)' : 'var(--lv' + String(snap(v)).replace('.','') + ')';
-      return `<li class="wk-s ${planned?'planned':''} t-${n.type}" style="border-left-color:${lc}"><details class="sx"><summary><div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : ''}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div></summary>${sessDetail(n)}</details>${back}${go}</li>`; };   // every box opens to show its spec points
+      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? ' '+r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : v==null ? '' : `<i class="rag ${lvClass(snap(v))}"></i>`}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div></summary>${sessDetail(n)}</details>${back}${go}</li>`; };   // every box opens to show its spec points
     // refresher packs are listed card by card
     const split = (n, r) => ((n.type==='review' || n.type==='quick') && n.cards.length > 1 && !n.multi
       ? n.cards.map((id, i) => { const m = n.cm && n.cm[id] != null ? n.cm[id] : refMin(id); return {n:{type:n.type, cards:[id], mins:m, cm:{[id]:m}}, r: r && r[i] != null ? [r[i]] : null}; })
@@ -4127,7 +4190,7 @@ function weekHTML(){
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
       <div class="row wkctl"><span class="seg wkzoom" role="group" aria-label="Days side by side"><span class="small muted">Days</span>${[3,4,5,6,7].map(k => `<button type="button" data-wkdays="${k}" aria-pressed="${k===N}">${k}</button>`).join('')}</span>
         <span class="row"><button class="btn small ghost" id="wkprev" aria-label="Earlier days">←</button><button class="btn small ghost" id="wknow">Today</button><button class="btn small ghost" id="wknext" aria-label="Later days">→</button></span></div></div>
-    <p class="small muted" style="margin:0">Solid boxes are done, dashed boxes are planned and shift after every rating. The colour on the left is how confident you are. ${fmtMin(total)} of study in these ${N} days.</p>
+    <p class="small muted" style="margin:0">Sessions with a tick are done, the others are planned and shift after every rating. The coloured square is how confident you are. ${fmtMin(total)} of study in these ${N} days.</p>
     <div class="wk" style="--wkn:${N}">${cols}</div>${unratedNote()}</section>`;
 }
 // Unrated topics never get planned, so say so under the week and link to where they can be rated.
@@ -4159,8 +4222,8 @@ function renderPlan(){
       <input id="uname" value="${esc(s.name||'')}" maxlength="30" autocomplete="given-name" placeholder="First name or nickname" aria-label="First name or nickname"></div><div>
       ${routineAllowed() ? routineSettingsHTML(s) : ''}
       </div></div></section>
-    <section class="panel"><h2>Your subjects</h2><p class="small muted" style="margin:0">Tick the subjects you take. Only these are planned. </p>
-      ${subjPickHTML('subj', s.subjects)}<div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
+    <section class="panel"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Your subjects</h2><span class="small muted">${s.subjects.length===1 ? '1 subject' : s.subjects.length + ' subjects'}, only these are planned</span></div>
+      ${subjPickHTML('subj', s.subjects)}<div class="missbox"><label class="small" for="msgtext">Subject or exam board not in the list? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
         <div id="msgmsg" class="small" role="status"></div></div></section>
     <div class="plangrid"><div>
@@ -4231,7 +4294,7 @@ function renderPlan(){
                    ['change', e => { if (skipAuto(e.target)) return; autosave(e.target.matches('[data-subj]')); }]];
   planListeners.forEach(([t, f]) => view.addEventListener(t, f));
   $('#uname').addEventListener('blur', e => { const el = e.target; if (!el.value.trim()){ el.setCustomValidity('Add your first name or a nickname.'); el.reportValidity(); el.value = s.name || ''; el.setCustomValidity(''); } });
-  bindBackup(); fillRemind();
+  spSync(); bindBackup(); fillRemind();
   bindAccount(); bindMissing();
   const u = $('#undo'); if (u) u.onclick = () => {
     const l = S.log.pop(); if (!l) return;
@@ -4470,7 +4533,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 20:41';
+const APP_VER = '2026-12-29 21:02';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -4554,7 +4617,7 @@ function renderOnboarding(){
     body = `<h1>Which subjects would you like to study here?</h1>
       <ul class="obpoints"><li>You can add or remove subjects in Settings later.</li><li>Next, you rate each topic with one tap: about 5 minutes per subject. Everything saves as you go.</li><li>Not sure of your exam board? Check with your school.</li></ul>
       ${subjPickHTML('obsubj', s.subjects, x => `<small class="obmins">${x.cards.length} topics · ${x.cards.reduce((n, c) => n + c.p.length, 0)} spec points · about ${fmtMin(rateMins(x.id))} to rate</small>`)}
-      <div class="missbox"><label class="small" for="msgtext">Missing a subject or exam board? Tell us which one and we’ll add it.</label>
+      <div class="missbox"><label class="small" for="msgtext">Subject or exam board not in the list? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
         <div id="msgmsg" class="small" role="status"></div></div>
       <div class="obnav"><button class="btn ghost" id="obback">Back</button><span class="obnr"><span class="obtotal" id="obtotal"></span><button class="btn primary" id="obnext">Next: rate topics</button></span></div><div id="obmsg" class="small" role="status"></div>`;
@@ -4618,7 +4681,8 @@ function renderOnboarding(){
       acceptTerms(); s.name = nm; return go('subjects'); }
     if (step==='subjects'){
       const pick = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
-      if (!pick.length){ $('#obmsg').textContent = 'Tick at least one subject.'; return; }
+      const wait = spWaiting(); if (wait.length){ $('#obmsg').textContent = `Pick your exam board for ${wait.join(' and ')}, or remove it.`; return; }
+      if (!pick.length){ $('#obmsg').textContent = 'Add at least one subject.'; return; }
       s.subjects = pick; return go('rate', 0);
     }
     if (step==='rate'){
@@ -4650,7 +4714,7 @@ function renderOnboarding(){
   // one tap rates the whole topic (every spec point the same)
   document.querySelectorAll('[data-obtop]').forEach(b => b.onclick = () => { const id = b.dataset.obtop, v = +b.dataset.v, c = CARD[id]; current = null;
     const y = window.scrollY; c.p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); window.scrollTo(0, y); });
-  bindMissing();
+  bindMissing(); spSync();
   const tot = $('#obtotal'); if (tot){ const upd = () => { const ids = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
       const m = ids.reduce((a, id) => a + rateMins(id), 0); tot.innerHTML = ids.length ? `About ${fmtMin(m)} to rate ${ids.length} subject${ids.length===1?'':'s'}<small>One tap per topic. You can stop and carry on later.</small>` : ''; };
     document.querySelectorAll('[data-obsubj]').forEach(x => x.addEventListener('change', upd)); upd(); }

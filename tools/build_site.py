@@ -210,7 +210,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1980, 1150, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI", lazy=False)}
+  {shot('session', 1980, 1146, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI", lazy=False)}
 </div></section>
 {launch_card()}
 
@@ -224,7 +224,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('week', 1960, 2128, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
+  {shot('week', 1960, 1580, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
   <div>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
@@ -251,7 +251,7 @@ def home():
     </ul>
     <p class="muted small" style="margin-top:18px">Nothing is sent from Road to 9: you copy the text yourself, and it doesn’t have your name in it. AI can get things wrong, so check anything surprising. AI tools have their own age rules.</p>
   </div>
-  {shot('ai', 1800, 1242, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
+  {shot('ai', 1800, 1238, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
 </div></section>
 
 <section><div class="wrap split">
@@ -280,7 +280,7 @@ def home():
       <li>Results day ready: add your grades and keep them with your revision history.</li>
     </ul>
   </div>
-  {shot('examday', 1800, 1420, "Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers")}
+  {shot('examday', 1800, 1412, "Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers")}
 </div></section>
 
 <section><div class="wrap split">
@@ -365,14 +365,14 @@ def subjects_index():
   {subjects_grid()}
   <section class="split" style="padding:96px 0 0">
     <div>
-      <h2>Tick the ones you take</h2>
+      <h2>Pick the ones you take</h2>
       <ul class="ticks">
-        <li>Only the subjects you tick are planned.</li>
-        <li>Change them any time; your ratings for a subject stay if you switch it back on.</li>
+        <li>Tap a subject, pick your exam board, and it joins your list. Only those are planned.</li>
+        <li>Change them any time; your ratings for a subject stay if you add it back.</li>
         <li>Topics your school doesn't teach can be switched off one by one.</li>
       </ul>
     </div>
-    {shot('pick', 2160, 1404, "Choosing subjects in Road to 9's settings: a ticked list of all subjects with their exam boards")}
+    {shot('pick', 2160, 1844, "Choosing subjects in Road to 9's settings: the subjects taken as a list with their exam boards, and all the others as buttons below")}
   </section>
   <div class="cta"><h2>Your subject isn't here?</h2><p>We add boards that students ask for. Email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a> with the board and course code.</p></div>
 </div>
@@ -424,7 +424,7 @@ def subject_page(sid):
   </div>
   <div class="sec"><h2>{e(s["name"])} in Road to 9</h2>
     <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day. For any topic you can copy a ready-made prompt that turns the AI you use into a tutor, a quiz or an examiner for this course.</p>
-    {shot('subjects/' + sid, 2128, 1240, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
+    {shot('subjects/' + sid, 2128, 1224, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
     <p class="small muted">Shown with made-up ratings from the test drive.</p>
   </div>
   <div class="cta"><h2>Let Road to 9 plan it for you</h2><p>Rate the spec points once, and every day you get a short list of sessions for {e(s["name"])} and your other subjects, weakest first, with refreshers before you forget.</p>
@@ -454,7 +454,7 @@ def parents():
     <li>Students can cover several topics in one session, or log revision they did on paper or somewhere else.</li>
     <li>If the student switches it on, one reminder a day at a time they choose, only on study days and only if they haven't studied yet.</li>
   </ul>
-  ''' + shot('week', 1960, 2128, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
+  ''' + shot('week', 1960, 1580, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
 
   <h2>What it doesn't do</h2>
   <ul class="ticks no">
@@ -471,7 +471,7 @@ def parents():
   <h2>What we keep</h2>
   <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, target grades, and mock, practice paper and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
 
-  ''' + shot('data', 2160, 448, "Road to 9's Settings: buttons to download a readable copy of everything Road to 9 keeps, or a data file") + '''
+  ''' + shot('data', 2160, 676, "Road to 9's Settings: buttons to download a readable copy of everything Road to 9 keeps, or a data file") + '''
 
   <h2>Age and consent</h2>
   <p>Road to 9 is for students aged 13 and over. When they join, students under 18 confirm that a parent or carer knows they are using it. There is no parent view: the plan belongs to the student, which helps them be honest about what they don't know yet.</p>
@@ -479,7 +479,7 @@ def parents():
   <h2>Study groups</h2>
   <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show that they are studying right now (the subject and topic, never for how long), how they are feeling today, picked from six fixed choices such as tired or motivated, which topics they could help with, and which subjects they take, so the group can count down to the exams they share. A friend who sees someone studying a subject they take can press Join in to start the same topic on their own screen. While the app is open, a short note pops up when a friend starts studying or picks a new feeling. All of this is off until they switch it on, and there is still no messaging or free text. Target grades and results are never shared.</p>
 
-  ''' + shot('groupstatus', 768, 1208, "A study group in Road to 9: Ana is studying Biology and feeling motivated, with a Join in button, Maya is tired, Leo shares nothing right now, and a countdown to the exams they all take").replace('class="shot"', 'class="shot narrow"') + '''
+  ''' + shot('groupstatus', 768, 1264, "A study group in Road to 9: Ana is studying Biology and feeling motivated, with a Join in button, Maya is tired, Leo shares nothing right now, and a countdown to the exams they all take").replace('class="shot"', 'class="shot narrow"') + '''
 
   ''' + shot('privacy', 2160, 1222, "Road to 9's Groups page: showing when you're studying, how you're feeling, your subjects and offering help are all switched off until you turn them on") + '''
 
