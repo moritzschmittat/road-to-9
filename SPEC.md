@@ -226,6 +226,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   or not. The selected row carries one button, Mute: just
   today (off today's plan, `notToday`), 3 days, 1 week or 2 weeks;
   Can't study today sits beside Add topic (was Add more) and Add multi-topic. Study keeps Start, Finish and rate, Practise with AI (what you do with the topic; Plan is about when).
+- A multi-topic session works the same way: Timer, Finish and rate, Practise with AI, plus Edit topics and Stop without saving; timer,
+  rating and AI open below both cards.
 - The list keeps its order while the student looks around (`frozen`, the rest of the day waits in `extraQ`, `selectPlan`). It's planned again
   when something really changes (muting, a different study time).
 - A session that was started and then left is paused in the list (`held`: time, ratings, notes) and survives a reload.

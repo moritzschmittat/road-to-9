@@ -299,8 +299,8 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .mtsec header button{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 8px;white-space:nowrap;cursor:pointer}
 .mtrow{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px;border-top:1px solid var(--line);cursor:pointer;font-weight:600;font-size:15px;line-height:1.25}.mtsec header + .mtrow{border-top:0}
 .mtrow input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}.mtrow span{flex:1;min-width:0;overflow-wrap:anywhere}
-.mtrow:has(input:checked){background:var(--green-soft)}.mtrow em{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}.mtrow:has(input:checked) em{color:var(--green)}
-.mtsecs.run{columns:3 300px}.mtsecs.run .mtsec header{padding:12px 14px}.mtcopyrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+.mtrow:has(input:checked){background:var(--green-soft)}.mtrow.plain{cursor:default}.mtrow em{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}.mtrow:has(input:checked) em{color:var(--green)}
+.mtsecs.run{columns:3 300px}.mtsecs.run .mtsec header{padding:12px 14px}
 .mtbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:0 -18px -18px;padding:14px 18px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
 .mtopts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#mtgo{margin-left:auto;min-height:46px}
 .mtrate{border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size}
@@ -311,11 +311,11 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .mtlv button.was{border-color:var(--c)}.mtlv button:hover{background:color-mix(in srgb,var(--c) 45%,var(--surface))}
 .mtlv button[aria-pressed="true"]{background:var(--c);color:var(--ci);border-color:var(--ink)}
 @container (min-width:760px){.mtr{grid-template-columns:minmax(0,1fr) minmax(0,520px) 130px}.mtlv{grid-column:2;grid-row:1}.mtoff{grid-column:3}.mtlv button{font-size:13px}}
-.session.mts > .mtfoot:last-child{gap:8px;padding-right:0;width:100%;max-width:none;justify-self:stretch}.mttop .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}#mtstop{font-size:14px}.mtfoot .primary{margin-left:auto}
-.aip{display:grid;gap:14px}.aip p{margin:0}.aip h2{margin:0;font-size:18px}#aitext{width:100%;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);resize:vertical}#aimsg:empty{display:none}#aimsg{color:var(--green);font-weight:700}#mtai{border:2px solid var(--accent)}
+.mttop .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.aip{display:grid;gap:14px}.aip p{margin:0}.aip h2{margin:0;font-size:18px}#aitext{width:100%;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);resize:vertical}#aimsg:empty{display:none}#aimsg{color:var(--green);font-weight:700}
 .mtback li{align-items:center!important}.mtback li>.rag{margin-top:0!important}.mtback b{flex:1;min-width:0}.mtback li>span{white-space:nowrap;font-size:14px}
 @media (max-width:600px){.mttop .seg{order:3;flex-basis:100%}.mttop .seg button{flex:1;padding:9px 12px}.mtbar{display:grid;grid-template-columns:minmax(0,1fr)}.mtopts{justify-content:space-between}.mtbar .mtpills button{padding:8px 11px}#mtgo{margin:0;width:100%}
-  .tdadd .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}.session.mts > .mtfoot{display:grid;grid-template-columns:1fr 1fr}.mtfoot .btn{padding-left:8px;padding-right:8px}.mtfoot .primary{margin:0;grid-column:1/-1;grid-row:1;min-height:48px}.mtr{padding:10px 12px}}
+  .tdadd .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}.mtr{padding:10px 12px}}
 /* subject board: one column per section, like the spreadsheet */
 :root{--lv1:#1e8a4c;--lv15:#8cc84b;--lv2:#f2cf1d;--lv25:#f39a1e;--lv3:#d63a3a;--lvx:var(--sunk);--cell-ink:#13202b}
 .bhead-top{display:flex;justify-content:flex-start;gap:16px 28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
@@ -1994,7 +1994,7 @@ function openSession(n, slot){
   current = n.phase ? n : {...n, phase:'work', ratings:{}, pr:{}}; current.slot = slot || 0;
   const h = current.held; delete current.held; studyingSince = null; resetTimer();
   if (current.nolimit) timer.total = 150*60;
-  if (h){ timer.total = h.total; timer.used = timer.base = h.used; timer.rang = h.rang; if (!current.multi) current.tab = 'timer'; }
+  if (h){ timer.total = h.total; timer.used = timer.base = h.used; timer.rang = h.rang; current.tab = 'timer'; }
 }
 function dropLogging(){   // rating a session logged afterwards, or its saved box: bring back what was open before
   if (justRated && justRated.hold){ justRated.hold = false; mtUnstash(justRated); }
@@ -3098,31 +3098,30 @@ function mtStart(){
     leaveOpen(ids);
     current = {...base, mins:m.len || 45, ...(m.len ? {} : {nolimit:true})};   // no limit: planned as 45 minutes until it's saved with the real time
     mt = null; resetTimer(); if (current.nolimit) timer.total = 150*60;
-    toggleTimer();
+    current.tab = 'timer'; toggleTimer();
   }
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); showPop();
 }
 const mtSum = ids => { const k = ids.filter(id => current.tick[id]).length; return k ? `${k} of ${ids.length} done` : nTopics(ids.length); };
 const mtProg = () => mtSum(current.cards);
 function multiHTML(){
   const cur = current, sb2 = SUBJ[CARD[cur.cards[0]].sid], subj = `<div class="subj">${icon(sb2.id,18)}${esc(sb2.name)}</div>`;
-  if (TAB()==='rate'){
-    const left = cur.cards.filter(id => !cur.off[id] && cur.lv[id]==null).length, none = cur.cards.every(id => cur.off[id]);
-    return `<section class="session mts">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">How did it go?</h2><div class="trr">${subj}</div></div>
-        <div class="sec">How would you do on an exam question about each topic tomorrow? One tap per topic. The outline shows where it was before.</div></div>
+  // the same as a one-topic session: buttons in the card, their boxes below both cards; only Edit topics and Stop are extra
+  const left = cur.cards.filter(id => !cur.off[id] && cur.lv[id]==null).length, none = cur.cards.every(id => cur.off[id]);
+  const rate = `<p class="small muted" style="margin:0">One tap per topic. The outline shows where it was before.</p>
       <div class="mtrate">${cur.cards.map(id => { const c = CARD[id], was = mtLvl(id), off = cur.off[id];
         return `<div class="mtr${off ? ' off' : ''}"><b>${esc(c.n)}</b><button type="button" class="mtoff" data-mtoff="${id}">${off ? 'Not covered · undo' : 'Not covered'}</button>
           ${off ? '' : `<div class="mtlv" role="group" aria-label="${esc(c.n)}">${LV.map(v => `<button type="button" class="${was===v ? 'was' : ''}" style="--c:var(--lv${lvCls(v)});--ci:${v===1 || v===3 ? '#fff' : 'var(--cell-ink)'}" data-mtlv="${v}" data-id="${id}" aria-pressed="${cur.lv[id]===v}"${was===v ? ` title="${LVNAME[v]} before"` : ''}>${LVNAME[v]}</button>`).join('')}</div>`}</div>`; }).join('')}</div>
       <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. ChatGPT test, 34 out of 50. Kept mixing up two formulas.">${esc(cur.note||'')}</textarea><span class="small muted">Saved with every topic you covered, so you see it next time each one comes up.</span></label>
       ${minsRowHTML()}
-      <div class="row mtfoot"><button type="button" class="btn ghost" id="mtback">${cur.logged ? 'Back' : 'Back to the timer'}</button><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div></section>`;
-  }
-  return `<section class="session mts">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
-    ${timerHTML()}
-    <div class="mtcopyrow">${mtKey()}<button type="button" class="btn${TAB()==='ai' ? ' on' : ''}" id="mtai" aria-expanded="${TAB()==='ai'}">Practise with AI</button></div>${(popPanel = TAB()==='ai' ? `<div class="spanel">${aiHTML()}</div>` : '', '')}
+      <div class="row end"><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div>`;
+  const btns = sessButtons(cur.cards, false, '', rate);
+  return `<section class="session mts ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
+    ${mtKey()}
     <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
-      ${g.cards.map(c => `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
-    <div class="row mtfoot"><button type="button" class="btn ghost" id="mtstop">Stop without saving</button><button type="button" class="btn" id="mtedit">Edit topics</button><button type="button" class="btn primary" id="mtfin">Finish and rate</button></div></section>`;
+      ${g.cards.map(c => cur.logged ? `<div class="mtrow plain"><span>${esc(c.n)}</span>${mtCell(c.id)}</div>` : `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
+    ${cur.logged ? '<div class="row sbtns"><button type="button" class="btn tabbtn" id="mtback">Back to the topics</button></div>'
+      : btns.replace(/<\/div>\s*$/, '<button type="button" class="btn tabbtn" id="mtedit">Edit topics</button><button type="button" class="btn tabbtn" id="mtstop">Stop without saving</button></div>')}</section>`;
 }
 function mtSave(){
   const cur = current, ids = cur.cards.filter(id => !cur.off[id]); if (!ids.length || ids.some(id => cur.lv[id]==null)) return;
@@ -3158,14 +3157,11 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     return;
   }
   if (!current || !current.multi) return;
-  if (b.id==='mtfin'){ stopTimer(); current.tab = 'rate'; render(); window.scrollTo(0, 0); }
-  else if (b.id==='mtback'){
+  if (b.id==='mtback'){
     if (current.logged){ const m = current.back; m.note = current.note; if (!(m.on instanceof Set)) m.on = new Set(current.cards); if (current.stash) mtUnstash(current); else current = null; mt = m; mt.cur = current; }
-    else current.tab = null;
     render(); window.scrollTo(0, 0); }
   else if (b.id==='mtedit'){ mt = {mode:'now', edit:true, sid:CARD[current.cards[0]].sid, on:new Set(current.cards), cur:current}; render(); window.scrollTo(0, 0); }
   else if (b.id==='mtstop'){ if (!d.sure){ d.sure = '1'; b.textContent = 'Tap again to stop'; return; } stopTimer(); current = null; resetTimer(); render(); window.scrollTo(0, 0); }
-  else if (b.id==='mtai'){ current.tab = TAB()==='ai' ? null : 'ai'; addOpen = false; keep(); showPop(); }
   else if (d.mtoff){ if (current.off[d.mtoff]) delete current.off[d.mtoff]; else current.off[d.mtoff] = 1; keep(); }
   else if (d.mtlv){ current.lv[d.id] = +d.mtlv; keep(); }
   else if (b.id==='mtsave') mtSave(); });
@@ -4478,7 +4474,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-29 19:30';
+const APP_VER = '2026-12-29 19:37';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
