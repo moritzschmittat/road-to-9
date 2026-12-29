@@ -1970,7 +1970,7 @@ function todayListHTML(){
   return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
     <span class="small muted">${dayDone ? '' : 'Today · '}${doneMin ? fmtMin(doneMin) + ' done' : dayDone ? 'Nothing done yet' : 'nothing done yet'}${left ? ' · ' + fmtMin(left) + ' to go' : done.length && !dayDone ? ' · all done' : ''}</span></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
-    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Can’t study any more today' : 'Can’t study today'}</button>` : ''}</div>
+    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
 </section>`;
 }
 // Mute and Can't study today: opened from the plan
