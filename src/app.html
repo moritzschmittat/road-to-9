@@ -299,7 +299,8 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .mtsec header button{border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 8px;white-space:nowrap;cursor:pointer}
 .mtrow{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px;border-top:1px solid var(--line);cursor:pointer;font-weight:600;font-size:15px;line-height:1.25}.mtsec header + .mtrow{border-top:0}
 .mtrow input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}.mtrow span{flex:1;min-width:0;overflow-wrap:anywhere}
-.mtrow:has(input:checked){background:var(--green-soft)}.mtrow.tick:has(input:checked){background:none;color:var(--muted)}
+.mtrow:has(input:checked){background:var(--green-soft)}.mtrow em{font-style:normal;font-size:13px;color:var(--muted);margin-left:4px}.mtrow:has(input:checked) em{color:var(--green)}
+.mtsecs.run{columns:3 300px}.mtsecs.run .mtsec header{padding:12px 14px}.mtcopyrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
 .mtbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin:0 -18px -18px;padding:14px 18px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
 .mtopts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#mtgo{margin-left:auto;min-height:46px}
 .mtrate{border:1px solid var(--line);border-radius:12px;overflow:hidden;container-type:inline-size}
@@ -2956,8 +2957,11 @@ function mtOpen(){
 }
 function mtClose(){ const y = mt && !mt.edit ? mt.y : 0; mt = null; render(); window.scrollTo(0, y || 0); }
 const mtGo = () => { const n = mtIds().length; return !n ? 'Tick at least one topic' : mt.edit ? `Save, ${nTopics(n)}` : mt.mode==='done' ? `Rate ${nTopics(n)}` : `Start with ${nTopics(n)}`; };
+const mtSecs = cards => { const secs = []; cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec) secs.push(g = {name:c.sec, cards:[]}); g.cards.push(c); }); return secs; };
+const mtKey = () => `<div class="key">${LV.map(l => `<span><i class="cellkey lv-${lvCls(l)}"></i>${LVNAME[l]}</span>`).join('')}<span><i class="cellkey lv-x"></i>Not rated</span></div>`;
+const mtCell = id => { const v = mtLvl(id), n = v==null ? 'Not rated' : LVNAME[v]; return `<i class="cellkey lv-${lvCls(v)}" role="img" aria-label="${n}" title="${n}"></i>`; };
 function mtPickHTML(){
-  const secs = []; mtCards(mt.sid).forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec) secs.push(g = {name:c.sec, cards:[]}); g.cards.push(c); });
+  const secs = mtSecs(mtCards(mt.sid));
   const done = mt.mode==='done', yday = addDays(todayStr(), -1), n = mtIds().length;
   const busy = !done && !mt.edit && current && timerOpen();
   const pill = (attr, on, label) => `<button type="button" ${attr} aria-pressed="${on}">${label}</button>`;
@@ -2967,11 +2971,11 @@ function mtPickHTML(){
     <p class="muted">${mt.edit ? 'Tick the topics you’re covering. The timer keeps going.' : done ? 'Studied somewhere else, for example with ChatGPT or on paper? Tick what you covered, then rate each topic.' : 'Pick a subject, then tick the topics you want to cover. Study or test yourself however you like, then rate each topic at the end.'}</p>
     ${busy ? `<p class="small restnote">You have a session open (${esc(sessLabel(current).t)}, ${clockText(timer.used)}). Starting this one closes it without saving.</p>` : ''}
     ${mt.edit ? '' : `<div class="mtpills" role="group" aria-label="Subject">${CURRICULUM.map(x => pill(`data-mtsub="${x.id}"`, x.id===mt.sid, icon(x.id, 16) + esc(x.name))).join('')}</div>`}
-    <div class="key">${LV.map(l => `<span><i class="cellkey lv-${lvCls(l)}"></i>${LVNAME[l]}</span>`).join('')}<span><i class="cellkey lv-x"></i>Not rated</span></div>
+    ${mtKey()}
     <div class="mtsecs">${secs.map((g, i) => { const k = g.cards.filter(c => mt.on.has(c.id)).length;
       return `<section class="mtsec" data-sec="${i}"><header><div><h2>${esc(g.name)}</h2><span class="small ${k ? 'on' : 'muted'}" data-sum>${k ? `${k} of ${g.cards.length} ticked` : nTopics(g.cards.length)}</span></div>
         <button type="button" data-mtall aria-label="Tick or untick all of ${esc(g.name)}">${k === g.cards.length ? 'Untick all' : 'Tick all'}</button></header>
-        ${g.cards.map(c => { const v = mtLvl(c.id); return `<label class="mtrow"><input type="checkbox" data-mt="${c.id}" ${mt.on.has(c.id) ? 'checked' : ''}><span>${esc(c.n)}</span><i class="cellkey lv-${lvCls(v)}" role="img" aria-label="${v==null ? 'Not rated' : LVNAME[v]}" title="${v==null ? 'Not rated' : LVNAME[v]}"></i></label>`; }).join('')}</section>`; }).join('')}</div>
+        ${g.cards.map(c => `<label class="mtrow"><input type="checkbox" data-mt="${c.id}" ${mt.on.has(c.id) ? 'checked' : ''}><span>${esc(c.n)}</span>${mtCell(c.id)}</label>`).join('')}</section>`; }).join('')}</div>
     <div class="mtbar">${mt.edit ? '' : done
       ? `${yday >= (S.settings.startedOn || yday) ? `<div class="mtopts"><b>When?</b><div class="mtpills">${pill('data-mtday="0"', !mt.yday, 'Today')}${pill('data-mtday="1"', mt.yday, 'Yesterday')}</div></div>` : ''}
         <div class="mtopts"><label for="mtmins"><b>Minutes you spent</b></label><span class="mstep"><button type="button" class="btn small ghost" data-mtstep="-5" aria-label="5 minutes less">−5</button><input id="mtmins" type="number" inputmode="numeric" min="1" max="240" value="${mt.mins}"><button type="button" class="btn small ghost" data-mtstep="5" aria-label="5 minutes more">+5</button></span></div>`
@@ -2990,7 +2994,7 @@ function mtStart(){
   if (m.mode==='done'){
     let stash = null;
     if (current && (timerOpen() || (current.note||'').trim())){ stopTimer(); saveRun(); stash = {cur:current, used:timer.used, total:timer.total, rang:timer.rang}; }
-    m.cur = null; current = {...base, logged:true, mins:m.mins, actual:m.mins, back:m, ...(m.yday ? {day:addDays(todayStr(), -1)} : {}), ...(stash ? {stash} : {})};
+    m.cur = null; current = {...base, logged:true, mins:m.mins, actual:m.mins, back:m, note:m.note || '', ...(m.yday ? {day:addDays(todayStr(), -1)} : {}), ...(stash ? {stash} : {})};
     mt = null; resetTimer(); current.tab = 'rate'; render();
   } else {
     if (current && current.type!=='paper') current.cards.forEach(k => skipped.delete(k));
@@ -3000,6 +3004,8 @@ function mtStart(){
   }
   window.scrollTo(0, 0);
 }
+const mtSum = ids => { const k = ids.filter(id => current.tick[id]).length; return k ? `${k} of ${ids.length} done` : nTopics(ids.length); };
+const mtProg = () => mtSum(current.cards);
 function multiHTML(){
   const cur = current, sb2 = SUBJ[CARD[cur.cards[0]].sid], subj = `<div class="subj">${icon(sb2.id,18)}${esc(sb2.name)}</div>`;
   if (TAB()==='rate'){
@@ -3009,20 +3015,22 @@ function multiHTML(){
       <div class="mtrate">${cur.cards.map(id => { const c = CARD[id], was = mtLvl(id), off = cur.off[id];
         return `<div class="mtr${off ? ' off' : ''}"><b>${esc(c.n)}</b><button type="button" class="mtoff" data-mtoff="${id}">${off ? 'Not covered · undo' : 'Not covered'}</button>
           ${off ? '' : `<div class="mtlv" role="group" aria-label="${esc(c.n)}">${LV.map(v => `<button type="button" class="${was===v ? 'was' : ''}" style="--c:var(--lv${lvCls(v)});--ci:${v===1 || v===3 ? '#fff' : 'var(--cell-ink)'}" data-mtlv="${v}" data-id="${id}" aria-pressed="${cur.lv[id]===v}"${was===v ? ` title="${LVNAME[v]} before"` : ''}>${LVNAME[v]}</button>`).join('')}</div>`}</div>`; }).join('')}</div>
+      <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. ChatGPT test, 34 out of 50. Kept mixing up two formulas.">${esc(cur.note||'')}</textarea><span class="small muted">Saved with every topic you covered, so you see it next time each one comes up.</span></label>
       ${minsRowHTML()}
       <div class="row mtfoot"><button type="button" class="btn ghost" id="mtback">${cur.logged ? 'Back' : 'Back to the timer'}</button><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div></section>`;
   }
-  return `<section class="session mts"><div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec">${nTopics(cur.cards.length)}. Tick them off as you go if you like.</div></div>
+  return `<section class="session mts"><div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${timerHTML()}
-    <section class="mtsec"><header><h2>Your topics</h2><button type="button" id="mtcopy" title="Copies the topics and their spec points, to paste into ChatGPT for example">Copy list</button></header>
-      ${cur.cards.map(id => `<label class="mtrow tick"><input type="checkbox" data-mttick="${id}" ${cur.tick[id] ? 'checked' : ''}><span>${esc(CARD[id].n)}</span></label>`).join('')}</section>
+    <div class="mtcopyrow">${mtKey()}<button type="button" class="btn small ghost" id="mtcopy" title="Copies the topics and their spec points, to paste into ChatGPT for example">Copy list</button></div>
+    <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
+      ${g.cards.map(c => `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
     <div class="row mtfoot"><button type="button" class="btn ghost" id="mtstop">Stop without saving</button><button type="button" class="btn" id="mtedit">Edit topics</button><button type="button" class="btn primary" id="mtfin">Finish and rate</button></div></section>`;
 }
 const mtListText = () => { const s = SUBJ[CARD[current.cards[0]].sid];
   return `${s.name} (${s.board})\n\n` + current.cards.map((id, i) => `${i+1}. ${CARD[id].n}\n` + CARD[id].p.map(p => `   - ${p.c ? p.c + ' ' : ''}${p.t}`).join('\n')).join('\n\n'); };
 function mtSave(){
   const cur = current, ids = cur.cards.filter(id => !cur.off[id]); if (!ids.length || ids.some(id => cur.lv[id]==null)) return;
-  const day = cur.day || todayStr(), at = new Date().toISOString(), prev = {}, prevPts = {}, mins = actualMins();
+  const day = cur.day || todayStr(), at = new Date().toISOString(), prev = {}, prevPts = {}, mins = actualMins(); keepNote(at);   // one note for the session: every topic in it shows it
   ids.forEach(id => { const c = CARD[id], v = cur.lv[id];
     const same = mtLvl(id)===v && c.p.every((_, i) => ptLvl(c, i)!=null);   // same level as before: the ratings of its points stay as they are
     c.p.forEach((_, i) => { const k = pk(id, i); prevPts[k] = S.pts[k]!=null ? S.pts[k] : null; if (!same) S.pts[k] = v; });
@@ -3036,7 +3044,8 @@ function mtSave(){
 document.addEventListener('change', e => { const t = e.target; if (!t.closest || !t.closest('#view')) return;
   if (mt && t.dataset.mt){ t.checked ? mt.on.add(t.dataset.mt) : mt.on.delete(t.dataset.mt); mtSync(); }
   else if (mt && t.id==='mtmins'){ t.value = mt.mins = Math.min(240, Math.max(1, Math.round(+t.value) || 60)); }
-  else if (t.dataset.mttick && current && current.multi){ if (t.checked) current.tick[t.dataset.mttick] = 1; else delete current.tick[t.dataset.mttick]; saveRun(); } });
+  else if (t.dataset.mttick && current && current.multi){ if (t.checked) current.tick[t.dataset.mttick] = 1; else delete current.tick[t.dataset.mttick]; saveRun();
+    t.closest('.mtsec').querySelector('[data-sum]').textContent = mtSum([...t.closest('.mtsec').querySelectorAll('[data-mttick]')].map(x => x.dataset.mttick)); document.getElementById('mtprog').textContent = mtProg(); } });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#view button'); if (!b) return;
   const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); }, d = b.dataset;
   if (b.id==='mtopen') return mtOpen();
@@ -3054,7 +3063,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (!current || !current.multi) return;
   if (b.id==='mtfin'){ stopTimer(); current.tab = 'rate'; render(); window.scrollTo(0, 0); }
   else if (b.id==='mtback'){
-    if (current.logged){ const m = current.back; if (current.stash) mtUnstash(current); else current = null; mt = m; mt.cur = current; }
+    if (current.logged){ const m = current.back; m.note = current.note; if (!(m.on instanceof Set)) m.on = new Set(current.cards); if (current.stash) mtUnstash(current); else current = null; mt = m; mt.cur = current; }
     else current.tab = null;
     render(); window.scrollTo(0, 0); }
   else if (b.id==='mtedit'){ mt = {mode:'now', edit:true, sid:CARD[current.cards[0]].sid, on:new Set(current.cards), cur:current}; render(); window.scrollTo(0, 0); }
@@ -3596,9 +3605,13 @@ function bindNext(){
   document.querySelectorAll('#view [data-quick]').forEach(b => b.onclick = () => { if (!startQuick()){ b.textContent = 'Nothing to refresh yet'; b.disabled = true; } });
 }
 // what the student left for themselves last time on a topic: the to-do and the latest journal entry
-function lastNote(id){ for (let i = S.log.length - 1; i >= 0; i--){ const l = S.log[i]; if ((l.c || []).includes(id) && l.at && S.notes[l.at]) return {d: l.d, t: S.notes[l.at]}; } return null; }
-function fromLast(id){ const td = S.todo[id], jn = lastNote(id); if (!td && !jn) return '';
-  return `${td ? `<div class="fl"><span class="fk">To-do</span><p>${esc(td)}</p></div>` : ''}${jn ? `<div class="fl"><span class="fk">Journal · ${esc(fmtShort(jn.d))}</span><p>${esc(jn.t)}</p></div>` : ''}`; }
+// A note from a multi-topic session is added below the topic's own latest note, never instead of it.
+function lastNotes(id){ let own = null, multi = null;
+  for (let i = S.log.length - 1; i >= 0 && !own; i--){ const l = S.log[i]; if (!(l.c || []).includes(id) || !l.at || !S.notes[l.at]) continue;
+    const n = {d: l.d, t: S.notes[l.at], multi: !!l.multi}; if (l.multi) multi = multi || n; else own = n; }
+  return [own, multi].filter(Boolean); }
+function fromLast(id){ const td = S.todo[id], jn = lastNotes(id); if (!td && !jn.length) return '';
+  return `${td ? `<div class="fl"><span class="fk">To-do</span><p>${esc(td)}</p></div>` : ''}${jn.map(n => `<div class="fl"><span class="fk">Journal · ${esc(fmtShort(n.d))}${n.multi ? ' · multi-topic session' : ''}</span><p>${esc(n.t)}</p></div>`).join('')}`; }
 function keepNote(at){ const t = (current && current.note || '').trim(); if (t) S.notes[at] = t;
   // to-do lists for the next refresher, per topic (an emptied box clears it)
   if (current && current.todo) Object.keys(current.todo).forEach(id => { const v = current.todo[id].trim(); if (v) S.todo[id] = v; else delete S.todo[id]; }); }

@@ -227,9 +227,12 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   Topics marked "Not on my course" are left out. Changing the subject clears the ticks.
 - Start now (no limit, 30, 60 or 90 min; the clock counts up) or Already done (today or yesterday, minutes typed in; goes straight to
   rating, and a session that was open waits, paused, and comes back afterwards).
-- During: tick topics off (optional), Copy list (topics and spec points as text), Edit topics, Stop without saving (two taps).
+- During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Copy list (topics and spec points as text), Edit topics, Stop without saving (two taps).
 - Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
   leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
+- Journal box on the rating screen: one note, kept with the session, shown under "From last time" and in the history of every topic
+  covered (not on the ones marked Not covered).
+  It is added below the topic's own latest note there, never instead of it; to-dos are not touched.
 - Counts towards the day's goal with the real minutes. Ticked topics leave today's plan.
 - A never-studied topic counts as learned and goes to refreshers; weak or very weak ones get their own revise session (`rateCard`).
 - Stored as ONE log entry: `t:'review', multi:true` (plus `logged:true` for Already done), minutes split evenly in `cm`. The server's
