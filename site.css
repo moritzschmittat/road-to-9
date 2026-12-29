@@ -302,3 +302,7 @@ section.launch + section{border-top:1px solid var(--line)}
 /* One font, five sizes, as in the app: 32 title, 20 heading, 16 text in cards and lists, 14 small, 12 chart labels. Plus 56 for a page's first line and 18 for reading text. */
 .card p,.feats p,.steps .card p{font-size:16px}.faq .card p,.prose .card p{font-size:18px}b,strong{font-weight:700}h1 b,h2 b,h3 b,.brand b,.brand span{font-weight:inherit}
 @media (max-width:560px){.fc{overflow:visible}.fc .ax{font-size:19px}}
+/* The homepage headline is always two rows, one sentence each */
+.hero h1{white-space:nowrap}
+@media (min-width:861px){.hero .grid{grid-template-columns:auto minmax(0,1fr);gap:clamp(36px,5vw,64px)}.hero .grid > :first-child{max-width:min(560px,50vw)}.hero h1{font-size:clamp(40px,4.9vw,56px)}}
+@media (max-width:400px){.hero h1{font-size:clamp(26px,9vw,34px)}}
