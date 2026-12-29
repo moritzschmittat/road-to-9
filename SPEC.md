@@ -220,6 +220,12 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - The row stays for the rest of that visit on topics rated with it (boardQuick), so a slip can be put right; it is gone
   when the student comes back. Rating single points on the board works as before.
 
+## 3v. Website update (29 Dec 2026)
+
+- Homepage: sections on Practise with AI and multi-topic sessions, a "Small things that help" grid (reminders, home screen, carrying on,
+  friends, time spent, study something else), FAQ "Does Road to 9 use AI?". Parents page: "Where AI comes in". Subject pages: one line on
+  the AI prompt. New pictures ai, multi, multirate; session, rate, refresher, phone and the step pictures retaken.
+
 ## 3u. Practise with AI (29 Dec 2026)
 
 - A tab on every one-topic session and a button in a multi-topic session (it replaced Copy list). Copies a prompt; no AI runs in

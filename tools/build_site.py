@@ -163,8 +163,9 @@ FAQ = [
     ('Can I try it first?', 'Yes. Take a test drive at roadto9.com/demo: you follow Sam, a made-up student, from rating their first topics to six weeks into their revision, then try Sam’s planner yourself. There is nothing to sign up for and nothing you do is saved.'),
     ('How do I join?', 'Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in.'),
     ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.'),
-    ('Does it replace my notes, textbooks or lessons?', 'No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers.'),
-    ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices.'),
+    ('Does it replace my notes, textbooks or lessons?', 'No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers, or with a ready-made prompt for an AI you use.'),
+    ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices. If you like, it can send one reminder a day on study days; that is off until you switch it on.'),
+    ('Does Road to 9 use AI?', 'No AI runs inside Road to 9, and it sends nothing to any AI company. Your plan is worked out from your own ratings with fixed rules. If you want to practise with an AI you already use, Practise with AI gives you a ready-made prompt to copy. It has your topics and how confident you feel, never your name. AI can make mistakes, and AI tools have their own age rules, so check theirs first.'),
     ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
     ('Can my parents see my plan?', 'No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.'),
     ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices), topics you can help with and which subjects you take.'),
@@ -209,7 +210,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1800, 1166, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, mute the topic, study something else or skip the day", lazy=False)}
+  {shot('session', 2000, 1122, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate, practise with AI, mute the topic, study something else or skip the day", lazy=False)}
 </div></section>
 {launch_card()}
 
@@ -230,9 +231,39 @@ def home():
     <ul class="ticks">
       <li>You set how long you can study each day, including holidays and days off.</li>
       <li>Can’t study today? One tap, and everything planned moves on.</li>
-      <li>Want to get ahead? Start any planned topic straight away.</li>
+      <li>Want to get ahead? Start any planned topic straight away, or add more to today.</li>
+      <li>Tired of a topic? Mute it for a few days or up to 2 weeks. It comes back by itself.</li>
       <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
       <li>A journal and a to-do for each topic, waiting for you next time.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap split flip">
+  <div>
+    <h2>Practise with the AI you already use</h2>
+    <p>For any topic, Road to 9 writes the prompt. Copy it, paste it into ChatGPT, Claude, Gemini or any other AI, and start.</p>
+    <ul class="ticks">
+      <li>Three kinds: Explain to me, Quiz, or Exam questions with marks.</li>
+      <li>Made from your exam board’s spec points, with more questions on what you feel weakest in.</li>
+      <li>Different rules for each kind of subject: marks for working in maths, no made-up quotations in English Literature.</li>
+      <li>At the end the AI rates you in the same five levels, ready for your plan.</li>
+    </ul>
+    <p class="muted small" style="margin-top:18px">Nothing is sent from Road to 9: you copy the text yourself, and it doesn’t have your name in it. AI can get things wrong, so check anything surprising. AI tools have their own age rules.</p>
+  </div>
+  {shot('ai', 1708, 1266, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
+</div></section>
+
+<section><div class="wrap split">
+  {shot('multi', 1800, 1814, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
+  <div>
+    <h2>Several topics, one session</h2>
+    <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>
+    <ul class="ticks">
+      <li>Tick the topics of a subject, or a whole section with one tap.</li>
+      <li>30, 60 or 90 minutes, or no limit at all.</li>
+      <li>Rate them all on one screen at the end, one tap each.</li>
+      <li>Already done it on paper or somewhere else? Log it afterwards, and it still counts.</li>
     </ul>
   </div>
 </div></section>
@@ -252,7 +283,8 @@ def home():
   {shot('examday', 1800, 1420, "Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers")}
 </div></section>
 
-<section><div class="wrap split flip">
+<section><div class="wrap split">
+  {shot('rate', 2000, 1616, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
   <div>
     <h2>Rate each topic, and the plan makes sure it sticks</h2>
     <ul class="ticks">
@@ -262,10 +294,9 @@ def home():
       <li>Say how long it really took, even if it ran over.</li>
     </ul>
   </div>
-  {shot('rate', 1800, 1698, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
 </div></section>
 
-<section><div class="wrap split">
+<section><div class="wrap split flip">
   {shot('progress', 1200, 782, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
   <div>
     <h2>See how far you’ve come</h2>
@@ -277,6 +308,18 @@ def home():
       <li>Your mocks and exams on the timeline, so you can see the time you have left.</li>
       <li>A calendar of every day, and each topic’s history with your journal notes.</li>
     </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Small things that help</h2>
+  <div class="feats">
+    <div class="card"><h3>Reminders, only if you want them</h3><p>Off until you switch them on. One a day at the time you pick, only on study days, and only if you haven’t studied yet.</p></div>
+    <div class="card"><h3>An app on your home screen</h3><p>Add Road to 9 to your phone in a few taps, with no app store. It works offline too.</p></div>
+    <div class="card"><h3>Carry on where you stopped</h3><p>Closed the tab or changed device in the middle of a session? It’s waiting, with the timer paused.</p></div>
+    <div class="card"><h3>Study alongside friends</h3><p>Make a small group. See who’s studying now, join in with one tap, and see who’s good at a topic. You choose what to share.</p></div>
+    <div class="card"><h3>See where your time goes</h3><p>Hours per subject, the month at a glance, and every day’s sessions with one tap.</p></div>
+    <div class="card"><h3>Study something else</h3><p>Not in the mood for what’s planned? Pick a subject and how hard you want it. The plan adapts.</p></div>
   </div>
 </div></section>
 
@@ -380,7 +423,7 @@ def subject_page(sid):
     <p class="muted">Not studying some of these topics? Schools choose different options in some subjects. In Road to 9 you switch those topics off and they leave your plan.</p>
   </div>
   <div class="sec"><h2>{e(s["name"])} in Road to 9</h2>
-    <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day.</p>
+    <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day. For any topic you can copy a ready-made prompt that turns the AI you use into a tutor, a quiz or an examiner for this course.</p>
     {shot('subjects/' + sid, 2128, 1240, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
     <p class="small muted">Shown with made-up ratings from the test drive.</p>
   </div>
@@ -408,6 +451,8 @@ def parents():
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
     <li>Students can set a target grade and record mock, practice paper and exam results; subjects furthest below target get more time.</li>
     <li>In the last 10 days before each exam paper, its topics come first, and the evening before there is a short checklist.</li>
+    <li>Students can cover several topics in one session, or log revision they did on paper or somewhere else.</li>
+    <li>If the student switches it on, one reminder a day at a time they choose, only on study days and only if they haven't studied yet.</li>
   </ul>
   ''' + shot('week', 1960, 2128, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
 
@@ -418,6 +463,10 @@ def parents():
     <li>No streaks, points or league tables, and no comparing students with each other.</li>
     <li>No tracking cookies or analytics.</li>
   </ul>
+
+  <h2>Where AI comes in</h2>
+  <p>No AI runs inside Road to 9, and we send nothing to any AI company. The plan is worked out from the student's own ratings with fixed rules.</p>
+  <p>Many students already revise with tools like ChatGPT, Claude or Gemini. Practise with AI helps them do it well: it gives them a prompt to copy, made from their exam board's spec points, that asks the AI to explain a topic, quiz them or set exam-style questions one at a time and wait for their answer. The prompt has the topics and how confident the student feels, never their name. We tell students that AI can mark wrongly or make things up, and that AI tools have their own age rules, some of which need a parent's permission under 18. It is optional, and the plan works just as well without it.</p>
 
   <h2>What we keep</h2>
   <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, target grades, and mock, practice paper and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
