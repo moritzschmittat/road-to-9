@@ -231,6 +231,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   rating and AI open below both cards.
 - While rating, Plan is greyed out and can't be clicked (`inert`). Close without saving, beside Save, closes the rating: the session stays,
   paused, with the picks and notes so far, and Plan is usable again.
+- After Save the next topic opens in Study by itself (no Saved box, no Next topic button). The finished row in Plan says when
+  it comes back; several topics: the first day, with the full list on tap. On phones a note says it too. After the last one: Done for today.
 - The list keeps its order while the student looks around (`frozen`, the rest of the day waits in `extraQ`, `selectPlan`). It's planned again
   when something really changes (muting, a different study time).
 - A session that was started and then left is paused in the list (`held`: time, ratings, notes) and survives a reload.

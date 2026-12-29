@@ -313,7 +313,6 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 @container (min-width:760px){.mtr{grid-template-columns:minmax(0,1fr) minmax(0,520px) 130px}.mtlv{grid-column:2;grid-row:1}.mtoff{grid-column:3}.mtlv button{font-size:13px}}
 .mttop .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .aip{display:grid;gap:14px}.aip p{margin:0}.aip h2{margin:0;font-size:18px}#aitext{width:100%;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink);resize:vertical}#aimsg:empty{display:none}#aimsg{color:var(--green);font-weight:700}
-.mtback li{align-items:center!important}.mtback li>.rag{margin-top:0!important}.mtback b{flex:1;min-width:0}.mtback li>span{white-space:nowrap;font-size:14px}
 @media (max-width:600px){.mttop .seg{order:3;flex-basis:100%}.mttop .seg button{flex:1;padding:9px 12px}.mtbar{display:grid;grid-template-columns:minmax(0,1fr)}.mtopts{justify-content:space-between}.mtbar .mtpills button{padding:8px 11px}#mtgo{margin:0;width:100%}
   .tdadd .btn{flex:1 1 auto;padding-left:8px;padding-right:8px;white-space:nowrap}.mtr{padding:10px 12px}}
 /* subject board: one column per section, like the spreadsheet */
@@ -1013,7 +1012,7 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 @media (prefers-reduced-motion:reduce){.session > *{transition:none}}
 .session .rategrid{margin:0}
 .rateitem .minsrow{margin-top:4px}
-.savedwas .nextup{display:none}.todayl > .row:first-child h2{font-size:20px;margin:0}.nextup{font-size:20px;margin:0}   /* inside the card, same as the other card titles */
+.todayl > .row:first-child h2{font-size:20px;margin:0}.nextup{font-size:20px;margin:0}   /* inside the card, same as the other card titles */
 .sbtns{flex-wrap:wrap;gap:8px}
 .session .chooser{margin:0}
 .wk-go{all:unset;cursor:pointer;display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 8px;white-space:nowrap}
@@ -1066,12 +1065,6 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 @media (max-width:420px){.top .hdrright{gap:6px}.hdrmode{padding:2px}.hdrmode button{width:25px;height:22px}.hdrmode svg{width:14px;height:14px}.netpill .np2{display:none}}
 .netpill{white-space:nowrap}
 .wk-back{font-size:12px;font-weight:700;color:var(--muted);margin-top:3px}
-.session.saved .savedwas{display:grid;gap:16px;opacity:.38;filter:grayscale(.8);pointer-events:none;user-select:none}
-.savedbox{border:2px solid var(--accent);border-radius:12px;padding:14px 16px;background:var(--surface);display:grid;gap:8px}
-.savedbox h3{margin:0;font-size:18px}
-.savedbox ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.savedbox li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;font-size:15px}.savedbox li>.rag{margin-top:5px;flex:none}
-.savedbox p{margin:0}
 /* the guided start of the test drive */
 body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #foot{display:none}
 .guide{max-width:680px;margin:0 auto;padding:12px 0 64px;display:flex;flex-direction:column;gap:22px}
@@ -1148,7 +1141,9 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 .td[data-sel]{cursor:pointer}@media (hover:hover){.td[data-sel]:hover{border-color:var(--accent);border-style:solid}}.td[data-sel]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .td.now{box-shadow:inset 0 0 0 1px var(--accent)}
 .todayl.locked{opacity:.45;filter:grayscale(1)}
-.td{position:relative}.tdact{position:absolute;right:11px;bottom:8px}.td.now:has(.tdact) .tdt{padding-right:80px}.td.now:has(.tdact) .tdt{min-height:30px;display:flex;align-items:center;margin-top:1px}.tdact .btn.small{padding:3px 10px;font-size:13px;border-radius:8px!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:8px}.tdadd .btn{padding:10px 13px;font-size:15px}
+.td{position:relative}.tdback{font-size:13.5px;font-weight:700;color:var(--accent);margin-top:3px;line-height:1.4}span.tdback{display:flex;align-items:center;gap:7px}.tdback .rag{flex:none}.tdback summary{cursor:pointer}
+.tdback ul{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:6px;color:var(--ink);font-size:13.5px}.tdback li{display:flex;align-items:center;gap:8px;line-height:1.3}.tdback li b{flex:1;min-width:0;font-weight:600}.tdback li span{white-space:nowrap;font-weight:500}
+.tdact{position:absolute;right:11px;bottom:8px}.td.now:has(.tdact) .tdt{padding-right:80px}.td.now:has(.tdact) .tdt{min-height:30px;display:flex;align-items:center;margin-top:1px}.tdact .btn.small{padding:3px 10px;font-size:13px;border-radius:8px!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:8px}.tdadd .btn{padding:10px 13px;font-size:15px}
 @container (max-width:760px){.moretab{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @container (max-width:380px){.moretab{grid-template-columns:1fr}}
 </style>
@@ -1958,7 +1953,7 @@ function todayListHTML(){
   const doneMin = done.reduce((a, l) => a + (l.mins || 0), 0);
   const left = (current ? (current.mins || 45) : 0) + queued.concat(rest).reduce((a, n) => a + (n.mins || 45), 0);
   // one line for kind and subject, one for the topic. Tapping a row shows that topic in Study, started or not.
-  const row = (cls, mark, k, n, attr, act) => `<li class="td ${cls}"${attr || ''}><span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span><div><span class="tdl1"><span class="tdk">${k}</span><span class="tds">${sub(n)}</span></span><span class="tdt">${topics(n)}</span></div>${act || ''}</li>`;
+  const row = (cls, mark, k, n, attr, act, more) => `<li class="td ${cls}"${attr || ''}><span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span><div><span class="tdl1"><span class="tdk">${k}</span><span class="tds">${sub(n)}</span></span><span class="tdt">${topics(n)}</span>${more || ''}</div>${act || ''}</li>`;
   const others = queued.concat(rest), seq = others.slice(), started = n => n===current ? timerOpen() : !!n.held;
   if (current) seq.splice(Math.min(current.slot || 0, seq.length), 0, current);
   const one = current && current.type!=='paper' && !current.multi && current.cards.length===1;
@@ -1966,7 +1961,7 @@ function todayListHTML(){
     : current && !off && current.multi && !current.logged ? '<span class="tdact"><button type="button" class="btn small ghost" id="mtremove" title="Take this session out of the plan without saving">Remove</button></span>' : '';
   planRows = seq;
   const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s, multi:l.multi}, at = l.logged ? '' : tm(l.at);
-      return row('done', ['✓', 'Done'], `${esc(at)}${at ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}`, n); })
+      return row(isJust(l) ? 'done just' : 'done', ['✓', 'Done'], `${esc(at)}${at ? ' · ' : ''}${esc(LOGKIND(l))}${l.mins ? ' · ' + Math.round(l.mins) + ' min' : ''}`, n, '', '', isJust(l) ? justRatedHTML() : ''); })
     .concat(seq.map((n, i) => n===current ? row('now', ['▶', 'Showing in Study'], `${started(n) ? 'Now · ' : ''}${esc(sessLabel(n).k)}`, n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `Paused at ${clockText(n.held.used)} · ` : ''}${esc(sessLabel(n).k)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
   return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2>
@@ -1998,8 +1993,7 @@ function openSession(n, slot){
   if (current.nolimit) timer.total = 150*60;
   if (h){ timer.total = h.total; timer.used = timer.base = h.used; timer.rang = h.rang; current.tab = 'timer'; }
 }
-function dropLogging(){   // rating a session logged afterwards, or its saved box: bring back what was open before
-  if (justRated && justRated.hold){ justRated.hold = false; mtUnstash(justRated); }
+function dropLogging(){   // rating a session logged afterwards: bring back what was open before
   if (current && current.stash) mtUnstash(current); else if (current && current.logged) current = null;
 }
 function selectPlan(i){
@@ -2662,7 +2656,7 @@ const runKey = () => LS + ':run';
 let runSavedAt = 0;
 function saveRun(){
   if (DEMO || !USER) return;
-  if ((current && current.stash) || (!current && justRated && justRated.hold && justRated.stash)) return;   // another session is waiting, already saved: keep that copy
+  if (current && current.stash) return;   // another session is waiting, already saved: keep that copy
   try {
     const held = extraDay===todayStr() ? extraQ.filter(n => n.held) : [];
     if (current && (timerOpen() || (current.note||'').trim() || held.length)){
@@ -2821,30 +2815,30 @@ function nextPlanned(){   // topic id -> first day it is planned again in the ne
 }
 const backShort = d => { const g = Math.round((parse(d) - parse(todayStr())) / DAY);
   return g <= 0 ? 'later today' : g === 1 ? 'tomorrow' : parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); };
+let justOpen = false;
+const isJust = l => !!(justRated && l.at===justRated.at && justRated.d===todayStr());
+const backText = id => { const d = nextPlanned()[id], due = cs(id).due, today = todayStr();   // "in 33 days, Sunday 31 Jan"
+  if (!d) return due && due > today ? `after ${fmtDay(due)}` : 'not in the next 8 weeks';
+  const gap = Math.round((parse(d) - parse(today)) / DAY); return gap <= 0 ? 'later today' : gap === 1 ? `tomorrow, ${fmtDay(d)}` : `in ${gap} days, ${fmtDay(d)}`; };
+// the row just finished in Plan says when it comes back; several topics: the first day, and the whole list on tap
 function justRatedHTML(){
-  const j = justRated, today = todayStr(), np = nextPlanned();
-  const when = id => { const d = np[id] || null;
-    if (d === null){ const due = cs(id).due; return due && due > today ? `not in the next 8 weeks, due from ${esc(fmtDay(due))} at the earliest` : 'not planned for the next 8 weeks'; }
-    const gap = Math.round((parse(d) - parse(today)) / DAY);
-    return gap === 0 ? '<b>later today</b>' : gap === 1 ? `<b>tomorrow</b>, ${esc(fmtDay(d))}` : `<b>in ${gap} days</b>, ${esc(fmtDay(d))}`; };
-  if (j.multi) return `<div class="savedbox" aria-live="polite"><h3>Saved. ${esc(SUBJ[j.multi.sid].name)}, ${j.multi.mins} min</h3>
-    <p class="small muted">${nTopics(j.cards.length)}. When ${j.cards.length === 1 ? 'it comes' : 'each one comes'} back:</p>
-    <ul class="mtback">${j.cards.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9')).map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}" title="${LVNAME[snap(cs(id).lvl)]}"></i><b>${esc(CARD[id].n)}</b><span class="muted">${np[id] ? esc(backShort(np[id])) : cs(id).due > today ? 'after ' + esc(fmtShort(cs(id).due)) : 'not in the next 8 weeks'}</span></li>`).join('')}</ul>
-    ${j.multi.off ? `<p class="small muted">${nTopics(j.multi.off)} not covered, so nothing changed for ${j.multi.off === 1 ? 'it' : 'them'}.</p>` : ''}
-    <p class="small muted">That’s the plan right now. It shifts after every rating, so the days can still move.</p>
-    <div class="row end"><button class="btn primary" id="savednext">${j.stash && j.stash.used ? 'Back to your open session' : j.stash || moreToday() ? 'Next topic <span aria-hidden="true">→</span>' : 'Done for today'}</button></div></div>`;
-  return `<div class="savedbox" aria-live="polite"><h3>Saved. ${j.cards.length > 1 ? 'These topics come' : 'This topic comes'} back</h3>
-    <ul>${j.cards.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}"></i><span>${j.cards.length > 1 ? `<b>${esc(CARD[id].n)}</b> <span class="muted">${esc(SUBJ[CARD[id].sid].name)}</span><br>` : ''}${when(id)}</span></li>`).join('')}</ul>
-    <p class="small muted">That’s the plan right now. It shifts after every rating, so the day can still move.</p>
-    <div class="row end"><button class="btn primary" id="savednext">${moreToday() ? 'Next topic <span aria-hidden="true">→</span>' : 'Done for today'}</button></div></div>`;
+  const j = justRated, np = nextPlanned(), title = 'The plan right now. It shifts after every rating, so the day can still move.';
+  if (j.cards.length === 1) return `<span class="tdback" title="${title}"><i class="rag ${lvClass(cs(j.cards[0]).lvl)}"></i>Comes back ${esc(backText(j.cards[0]))}</span>`;
+  const ids = j.cards.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9'));
+  return `<details class="tdback" id="justlist" ${justOpen ? 'open' : ''}><summary title="${title}">First one comes back ${esc(backText(ids[0]))}</summary>
+    <ul>${ids.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}" title="${LVNAME[snap(cs(id).lvl)]}"></i><b>${esc(CARD[id].n)}</b><span class="muted">${np[id] ? esc(backShort(np[id])) : cs(id).due > todayStr() ? 'after ' + esc(fmtShort(cs(id).due)) : 'not in the next 8 weeks'}</span></li>`).join('')}</ul></details>`;
 }
-// is anything still on today's list (queued with Add topic, or planned and not yet done)? If not, the Saved box says "Done for today"
-function moreToday(){
-  const t = todayStr(), info = dayInfo(t);
-  if (extraDay===t){ const done = new Set(S.log.filter(l => l.d===t).flatMap(l => l.c || [])); if (extraQ.some(n => !done.has(n.cards[0]))) return true; }
-  return !((info.target===0 || planDoneOn(t) >= info.target) && !window.__anyway);
+document.addEventListener('toggle', e => { if (e.target.id==='justlist') justOpen = e.target.open; }, true);
+// after Save: the next topic is already in Study; the finished one is brought into view in the plan's own list. Where that row can't be seen
+// (a phone, or a session logged for yesterday) a note says when it comes back
+function showSaved(){
+  window.scrollTo(0, 0);
+  const el = document.querySelector('#view .td.just'), l = el && el.closest('.tdl'), wide = matchMedia('(min-width:1000px)').matches;
+  if (l && l.scrollHeight > l.clientHeight) l.scrollTop = Math.max(0, el.offsetTop - l.offsetTop - 8);
+  if (el && wide) return;
+  const ids = justRated.cards, np = nextPlanned(), first = ids.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9'))[0];
+  popNote(`Saved. ${ids.length === 1 ? `<b>${esc(CARD[ids[0]].n)}</b> comes` : `${nTopics(ids.length)}: the first one comes`} back ${esc(backText(first))}.`);
 }
-document.addEventListener('click', e => { if (e.target.closest('#savednext')){ justRated.hold = false; mtUnstash(justRated); render(); window.scrollTo({top:0, behavior:'smooth'}); } });
 /* Picking a topic yourself (Add topic, and "In the mood for more?" after the day's goal): one layout.
    Subject chips on top, then a column per confidence level with its session length, the weaker the longer.
    Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong. */
@@ -2887,11 +2881,7 @@ function renderNext(){
   html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + html;
   html += '<div class="cols"><div class="main side">';
   dayDone = false;
-  // just saved: the topic card stays, greyed out, with when the topic comes back, until "Next topic"
-  if (current && justRated) justRated.hold = false;
-  const hold = !current && justRated && justRated.hold && justRated.d===today && justRated.shot && S.log.length && S.log[S.log.length - 1].at===justRated.at;
-  if (hold) html += `<section class="session saved">${STUDY_H}${justRated.multi ? '' : `<div class="savedwas" inert>${justRated.shot}</div>`}${justRatedHTML()}</section>`;
-  else {
+  {
   if (!current){ const q = nextQueued(); if (q) openSession(q, 0); }
   if (!current){
     const restDay = info.target===0;
@@ -3051,7 +3041,6 @@ const mtLvl = id => { const x = cs(id); return x.st==='unrated' || x.st==='later
 function mtUnstash(o){ const k = o && o.stash; if (!k) return; delete o.stash;   // bring back the session that was open before
   current = k.cur; brk = {end:0, h:null, over:false}; timer.total = k.total; timer.used = timer.base = k.used; timer.rang = k.rang; timer.running = false; }
 function mtOpen(){
-  if (justRated && justRated.hold && justRated.stash){ justRated.hold = false; mtUnstash(justRated); }
   const first = current ? (current.sid || (CARD[(current.cards||[])[0]] || {}).sid) : null;
   mt = {mode:'now', sid: SUBJ[first] && CURRICULUM.some(x => x.id===first) ? first : CURRICULUM[0].id, on:new Set(), len:0, mins:60, yday:false, cur:current, y:window.scrollY};
   addOpen = false; render(); window.scrollTo(0, 0);
@@ -3137,8 +3126,8 @@ function mtSave(){
   S.log.push({d:day, at, t:'review', s:CARD[ids[0]].sid, c:ids, r:ids.map(id => cur.lv[id]), mins, plan:mins, cm:Object.fromEntries(ids.map(id => [id, each])), prev, prevPts, multi:true, ...(cur.logged ? {logged:true} : {})});
   if (extraDay===todayStr()) extraQ = extraQ.filter(n => !(n.cards||[]).length || n.cards.some(id => !ids.includes(id)));   // queued for today and covered now
   if (cur.stash && !cur.stash.used && (cur.stash.cur.cards||[]).length && cur.stash.cur.cards.every(id => ids.includes(id))) delete cur.stash;   // it was waiting to be studied and is covered now
-  justRated = {at, d:todayStr(), cards:ids, shot:'multi', hold:true, multi:{sid:CARD[ids[0]].sid, mins, off:cur.cards.length - ids.length}, ...(cur.stash ? {stash:cur.stash} : {})};
-  current = null; window.__anyway = false; stopTimer(); timer.used = timer.base = 0; save(); window.scrollTo(0, 0);
+  justRated = {at, d:todayStr(), cards:ids}; justOpen = false;
+  current = null; window.__anyway = false; stopTimer(); timer.used = timer.base = 0; mtUnstash(cur); save(); showSaved();
 }
 document.addEventListener('change', e => { const t = e.target; if (!t.closest || !t.closest('#view')) return;
   if (mt && t.dataset.mt){ t.checked ? mt.on.add(t.dataset.mt) : mt.on.delete(t.dataset.mt); mtSync(); }
@@ -3365,7 +3354,7 @@ function muteUndo(id){
   const ses = {cur:current, used:timer.used, total:timer.total, rang:timer.rang};
   return () => {
     const mu = S.settings.mute = S.settings.mute || {}; if (was) mu[id] = was; else delete mu[id];
-    if (!timerOpen() && !(current && (current.note || '').trim())){ if (justRated) justRated.hold = false; extraQ = q; extraDay = day; frozen = fr;
+    if (!timerOpen() && !(current && (current.note || '').trim())){ extraQ = q; extraDay = day; frozen = fr;
       current = ses.cur; current.tab = ses.used ? 'timer' : null; brk = {end:0, h:null, over:false}; timer.total = ses.total; timer.used = timer.base = ses.used; timer.rang = ses.rang; timer.running = false; }
     save(true); render(); window.scrollTo(0, 0);
   };
@@ -3800,11 +3789,8 @@ function doSave(){
     const plan = planOf(), mins = actualMins();
     const cm = current.cm && mins !== plan ? Object.fromEntries(Object.entries(current.cm).map(([k, v]) => [k, Math.max(1, Math.round(v * mins / plan))])) : current.cm;
     S.log.push({d:today, at, t:current.type, s:CARD[current.cards[0]].sid, c:current.cards, r:current.cards.map(id=>current.ratings[id]), mins, plan, cm, prev, prevPts, ...(relearnFlag?{relearn:true}:{}), ...(current.fl?{fl:true}:{})});
-    const card = document.querySelector('#view .session'); let shot = '';
-    if (card){ card.querySelectorAll('textarea').forEach(t => t.textContent = t.value); shot = card.innerHTML; }
-    justRated = {at, d: today, cards: [...current.cards], shot, hold: true};
-    current = null; window.__anyway = false; stopTimer(); save();
-    const sb = document.querySelector('#view .savedbox'); if (sb) sb.scrollIntoView({block:'center', behavior:'smooth'});
+    justRated = {at, d: today, cards: [...current.cards]}; justOpen = false;
+    current = null; window.__anyway = false; stopTimer(); save(); showSaved();
   }
 }
 
