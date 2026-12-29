@@ -13,7 +13,7 @@
 <meta name="application-name" content="Road to 9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Manrope:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap">
 <script>try{ if (localStorage.getItem("r9-theme")==="day") document.documentElement.setAttribute("data-theme","light"); }catch(e){}</script>
 <style>
 /* Layout: one narrow column, one "next session" card that owns the screen; everything else is quiet and secondary. */
@@ -23,7 +23,7 @@
   --accent:#1f45d6; --accent-ink:#ffffff; --accent-soft:#e3e9ff;
   --red:#d33f3f; --amber:#d98e0b; --green:#23925a; --grey:#a2adb7;
   --red-soft:#fbe5e5; --amber-soft:#fdf0d6; --green-soft:#ddf3e6;
-  --f-display:"Sora","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-display:"Manrope","Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-body:"Manrope", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono:var(--f-body);
   --r:14px;
@@ -44,7 +44,7 @@
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-text);line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
 .wrap{max-width:none;margin:0 auto}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
 a{color:var(--accent)}
 button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -75,7 +75,7 @@ body.demo #deldetails{display:none}
 /* top bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:7;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px;flex-wrap:wrap}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.brand{font-family:var(--f-display);font-weight:600;font-size:var(--t-head);letter-spacing:-.01em}
+.brand{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);letter-spacing:-.01em}
 .brand span{color:var(--accent);font-style:italic}
 nav{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:999px}
 nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:var(--t-text);padding:6px 14px;border-radius:999px}
@@ -109,7 +109,7 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .mcard > .mates{justify-content:flex-start;margin:-2px 0 4px}
 .kind{display:inline-flex;gap:8px;align-items:center}
 .subj{font-size:var(--t-text);font-weight:700;color:var(--accent)}
-.topic{font-size:var(--t-title);font-weight:600;letter-spacing:-.015em}
+.topic{font-size:var(--t-title);font-weight:700;letter-spacing:-.015em}
 .sec{font-size:var(--t-small);color:var(--muted)}
 .rag{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
 .rag.r{background:var(--red)}.rag.a{background:var(--amber)}.rag.g{background:var(--green)}.rag.x{background:var(--grey)}
@@ -145,7 +145,7 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:var(--t-small)}
 .steps span{color:var(--muted);font-size:var(--t-small)}
 
 .timer{display:flex;align-items:center;gap:14px;flex-wrap:nowrap;background:var(--sunk);border-radius:12px;padding:12px 14px}
-.clock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--t-title);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:4.2ch}
+.clock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:700;font-size:var(--t-title);letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:4.2ch}
 .bar{flex:1 1 40px;height:8px;background:var(--line);border-radius:99px;overflow:hidden;min-width:24px}
 .timer .row{flex-shrink:0}
 .todoin{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--lv2)}
@@ -181,7 +181,7 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:var(--t-small)}
 .panel h2{font-size:var(--t-head)}
 .note{border-left:3px solid var(--amber);padding-left:12px}
 .pace{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.stat .n{font-family:var(--f-display);font-weight:600;font-size:var(--t-title);font-variant-numeric:tabular-nums}
+.stat .n{font-family:var(--f-display);font-weight:700;font-size:var(--t-title);font-variant-numeric:tabular-nums}
 .stat .l{font-size:var(--t-small);color:var(--muted)}
 
 /* topics */
@@ -213,7 +213,7 @@ details.more summary{cursor:pointer;color:var(--muted);font-size:var(--t-small)}
 .wk-day.is-today{outline:2px solid var(--accent)}
 .wk-day.is-off{opacity:.75}
 .wk-h{line-height:1.2}
-.wk-dn{font-weight:600;font-family:var(--f-display);font-size:var(--t-head)}
+.wk-dn{font-weight:700;font-family:var(--f-display);font-size:var(--t-head)}
 .wk-dd{font-size:var(--t-head);color:var(--muted)}
 .wk-l{font-size:var(--t-small);color:var(--muted);margin-top:2px}
 .wk-ex{font-size:var(--t-small);font-weight:700;margin-top:4px;padding:2px 6px;border-radius:6px;background:var(--sunk);color:var(--ink);display:inline-block}
@@ -320,7 +320,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(340px,1fr);gap:14px;overflow-x:auto;padding-bottom:12px;align-items:start;margin-top:8px}
 .bcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;display:grid;align-content:start}
 .bcol-h{position:sticky;top:0;padding:12px 14px;border-bottom:2px solid var(--ink);display:grid;gap:6px;background:var(--surface);border-radius:12px 12px 0 0}
-.bsec{font-family:var(--f-display);font-weight:600;font-size:var(--t-head);line-height:1.2}
+.bsec{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);line-height:1.2}
 .bchunk{padding:10px 14px 12px;border-top:1px solid var(--line);display:grid;gap:6px}
 .bchunk:first-of-type{border-top:0}
 .bchunk.dim{opacity:.3}
@@ -381,7 +381,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 @media (max-width:700px){ .board{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible} }
 /* progress percentages */
 .pct.warn{color:var(--lv25)}
-.pct{font-family:var(--f-display);font-weight:600;font-size:var(--t-head);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.pct{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .pct small{font-size:var(--t-small);margin-left:1px;color:var(--muted)}
 .pct.big{font-size:var(--t-title);line-height:1}
 .pct.mid{font-size:var(--t-title);line-height:1}
@@ -397,7 +397,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .sp .pp > span{min-width:62px;text-align:right}
 .ldhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.ldhead h2{margin:0}
 .ldpie{display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center}.ldpie svg{flex:none;max-width:100%;height:auto}
-.pietot{font-family:var(--f-display);font-weight:600;font-size:var(--t-title);fill:var(--ink)}.pielbl{font-size:var(--t-small);fill:var(--muted)}
+.pietot{font-family:var(--f-display);font-weight:700;font-size:var(--t-title);fill:var(--ink)}.pielbl{font-size:var(--t-small);fill:var(--muted)}
 .pieleg{list-style:none;margin:0;padding:0;display:grid;gap:6px;flex:0 1 380px;min-width:0}
 .pieleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:var(--t-text)}
 .pieleg i{width:12px;height:12px;border-radius:3px}.pieleg .pn{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -596,7 +596,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 .homegrid{display:grid;gap:14px;margin-top:6px}
 .quote{background:var(--accent);color:var(--accent-ink);border-radius:var(--r);padding:22px 24px;display:grid;gap:8px;align-content:center}
 .quote .eyebrow{color:inherit;opacity:.8}
-.quote blockquote{margin:0;font-family:var(--f-display);font-weight:600;font-style:italic;font-size:var(--t-head);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.quote blockquote{margin:0;font-family:var(--f-display);font-weight:700;font-style:italic;font-size:var(--t-head);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
 .quote .who{font-size:var(--t-small);opacity:.85}
 .hnext{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;gap:4px;align-content:start}
 .hn-t{font-size:var(--t-head);letter-spacing:-.01em}
@@ -606,7 +606,7 @@ h1 .itile{width:46px;height:46px;margin-right:0}
 @media (prefers-reduced-motion:reduce){.tiles.slider .tile,.tiles.slidel .tile{animation:none}}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:6px;container-type:inline-size;min-width:0}
 .tnum{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-variant-numeric:tabular-nums}
-.tnum b{font-family:var(--f-display);font-size:var(--t-title);font-weight:600;line-height:1.1;white-space:nowrap}
+.tnum b{font-family:var(--f-display);font-size:var(--t-title);font-weight:700;line-height:1.1;white-space:nowrap}
 .tnum span{color:var(--muted);font-size:var(--t-small);font-weight:700;white-space:nowrap}
 .tbar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
 .tbar i{display:block;height:100%;background:var(--accent)}
@@ -822,7 +822,7 @@ body.signedout .top .brand{visibility:hidden}
   --mark-a:#123d6b; --mark-b:#a8ea2c;
   --bg:#f3f6f9; --surface:#ffffff; --sunk:#eaeff4; --revbg:#f7f9fb; --ink:#0a1a2b; --muted:#5a6b7c; --line:#dfe6ed;
   --accent:#0f3561; --accent-ink:#ffffff; --accent-soft:#e4edf7;
-  --f-display:"Sora","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-display:"Manrope","Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
   --r:18px; --shadow:0 1px 2px rgba(10,26,43,.04),0 10px 30px -12px rgba(10,26,43,.12);
   --ring:0 0 0 4px rgba(163,230,38,.35);
 }
@@ -834,9 +834,9 @@ body.signedout .top .brand{visibility:hidden}
   --mark-a:#1f5a96; --mark-b:#b6f738;
   --bg:#050c14; --surface:#0c1724; --sunk:#132233; --revbg:#0e1a28; --ink:#eaf0f6; --muted:#97a8ba; --line:#1c2d40;
   --accent:#b6f738; --accent-ink:#06111d; --accent-soft:#1c2a10; --shadow:0 1px 0 rgba(255,255,255,.03),0 12px 32px -14px rgba(0,0,0,.6); color-scheme:dark}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
 .top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:var(--t-head);letter-spacing:-.02em;font-style:normal}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:var(--t-head);letter-spacing:-.02em;font-style:normal}
 .brand .mark{width:30px;height:30px}
 .brand b,.wm b{color:var(--accent);font-style:normal}
 .brand span{color:inherit;font-style:normal}
@@ -881,7 +881,7 @@ body.signedout .top{background:transparent;-webkit-backdrop-filter:none;backdrop
 .hero{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-bottom:6px}
 .hero .mark{width:84px;height:84px;filter:drop-shadow(0 0 22px rgba(182,247,56,.45))}
 body.signedout{--mark-a:#1f5a96;--mark-b:#b6f738}
-.login h1.wm{font-family:var(--f-display);font-weight:600;font-size:var(--t-title)}
+.login h1.wm{font-family:var(--f-display);font-weight:700;font-size:var(--t-title)}
 .login .tag{text-align:center;font-size:var(--t-text)}
 .invonly{align-self:center;margin:0;font-size:var(--t-small);font-weight:700;color:var(--lime);border:1px solid rgba(182,247,56,.35);border-radius:999px;padding:5px 12px}
 .login input[type=email]{border-radius:14px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
@@ -1005,10 +1005,10 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 :root[data-theme="light"]{
   --bg:#eef2f5; --surface:#ffffff; --sunk:#e4e9ee; --refbg:#ffffff; --revbg:#f6f8fa; --ink:#13202b; --muted:#566775; --line:#d3dbe2;
   --accent:#1f45d6; --accent-ink:#ffffff; --accent-soft:#e3e9ff;
-  --f-display:"Sora","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-display:"Manrope","Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
   --r:14px; --shadow:0 1px 2px rgba(19,32,43,.05); color-scheme:light}
 :root[data-theme="light"] body{background:var(--bg)}
-:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3{font-weight:600;letter-spacing:-.01em}
+:root[data-theme="light"] h1,:root[data-theme="light"] h2,:root[data-theme="light"] h3{font-weight:700;letter-spacing:-.01em}
 :root[data-theme="light"] .btn.primary{background:var(--accent);color:#fff;box-shadow:none}
 :root[data-theme="light"] body.signedout .btn.primary{color:#050c14;box-shadow:0 10px 30px -12px rgba(182,247,56,.8)}   /* sign-in page stays dark: dark text on lime */
 :root[data-theme="light"] .brand b,:root[data-theme="light"] .ob h1 span,:root[data-theme="light"] .wm b{color:var(--accent)}
@@ -1185,15 +1185,15 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 .spadd{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px 0 12px;border:1px solid var(--item);border-radius:var(--btn-r);background:var(--surface);color:var(--ink);font-weight:700;font-size:var(--t-text)}
 :root .missbox{margin-top:18px}
 @media (max-width:700px){.sprow{grid-template-columns:minmax(0,1fr) auto;padding:6px 14px 14px;gap:4px 10px}.sprow .spbs{grid-column:1 / -1;grid-row:2}.sprow .sprm{grid-column:2;grid-row:1}.spone.sprow{padding-bottom:8px}.sprow > small{grid-column:1 / -1}.spgrp{grid-template-columns:1fr;gap:6px}.spgrps{gap:14px}}
-/* ===== Two fonts, five sizes, one job each (Moritz, 29 Dec 2026). Use these variables, no other sizes.
+/* ===== One font, five sizes, one job each (Moritz, 29 Dec 2026). Use these variables, no other sizes.
    title: the one main thing on a screen (topic, clock, big numbers)  ·  head: every card's heading, calendar days  ·  text: everything you read or tap
    small: what explains something else (times, sections, spec numbers, help)  ·  tiny: month calendar, chart labels, counters. Never smaller.
-   Sora 600 for title and head, Manrope 400 or 700 for the rest. No capitals. ===== */
+   One font: Manrope, 700 for title and head, 400 or 700 for the rest. No capitals. ===== */
 :root{--t-title:32px;--t-head:20px;--t-text:16px;--t-small:14px;--t-tiny:12px}
 @media (max-width:760px){:root{--t-title:26px}}
-:root h1,:root h2,:root h3{font-weight:600}b,strong{font-weight:700}h1 b,h2 b,h3 b,.brand b,.brand span{font-weight:inherit}
+:root h1,:root h2,:root h3{font-weight:700}b,strong{font-weight:700}h1 b,h2 b,h3 b,.brand b,.brand span{font-weight:inherit}
 :root .mtsec h2,:root .obsech h2,:root .ressub h3,:root .mdhead h3,:root .ob h2,:root .mcard h3{font-family:var(--f-body);font-weight:700}
-:root .wk-dd,:root .wk-dn{font-family:var(--f-display);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+:root .wk-dd,:root .wk-dn{font-family:var(--f-display);font-weight:700;color:var(--ink);letter-spacing:-.01em}
 :root .wk-sub{font-size:var(--t-text)}:root .chip,:root .tgtchip,:root .mday .mc b{font-family:var(--f-body)}
 :root .pct small{font-family:var(--f-body);font-weight:400}
 /* the finer points of the five sizes */
@@ -1205,7 +1205,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 @media (min-width:521px){:root .sp{grid-template-columns:150px minmax(0,1fr) 168px}:root .sp .pp{gap:14px}}
 /* phones: the month shows the day and the minutes; the goal and the holiday are one tap away */
 @media (max-width:520px){:root .mday .mc small,:root .mday .mhol{display:none}:root .mday .mc b{font-size:var(--t-small)}:root .mday{min-height:50px;overflow:hidden}}
-@media (max-width:350px){:root nav a{padding:8px 4px}:root nav{padding:3px}:root .mday{padding:4px 3px}:root .tdk{white-space:normal}:root .tdl1{flex-wrap:wrap;gap:0 10px}:root .gcard{min-width:0}:root .ggrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:350px){:root nav a{padding:8px 4px}:root nav{padding:3px}:root .mday{padding:4px 1px}:root .mday .mc b{font-size:var(--t-tiny)}:root .tdk{white-space:normal}:root .tdl1{flex-wrap:wrap;gap:0 10px}:root .gcard{min-width:0}:root .ggrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>

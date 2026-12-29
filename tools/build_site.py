@@ -64,7 +64,7 @@ MODE = ("<script>(function(){var r=document.documentElement,bs=document.querySel
 SIGNED = ("<script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))"
           "document.querySelectorAll('[data-signin]').forEach(function(a){a.textContent='Open my planner'})}catch(e){}</script>")
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Manrope:wght@400;700&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap">')
 NAV = [('/how.html', 'How it works'), ('/subjects/', 'Subjects'), ('/parents.html', 'Parents'), ('/demo/', 'Test drive')]
 
 
@@ -298,7 +298,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split flip">
-  {shot('progress', 1200, 942, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
+  {shot('progress', 1200, 944, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
   <div>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">
@@ -373,7 +373,7 @@ def subjects_index():
         <li>Topics your school doesn't teach can be switched off one by one.</li>
       </ul>
     </div>
-    {shot('pick', 2160, 1862, "Choosing subjects in Road to 9's settings: the subjects taken as a list with their exam boards, and all the others as buttons below")}
+    {shot('pick', 2160, 1864, "Choosing subjects in Road to 9's settings: the subjects taken as a list with their exam boards, and all the others as buttons below")}
   </section>
   <div class="cta"><h2>Your subject isn't here?</h2><p>We add boards that students ask for. Email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a> with the board and course code.</p></div>
 </div>

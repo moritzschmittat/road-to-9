@@ -432,8 +432,8 @@ Four layers, always in this order. New parts of the app use these variables and 
 - The Plan card has no "done / to go" line: time done today is in Stats.
 - Calendar, multi-topic session: each topic has its own number (topicCode: one level above its spec points, or the range where a board numbers straight through), no minutes: only the total is known.
 
-## 3z. Two fonts, five sizes (29 Dec 2026)
+## 3z. One font, five sizes (29 Dec 2026)
 App: --t-title 32 (26 on phones, the one main thing on a screen), --t-head 20 (every card, calendar days), --t-text 16 (read or tap; bold for names, topics, buttons),
---t-small 14 (times, sections, spec numbers, help), --t-tiny 12 (month calendar, chart labels, counters; nothing smaller). Sora 600 for title and head, Manrope 400/700
+--t-small 14 (times, sections, spec numbers, help), --t-tiny 12 (month calendar, chart labels, counters; nothing smaller). Manrope everywhere (Sora was dropped the same evening): 700 for title and head, 400/700
 for the rest, day and night. No capitals, no monospace, no Newsreader. Website: the same sizes, plus 56 for a page's first line and 18 for reading text.
-Phones: the month in Stats shows day and minutes only; goal and holiday are in the day's detail. Check: r9test/fonts.js should report 9 text styles for each.
+Phones: the month in Stats shows day and minutes only; goal and holiday are in the day's detail. Check: r9test/fonts.js should report about 9 text styles for each.
