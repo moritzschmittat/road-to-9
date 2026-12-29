@@ -231,8 +231,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   rating and AI open below both cards.
 - While rating, Plan is greyed out and can't be clicked (`inert`). Close without saving, beside Save, closes the rating: the session stays,
   paused, with the picks and notes so far, and Plan is usable again.
-- After Save the next topic opens in Study by itself (no Saved box, no Next topic button). The finished row in Plan says when
-  it comes back; several topics: the first day, with the full list on tap. On phones a note says it too. After the last one: Done for today.
+- After Save the next topic opens in Study by itself (no Saved box, no Next topic button). The finished row in Plan only gets
+  its tick; tapping it says when it comes back. On phones a short note says it after Save. After the last one: Done for today.
 - The list keeps its order while the student looks around (`frozen`, the rest of the day waits in `extraQ`, `selectPlan`). It's planned again
   when something really changes (muting, a different study time).
 - A session that was started and then left is paused in the list (`held`: time, ratings, notes) and survives a reload.
@@ -431,6 +431,7 @@ Four layers, always in this order. New parts of the app use these variables and 
 - Add topic: a "Not rated" column (20 min first look, course order) in front of the five levels, only while there are unrated topics. A subject's count now always matches what is listed.
 - The Plan card has no "done / to go" line: time done today is in Stats.
 - Plan rows: topic on the left; subject on the right with the minutes under it. No finishing time and no kind (New topic, Refresher, Multi-topic session). A paused one says "12:34 of 30 min". Mute sits beside the minutes of the selected row.
+- Tapping a finished row (`seeDone`, `doneHTML`) shows that session in Study: kind, minutes, finishing time, confidence before → after (topic and spec points; per topic in a multi-topic session), journal, when it comes back. Only a look: the open session and a running timer carry on. Close, the open row, another row or leaving Study ends it.
 - Calendar, multi-topic session: each topic has its own number (topicCode: one level above its spec points, or the range where a board numbers straight through), no minutes: only the total is known.
 
 ## 3z. One font, five sizes (29 Dec 2026)

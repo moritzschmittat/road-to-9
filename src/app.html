@@ -1212,6 +1212,13 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .td .tdl1{align-items:center;gap:12px}:root .tdt{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
 :root .tdr{flex:none;display:grid;justify-items:end;gap:2px}:root .tdr .tdk{display:flex;align-items:center;gap:8px;overflow:visible;font-variant-numeric:tabular-nums}
 @media (max-width:350px){:root .td .tdl1{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}:root .tdr .tdk{gap:6px}:root .tdact .btn.small{padding:3px 6px}:root .tdr{display:flex;width:100%;justify-content:space-between;align-items:center}}
+/* a finished session in Study */
+.td[data-done],.td[data-doneback]{cursor:pointer}@media (hover:hover){:root .td[data-done]:not(.seen):hover,:root .td[data-doneback]:hover{border-color:var(--ink)}}.td[data-done]:focus-visible,.td[data-doneback]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root .td.seen{background:var(--accent-soft);border:1px solid transparent;box-shadow:inset 0 0 0 2px var(--accent)}:root .td.seen .tdt,:root .td.seen .tds{opacity:1}
+.dres{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding:12px 16px;border-radius:var(--r-box);background:var(--box);font-size:var(--t-text)}.dres .muted,.dtops .muted{font-size:var(--t-small)}
+.dch{display:inline-flex;align-items:center;gap:7px;font-weight:700}.dch .arr,.dsq .arr{color:var(--muted);font-weight:400}.dsq{display:inline-flex;align-items:center;gap:5px;height:24px}.dsq .rag.rag{margin-top:0}
+.dtops{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dtops li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 14px;border-radius:var(--r-item);background:var(--box)}.dtops li b{grid-column:1/-1;line-height:1.3}.dtops li b .code{margin-right:8px;font-weight:400}.dtops .dch{font-size:var(--t-small);font-weight:400}
+.dch{white-space:nowrap}@media (max-width:520px){.dtops li{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2018,20 +2025,58 @@ function todayListHTML(){
   // topic on the left; subject, and the minutes under it, on the right. Tapping a row shows that topic in Study, started or not.
   const row = (cls, mark, k, n, attr, act, more) => `<li class="td ${cls}"${attr || ''}><span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span><div><span class="tdl1"><span class="tdt">${topics(n)}</span><span class="tdr"><span class="tds">${sub(n)}</span><span class="tdk">${act || ''}${k}</span></span></span>${more || ''}</div></li>`;
   const rowMins = n => (/\d+ min\b/.exec(sessLabel(n).k) || [''])[0];
-  const others = queued.concat(rest), seq = others.slice();
+  const others = queued.concat(rest), seq = others.slice(), vd = doneSeen();
   if (current) seq.splice(Math.min(current.slot || 0, seq.length), 0, current);
   const one = current && current.type!=='paper' && !current.multi && current.cards.length===1;
   const acts = current && !off && (one || current.type==='paper') ? `<span class="tdact"><button type="button" class="btn small ghost${TAB()==='mute' ? ' on' : ''}" id="mutebtn" aria-expanded="${TAB()==='mute'}">Mute</button></span>`
     : current && !off && current.multi && !current.logged ? '<span class="tdact"><button type="button" class="btn small ghost" id="mtremove" title="Take this session out of the plan without saving">Remove</button></span>' : '';
   planRows = seq;
   const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s, multi:l.multi};
-      return row(isJust(l) ? 'done just' : 'done', ['✓', 'Done'], l.mins ? Math.round(l.mins) + ' min' : '', n, '', '', isJust(l) ? justRatedHTML() : ''); })
-    .concat(seq.map((n, i) => n===current ? row('now', ['▶', 'Showing in Study'], rowMins(n), n, ' aria-current="true"', acts)
+      const seen = l===vd;
+      return row((isJust(l) ? 'done just' : 'done') + (seen ? ' seen' : ''), ['✓', 'Done'], l.mins ? Math.round(l.mins) + ' min' : '', n, `${l.at ? ` data-done="${esc(l.at)}" role="button" tabindex="0" title="See how it went"` : ''}${seen ? ' aria-current="true"' : ''}`, ''); })
+    .concat(seq.map((n, i) => n===current && vd ? row('next', ['▶', 'Open in Study'], rowMins(n), n, ' data-doneback="1" role="button" tabindex="0"')
+      : n===current ? row('now', ['▶', 'Showing in Study'], rowMins(n), n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `${clockText(n.held.used)} of ` : ''}${rowMins(n)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
   return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
 </section>`;
+}
+/* A finished session, opened by tapping its row in Plan: what it was and how it went. Only a look: the open session stays as it is and a
+   running timer keeps running. seenAt is the session's time stamp; anything else that opens in Study closes it. */
+let seenAt = null;
+const doneSeen = () => { const l = seenAt && S.log.find(x => x.at===seenAt && x.d===todayStr()); return l && (l.t==='paper' ? SUBJ[l.s] : (l.c||[]).some(id => CARD[id])) ? l : null; };
+function seeDone(at){
+  seenAt = at===seenAt ? null : at; addOpen = false; if (TAB()==='mute') current.tab = null;
+  const y = window.scrollY; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0);
+  const el = document.querySelector(seenAt ? '#view [aria-current="true"][data-done]' : `#view [data-done="${at}"]`); if (el) el.focus({preventScroll:true});
+}
+document.addEventListener('click', e => { const t = e.target; if (!t.closest) return; const b = t.closest('#view [data-doneback]'), d = t.closest('#view [data-done]');
+  if (b) seeDone(seenAt); else if (d && !t.closest('details,a,button')) seeDone(d.dataset.done); });
+document.addEventListener('keydown', e => { if (e.key!=='Enter' && e.key!==' ') return; const d = e.target.matches && e.target.matches('#view .td[data-done],#view .td[data-doneback]') && e.target; if (!d) return;
+  e.preventDefault(); seeDone(d.dataset.done || seenAt); });
+window.addEventListener('hashchange', () => { seenAt = null; });
+// a topic's spec points before and after one session: after is what the next session found, or what they are now
+function ptsAround(l, id){ const later = S.log.slice(S.log.indexOf(l) + 1).find(x => (x.c||[]).includes(id) && x.prevPts), of = o => CARD[id].p.map((_, i) => o[pk(id, i)] ?? null);
+  return {b: l.prevPts ? of(l.prevPts) : null, a: of(later ? later.prevPts : S.pts)}; }
+function doneHTML(l){
+  const ids = (l.c||[]).filter(id => CARD[id]), one = ids.length===1, c = CARD[ids[0]], sb = SUBJ[l.t==='paper' ? l.s : c.sid];
+  const at = l.at && !l.logged ? new Date(l.at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : '';
+  const when = [LOGKIND(l), l.mins ? Math.round(l.mins) + ' min' : '', l.logged ? 'added afterwards' : at ? 'finished at ' + at : ''].filter(Boolean).join(' · ');
+  const lv = id => (l.r||[])[l.c.indexOf(id)], sq = v => `<i class="rag ${lvClass(v)}" title="${v==null ? 'Not rated' : LVNAME[snap(v)]}"></i>`, ch = id => `<span class="dch">${jLv(jBefore(l, id))}<span class="arr" aria-label="then">→</span>${jLv(lv(id))}</span>`;
+  const again = id => S.log.slice(S.log.indexOf(l) + 1).some(x => (x.c||[]).includes(id)), back = id => again(id) ? 'Studied again since then' : `Comes back ${esc(backText(id))}`;
+  const code = id => { const k = topicCode(id); return k ? `<span class="code">${esc(k)}</span>` : ''; };
+  let body = '';
+  if (l.t==='paper'){ const res = Object.values(S.res || {}).filter(x => x.sid===l.s && x.k==='practice' && x.d===l.d && (x.note || '')===((S.notes[l.at] || '').trim())).pop();
+    if (res && (res.got != null || res.g)) body = `<div class="dres"><b>${[res.p, res.got != null ? `${res.got}${res.max ? ' out of ' + res.max : ''}` : '', res.g ? 'Grade ' + res.g : ''].filter(Boolean).map(esc).join(' · ')}</b></div>`; }
+  else if (one){ const p = ptsAround(l, c.id), known = p.b && !l.multi;
+    body = `<div class="dres">${ch(c.id)}<span class="muted">${back(c.id)}</span></div>
+      ${c.p.length ? `<ul class="points dpts">${c.p.map((x, i) => `<li><span class="dsq">${known ? sq(p.b[i]) + '<span class="arr" aria-label="then">→</span>' : ''}${sq(p.a[i])}</span><span class="code">${esc(x.c)}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>` : ''}`; }
+  else body = `<ul class="dtops">${ids.map(id => `<li><b>${code(id)}${esc(CARD[id].n)}</b>${ch(id)}<span class="muted">${back(id)}</span></li>`).join('')}</ul>`;
+  const note = l.at && S.notes[l.at];
+  return `<section class="session dview">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">${l.t==='paper' ? 'Past paper' : one ? esc(c.n) : nTopics(ids.length)}</h2><div class="trr"><div class="subj">${icon(sb.id,18)}${esc(sb.name)}</div></div></div>
+    <div class="sec">${esc(when)}</div></div>${body}${note ? `<div class="todoshow"><div class="eyebrow">Journal</div><p class="jtext">${esc(note)}</p></div>` : ''}
+    <div class="row sbtns"><button type="button" class="btn tabbtn" data-doneback="1">Close</button></div></section>`;
 }
 // Mute and Can't study today: opened from the plan
 function planPanelHTML(){
@@ -2050,6 +2095,7 @@ function addPanelHTML(){
    A session that was started and then left keeps its time, ratings and notes (held) and shows as paused. */
 function parkState(c){ if (!c) return; if (timer.running) stopTimer(); if (timer.used > 0) c.held = {used:timer.used, total:timer.total, rang:timer.rang}; c.tab = null; }
 function openSession(n, slot){
+  seenAt = null;
   if (n.type!=='paper') (n.cards || []).forEach(id => skipped.delete(id));
   current = n.phase ? n : {...n, phase:'work', ratings:{}, pr:{}}; current.slot = slot || 0;
   const h = current.held; delete current.held; studyingSince = null; resetTimer();
@@ -2069,6 +2115,7 @@ function selectPlan(i){
 }
 // about to open something that isn't in the list: a session that was started, or picked by the student, waits in the plan
 function leaveOpen(ids){
+  seenAt = null;
   dropLogging(); const t = todayStr(), c = current; if (extraDay !== t){ extraQ = []; extraDay = t; }
   if (c){ if (c.type!=='paper') c.cards.forEach(k => skipped.delete(k));
     if (timerOpen() || (c.note||'').trim() || c.chosen || frozen){ parkState(c); extraQ.splice(Math.min(c.slot || 0, extraQ.length), 0, c); } }
@@ -2877,20 +2924,10 @@ function nextPlanned(){   // topic id -> first day it is planned again in the ne
 }
 const backShort = d => { const g = Math.round((parse(d) - parse(todayStr())) / DAY);
   return g <= 0 ? 'later today' : g === 1 ? 'tomorrow' : parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}); };
-let justOpen = false;
 const isJust = l => !!(justRated && l.at===justRated.at && justRated.d===todayStr());
 const backText = id => { const d = nextPlanned()[id], due = cs(id).due, today = todayStr();   // "in 33 days, Sunday 31 Jan"
   if (!d) return due && due > today ? `after ${fmtDay(due)}` : 'not in the next 8 weeks';
   const gap = Math.round((parse(d) - parse(today)) / DAY); return gap <= 0 ? 'later today' : gap === 1 ? `tomorrow, ${fmtDay(d)}` : `in ${gap} days, ${fmtDay(d)}`; };
-// the row just finished in Plan says when it comes back; several topics: the first day, and the whole list on tap
-function justRatedHTML(){
-  const j = justRated, np = nextPlanned(), title = 'The plan right now. It shifts after every rating, so the day can still move.';
-  if (j.cards.length === 1) return `<span class="tdback" title="${title}"><i class="rag ${lvClass(cs(j.cards[0]).lvl)}"></i>Comes back ${esc(backText(j.cards[0]))}</span>`;
-  const ids = j.cards.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9'));
-  return `<details class="tdback" id="justlist" ${justOpen ? 'open' : ''}><summary title="${title}">First one comes back ${esc(backText(ids[0]))}</summary>
-    <ul>${ids.map(id => `<li><i class="rag ${lvClass(cs(id).lvl)}" title="${LVNAME[snap(cs(id).lvl)]}"></i><b>${esc(CARD[id].n)}</b><span class="muted">${np[id] ? esc(backShort(np[id])) : cs(id).due > todayStr() ? 'after ' + esc(fmtShort(cs(id).due)) : 'not in the next 8 weeks'}</span></li>`).join('')}</ul></details>`;
-}
-document.addEventListener('toggle', e => { if (e.target.id==='justlist') justOpen = e.target.open; }, true);
 // after Save: the next topic is already in Study; the finished one is brought into view in the plan's own list. Where that row can't be seen
 // (a phone, or a session logged for yesterday) a note says when it comes back
 function showSaved(){
@@ -2944,7 +2981,7 @@ function renderNext(){
 
   html = setupPanel() + resultsDayPanel() + prepPanel() + lightPanel() + runInPanel() + mockPanel() + parkedPanel() + html;
   html += '<div class="cols"><div class="main side">';
-  dayDone = false;
+  dayDone = false; const h0 = html.length, vd = doneSeen();
   {
   if (!current){ const q = nextQueued(); if (q) openSession(q, 0); }
   if (!current){
@@ -2975,7 +3012,8 @@ function renderNext(){
   }
   if (current) html += sessionHTML();
   }
-  if (dayDone && !current) html = html.replace('<div class="main side">', '<div class="main">');   // only today's list: full width
+  if (vd){ html = html.slice(0, h0) + doneHTML(vd); if (TAB()!=='timer') popPanel = ''; }   // a finished session is being looked at
+  else if (dayDone && !current) html = html.replace('<div class="main side">', '<div class="main">');   // only today's list: full width
   planToday(info);
   html += todayListHTML() + (popPanel ? `<div class="popwrap fs">${popPanel}</div>` : '') + planPanelHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
   $('#view').innerHTML = html;
