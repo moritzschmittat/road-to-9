@@ -455,5 +455,5 @@ Phones: the month in Stats shows day and minutes only; goal and holiday are in t
 
 ### 3ab. Spacing (30 Dec 2026)
 Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row` 12 px (rows of one list), `--s-edge` 20 px (content to the edge of
-a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use in Finish and rate; the rest of the app still has its older gaps.
+a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
