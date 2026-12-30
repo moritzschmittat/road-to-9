@@ -1367,6 +1367,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* notes from last time: laid out like the fields they were written in */
 .jlast{display:grid;gap:var(--s-edge)}:root .session > .jlast{margin:calc(var(--s-sec) - var(--s-edge)) 0 0}.jlast .todoitem{display:grid;gap:var(--s-edge)}
 :root .jbox.jread{margin:0;gap:var(--s-close)}:root .jbox.jread p{margin:0;box-sizing:border-box;min-height:48px;padding:11px 13px;font-size:var(--t-text);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--item);border-radius:var(--r-item);background:var(--surface);color:var(--ink)}
+/* a session is already open: a real warning, with the way back to it */
+.openwarn{display:flex;gap:var(--s-row);align-items:flex-start;padding:12px 16px;border-radius:var(--r-box,12px);background:var(--amber-soft);border:1px solid var(--amber);color:var(--ink)}
+.openwarn svg{flex:none;color:var(--amber)}.openwarn p{margin:0;min-width:0}
+.openwarn .linkbtn{color:inherit;font-size:inherit;margin:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -3363,7 +3367,8 @@ function mtPickHTML(){
       ${mt.edit ? '' : `<div class="seg" role="group" aria-label="When">${pill('data-mtmode="now"', !done, 'Start now')}${pill('data-mtmode="done"', done, 'Already done')}</div>`}
       <button type="button" class="btn small ghost mtx" id="mtclose" aria-label="Close">×</button></div>
     <p class="muted">${mt.edit ? 'Tick the topics you’re covering. The timer keeps going.' : done ? 'Studied somewhere else, for example with ChatGPT or on paper? Tick what you covered, then rate each topic.' : 'Pick a subject, then tick the topics you want to cover. Study or test yourself however you like, then rate each topic at the end.'}</p>
-    ${busy ? `<p class="small restnote">You have a session open (${esc(sessLabel(current).t)}, ${clockText(timer.used)}). Starting this one pauses it; it stays in your plan.</p>` : ''}
+    ${busy ? `<div class="openwarn" role="note"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10.5v4.2M12 17.4v.1"/></svg>
+      <p><b>You already have a session open: ${esc(sessLabel(current).t)}, ${clockText(timer.used)}.</b> If you start a new one, it pauses and stays in your plan. <button type="button" class="linkbtn" id="mtresume">Continue with it</button></p></div>` : ''}
     ${mt.edit ? '' : `<div class="mtpills" role="group" aria-label="Subject">${CURRICULUM.map(x => pill(`data-mtsub="${x.id}"`, x.id===mt.sid, icon(x.id, 16) + esc(x.name))).join('')}</div>`}
     ${mtKey()}
     <div class="mtsecs">${secs.map((g, i) => { const k = g.cards.filter(c => mt.on.has(c.id)).length;
@@ -3445,6 +3450,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (mt && b.closest('.mtp')){
     if (b.id==='mtclose') return mtClose();
     if (b.id==='mtgo') return mtStart();
+    if (b.id==='mtresume'){ mt = null; if (current){ current.tab = 'timer'; timer.running ? render() : toggleTimer(); } window.scrollTo(0, 0); return; }   // back to the open session, timer going
     if (d.mtmode){ mt.mode = d.mtmode; return keep(); }
     if (d.mtsub){ if (d.mtsub !== mt.sid){ mt.sid = d.mtsub; mt.on.clear(); } return keep(); }   // one subject per session
     if (d.mtlen!=null){ mt.len = +d.mtlen; return keep(); }
@@ -4828,7 +4834,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 13:47';
+const APP_VER = '2026-12-30 14:14';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

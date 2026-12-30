@@ -279,6 +279,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   Topics marked "Not on my course" are left out. Changing the subject clears the ticks.
 - Start now (no limit, 30, 60 or 90 min; the clock counts up) or Already done (today or yesterday, minutes typed in; goes straight to
   rating, and a session that was open waits, paused, and comes back afterwards).
+- A session already open: an amber warning in the picker (its topic and time) with "Continue with it", which goes back to it with the timer going (30 Dec 2026).
 - During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Practise with AI, Edit topics.
 - Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
   leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
