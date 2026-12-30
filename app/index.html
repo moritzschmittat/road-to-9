@@ -1344,6 +1344,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wk-sum{text-align:right;padding:2px 2px 0;font-size:var(--t-text);font-variant-numeric:tabular-nums}.wk-sum b{font-weight:700;white-space:nowrap}
 :root .popwrap > .mtp{margin:0}
 :root .panel{align-content:start}
+:root .wk-s .wk-k .rag.lv-x{background:transparent;border:1.5px solid var(--item);box-sizing:border-box}
+@media (max-width:640px){body.onboarding #mainnav,body.onboarding #hdrmeta{display:none}body.onboarding #view{justify-content:flex-start;min-height:0}
+ .obsteps{flex-wrap:nowrap}.obsteps li:not(.now){font-size:0;gap:0}.obsteps li:not(.now) span{font-size:var(--t-small)}
+ .obnav:has(.obnr){flex-wrap:wrap}.obnr{display:contents!important}.obtotal{order:-1;flex:1 0 100%;text-align:left!important}.obtotal small{display:none!important}}
 </style>
 </head>
 <body>
@@ -3207,7 +3211,7 @@ function subjPickHTML(attr, chosen, extra){
     return `<div class="sprow ${one ? 'spone' : 'sgroup'}" data-spn="${esc(n)}" role="group" aria-label="${esc(n)}${one ? '' : ': exam board'}" ${on || spOpen.has(n) ? '' : 'hidden'}><span class="spn">${icon(bs[0].id,20)}${esc(n)}</span>
       <div class="spbs">${bs.map(x => `<label class="spb"><input type="checkbox" data-${attr}="${x.id}" ${chosen.includes(x.id) ? 'checked' : ''}>${esc(x.board)}</label>`).join('')}${one ? '' : `<span class="spask" ${on ? 'hidden' : ''}>Pick your exam board</span>`}</div>
       <button type="button" class="sprm" data-sprm="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button>
-      ${bs.map(x => x.note || extra ? `<small data-spnote="${x.id}" ${x.note ? 'data-n="1"' : ''} ${chosen.includes(x.id) || (!on && x.note) ? '' : 'hidden'}>${!one && x.note ? `<b>${esc(x.board)}:</b> ` : ''}${x.note ? esc(x.note) + ' ' : ''}${extra ? extra(x) : ''}</small>` : '').join('')}</div>`; };
+      ${bs.map(x => x.note || extra ? `<small data-spnote="${x.id}" ${x.note ? 'data-n="1"' : ''} ${chosen.includes(x.id) || (!on && x.note) ? '' : 'hidden'}>${!one && x.note ? `<b>${esc(x.board)}:</b> ` : ''}${x.note ? esc(x.note) + (extra ? '<br>' : '') : ''}${extra ? extra(x) : ''}</small>` : '').join('')}</div>`; };
   return `<div class="subjpick" data-attr="${attr}"><p class="spempty" hidden>None yet. Tap your subjects below.</p><div class="sprows">${names.map(row).join('')}</div>
     <h3 class="spaddh">Add a subject</h3><p class="small muted spaddp">Tap one and it moves up to your list.</p>
     <div class="spgrps">${grouped.map(([g, l]) => `<div class="spgrp"><b>${esc(g)}</b><div>${l.map(n => `<button type="button" class="spadd" data-spadd="${esc(n)}">${icon(of(n)[0].id,17)}${esc(n)}</button>`).join('')}</div></div>`).join('')}</div></div>`;
@@ -4191,7 +4195,7 @@ const PIE_COLS = ['#5aa9ff','#c6f432','#ff9f43','#b78cff','#2dd4bf','#f472b6','#
 function learnPanel(){
   const sp = spentBy(), total = Object.values(sp).reduce((a, b) => a + b, 0);
   const tabs = `<div class="seg ldtabs" role="group" aria-label="Show">${[['subj','By subject'],['pie','Time split']].map(([k,l]) => `<button type="button" data-ldtab="${k}" aria-pressed="${ldTab===k}">${l}</button>`).join('')}</div>`;
-  const tip = tipHTML('What does this show?', '<p><b>The percentage</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p><p><b>The hours</b> are the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p><p><b>Time split</b> shows how all the time you’ve spent is shared between your subjects.</p>');
+  const tip = tipHTML('What does this show?', '<p><b>The percentage</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. It doesn’t start at 0: a topic you already rated strong needs less time, so part of it counts as done. A subject shows a figure once at least half of it is rated.</p><p><b>The hours</b> are the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p><p><b>Time split</b> shows how all the time you’ve spent is shared between your subjects.</p>');
   let body;
   if (ldTab==='pie'){
     const rows = CURRICULUM.map((sb, i) => ({sb, m: sp[sb.id]||0, col: PIE_COLS[i % PIE_COLS.length]})).filter(x => x.m > 0).sort((a,b) => b.m - a.m);
@@ -4434,7 +4438,7 @@ function weekHTML(){
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
       const mins = (L.k.match(/\d+ min/) || [''])[0];   // subject, minutes, colour; the rest is inside
-      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k"><span class="wk-n"><b>${esc(L.s)}</b>${mins ? ` <span class="wk-m">${mins}</span>` : ''}</span><span class="wk-rags">${planned ? '' : '<span class="wk-tick" role="img" title="Done" aria-label="Done">✓</span>'}${r && r.length ? r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : v==null ? '' : `<i class="rag ${lvClass(snap(v))}"></i>`}</span></div><div class="wk-t">${esc(L.t)}</div></summary><div class="wk-in">${sessDetail(n)}${back}${go}</div></details></li>`; };   // every box opens to show its spec points and "Do this now"
+      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k"><span class="wk-n"><b>${esc(L.s)}</b>${mins ? ` <span class="wk-m">${mins}</span>` : ''}</span><span class="wk-rags">${planned ? '' : '<span class="wk-tick" role="img" title="Done" aria-label="Done">✓</span>'}${r && r.length ? r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : v==null ? (n.cards && n.cards.length ? '<i class="rag lv-x" title="Not rated yet"></i>' : '') : `<i class="rag ${lvClass(snap(v))}"></i>`}</span></div><div class="wk-t">${esc(L.t)}</div></summary><div class="wk-in">${sessDetail(n)}${back}${go}</div></details></li>`; };   // every box opens to show its spec points and "Do this now"
     // refresher packs are listed card by card
     const split = (n, r) => ((n.type==='review' || n.type==='quick') && n.cards.length > 1 && !n.multi
       ? n.cards.map((id, i) => { const m = n.cm && n.cm[id] != null ? n.cm[id] : refMin(id); return {n:{type:n.type, cards:[id], mins:m, cm:{[id]:m}}, r: r && r[i] != null ? [r[i]] : null}; })
@@ -4457,7 +4461,7 @@ function weekHTML(){
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
       <div class="row wkctl"><span class="seg wkzoom" role="group" aria-label="Days side by side"><span class="small muted">Days</span>${[3,4,5,6,7].map(k => `<button type="button" data-wkdays="${k}" aria-pressed="${k===N}">${k}</button>`).join('')}</span>
         <span class="row"><button class="btn small ghost" id="wkprev" aria-label="Earlier days">←</button><button class="btn small ghost" id="wknow">Today</button><button class="btn small ghost" id="wknext" aria-label="Later days">→</button></span></div></div>
-    <p class="small muted" style="margin:0">Sessions with a tick are done, the others are planned and shift after every rating. The coloured square is how confident you are. Tap one to open it. ${fmtMin(total)} of study in these ${N} days.</p>
+    <p class="small muted" style="margin:0">Sessions with a tick are done, the others are planned and shift after every rating. The square is how confident you are, empty if not rated yet. Tap one to open it. ${fmtMin(total)} of study in these ${N} days.</p>
     <div class="wk" style="--wkn:${N}">${cols}</div>${unratedNote()}</section>`;
 }
 // Unrated topics never get planned, so say so under the week and link to where they can be rated.
@@ -4748,7 +4752,7 @@ async function renderJoin(code){
       <label class="obterms"><input type="checkbox" id="j13"> <span>I’m 13 or over.</span></label>
       <button class="btn primary" type="submit">Email me my sign-in link</button></form>
     <div id="jmsg" class="small" role="status"></div>
-    <p class="small muted">We only use your email to send you sign-in links. If you’re under 18, check with a parent or carer before you join. See the <a href="/terms.html">Terms of use</a> and <a href="/privacy.html">Privacy note</a>.</p>${back}`;
+    <p class="small muted">We use your email for sign-in links and a rare message about your account, never for advertising. If you’re under 18, check with a parent or carer before you join. See the <a href="/terms.html">Terms of use</a> and <a href="/privacy.html">Privacy note</a>.</p>${back}`;
   $('#joinform').onsubmit = async ev => {
     ev.preventDefault(); const m = $('#jmsg');
     if (!$('#j13').checked){ m.textContent = 'Road to 9 is for students aged 13 and over.'; return; }
@@ -4801,7 +4805,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 13:00';
+const APP_VER = '2026-12-30 13:06';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -4884,7 +4888,7 @@ function renderOnboarding(){
   } else if (step==='subjects'){
     body = `<h1>Which subjects would you like to study here?</h1>
       <ul class="obpoints"><li>You can add or remove subjects in Settings later.</li><li>Next, you rate each topic with one tap: about 5 minutes per subject. Everything saves as you go.</li><li>Not sure of your exam board? Check with your school.</li></ul>
-      ${subjPickHTML('obsubj', s.subjects, x => `<small class="obmins">${x.cards.length} topics · ${x.cards.reduce((n, c) => n + c.p.length, 0)} spec points · about ${fmtMin(rateMins(x.id))} to rate</small>`)}
+      ${subjPickHTML('obsubj', s.subjects, x => `<small class="obmins">${x.cards.length} topics · about ${fmtMin(rateMins(x.id))} to rate</small>`)}
       <div class="missbox"><label class="small" for="msgtext">Subject or exam board not in the list? Tell us which one and we’ll add it.</label>
         <div class="row"><input id="msgtext" maxlength="300" placeholder="e.g. History, AQA GCSE 8145" autocomplete="off"><button class="btn" id="msgsend">Send</button></div>
         <div id="msgmsg" class="small" role="status"></div></div>
@@ -4929,7 +4933,7 @@ function renderOnboarding(){
         <p>Your sign-in links come from <b>hello@roadto9.com</b>. School email often puts new senders in junk, so add it to your safe senders now. If an email from us lands in junk, mark it <b>Not junk</b>.</p>
         <details><summary>How?</summary><p class="small"><b>Outlook</b> (most school accounts): Settings → Mail → Junk email → Safe senders → Add, then type hello@roadto9.com.<br>
           <b>Gmail</b>: add hello@roadto9.com to your contacts. <b>iPhone Mail</b>: open one of our emails, tap our name, then Add to Contacts.</p></details>
-        <p class="small muted" style="margin:0">Apart from sign-in links, we send you one email two days from now if you haven't started yet. That's it.</p></div>
+        <p class="small muted" style="margin:0">Apart from sign-in links, we send you one email two days from now if you haven’t started yet, and a warning before an account that’s been unused for a year is deleted. That’s it.</p></div>
       ${isPhone() && !onHomeScreen() ? `<div class="obsafe" id="obhome"><h2>Put Road to 9 on your home screen</h2>
         <p>It opens like an app, with nothing to download. You can also do this later from Settings.</p>
         ${homeScreenSteps()}
@@ -4984,7 +4988,7 @@ function renderOnboarding(){
     const y = window.scrollY; c.p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); window.scrollTo(0, y); });
   bindMissing(); spSync();
   const tot = $('#obtotal'); if (tot){ const upd = () => { const ids = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
-      const m = ids.reduce((a, id) => a + rateMins(id), 0); tot.innerHTML = ids.length ? `About ${fmtMin(m)} to rate ${ids.length} subject${ids.length===1?'':'s'}<small>One tap per topic. You can stop and carry on later.</small>` : ''; };
+      const m = Math.max(1, Math.ceil(ids.reduce((a, id) => a + ALL_SUBJECTS.find(x => x.id===id).cards.length, 0) * RATE_SECS / 60)); tot.innerHTML = ids.length ? `About ${fmtMin(m)} to rate ${ids.length} subject${ids.length===1?'':'s'}<small>One tap per topic. You can stop and carry on later.</small>` : ''; };
     document.querySelectorAll('[data-obsubj]').forEach(x => x.addEventListener('change', upd)); upd(); }
   document.querySelectorAll('[data-obsec]').forEach(b => b.onclick = () => { const key = b.dataset.obsec, v = b.dataset.v, uk = key + '|' + v;
     if (b.dataset.undo){   // put back exactly what this button changed, unless the student has since changed a topic themselves
