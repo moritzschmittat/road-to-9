@@ -446,7 +446,7 @@ Four layers, always in this order. New parts of the app use these variables and 
 App: --t-title 32 (26 on phones, the one main thing on a screen), --t-head 20 (every card, calendar days), --t-text 16 (read or tap; bold for names, topics, buttons),
 --t-small 14 (times, sections, spec numbers, help), --t-tiny 12 (month calendar, chart labels, counters; nothing smaller). Manrope everywhere (Sora was dropped the same evening): 700 for title and head, 400/700
 for the rest, day and night. No capitals, no monospace, no Newsreader. Website: the same sizes, plus 56 for a page's first line and 18 for reading text.
-Phones: the month in Stats shows day and minutes only; goal and holiday are in the day's detail. Check: r9test/fonts.js should report about 9 text styles for each.
+Phones: the month in Stats shows day and minutes only; the goal is in the day's detail. Holidays show as a palm tree and mocks or exam season as a paper, on every screen size (30 Dec 2026); the name is in the hover text and the day's detail. Check: r9test/fonts.js should report about 9 text styles for each.
 
 ### 3aa. Header and footer of a card (30 Dec 2026, option 1 "Soft tint")
 - Every card with a title has a header on a very light tint (`--zone`: #f1f5f9 by day, #122234 at night), and its buttons sit in a footer on
