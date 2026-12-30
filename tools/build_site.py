@@ -90,7 +90,7 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Road to 9">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.png">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050c14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -224,7 +224,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('week', 1960, 1262, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
+  {shot('week', 1960, 1262, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with the time they add up to at the bottom")}
   <div>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
@@ -447,7 +447,7 @@ def parents():
 
   <h2>What it does</h2>
   <ul class="ticks">
-    <li>The student rates every spec point of their subjects, from very weak to very strong.</li>
+    <li>The student rates every topic of their subjects with one tap, from very weak to very strong, and its spec points after the first session on it.</li>
     <li>Each day it suggests a short list of revision sessions, weakest topics first, within the time the student says they have.</li>
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
     <li>Students can set a target grade and record mock, practice paper and exam results; subjects furthest below target get more time.</li>
@@ -455,7 +455,7 @@ def parents():
     <li>Students can cover several topics in one session, or log revision they did on paper or somewhere else.</li>
     <li>If the student switches it on, one reminder a day at a time they choose, only on study days and only if they haven't studied yet.</li>
   </ul>
-  ''' + shot('week', 1960, 1262, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
+  ''' + shot('week', 1960, 1262, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with the time they add up to at the bottom") + '''
 
   <h2>What it doesn't do</h2>
   <ul class="ticks no">
