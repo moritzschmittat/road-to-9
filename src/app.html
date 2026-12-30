@@ -1335,6 +1335,13 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @container (max-width:115px){.wk-n b{margin-right:0}:root .wk-s .wk-k .rag{width:12px;height:12px}.wk-t,.wk-in{hyphens:auto;hyphenate-limit-chars:12 4 4}}
 @container (max-width:170px){.wk-s summary{padding:8px}.wk-in{padding:0 8px 10px}:root .wk-s .wk-k{gap:4px}:root .wk-s .wk-in .sd-pts,:root .wk-s .wk-in .sd-pts.nomin{display:block}
  :root .wk-s .wk-in .sd-pts li{display:block;margin-top:var(--s-close)}:root .wk-s .wk-in .sd-pts li > .rag{display:inline-block;margin-right:6px;vertical-align:0}:root .wk-s .wk-in .sd-pts li > span:last-child{display:block}}
+/* a day's button: top right; beside the hours when the column is too narrow for that */
+@media (min-width:700px){.wk-day{container:wkday/inline-size}.wk-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-close);align-items:start}.wk-meta{display:contents}.wk-meta > *{grid-column:1/-1;justify-self:start}
+ .wk-date{grid-column:1;grid-row:1}:root .wk-h .wk-ov{grid-column:2;grid-row:1;margin:0;white-space:nowrap}.wk-l{grid-row:2}.wk-time{grid-row:3}
+ @container wkday (max-width:192px){.wk-date{grid-column:1/-1}.wk-meta > .wk-time{grid-column:1}:root .wk-h .wk-ov{grid-column:2;grid-row:3;margin-top:5px}.wk-time{align-self:center}}
+ @container wkday (max-width:225px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-date{grid-column:1/-1}.wk-h:has(.wk-ov:not([data-n="0"])) .wk-time{grid-column:1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:2;grid-row:3;margin-top:5px}.wk-time{align-self:center}}
+ @container wkday (max-width:150px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-time{grid-column:1/-1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
+}
 </style>
 </head>
 <body>
