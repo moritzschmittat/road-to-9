@@ -334,6 +334,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   box there go to Study. A box shows subject (bold), minutes and the colour on one line, the topic under it; no kind of session, no arrow.
   Skip day sits at the top right of a day (under the date in narrow columns). Under the last box, on the right, no line and no label:
   the day's hours, exactly what that day's boxes add up to (30 Dec 2026; the hours are no longer in the day's header).
+  Day headers: the date, a holiday or exam sign beside it (name on hover), Skip day. No "School day" or "Weekend"; only changes (Skipped, Changed to 2h) get a line.
   Tapping it opens the spec points, when a done topic comes back, and "Do this now" (30 Dec 2026).
 - Stats keeps the month calendar with its four tiles. Tap a day: a row opens under its week with every session of
   that day (time, kind, subject, topics with the rating given, minutes, the note). A day ahead (up to 8 weeks) shows

@@ -1338,6 +1338,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* a day's button: top right; under the date when the column is too narrow for that. The day's hours are under its cards, on the right */
 @media (min-width:700px){.wk-day{container:wkday/inline-size}.wk-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-close);align-items:start}.wk-meta{display:contents}.wk-meta > *{grid-column:1/-1;justify-self:start}
  .wk-date{grid-column:1;grid-row:1}:root .wk-h .wk-ov{grid-column:2;grid-row:1;margin:0;white-space:nowrap}.wk-l{grid-row:2}.wk-time{grid-row:3}
+ @container wkday (max-width:220px){.wk-h:has(.wk-hol) .wk-date{grid-column:1/-1}:root .wk-h:has(.wk-hol) .wk-ov{grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
  @container wkday (max-width:192px){.wk-date{grid-column:1/-1}:root .wk-h .wk-ov{grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
  @container wkday (max-width:225px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-date{grid-column:1/-1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
 }
@@ -1360,6 +1361,9 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .gs .gsk{font-size:var(--t-text);font-weight:400;color:var(--ink);display:flex;align-items:flex-start;gap:8px}:root .gs .gsk > span{flex:1;min-width:0}:root .gs .gsk .rag{width:18px;height:18px;border-radius:5px;margin:2px 0 0}:root .gs .gst{font-weight:400;font-size:var(--t-text)}.gs .gtag{justify-self:start;margin:6px 0 0}.glv span{text-wrap:balance}
 @media (min-width:641px){.gmine.then li{display:grid;grid-template-columns:230px minmax(0,1fr)}.gmine.then .gthen{justify-self:start}}
 @media (max-width:640px){.glv{grid-template-columns:minmax(0,1fr);gap:10px}.glv li{grid-template-columns:124px minmax(0,1fr);align-items:center;gap:14px}.glv b{height:64px;place-items:center start;border-radius:14px;font-size:var(--t-text)}}
+.wk-hol{display:inline-flex;vertical-align:-3px;margin-left:8px}.wk-hol .mhol{width:20px;height:20px}
+.wk-h .wk-meta:empty{display:none}
+@media (min-width:700px){.wk-h{position:relative}@container wkday (max-width:150px){.wk-hol{position:absolute;right:0;bottom:3px;margin:0}}}
 </style>
 </head>
 <body>
@@ -4461,9 +4465,13 @@ function weekHTML(){
     const sum = [...done.map(x => x.n), ...plan].flatMap(n => split(n, null)).reduce((a, x) => a + +(sessLabel(x.n).k.match(/(\d+) min/) || [0, 0])[1], 0);
     total += sum;
     const missed = '';   // no 'not done' line: past days only show what was done
+    // a holiday or mocks: only the sign, beside the date. A plain school day or weekend says nothing; what was changed for the day still does
+    const bi = baseDayInfo(d), hk = holKind(bi, d);
+    let note = info.label; if (hk || bi.target > 0) note = note.startsWith(bi.label) ? note.slice(bi.label.length).replace(/^[ ·]+/, '') : note;
+    note = note.charAt(0).toUpperCase() + note.slice(1);
     return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
-      <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span></span>
-        <div class="wk-meta"><div class="wk-l">${esc(info.label)}</div>${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
+      <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span>${hk ? `<span class="wk-hol" title="${esc(bi.label)}">${holIcon(hk, bi.label)}</span>` : ''}</span>
+        <div class="wk-meta">${note ? `<div class="wk-l">${esc(note)}</div>` : ''}${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
         ${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">${info.skippedDay ? 'Undo skip' : 'Undo change'}</button>`
           : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
@@ -4473,7 +4481,7 @@ function weekHTML(){
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
       <div class="row wkctl"><span class="seg wkzoom" role="group" aria-label="Days side by side"><span class="small muted">Days</span>${[3,4,5,6,7].map(k => `<button type="button" data-wkdays="${k}" aria-pressed="${k===N}">${k}</button>`).join('')}</span>
         <span class="row"><button class="btn small ghost" id="wkprev" aria-label="Earlier days">←</button><button class="btn small ghost" id="wknow">Today</button><button class="btn small ghost" id="wknext" aria-label="Later days">→</button></span></div></div>
-    <p class="small muted" style="margin:0">Sessions with a tick are done, the others are planned and shift after every rating. The square is how confident you are, empty if not rated yet. Tap one to open it. ${fmtMin(total)} of study in these ${N} days.</p>
+    <p class="small muted" style="margin:0">A tick means done; the rest is planned and shifts after every rating. The square is how confident you are, empty if not rated yet. Tap one to open it. ${fmtMin(total)} of study in these ${N} days.</p>
     <div class="wk" style="--wkn:${N}">${cols}</div>${unratedNote()}</section>`;
 }
 // Unrated topics never get planned, so say so under the week and link to where they can be rated.
