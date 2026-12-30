@@ -285,6 +285,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   leaves a topic exactly as it was. Every topic needs a level or Didn't study this before it saves.
 - Points, optional (30 Dec 2026, mockup A): once a topic has a level, "Rate its n points" under its name opens its spec points there. They start at the new level
   (or at their own ratings if the level hasn't changed). Changing one sets the topic's level from its points (deriveR); a tap on the topic's level sets them all again. Not for topics with one point.
+  Once a point is changed, the points are the rating: the topic's own five levels go faint with none selected, and its name says "Rated point by point".
 - Journal box on the rating screen: one note, kept with the session, shown under the topic next time, in the same boxes and order as in Finish and rate (journal, then to-do), and in the history of every topic
   covered (not on the ones marked Didn't study this).
   It is added below the topic's own latest note there, never instead of it; to-dos are not touched.
