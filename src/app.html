@@ -485,7 +485,10 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .chf button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .chf .chn2{font-size:var(--t-tiny);color:var(--muted);font-weight:700}.chf button.z{opacity:.45}
 .inmore{display:grid;gap:var(--s-row);margin-top:var(--s-close)}
-.mtcol.open{max-height:520px;overflow:auto}
+.mtlist{display:flex;flex-direction:column;gap:inherit;min-width:0}
+/* "All": the column runs to the bottom of the card (never shorter than 560 px) and its topics scroll between the header and "Show fewer" */
+.mtcol.open{min-height:560px}.mtcol.open .mtlist{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.mtcol.open .mtlist > *{flex:none}
+@media (max-width:760px){.mtcol.open{min-height:0}.mtcol.open .mtlist{flex:none;max-height:60vh}}
 @media (max-width:640px){.chrow{grid-template-columns:1fr}}
 .seg{display:flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:var(--t-small);padding:5px 12px;border-radius:999px}
@@ -3147,7 +3150,7 @@ function pickerHTML(){
       ${mlist.map(id => `<div class="mtopt mtm"><b>${esc(CARD[id].n)}</b><span>${chooseSid ? '' : esc(SUBJ[CARD[id].sid].name) + ' · '}back on ${esc(fmtShort(S.settings.mute[id]))}</span><button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen===c.v, show = open ? c.l : c.l.slice(0, 3);
       return `<div class="mtcol v${String(c.v).replace('.', '')}${open ? ' open' : ''}" style="--c:var(--${c.v ? lvClass(c.v).replace('lv-', 'lv') : 'sunk'})">
       <div class="mth"><b>${c.v ? LVNAME[c.v] : 'Not rated'}</b><span>${MORE_MIN[c.v]} min</span></div>
-      ${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}"><b>${esc(x.n)}</b><span>${chooseSid ? '' : esc(SUBJ[x.sid].name) + ' · '}${esc(c.v ? nextLine(x.id).replace(/^Next: /, 'next: ') : x.sec || '')}</span></button>`).join('') : '<span class="mtnone">No topics here</span>'}
+      <div class="mtlist">${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}"><b>${esc(x.n)}</b><span>${chooseSid ? '' : esc(SUBJ[x.sid].name) + ' · '}${esc(c.v ? nextLine(x.id).replace(/^Next: /, 'next: ') : x.sec || '')}</span></button>`).join('') : '<span class="mtnone">No topics here</span>'}</div>
       ${c.l.length > 3 ? `<button type="button" class="mtall" data-mall="${c.v}" aria-expanded="${open}">${open ? 'Show fewer' : `All ${c.l.length}`}</button>` : ''}</div>`; }).join('')}</div>`;
 }
 function studyFor(id, mins){   // a topic picked from the table: the length follows the column it was picked from
