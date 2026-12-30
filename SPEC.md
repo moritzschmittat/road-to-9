@@ -450,3 +450,5 @@ Phones: the month in Stats shows day and minutes only; goal and holiday are in t
 - A card's question mark sits at the far right of its header. Strict counting shows no tag in Stats; the question mark says which count is on.
 - Cards without a title (the four tiles in Stats) stay plain. Set-up: the steps are the header, Back/Next the footer. Subject pages: each section's column has a header.
 - New cards: put the title first (`h2`, or a `.row` with one) and give the button row `.pfoot`; the padding variables `--px --pt --pb` do the rest.
+- Finish and rate: "Set all" is a row of the same five squares as each spec point, in the same column, with a thin line under it (names on hover and
+  for screen readers). The test drive uses the same row. Opening lines in the boxes under Study are normal size and dark; only side notes are small and grey.

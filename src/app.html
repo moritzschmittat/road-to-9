@@ -1276,6 +1276,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (min-width:521px){:root .spanel .allrow button{font-size:var(--t-text)}}
 :root .spanel > .spintro,:root .spanel > h2 + p,:root .spanel > .spintro + p,:root .spanel > .aip > h2 + p{color:var(--ink)}
 :root .spanel .points .code{padding-top:0;margin-top:0;line-height:inherit}
+/* Set all: the same five squares as every line below, in the same column, with a thin line under them */
+.allrow.allsq{container-type:normal;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);font-size:var(--t-text)}:root .allsq .alllbl{flex:none;font-size:var(--t-text);color:var(--ink);font-weight:700}
+:root .grate .points .code{font-size:var(--t-text);padding-top:0;line-height:inherit}
+@media (max-width:520px){.allrow.allsq{display:grid;grid-template-columns:calc(var(--sqw,12px) + 3.6em + 10px) minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -3218,7 +3222,7 @@ function sessionHTML(){
   const saveRow = minsRowHTML(), saveFoot = `<div class="row end pfoot"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
-        <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
+        <div class="allrow allsq" data-id="${c.id}" role="group" aria-label="Set all points"><span class="alllbl">Set all</span><div class="pr">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}" title="${LVNAME[v]}" aria-label="Set all to ${LVNAME[v]}"></button>`).join('')}</div></div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}${saveFoot}` : '';
@@ -3956,7 +3960,7 @@ function bindNext(){
     current = null; window.__anyway = false; stopTimer(); save(); window.scrollTo({top:0,behavior:'smooth'}); });
   on('later', () => { setRating(current.cards[0], 'later'); current=null; render(); });
   const keep = f => { const y = window.scrollY; f(); render(); window.scrollTo(0, y); };
-  document.querySelectorAll('#view .pr').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => keep(() => { current.pr[g.dataset.k] = +b.dataset.v; })));
+  document.querySelectorAll('#view .pr[data-k]').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => keep(() => { current.pr[g.dataset.k] = +b.dataset.v; })));
   document.querySelectorAll('#view .allrow').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => keep(() => {
     const c = CARD[g.dataset.id], v = +b.dataset.all; c.p.forEach((_,i) => current.pr[pk(c.id,i)] = v);
     if (g.classList.contains('flcol')){ c.p.forEach((_, i) => S.pts[pk(c.id, i)] = v); current.fl = true; setRating(c.id, v); } })));   // first look: that's the rating, the buttons come alive
@@ -5115,7 +5119,7 @@ function renderGuide(){
     body = `<h1>Your turn: rate 3 of Sam’s Biology topics</h1>
       <p class="glead">Imagine you’re Sam. How would you do on an exam question about each point tomorrow? Any answer works.</p>
       ${GUIDE_CARDS.map(id => { const c = CARD[id]; return `<section class="panel grate" data-g="${id}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:10px"><h2>${esc(gName(id))}</h2><span class="small gstat"></span></div>
-        <div class="allrow" data-id="${id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => g.pts[pk(c.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
+        <div class="allrow allsq" data-id="${id}" role="group" aria-label="Set all points"><span class="alllbl">Set all</span><div class="pr">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => g.pts[pk(c.id, j)]===v)}" title="${LVNAME[v]}" aria-label="Set all to ${LVNAME[v]}"></button>`).join('')}</div></div>
         ${pointsHTML(c, {rate: true, pick: g.pts})}</section>`; }).join('')}`;
     foot = `<span class="small muted gcount"></span>${next('Next', 'gnext', true)}`;
   } else if (st===4){
@@ -5160,12 +5164,12 @@ function renderGuide(){
       GUIDE_CARDS.forEach(id => { const c = CARD[id], k = c.p.filter((_, i) => g.pts[pk(id,i)] != null).length, box = document.querySelector(`[data-g="${id}"]`);
         if (k === c.p.length) n++;
         box.querySelector('.gstat').innerHTML = k === c.p.length ? '<b class="gok">Rated</b>' : `<span class="muted">${k} of ${c.p.length}</span>`;
-        box.querySelectorAll('.pr').forEach(row => row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(g.pts[row.dataset.k] === +x.dataset.v))));
+        box.querySelectorAll('.pr[data-k]').forEach(row => row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(g.pts[row.dataset.k] === +x.dataset.v))));
         box.querySelectorAll('.allrow button').forEach(x => x.setAttribute('aria-pressed', String(c.p.every((_, i) => g.pts[pk(id, i)] === +x.dataset.all))));
         box.querySelectorAll('.points li').forEach((li, i) => { const r = li.querySelector('.rag'); r.className = 'rag ' + lvClass(g.pts[pk(id,i)]); }); });
       $('.gcount').textContent = `${n} of 3 rated`; b.disabled = n < 3;
     };
-    document.querySelectorAll('#view .pr').forEach(row => row.querySelectorAll('button').forEach(x => x.onclick = () => { g.pts[row.dataset.k] = +x.dataset.v; sync(); }));
+    document.querySelectorAll('#view .pr[data-k]').forEach(row => row.querySelectorAll('button').forEach(x => x.onclick = () => { g.pts[row.dataset.k] = +x.dataset.v; sync(); }));
     document.querySelectorAll('#view .allrow').forEach(row => row.querySelectorAll('button').forEach(x => x.onclick = () => { CARD[row.dataset.id].p.forEach((_, i) => g.pts[pk(row.dataset.id, i)] = +x.dataset.all); sync(); }));
     sync();
     b.onclick = () => { b.disabled = true; b.textContent = 'Planning…'; setTimeout(() => { S = demoState(g.pts); lastSnap = clone(S); guideGo(4); }, 30); };
