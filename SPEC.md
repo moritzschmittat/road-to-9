@@ -465,6 +465,7 @@ Order there: ratings, journal, to-do, minutes.
 
 ### 3ac. Homepage (30 Dec 2026, option 1 "Cut off")
 - One thought per screen, very large type, almost no text, pictures running off the edge like the link preview (img/og.png). Styles only for it: home.css. No student numbers.
+- Each screen has a picture; the topic columns are img/topics (siteshots2.js topics), the last screen shows the app on a phone.
 - Always opens at night, whatever was picked before (THEME_HOME); the switch holds for the open tab. Other pages keep the saved choice.
 - What used to be there: /features.html (all feature sections) and /questions.html (FAQ, #join and #try; old /#join links forward there).
 - Words, then the picture, arrive on scroll; nothing moves with reduced motion or without JavaScript. Check: r9test/home.js (7 sizes, no TALL, WIDE or OVER).

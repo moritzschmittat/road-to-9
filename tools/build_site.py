@@ -183,11 +183,11 @@ FAQ = [
 ]
 
 
-def pic(name, w, h, alt, lazy=True):
+def pic(name, w, h, alt, lazy=True, margin=32):
     """A screenshot without its outer margin (16 px at 2x), for the homepage."""
-    k, z = w - 64, h - 64
+    k, z = w - 2 * margin, h - 2 * margin
     imgs = ''.join(f'<img class="for-{m}" src="/img/{name}-{m}.webp" width="{w}" height="{h}"{" loading=lazy" if lazy or m == "day" else " fetchpriority=high"} alt="{alt}">' for m in ('night', 'day'))
-    return f'<div class="pic" style="aspect-ratio:{k}/{z};--w:{w / k * 100:.3f}%;--o:{-32 / k * 100:.3f}%">{imgs}</div>'
+    return f'<div class="pic" style="aspect-ratio:{k}/{z};--w:{w / k * 100:.3f}%;--o:{-margin / k * 100:.3f}%">{imgs}</div>'
 
 
 def curve():
@@ -220,9 +220,12 @@ def home():
 <section class="scr line g1"><div class="say">{say('It comes back just before', 'you’d forget it.')}</div>{curve()}</section>
 <section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
   {pic('stats', 2000, 1278, "Stats in Road to 9: confidence and learning done for each subject")}</section>
-<section class="scr word"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div></section>
-<section class="scr word g2"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div></section>
-<section class="scr word last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. <br>Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div></section>
+<section class="scr below off g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
+  {pic('topics', 2504, 1624, "Biology in Road to 9: every topic of the course in columns, each spec point in the colour of how well the student knows it", margin=0)}</section>
+<section class="scr side calm g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
+  {pic('privacy', 2160, 1286, "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on")}</section>
+<section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. <br>Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+  {pic('phone', 780, 1328, "Road to 9 on a phone, with today’s topic", margin=0)}</section>
 '''
     return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
                 'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',

@@ -1348,6 +1348,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:640px){body.onboarding #mainnav,body.onboarding #hdrmeta{display:none}body.onboarding #view{justify-content:flex-start;min-height:0}
  .obsteps{flex-wrap:nowrap}.obsteps li:not(.now){font-size:0;gap:0}.obsteps li:not(.now) span{font-size:var(--t-small)}
  .obnav:has(.obnr){flex-wrap:wrap}.obnr{display:contents!important}.obtotal{order:-1;flex:1 0 100%;text-align:left!important}.obtotal small{display:none!important}}
+/* test drive, step 1: Sam's subjects as a plain list */
+:root .gsubs{display:block;list-style:none;margin:0;padding:0 20px;background:var(--surface);border-radius:var(--r);border:1px solid var(--line)}
+.gsubs li{display:grid;grid-template-columns:22px minmax(110px,190px) minmax(0,1fr);gap:0 14px;align-items:center;padding:14px 0;font-size:var(--t-text)}.gsubs li + li{border-top:1px solid var(--line)}.gsubs li > span{color:var(--muted);white-space:nowrap}
+@media (max-width:480px){:root .gsubs{padding:0 16px}.gsubs li{grid-template-columns:22px minmax(0,1fr) auto}.gsubs li > span{font-size:var(--t-small)}}
 </style>
 </head>
 <body>
@@ -5190,7 +5194,7 @@ function renderGuide(){
   if (st===1){
     body = `<h1>Meet Sam</h1>
       <p class="glead">Sam is a made-up student who takes their GCSEs next summer. Sam uses Road to 9 to revise these five subjects:</p>
-      <div class="gsubs">${CURRICULUM.map(x => `<span class="gsub">${icon(x.id, 20)}<b>${esc(x.name)}</b><span class="muted">${esc(x.board)}</span></span>`).join('')}</div>
+      <ul class="gsubs">${CURRICULUM.map(x => `<li>${icon(x.id, 22)}<b>${esc(x.name)}</b><span>${esc(x.board)}</span></li>`).join('')}</ul>
       <p>Follow Sam from the very first step.</p>`;
     foot = next('Let’s start');
   } else if (st===2){
