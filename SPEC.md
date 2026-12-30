@@ -452,3 +452,8 @@ Phones: the month in Stats shows day and minutes only; goal and holiday are in t
 - New cards: put the title first (`h2`, or a `.row` with one) and give the button row `.pfoot`; the padding variables `--px --pt --pb` do the rest.
 - Finish and rate: "Set all" is a row of the same five squares as each spec point, in the same column, with a thin line under it (names on hover and
   for screen readers). The test drive uses the same row. Opening lines in the boxes under Study are normal size and dark; only side notes are small and grey.
+
+### 3ab. Spacing (30 Dec 2026)
+Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row` 12 px (rows of one list), `--s-edge` 20 px (content to the edge of
+a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use in Finish and rate; the rest of the app still has its older gaps.
+Order there: ratings, journal, to-do, minutes.

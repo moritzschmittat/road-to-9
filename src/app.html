@@ -1291,6 +1291,16 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* every button in the boxes under Study has the size of the buttons in the Study card (Timer, Finish and rate, Practise with AI) */
 :root .session .sbtns .btn.tabbtn,:root .spanel .aip .mtpills button,:root .spanel .pfoot .btn,:root .spanel > .timer > .row .btn,:root .spanel .muterow .btn,:root .spanel .muterow button{box-sizing:border-box;min-height:46px;padding:10px 12px;font-size:var(--t-text);border-radius:var(--btn-r,12px)!important}
 :root .spanel .aip .mtpills{gap:6px}:root .spanel .pfoot,:root .spanel > .timer > .row{gap:6px}
+/* ===== Spacing (30 Dec 2026): four distances =====
+   --s-close: belongs together (a label and its field) · --s-row: rows of one list · --s-edge: to the edge of a card · --s-sec: between sections.
+   Used in Finish and rate so far. New things use these, not a number of their own. */
+:root{--s-close:8px;--s-row:12px;--s-edge:20px;--s-sec:28px}
+:root .spanel:has(.pfoot #rateclose){gap:var(--s-row)}:root .spanel .rategrid.one > .rateitem{gap:0}
+:root .spanel .rategrid .allsq{padding-bottom:var(--s-row);margin-bottom:var(--s-row)}:root .spanel .rategrid .points{gap:var(--s-row)}
+:root .spanel :is(.jbox,.todobox){gap:var(--s-close);margin:var(--s-sec) 0 0}:root .spanel .minsrow,:root .rateitem .minsrow{margin:var(--s-sec) 0 0}
+:root .spanel > :is(.jbox,.minsrow){margin-top:calc(var(--s-sec) - var(--s-row))}
+:root .spanel .rategrid:not(.one) > .rateitem{gap:0}:root .spanel .rategrid:not(.one) > .rateitem > .eyebrow{margin-bottom:var(--s-row)}:root .spanel .rategrid:not(.one) > .rateitem > .jbox:first-child{margin-top:0}
+:root .spanel:has(.pfoot #rateclose) > .pfoot{margin-top:calc(var(--s-edge) - var(--s-row))}:root .spanel:has(.pfoot #rateclose) > h2:first-child{margin-bottom:calc(var(--s-edge) - var(--s-row))}
 </style>
 </head>
 <body>
@@ -3235,7 +3245,7 @@ function sessionHTML(){
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
         <div class="allrow allsq" data-id="${c.id}" role="group" aria-label="Set all points"><span class="alllbl">Set all</span><div class="pr">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}" title="${LVNAME[v]}" aria-label="Set all to ${LVNAME[v]}"></button>`).join('')}</div></div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
-        <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
+        ${one ? journalBox : ''}<label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}${saveFoot}` : '';
   foot = sessButtons(cards, false, howto, ratePanel, unr);
   const todos = cards.filter(c => fromLast(c.id));
