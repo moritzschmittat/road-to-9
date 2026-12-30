@@ -1391,6 +1391,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .bmore .moremenu .studybtn{background:none!important;padding:9px 10px!important;color:var(--accent)!important;font-weight:700;margin:0}:root .bmore .moremenu .studybtn:is(:hover,:focus-visible){background:var(--accent-soft)!important}.bmore [aria-pressed="true"]::before{content:"✓ "}
 :root .bchunk{padding:18px 14px 20px}.bchunk.dim:has(.bmore[open]){opacity:1}
 .qtip{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;border:1px solid var(--item);border-radius:50%;background:var(--surface);color:var(--ink);font-size:var(--t-tiny);font-weight:700;line-height:1;cursor:help;vertical-align:middle}.qtip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Plan: topic names in the size of the subject names in the calendar */
+:root .tdt{font-size:var(--t-small)}
 </style>
 </head>
 <body>
@@ -3374,7 +3376,7 @@ function sessionHTML(){
 
 /* ---------- Multi-topic session ----------
    Several topics of ONE subject in one go (a test with ChatGPT, a mixed worksheet), for as long as you like, rated together
-   at the end. Started here with the timer, or logged afterwards ("Already done"). Saved as one log entry of type 'review'
+   at the end. Started here with the timer, or, until 30 Dec 2026, logged afterwards ("Already done": the switch is gone, mode 'done' and `logged` stay for sessions saved or open that way). Saved as one log entry of type 'review'
    with multi:true, so every count that knows refreshers knows it too. A topic never studied before counts as learned:
    it goes straight to refreshers, except weak ones, which still get their own revise session (rateCard does both). */
 const nTopics = n => n + (n === 1 ? ' topic' : ' topics');
@@ -3400,8 +3402,7 @@ function mtPickHTML(){
   const done = mt.mode==='done', yday = addDays(todayStr(), -1), n = mtIds().length;
   const busy = !done && !mt.edit && current && timerOpen();
   const pill = (attr, on, label) => `<button type="button" ${attr} aria-pressed="${on}">${label}</button>`;
-  return `<section class="panel mtp"><div class="mttop"><h2>${mt.edit ? 'Edit topics' : 'Multi-topic session'}</h2>
-      ${mt.edit ? '' : `<div class="seg" role="group" aria-label="When">${pill('data-mtmode="now"', !done, 'Start now')}${pill('data-mtmode="done"', done, 'Already done')}</div>`}</div>
+  return `<section class="panel mtp"><div class="mttop"><h2>${mt.edit ? 'Edit topics' : 'Multi-topic session'}</h2></div>
     <p class="muted">${mt.edit ? 'Tick the topics you’re covering. The timer keeps going.' : done ? 'Studied somewhere else, for example with ChatGPT or on paper? Tick what you covered, then rate each topic.' : 'Pick a subject, then tick the topics you want to cover. Study or test yourself however you like, then rate each topic at the end.'}</p>
     ${busy ? `<div class="openwarn" role="note"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10.5v4.2M12 17.4v.1"/></svg>
       <p><b>You already have a session open: ${esc(sessLabel(current).t)}, ${clockText(timer.used)}.</b> If you start a new one, it pauses and stays in your plan. <button type="button" class="linkbtn" id="mtresume">Continue with it</button></p></div>` : ''}
@@ -3491,7 +3492,6 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (mt && b.closest('.mtp')){
     if (b.id==='mtgo') return mtStart();
     if (b.id==='mtresume'){ mt = null; if (current){ current.tab = 'timer'; timer.running ? render() : toggleTimer(); } window.scrollTo(0, 0); return; }   // back to the open session, timer going
-    if (d.mtmode){ mt.mode = d.mtmode; return keep(); }
     if (d.mtsub){ if (d.mtsub !== mt.sid){ mt.sid = d.mtsub; mt.on.clear(); } return keep(); }   // one subject per session
     if (d.mtlen!=null){ mt.len = +d.mtlen; return keep(); }
     if (d.mtday!=null){ mt.yday = d.mtday==='1'; return keep(); }
@@ -3700,7 +3700,7 @@ function muteRowHTML(){   // just today: off today's plan (a past paper can only
   const c = current.type==='paper' ? null : CARD[current.cards[0]];
   return `<div class="muterow"><p class="small" style="margin:0;font-weight:700">Mute for:</p>
     <div class="row"><button type="button" class="btn small" id="nottoday">Just today</button>${c ? [[3,'3 days'],[7,'1 week'],[14,'2 weeks']].map(([n,l]) => `<button type="button" class="btn small" data-mute="${n}">${l}</button>`).join('') : ''}</div>
-    ${c ? `<p class="small muted" style="margin:0">It comes back by itself after that. To unmute it sooner, open Add topic: topics muted for longer than today are in the Muted column.</p>
+    ${c ? `<p class="small muted" style="margin:0">It comes back by itself after that. To unmute it sooner, open Add topic and tap Show muted.</p>
     <p class="small muteor">Or tell us why it can’t be in your plan:</p>
     <div class="row">${todayStr() < laterCut() ? '<button type="button" class="btn small" data-flskip="later">Not taught yet</button>' : ''}<button type="button" class="btn small" data-flskip="off">Not on my course</button></div>
     <p class="small muted" style="margin:0">${todayStr() < laterCut() ? 'Not taught yet: we ask every 2 weeks if you’ve covered it. ' : ''}Not on my course: it stays out, and doesn’t count in Stats.</p>` : ''}</div>`;
@@ -4408,7 +4408,7 @@ function renderTopics(sid){
       ${stackHTML(ptCounts(s.cards))}
       ${optsHTML(s)}
       <div class="board" data-sid="${s.id}" style="--codew:${Math.max(47, Math.ceil(Math.max(0, ...s.cards.flatMap(c => c.p.map(q => String(q.c||'').length))) * 8) + 4)}px">${secs.map(g => { const kk = counts({cards:g.cards});
-        return `<section class="bcol"><header class="bcol-h"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:nowrap;gap:12px"><div class="bsec">${esc(g.name)}</div>${pctHTML(progressOf(g.cards))}</div><div class="small muted">${g.cards.length} chunk${g.cards.length>1?'s':''} · ${g.cards.reduce((a,c)=>a+c.p.length,0)} points${kk.x?` · ${kk.x} to rate`:''}</div>${stackHTML(ptCounts(g.cards))}</header>
+        return `<section class="bcol"><header class="bcol-h"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:nowrap;gap:12px"><div class="bsec">${esc(g.name)}</div>${pctHTML(progressOf(g.cards))}</div><div class="small muted">${nTopics(g.cards.length)} · ${g.cards.reduce((a,c)=>a+c.p.length,0)} points${kk.x?` · ${kk.x} to rate`:''}</div>${stackHTML(ptCounts(g.cards))}</header>
           ${g.cards.map(chunkHTML).join('')}</section>`; }).join('')}</div>`;
   }
   $('#view').innerHTML = html;

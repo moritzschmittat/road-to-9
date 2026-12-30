@@ -268,7 +268,7 @@ def features():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('multi', 1800, 1816, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
+  {shot('multi', 1800, 1806, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
   <div>
     <h2>Several topics, one session</h2>
     <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>
@@ -276,7 +276,6 @@ def features():
       <li>Tick the topics of a subject, or a whole section with one tap.</li>
       <li>30, 60 or 90 minutes, or no limit at all.</li>
       <li>Rate them all on one screen at the end, one tap each, or point by point where it was mixed.</li>
-      <li>Already done it on paper or somewhere else? Log it afterwards, and it still counts.</li>
     </ul>
   </div>
 </div></section>
@@ -457,7 +456,7 @@ def parents():
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
     <li>Students can set a target grade and record mock, practice paper and exam results; subjects furthest below target get more time.</li>
     <li>In the last 10 days before each exam paper, its topics come first, and the evening before there is a short checklist.</li>
-    <li>Students can cover several topics in one session, or log revision they did on paper or somewhere else.</li>
+    <li>Students can cover several topics of a subject in one session, for example for a test they set themselves.</li>
     <li>If the student switches it on, one reminder a day at a time they choose, only on study days and only if they haven't studied yet.</li>
   </ul>
   ''' + shot('week', 1960, 1236, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with the time they add up to and Skip day at the bottom") + '''

@@ -277,6 +277,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - A student's wish: test yourself on about 10 topics with ChatGPT and log it as one session. Button beside Add more under Today.
 - One subject per session (Moritz). Topics are listed like the subject page in Stats: a card per section, tick boxes, current level.
   Topics marked "Not on my course" are left out. Changing the subject clears the ticks.
+- "Already done" (logging a session afterwards) was removed on 30 Dec 2026 (Moritz). Sessions saved that way stay in the log. What follows about it is history.
 - Start now (no limit, 30, 60 or 90 min; the clock counts up) or Already done (today or yesterday, minutes typed in; goes straight to
   rating, and a session that was open waits, paused, and comes back afterwards).
 - A session already open: an amber warning in the picker (its topic and time) with "Continue with it", which goes back to it with the timer going (30 Dec 2026).
@@ -449,7 +450,7 @@ Four layers, always in this order. New parts of the app use these variables and 
 - Add topic, "All" (any number of columns at once): the column runs to the bottom of the card (at least 560 px) and scrolls between its header and "Show fewer" (30 Dec 2026). Check: r9test/colall.js.
 - Add topic: a "Not rated" column (20 min first look, course order) in front of the five levels, only while there are unrated topics. A subject's count now always matches what is listed.
 - The Plan card has no "done / to go" line: time done today is in Stats.
-- Plan rows: topic on the left; the subject's icon on the right (name on hover and for screen readers) with the minutes under it. No finishing time and no kind (New topic, Refresher, Multi-topic session). A paused one says "12:34 of 30 min". Mute sits beside the minutes of the selected row. Its play sign is a button (`planStart`): the same as Start or Resume in Study; while running it is filled and opens the Timer; if the topic still needs its first colour it points to the colours. The rest of a row only switches what Study shows.
+- Plan rows: topic on the left, 14 px bold like the subject names in the calendar (30 Dec 2026); the subject's icon on the right (name on hover and for screen readers) with the minutes under it. No finishing time and no kind (New topic, Refresher, Multi-topic session). A paused one says "12:34 of 30 min". Mute sits beside the minutes of the selected row. Its play sign is a button (`planStart`): the same as Start or Resume in Study; while running it is filled and opens the Timer; if the topic still needs its first colour it points to the colours. The rest of a row only switches what Study shows.
 - Tapping a finished row (`seeDone`, `doneHTML`) shows that session in Study: kind, minutes, finishing time, confidence before → after (topic and spec points; per topic in a multi-topic session), journal, when it comes back. Only a look: the open session and a running timer carry on. Close, the open row, another row or leaving Study ends it.
 - Calendar, multi-topic session: each topic has its own number (topicCode: one level above its spec points, or the range where a board numbers straight through), no minutes: only the total is known.
 
