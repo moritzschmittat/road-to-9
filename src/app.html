@@ -282,7 +282,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
   .clock{font-size:var(--t-title)}
 }
 /* multi-topic session: the topic list looks like a subject's page in Stats, one card per section */
-.mttop{display:flex;align-items:center;gap:var(--s-row);flex-wrap:wrap}.mttop h1{font-size:var(--t-title);margin:0 auto 0 0}.mttop .mtx{font-size:var(--t-head);min-width:40px}
+.mttop{display:flex;align-items:center;gap:var(--s-row);flex-wrap:wrap}.mttop h2{font-size:var(--t-title);margin:0 auto 0 0}.mttop .mtx{font-size:var(--t-head);min-width:40px}
 .mtp{display:grid;gap:var(--s-row)}.mtp > p{margin:0}
 .mtpills{display:flex;gap:var(--s-close);flex-wrap:wrap}.mtpills button{display:inline-flex;align-items:center;gap:var(--s-close);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:inherit;font-size:var(--t-small);font-weight:700;padding:8px 14px;min-height:40px;cursor:pointer}
 .mtpills button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.mtpills button[aria-pressed="true"] svg{color:inherit}
@@ -1240,7 +1240,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root :is(.session > .nextup:first-child,.panel > h2:first-child,.panel > .row:first-child:has(h2),.panel > :is(.sphead,.ldhead,.mnav,.mttop):first-child,.spanel > h2:first-child,.spanel > .aip > h2:first-child){
   background:var(--zone);margin:calc(var(--pt) * -1) calc(var(--px) * -1) 6px;padding:10px var(--px);min-height:52px;box-sizing:border-box;align-content:center;align-items:center!important;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;font-size:var(--t-head)}
 :root :is(.session > .nextup,.panel > h2,.spanel > h2,.spanel > .aip > h2):first-child{display:flex}
-:root .panel > :first-child h2,:root .panel > .mttop h1{margin-top:0;margin-bottom:0}:root .panel > .mttop h1{font-size:var(--t-head);margin-right:auto}
+:root .panel > :first-child h2,:root .panel > .mttop h2{margin-top:0;margin-bottom:0}:root .panel > .mttop h2{font-size:var(--t-head);margin-right:auto}
 :root :is(.session > .row:last-child,.todayl > .tdadd,.panel > .pfoot,.spanel > .pfoot,.spanel > .aip > .pfoot,.panel > .mtbar,.spanel > .timer > .row){
   background:var(--zone);margin:6px calc(var(--px) * -1) calc(var(--pb) * -1);padding:12px var(--px);border:0;border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
 @media (min-width:1000px){:root .main.side :is(.session > .row:last-child,.todayl > .tdadd){margin-top:auto}}
@@ -1335,13 +1335,14 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @container (max-width:115px){.wk-n b{margin-right:0}:root .wk-s .wk-k .rag{width:12px;height:12px}.wk-t,.wk-in{hyphens:auto;hyphenate-limit-chars:12 4 4}}
 @container (max-width:170px){.wk-s summary{padding:8px}.wk-in{padding:0 8px 10px}:root .wk-s .wk-k{gap:4px}:root .wk-s .wk-in .sd-pts,:root .wk-s .wk-in .sd-pts.nomin{display:block}
  :root .wk-s .wk-in .sd-pts li{display:block;margin-top:var(--s-close)}:root .wk-s .wk-in .sd-pts li > .rag{display:inline-block;margin-right:6px;vertical-align:0}:root .wk-s .wk-in .sd-pts li > span:last-child{display:block}}
-/* a day's button: top right; under the date when the column is too narrow for that. The day's total is under its cards, like a sum */
+/* a day's button: top right; under the date when the column is too narrow for that. The day's hours are under its cards, on the right */
 @media (min-width:700px){.wk-day{container:wkday/inline-size}.wk-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-close);align-items:start}.wk-meta{display:contents}.wk-meta > *{grid-column:1/-1;justify-self:start}
  .wk-date{grid-column:1;grid-row:1}:root .wk-h .wk-ov{grid-column:2;grid-row:1;margin:0;white-space:nowrap}.wk-l{grid-row:2}.wk-time{grid-row:3}
  @container wkday (max-width:192px){.wk-date{grid-column:1/-1}:root .wk-h .wk-ov{grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
  @container wkday (max-width:225px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-date{grid-column:1/-1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
 }
-.wk-sum{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-close);border-top:2px solid var(--ink);padding:6px 2px 0;margin-top:4px;font-size:var(--t-text);font-variant-numeric:tabular-nums}.wk-sum b{font-weight:700;white-space:nowrap}
+.wk-sum{text-align:right;padding:2px 2px 0;font-size:var(--t-text);font-variant-numeric:tabular-nums}.wk-sum b{font-weight:700;white-space:nowrap}
+:root .popwrap > .mtp{margin:0}
 </style>
 </head>
 <body>
@@ -2163,7 +2164,7 @@ function todayListHTML(){
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `${clockText(n.held.used)} of ` : ''}${rowMins(n)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
   return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
-    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : '<button type="button" class="btn" id="mtopen">Add multi-topic</button>'}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
+    <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : `<button type="button" class="btn${mt ? ' on' : ''}" id="mtopen" aria-expanded="${!!mt}">${mt ? 'Close' : 'Add multi-topic'}</button>`}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
 </section>`;
 }
 /* A finished session, opened by tapping its row in Plan: what it was and how it went. Only a look: the open session stays as it is and a
@@ -2175,7 +2176,7 @@ const goBtn = () => { const l = needsColour() ? 'Tap a colour first' : timer.run
   return `<button type="button" class="tdmark go${timer.running ? ' on' : ''}" aria-label="${l}" title="${l}">▶</button>`; };
 function planStart(){
   if (!current) return;
-  seenAt = null; addOpen = false;
+  seenAt = null; addOpen = false; mt = null;
   if (needsColour()){ render(); const f = document.querySelector('#view .firstlook'); if (f){ f.scrollIntoView({block:'center', behavior:'smooth'}); f.classList.add('nudge'); } return; }
   current.tab = 'timer';
   if (timer.running || onBreak()) render(); else toggleTimer();
@@ -2183,7 +2184,7 @@ function planStart(){
 }
 const doneSeen = () => { const l = seenAt && S.log.find(x => x.at===seenAt && x.d===todayStr()); return l && (l.t==='paper' ? SUBJ[l.s] : (l.c||[]).some(id => CARD[id])) ? l : null; };
 function seeDone(at){
-  seenAt = at===seenAt ? null : at; addOpen = false; if (TAB()==='mute') current.tab = null;
+  seenAt = at===seenAt ? null : at; addOpen = false; mt = null; if (TAB()==='mute') current.tab = null;
   const y = window.scrollY; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0);
   const el = document.querySelector(seenAt ? '#view [aria-current="true"][data-done]' : `#view [data-done="${at}"]`); if (el) el.focus({preventScroll:true});
 }
@@ -2217,6 +2218,7 @@ function doneHTML(l){
 }
 // Mute and Can't study today: opened from the plan
 function planPanelHTML(){
+  if (mt && !calView) return `<div class="popwrap ${mt.edit ? 'fs' : 'fp'}">${mtPickHTML()}</div>`;   // multi-topic picker (editing belongs to Study, so on a phone it sits right under it)
   const box = (h, intro, x) => `<div class="popwrap fp"><div class="spanel"><h2>${h}</h2><p class="small muted spintro">${intro}</p>${x || ''}</div></div>`;
   if (current && TAB()==='mute' && (current.type==='paper' || current.cards.length===1)) return box('Mute', current.type==='paper' ? `Take the <b>${esc(SUBJ[current.sid].name)} past paper</b> out of today’s plan.` : `Take <b>${esc(CARD[current.cards[0]].n)}</b> out of your plan, for a while or altogether.`, muteRowHTML());
   if (current && TAB()==='skip') return box(current.skipOv ? 'Skipped for today' : 'Stopped for today', current.skipOv ? 'Whatever was planned moves to the front of the queue next time you study.' : 'Your goal for today was already done.');
@@ -3113,7 +3115,6 @@ function renderNext(){
   const today = todayStr(); const info = dayInfo(today); const done = doneOn(today);
   const s = S.settings;
   if (mt && mt.cur !== current) mt = null;   // something else was started meanwhile
-  if (mt && !calView){ $('#view').innerHTML = mtPickHTML(); return; }
   let html = ''; popPanel = '';
   const tdl = document.querySelector('#view .tdl'), tdlY = tdl ? tdl.scrollTop : 0;
 
@@ -3152,8 +3153,9 @@ function renderNext(){
   }
   if (vd){ html = html.slice(0, h0) + doneHTML(vd); if (TAB()!=='timer') popPanel = ''; }   // a finished session is being looked at
   else if (dayDone && !current) html = html.replace('<div class="main side">', '<div class="main">');   // only today's list: full width
+  if (mt) mt.cur = current;   // the plan may just have opened its first session
   planToday(info);
-  html += todayListHTML() + (popPanel ? `<div class="popwrap fs">${popPanel}</div>` : '') + planPanelHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
+  html += todayListHTML() + (popPanel && !mt ? `<div class="popwrap fs">${popPanel}</div>` : '') + planPanelHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
   $('#view').innerHTML = html;
   { const l = document.querySelector('#view .tdl'); if (l) l.scrollTop = tdlY; }
   bindNext();
@@ -3307,11 +3309,12 @@ const mtLvl = id => { const x = cs(id); return x.st==='unrated' || x.st==='later
 function mtUnstash(o){ const k = o && o.stash; if (!k) return; delete o.stash;   // bring back the session that was open before
   current = k.cur; brk = {end:0, h:null, over:false}; timer.total = k.total; timer.used = timer.base = k.used; timer.rang = k.rang; timer.running = false; }
 function mtOpen(){
+  if (mt) return mtClose();
   const first = current ? (current.sid || (CARD[(current.cards||[])[0]] || {}).sid) : null;
-  mt = {mode:'now', sid: SUBJ[first] && CURRICULUM.some(x => x.id===first) ? first : CURRICULUM[0].id, on:new Set(), len:0, mins:60, yday:false, cur:current, y:window.scrollY};
-  addOpen = false; render(); window.scrollTo(0, 0);
+  mt = {mode:'now', sid: SUBJ[first] && CURRICULUM.some(x => x.id===first) ? first : CURRICULUM[0].id, on:new Set(), len:0, mins:60, yday:false, cur:current};
+  const y = window.scrollY; addOpen = false; seenAt = null; if (current) current.tab = null; render(); window.scrollTo(0, y); showPop();
 }
-function mtClose(){ const y = mt && !mt.edit ? mt.y : 0; mt = null; render(); window.scrollTo(0, y || 0); }
+function mtClose(){ const y = window.scrollY, e = mt && mt.edit; mt = null; if (e && current && timerOpen()) current.tab = 'timer'; render(); window.scrollTo(0, y); }
 const mtGo = () => { const n = mtIds().length; return !n ? 'Tick at least one topic' : mt.edit ? `Save, ${nTopics(n)}` : mt.mode==='done' ? `Rate ${nTopics(n)}` : `Start with ${nTopics(n)}`; };
 const mtSecs = cards => { const secs = []; cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec) secs.push(g = {name:c.sec, cards:[]}); g.cards.push(c); }); return secs; };
 const mtKey = () => `<div class="key">${LV.map(l => `<span><i class="cellkey lv-${lvCls(l)}"></i>${LVNAME[l]}</span>`).join('')}<span><i class="cellkey lv-x"></i>Not rated</span></div>`;
@@ -3321,7 +3324,7 @@ function mtPickHTML(){
   const done = mt.mode==='done', yday = addDays(todayStr(), -1), n = mtIds().length;
   const busy = !done && !mt.edit && current && timerOpen();
   const pill = (attr, on, label) => `<button type="button" ${attr} aria-pressed="${on}">${label}</button>`;
-  return `<section class="panel mtp"><div class="mttop"><h1>${mt.edit ? 'Edit topics' : 'Multi-topic session'}</h1>
+  return `<section class="panel mtp"><div class="mttop"><h2>${mt.edit ? 'Edit topics' : 'Multi-topic session'}</h2>
       ${mt.edit ? '' : `<div class="seg" role="group" aria-label="When">${pill('data-mtmode="now"', !done, 'Start now')}${pill('data-mtmode="done"', done, 'Already done')}</div>`}
       <button type="button" class="btn small ghost mtx" id="mtclose" aria-label="Close">×</button></div>
     <p class="muted">${mt.edit ? 'Tick the topics you’re covering. The timer keeps going.' : done ? 'Studied somewhere else, for example with ChatGPT or on paper? Tick what you covered, then rate each topic.' : 'Pick a subject, then tick the topics you want to cover. Study or test yourself however you like, then rate each topic at the end.'}</p>
@@ -3339,13 +3342,13 @@ function mtPickHTML(){
       <button type="button" class="btn primary" id="mtgo" ${n ? '' : 'disabled'}>${mtGo()}</button></div></section>`;
 }
 function mtSync(){   // ticks change the counts in place, so the list never jumps
-  document.querySelectorAll('#view .mtsec').forEach(sec => { const b = [...sec.querySelectorAll('[data-mt]')], k = b.filter(x => x.checked).length, sum = sec.querySelector('[data-sum]');
+  document.querySelectorAll('#view .mtp .mtsec').forEach(sec => { const b = [...sec.querySelectorAll('[data-mt]')], k = b.filter(x => x.checked).length, sum = sec.querySelector('[data-sum]');
     sum.textContent = k ? `${k} of ${b.length} ticked` : nTopics(b.length); sum.className = 'small ' + (k ? 'on' : 'muted'); sec.querySelector('[data-mtall]').textContent = k === b.length ? 'Untick all' : 'Tick all'; });
   const g = document.getElementById('mtgo'); if (g){ g.textContent = mtGo(); g.disabled = !mtIds().length; }
 }
 function mtStart(){
   const ids = mtIds(); if (!ids.length) return;
-  if (mt.edit){ const keep = new Set(ids); current.cards = ids; ['lv','off','tick'].forEach(k => Object.keys(current[k]).forEach(id => { if (!keep.has(id)) delete current[k][id]; })); mt = null; render(); window.scrollTo(0, 0); return; }
+  if (mt.edit){ const keep = new Set(ids); current.cards = ids; ['lv','off','tick'].forEach(k => Object.keys(current[k]).forEach(id => { if (!keep.has(id)) delete current[k][id]; })); mt = null; if (timerOpen()) current.tab = 'timer'; render(); window.scrollTo(0, 0); return; }
   const m = mt, base = {type:'review', multi:true, cards:ids, phase:'work', ratings:{}, pr:{}, lv:{}, off:{}, tick:{}, chosen:true};
   if (m.mode==='done'){
     let stash = null;
@@ -3379,7 +3382,7 @@ function multiHTML(){
     <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
       ${g.cards.map(c => cur.logged ? `<div class="mtrow plain"><span>${esc(c.n)}</span>${mtCell(c.id)}</div>` : `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
     ${cur.logged ? '<div class="row sbtns"><button type="button" class="btn tabbtn" id="mtback">Back to the topics</button></div>'
-      : btns.replace(/<\/div>\s*$/, '<button type="button" class="btn tabbtn" id="mtedit">Edit topics</button></div>')}</section>`;
+      : btns.replace(/<\/div>\s*$/, `<button type="button" class="btn tabbtn${mt && mt.edit ? ' on' : ''}" id="mtedit" aria-expanded="${!!(mt && mt.edit)}">Edit topics</button></div>`)}</section>`;
 }
 function mtSave(){
   const cur = current, ids = cur.cards.filter(id => !cur.off[id]); if (!ids.length || ids.some(id => cur.lv[id]==null)) return;
@@ -3403,7 +3406,8 @@ document.addEventListener('change', e => { const t = e.target; if (!t.closest ||
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#view button'); if (!b) return;
   const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); }, d = b.dataset;
   if (b.id==='mtopen') return mtOpen();
-  if (mt){
+  if (b.id==='mtedit' && mt) return mtClose();
+  if (mt && b.closest('.mtp')){
     if (b.id==='mtclose') return mtClose();
     if (b.id==='mtgo') return mtStart();
     if (d.mtmode){ mt.mode = d.mtmode; return keep(); }
@@ -3416,9 +3420,9 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   }
   if (!current || !current.multi) return;
   if (b.id==='mtback'){
-    if (current.logged){ const m = current.back; m.note = current.note; if (!(m.on instanceof Set)) m.on = new Set(current.cards); if (current.stash) mtUnstash(current); else current = null; mt = m; mt.cur = current; }
-    render(); window.scrollTo(0, 0); }
-  else if (b.id==='mtedit'){ mt = {mode:'now', edit:true, sid:CARD[current.cards[0]].sid, on:new Set(current.cards), cur:current}; render(); window.scrollTo(0, 0); }
+    if (current.logged){ const m = current.back; m.note = current.note; if (!(m.on instanceof Set)) m.on = new Set(current.cards); if (current.stash) mtUnstash(current); else current = null; mt = m; mt.cur = current; if (current) current.tab = null; }
+    render(); showPop(); }
+  else if (b.id==='mtedit'){ mt = {mode:'now', edit:true, sid:CARD[current.cards[0]].sid, on:new Set(current.cards), cur:current}; const y = window.scrollY; current.tab = null; addOpen = false; render(); window.scrollTo(0, y); showPop(); }
   else if (d.mtoff){ if (current.off[d.mtoff]) delete current.off[d.mtoff]; else current.off[d.mtoff] = 1; keep(); }
   else if (d.mtlv){ current.lv[d.id] = +d.mtlv; keep(); }
   else if (b.id==='mtsave') mtSave(); });
@@ -3950,16 +3954,16 @@ function bindNext(){
   // zoom: how many days sit side by side; the first day shown stays the same
   document.querySelectorAll('#view [data-wkdays]').forEach(b => b.onclick = () => { const first = weekOffset*wkDays(), y = window.scrollY;
     S.settings.wkDays = +b.dataset.wkdays; weekOffset = Math.floor(first / wkDays()); save(true); render(); window.scrollTo(0, y); });
-  document.querySelectorAll('#view [data-openadd]').forEach(b => b.onclick = () => { addOpen = true; render(); showPop(); });
+  document.querySelectorAll('#view [data-openadd]').forEach(b => b.onclick = () => { mt = null; addOpen = true; render(); showPop(); });
   // tabs under the topic
-  const setTab = k => { const y = window.scrollY; current.tab = current.tab===k ? null : k; addOpen = false; render(); window.scrollTo(0, y); showPop(); };
+  const setTab = k => { const y = window.scrollY; mt = null; current.tab = current.tab===k ? null : k; addOpen = false; render(); window.scrollTo(0, y); showPop(); };
   // closes the rating; the session stays, paused, with whatever was picked or written so far. One logged afterwards goes back to its topics
   on('rateclose', () => { const back = document.getElementById('mtback'); if (back) return back.click();
     const y = window.scrollY; current.tab = timerOpen() ? 'timer' : null; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0); showPop(); });
   on('nottoday', notToday); on('mtremove', notToday);
   on('mutebtn', () => setTab('mute'));
   on('aibtn', () => setTab('ai'));
-  on('tgo', () => { if (!timerOpen()){ current.tab = 'timer'; addOpen = false; toggleTimer(); showPop(); } else setTab('timer'); });
+  on('tgo', () => { if (!timerOpen()){ mt = null; current.tab = 'timer'; addOpen = false; toggleTimer(); showPop(); } else setTab('timer'); });
   on('tpause', toggleTimer);
   on('tbreak', () => startBreak(5));
   on('tbrend', () => endBreak());
@@ -3977,7 +3981,7 @@ function bindNext(){
   on('ovundo', () => setOverride(todayStr(), null));
   document.querySelectorAll('#view [data-mpick]').forEach(b => b.onclick = () => (b.closest('.addp') ? addToday : studyFor)(b.dataset.mpick, +b.dataset.mmin));
   { const ap = document.querySelector('#view .addp'); if (ap) ap.addEventListener('click', e => { if (e.target.closest('[data-quick],[data-more],[data-extra]')) addOpen = false; }, true); }
-  on('addmore', () => { const y = window.scrollY; addOpen = !addOpen; chooseOpen = null; if (addOpen && current && !['rate','skip'].includes(current.tab)) current.tab = null; render(); window.scrollTo(0, y); if (addOpen) showPop(); });
+  on('addmore', () => { const y = window.scrollY; mt = null; addOpen = !addOpen; chooseOpen = null; if (addOpen && current && !['rate','skip'].includes(current.tab)) current.tab = null; render(); window.scrollTo(0, y); if (addOpen) showPop(); });
   document.querySelectorAll('#view [data-mall]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseOpen = chooseOpen===+b.dataset.mall ? null : +b.dataset.mall; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-chsub]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseSid = b.dataset.chsub || null; chooseOpen = null; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-more]').forEach(b => b.onclick = () => {
@@ -4435,7 +4439,7 @@ function weekHTML(){
         ${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">${info.skippedDay ? 'Undo skip' : 'Undo change'}</button>`
           : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
-      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum ? `<div class="wk-sum"><span>Total</span><b>${fmtMin(sum)}</b></div>` : ''}</div>`;
+      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum ? `<div class="wk-sum" title="All of this day’s sessions together"><b>${fmtMin(sum)}</b></div>` : ''}</div>`;
   }).join('');
   return `<section class="panel"><div class="row" style="justify-content:space-between">
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
