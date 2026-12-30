@@ -275,7 +275,7 @@ def features():
     <ul class="ticks">
       <li>Tick the topics of a subject, or a whole section with one tap.</li>
       <li>30, 60 or 90 minutes, or no limit at all.</li>
-      <li>Rate them all on one screen at the end, one tap each.</li>
+      <li>Rate them all on one screen at the end, one tap each, or point by point where it was mixed.</li>
       <li>Already done it on paper or somewhere else? Log it afterwards, and it still counts.</li>
     </ul>
   </div>
