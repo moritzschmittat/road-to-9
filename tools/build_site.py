@@ -221,7 +221,7 @@ def home():
 <section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
   {pic('stats', 2000, 1278, "Stats in Road to 9: confidence and learning done for each subject")}</section>
 <section class="scr below off g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
-  {pic('topics', 2504, 1624, "Biology in Road to 9: every topic of the course in columns, each spec point in the colour of how well the student knows it", margin=0)}</section>
+  {pic('topics', 2560, 1624, "Biology in Road to 9: every topic of the course in columns, each spec point in the colour of how well the student knows it", margin=0)}</section>
 <section class="scr side calm g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
   {pic('privacy', 2160, 1286, "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on")}</section>
 <section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. <br>Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
@@ -429,7 +429,7 @@ def subject_page(sid):
   </div>
   <div class="sec"><h2>{e(s["name"])} in Road to 9</h2>
     <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day. For any topic you can copy a ready-made prompt that turns the AI you use into a tutor, a quiz or an examiner for this course.</p>
-    {shot('subjects/' + sid, 2120, 1224, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
+    {shot('subjects/' + sid, 2000, 1224, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
     <p class="small muted">Shown with made-up ratings from the test drive.</p>
   </div>
   <div class="cta"><h2>Let Road to 9 plan it for you</h2><p>Rate the spec points once, and every day you get a short list of sessions for {e(s["name"])} and your other subjects, weakest first, with refreshers before you forget.</p>

@@ -317,7 +317,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .key span{display:inline-flex;gap:5px;align-items:center}
 .cellkey{display:inline-grid;place-items:center;width:26px;height:20px;border-radius:4px;font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:var(--t-tiny);font-weight:700}
 .lv-1{background:var(--lv1);color:#fff}.lv-15{background:var(--lv15);color:var(--cell-ink)}.lv-2{background:var(--lv2);color:var(--cell-ink)}.lv-25{background:var(--lv25);color:var(--cell-ink)}.lv-3{background:var(--lv3);color:#fff}.lv-x{background:var(--lvx);color:var(--muted)}
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(340px,1fr);gap:var(--s-row);overflow-x:auto;padding-bottom:12px;align-items:start;margin-top:var(--s-close)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,1fr);gap:var(--s-row);overflow-x:auto;padding-bottom:12px;align-items:start;margin-top:var(--s-close)}
 .bcol{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;display:grid;align-content:start}
 .bcol-h{position:sticky;top:0;padding:12px 14px;border-bottom:2px solid var(--ink);display:grid;gap:var(--s-close);background:var(--surface);border-radius:12px 12px 0 0}
 .bsec{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);line-height:1.2}
@@ -927,7 +927,7 @@ html[data-theme="dark"] body{background:radial-gradient(1100px 560px at 50% -12%
 .netpill i{width:8px;height:8px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .netpill.ok i{box-shadow:0 0 0 2px rgba(5,12,20,.18)}
 .netpill.ok{box-shadow:0 4px 12px -8px rgba(182,247,56,.7)}
-#view{max-width:1240px;margin:0 auto;min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:flex-start;padding-block:12px}
+#view{max-width:1400px;margin:0 auto;min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:flex-start;padding-block:12px}
 body.signedout #view,body.onboarding #view{justify-content:center}   /* sign-in and setup stay centred; the app pages start at the top */
 body.signedout #view,body.onboarding #view{min-height:calc(100vh - 150px)}
 .login{margin:0 auto}
@@ -1406,6 +1406,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cvshape{display:flex;flex-wrap:wrap;gap:var(--s-close) 16px;align-items:center;margin-top:12px}.cvshape input{flex:1 1 240px;accent-color:var(--accent);height:28px;margin:0;min-width:0}
 @media (max-width:600px){.cvbox{padding:14px 12px 16px}.cvplot,.cvnums{margin-left:38px}.cvax{left:-40px}.cvpm{flex-direction:column-reverse}.cvnums .small{font-size:var(--t-tiny);line-height:1.3}.cvnums > div > .small:first-child{min-height:2.6em}.cvnums b{font-size:var(--t-text)}.cvshape input{order:5;flex-basis:100%}.cvshape span:last-of-type{margin-left:auto}}
 #confset{scroll-margin-top:100px}@media (max-width:999px){#confset{scroll-margin-top:120px}}@media (max-width:350px){.cvnums b{font-size:var(--t-small)}}
+/* subject page: number, text and colour start at the top; the first line sits level with the colour */
+:root .bpt{align-items:start}.bpt > :not(.cell){padding-top:4px}
 </style>
 </head>
 <body>
@@ -4940,7 +4942,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 16:49';
+const APP_VER = '2026-12-30 20:29';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
