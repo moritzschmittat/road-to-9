@@ -1271,6 +1271,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:999px){:root .panel > .tl-head:first-child:has(.tip){padding-right:var(--px)}.panel > .tl-head > div:first-child{flex:1 1 100%}}
 .confpick button{grid-template-rows:auto 1fr auto;align-content:stretch}
 @media (min-width:641px) and (max-width:819px){:root header.top nav a,:root header.top nav button{padding-left:9px;padding-right:9px}}
+/* the boxes under Study: opening lines and the rating rows in normal text size (Moritz, 30 Dec 2026); only side notes stay small */
+:root .spanel > .spintro,:root .spanel > h2 + p,:root .spanel > .spintro + p,:root .spanel .alllbl,:root .spanel .points .code{font-size:var(--t-text)}
+@media (min-width:521px){:root .spanel .allrow button{font-size:var(--t-text)}}
+:root .spanel .points .code{padding-top:0;margin-top:0;line-height:inherit}
 </style>
 </head>
 <body>
