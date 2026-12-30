@@ -1335,14 +1335,12 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @container (max-width:115px){.wk-n b{margin-right:0}:root .wk-s .wk-k .rag{width:12px;height:12px}.wk-t,.wk-in{hyphens:auto;hyphenate-limit-chars:12 4 4}}
 @container (max-width:170px){.wk-s summary{padding:8px}.wk-in{padding:0 8px 10px}:root .wk-s .wk-k{gap:4px}:root .wk-s .wk-in .sd-pts,:root .wk-s .wk-in .sd-pts.nomin{display:block}
  :root .wk-s .wk-in .sd-pts li{display:block;margin-top:var(--s-close)}:root .wk-s .wk-in .sd-pts li > .rag{display:inline-block;margin-right:6px;vertical-align:0}:root .wk-s .wk-in .sd-pts li > span:last-child{display:block}}
-/* a day's button: top right; under the date when the column is too narrow for that. The day's hours are under its cards, on the right */
-@media (min-width:700px){.wk-day{container:wkday/inline-size}.wk-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-close);align-items:start}.wk-meta{display:contents}.wk-meta > *{grid-column:1/-1;justify-self:start}
- .wk-date{grid-column:1;grid-row:1}:root .wk-h .wk-ov{grid-column:2;grid-row:1;margin:0;white-space:nowrap}.wk-l{grid-row:2}.wk-time{grid-row:3}
- @container wkday (max-width:220px){.wk-h:has(.wk-hol) .wk-date{grid-column:1/-1}:root .wk-h:has(.wk-hol) .wk-ov{grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
- @container wkday (max-width:192px){.wk-date{grid-column:1/-1}:root .wk-h .wk-ov{grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
- @container wkday (max-width:225px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-date{grid-column:1/-1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
-}
-.wk-sum{text-align:right;padding:2px 2px 0;font-size:var(--t-text);font-variant-numeric:tabular-nums}.wk-sum b{font-weight:700;white-space:nowrap}
+/* a day: date and holiday sign on top; at the bottom its hours on the left (exactly what its cards add up to) and Skip day on the right */
+@media (min-width:700px){.wk-day{container:wkday/inline-size;display:flex!important;flex-direction:column;align-items:stretch!important}.wk-foot{margin-top:auto!important}.wk-h{display:block}}
+.wk-date{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}.wk-date .wk-dd{margin-right:auto}
+.wk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;min-height:30px;padding-top:4px}.wk-sum{font-size:var(--t-text);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}:root .wk-foot .wk-ov{margin:0 0 0 auto;white-space:nowrap}
+@container wkday (max-width:150px){.wk-dn,.wk-dd{font-size:18px}.wk-sum{font-size:var(--t-small)}.wk-hol .mhol{width:17px;height:17px}}
+@container wkday (max-width:125px){.wk-dn,.wk-dd{font-size:16px}:root .wk-foot .wk-ov{padding:3px 6px}}
 :root .popwrap > .mtp{margin:0}
 :root .panel{align-content:start}
 :root .wk-s .wk-k .rag.lv-x{background:transparent;border:1.5px solid var(--item);box-sizing:border-box}
@@ -1361,9 +1359,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .gs .gsk{font-size:var(--t-text);font-weight:400;color:var(--ink);display:flex;align-items:flex-start;gap:8px}:root .gs .gsk > span{flex:1;min-width:0}:root .gs .gsk .rag{width:18px;height:18px;border-radius:5px;margin:2px 0 0}:root .gs .gst{font-weight:400;font-size:var(--t-text)}.gs .gtag{justify-self:start;margin:6px 0 0}.glv span{text-wrap:balance}
 @media (min-width:641px){.gmine.then li{display:grid;grid-template-columns:230px minmax(0,1fr)}.gmine.then .gthen{justify-self:start}}
 @media (max-width:640px){.glv{grid-template-columns:minmax(0,1fr);gap:10px}.glv li{grid-template-columns:124px minmax(0,1fr);align-items:center;gap:14px}.glv b{height:64px;place-items:center start;border-radius:14px;font-size:var(--t-text)}}
-.wk-hol{display:inline-flex;vertical-align:-3px;margin-left:8px}.wk-hol .mhol{width:20px;height:20px}
+.wk-hol{display:inline-flex}.wk-hol .mhol{width:20px;height:20px}
 .wk-h .wk-meta:empty{display:none}
-@media (min-width:700px){.wk-h{position:relative}@container wkday (max-width:150px){.wk-hol{position:absolute;right:0;bottom:3px;margin:0}}}
 /* test drive: as wide as the app; running text keeps a readable line */
 :root .guide,:root .guide.wide{max-width:none;width:100%}.guide > p{max-width:780px}
 @media (min-width:900px){.glv b{height:170px;font-size:20px;padding:16px 18px}.glv{gap:var(--s-edge)}:root .gtiles{gap:var(--s-edge)}}
@@ -4478,11 +4475,10 @@ function weekHTML(){
     note = note.charAt(0).toUpperCase() + note.slice(1);
     return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
       <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span>${hk ? `<span class="wk-hol" title="${esc(bi.label)}">${holIcon(hk, bi.label)}</span>` : ''}</span>
-        <div class="wk-meta">${note ? `<div class="wk-l">${esc(note)}</div>` : ''}${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
-        ${d >= today ? (info.override
+        <div class="wk-meta">${note ? `<div class="wk-l">${esc(note)}</div>` : ''}${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div></div>
+      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum || d >= today ? `<div class="wk-foot">${sum ? `<b class="wk-sum" title="All of this day’s sessions together">${fmtMin(sum)}</b>` : ''}${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">${info.skippedDay ? 'Undo skip' : 'Undo change'}</button>`
-          : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
-      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum ? `<div class="wk-sum" title="All of this day’s sessions together"><b>${fmtMin(sum)}</b></div>` : ''}</div>`;
+          : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>` : ''}</div>`;
   }).join('');
   return `<section class="panel"><div class="row" style="justify-content:space-between">
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
@@ -4832,7 +4828,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 13:44';
+const APP_VER = '2026-12-30 13:47';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
