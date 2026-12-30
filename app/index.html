@@ -1255,6 +1255,19 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .bcol-h{background:var(--zone);border-bottom:0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
 /* Stats: the numbers carry no words; Confidence has one number, so its bars run further than the ones below (wider again when mock marks stand beside it) */
 .sp .pp{position:relative}@media (min-width:521px){:root .sp.cf{grid-template-columns:150px minmax(0,1fr) 72px}:root .panel:has(.sp.cf .ppl) .sp.cf{grid-template-columns:150px minmax(0,1fr) 168px}}
+/* how confidence is counted: two cards with a staircase each (Settings), the same staircase in the ? of Stats */
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end}.stairs > span{display:flex;flex-direction:column;gap:4px;text-align:center;min-width:0}.stairs b{font-size:var(--t-small)}
+.stairs .rag{display:block;width:100%;border-radius:6px 6px 2px 2px;margin:0}.stairs small{font-size:var(--t-tiny);color:var(--muted);font-weight:400;line-height:1.3;height:2.6em}
+.confpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (max-width:700px){.confpick{grid-template-columns:minmax(0,1fr)}}
+.confpick button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:12px;align-content:space-between;padding:14px 16px 10px;border-radius:var(--r-box);background:var(--box);border:2px solid transparent}.confpick button[aria-checked="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.confpick button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media (hover:hover){.confpick button[aria-checked="false"]:hover{border-color:var(--item)}}
+.cftop{display:flex;align-items:center;gap:10px}.cftop > i{width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid var(--item);background:var(--surface);flex:none}[aria-checked="true"] .cftop > i{border:7px solid var(--accent)}.cfyou{margin-left:auto;white-space:nowrap}.cfyou b{font-size:var(--t-head)}
+.cftag{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--ink);font-size:var(--t-tiny);font-weight:700;text-decoration:none}
+@media (min-width:521px){.sphead:has(.cftag){grid-template-columns:auto minmax(0,1fr);gap:18px}}
+/* the ? popups: text wraps; on phones the box is as wide as the card instead of running off the screen */
+.tipbox{white-space:normal}.tipbox a{color:var(--accent)}
+@media (max-width:640px){.panel > :first-child:has(.tip),.pctpair:has(.tip){position:relative}.panel > :first-child .tip,.panel > :first-child h2:has(.tip),.panel > :first-child > div:has(> h2 .tip){position:static}:root .panel > :first-child .tipbox{left:var(--px);right:var(--px);width:auto;top:48px}}
+.confpick button{grid-template-rows:auto 1fr auto;align-content:stretch}
 </style>
 </head>
 <body>
@@ -1811,7 +1824,7 @@ function pushOnline(){
     });
 }
 function progressSnapshot(){
-  const o = {all: progressOf(CURRICULUM.flatMap(x => x.cards))}; CURRICULUM.forEach(s => o[s.id] = progressOf(s.cards));
+  const o = {all: progressOf(CURRICULUM.flatMap(x => x.cards), 'strict'), e_all: progressOf(CURRICULUM.flatMap(x => x.cards), 'even')}; CURRICULUM.forEach(s => { o[s.id] = progressOf(s.cards, 'strict'); o['e_' + s.id] = progressOf(s.cards, 'even'); });
   // work done is stored next to it as w_<subject>
   const wa = workOf(CURRICULUM.flatMap(x => x.cards), true).pct; if (wa!=null) o.w_all = wa;
   CURRICULUM.forEach(s => { const w = workOf(s.cards, true).pct; if (w!=null) o['w_'+s.id] = w; });
@@ -2284,11 +2297,11 @@ function timelineSeries(metric){
   const keys = Object.keys(S.hist||{}).sort();
   const pts = []; let last = null; let ki = 0;
   const key = tlKey(metric);
-  while (ki < keys.length && keys[ki] < from){ const v0 = S.hist[keys[ki]][key]; if (v0!=null) last = v0; ki++; }
+  while (ki < keys.length && keys[ki] < from){ const v0 = histVal(keys[ki], key); if (v0!=null) last = v0; ki++; }
   const end = tlEnd();     // "To exams" runs the axis on to the last exam; days after today stay empty
   for (let d = from; d <= end; d = addDays(d,1)){
     if (d > today){ pts.push({d, v:null, future:true}); continue; }
-    while (ki < keys.length && keys[ki] <= d){ const v = S.hist[keys[ki]][key]; if (v!=null) last = v; ki++; }
+    while (ki < keys.length && keys[ki] <= d){ const v = histVal(keys[ki], key); if (v!=null) last = v; ki++; }
     let v = d===today ? tlNow(metric) : (d < start ? null : last);
     pts.push({d, v});
   }
@@ -2296,7 +2309,7 @@ function timelineSeries(metric){
 }
 function timelineHTML(){
   return `<section class="panel" id="tlpanel"><div class="row tl-head">
-      <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p><p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Results</b> are your mock, practice paper and exam marks as a percentage, with the grade beside them. Close to the confidence line means your ratings match your real marks.</p><p>Tap a name to show or hide it.</p>')}</h2></div>
+      <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point.</p><p><b>Learning done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Results</b> are your mock, practice paper and exam marks as a percentage, with the grade beside them. Well below the confidence line, your ratings may be a little generous.</p><p>Tap a name to show or hide it.</p>')}</h2></div>
       <div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div>
       <div class="row tl-ctrl"><div class="tl-toggles" role="group" aria-label="Lines">${TL_LINES.map(([v,l,c]) => `<button class="tl-tog" data-tlm="${v}" aria-pressed="${tlShow[v]}" style="--c:${c}"><i></i>${l}</button>`).join('')}${Object.keys(S.res||{}).length ? `<button class="tl-tog rdot" data-tlm="res" aria-pressed="${tlShow.res}" style="--c:${TL_RES}"><i></i>Results</button>` : ''}</div><select id="tlsubj" aria-label="Subject"><option value="all">Everything</option>${CURRICULUM.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
     <div class="tl-chart" id="tlchart"></div></section>`;
@@ -2782,11 +2795,12 @@ function renderHome(){
   <div class="homegrid2">
     ${monthPanel(today)}
     <div class="homecol">
-    <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
+    <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point. ${confMode()==='even' ? 'Every colour you move up adds 25%.' : 'You’ve chosen strict: each colour counts double the one before.'}</p>${stairsHTML(confMode())}<p><a href="#settings" data-confgo="1">${confMode()==='even' ? 'There’s a stricter way to count in Settings' : 'Change it in Settings'}</a></p>`)}${confMode()==='strict' ? '<a class="cftag" href="#settings" data-confgo="1" title="Strict counting is on. Change it in Settings">Strict</a>' : ''}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
+      ${!DEMO && confMode()==='even' && (S.settings.startedOn || '9') < '2026-12-30' && !(S.settings.hide || {}).evenNote ? '<p class="small muted spintro closable" style="margin:0">Confidence is now counted in even steps, so your percentages have changed. Your ratings haven’t.<button type="button" class="introx" data-hideintro="evenNote" aria-label="Close this note for good" title="Don’t show this again">×</button></p>' : ''}
       <div class="sp all cf"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="sr"> confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
-      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
+      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
     ${learnPanel()}
     </div>
   </div>
@@ -3876,7 +3890,6 @@ function bindNext(){
   on('tbreak', () => startBreak(5));
   on('tbrend', () => endBreak());
   on('keepfull', () => { S.settings.feel = Object.assign({}, S.settings.feel, {full:true}); if (!timerOpen()) current = null; save(); });
-  document.querySelectorAll('#view [data-hideintro]').forEach(b => b.onclick = () => { S.settings.hide = Object.assign({}, S.settings.hide, {[b.dataset.hideintro]: true}); b.closest('.spintro').remove(); save(true); });
   on('finish', () => { if (current.tab!=='rate') stopTimer(); setTab('rate'); });
   // "Do this now" on a planned box in the week calendar
   document.querySelectorAll('#view [data-wknow]').forEach(b => b.onclick = () => { const el = $('#view .session'); if (!el){ location.hash = '#study'; return; }
@@ -4009,14 +4022,49 @@ function counts(s){
     if (x.st==='review' && x.due<=today) k.due++; });
   return k;
 }
-/* progress: every spec point counts; very strong 100%, strong 50%, ok 25%, weak 12.5%, very weak 6.25%, not rated 0%. "Off" topics are left out. */
-const PW = {1:1, 1.5:0.5, 2:0.25, 2.5:0.125, 3:0.0625};
-function progressOf(cards){
-  let got = 0, n = 0;
+/* confidence: every spec point counts, not rated = 0%, "off" topics are left out. Two ways to count, chosen in Settings (30 Dec 2026):
+   even (the default): every colour up adds 25%; strict: each colour counts double the one before. Only percentages change, never the plan. */
+const PW = {even:{3:0, 2.5:.25, 2:.5, 1.5:.75, 1:1}, strict:{3:.0625, 2.5:.125, 2:.25, 1.5:.5, 1:1}};
+const confMode = () => S.settings.confScale==='strict' ? 'strict' : 'even';
+function progressOf(cards, mode, pts){   // pts: other ratings than today's (to look back)
+  let got = 0, n = 0; const W = PW[mode || confMode()];
   cards.forEach(c => { if (cs(c.id).st==='off') return;
-    c.p.forEach((_,i) => { n++; const v = snap(ptLvl(c,i)); got += v==null ? 0 : PW[v]; }); });
+    c.p.forEach((_,i) => { n++; const v = snap(pts ? pts[pk(c.id,i)] : ptLvl(c,i)); got += v==null ? 0 : W[v]; }); });
   return n ? Math.round(100*got/n) : 0;
 }
+// how much each colour counts, as a small staircase
+const stairsHTML = mode => `<span class="stairs" role="img" aria-label="${[3,2.5,2,1.5,1].map(v => `${LVNAME[v]} counts ${PW[mode][v]*100}%`).join(', ')}">${[3,2.5,2,1.5,1].map(v => `<span><b>${PW[mode][v]*100}%</b><i class="rag ${lvClass(v)}" style="height:${Math.max(3, Math.round(PW[mode][v]*60))}px"></i><small>${LVNAME[v]}</small></span>`).join('')}</span>`;
+const CONF_TEXT = {even:['Even', 'Every colour you move up adds the same, 25%. You see progress from the first session.'], strict:['Strict', 'Each colour counts double the one before. It grows slowly and only jumps near the end, for anyone who likes more pressure.']};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#view [data-hideintro]'); if (!b) return;   // × on a note: gone for good, on every device
+  S.settings.hide = Object.assign({}, S.settings.hide, {[b.dataset.hideintro]: true}); b.closest('.spintro').remove(); save(true); });
+function confSetHTML(){
+  const all = CURRICULUM.flatMap(x => x.cards), m = confMode();
+  return `<section class="panel" id="confset"><h2>How confidence is counted</h2><p class="small muted" style="margin:0">Changes the percentages in Stats, not your plan. You can switch at any time and nothing is lost.</p>
+    <div class="confpick" role="radiogroup" aria-label="How confidence is counted">${['even', 'strict'].map(k => `<button type="button" role="radio" aria-checked="${k===m}" data-conf="${k}"><span class="cftop"><i></i><b>${CONF_TEXT[k][0]}</b>${k==='even' ? '<span class="small muted">The normal way</span>' : ''}<span class="cfyou"><span class="small muted">You:</span> <b>${progressOf(all, k)}%</b></span></span><span class="small muted">${CONF_TEXT[k][1]}</span>${stairsHTML(k)}</button>`).join('')}</div></section>`;
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#view [data-conf],#view [data-confgo]'); if (!t) return;
+  if (t.dataset.confgo){ e.preventDefault(); location.hash = '#settings'; setTimeout(() => { const el = document.getElementById('confset'); if (el) el.scrollIntoView({block:'center'}); }, 60); return; }
+  if (t.dataset.conf===confMode()) return;
+  if (t.dataset.conf==='strict') S.settings.confScale = 'strict'; else S.settings.confScale = 'even';
+  save(true); document.getElementById('confset').outerHTML = confSetHTML(); document.querySelector(`#confset [data-conf="${confMode()}"]`).focus({preventScroll:true}); });
+document.addEventListener('keydown', e => { const t = e.target.matches && e.target.matches('#view [data-conf]') && e.target; if (!t || !/^Arrow/.test(e.key)) return;
+  e.preventDefault(); const o = document.querySelector(`#confset [data-conf]:not([data-conf="${t.dataset.conf}"])`); if (o) o.click(); });
+/* Stats history: each day keeps both counts, strict under the subject's id (as before) and even under e_<id>. Days from before 30 Dec 2026 only
+   have strict: their even count is worked out by undoing the later sessions (every session keeps the ratings before it). Where that doesn't give
+   the strict figure saved that day (a topic rated by hand since), even is scaled by the same amount. */
+let evenPast = null;
+function evenOn(d, key){
+  const sig = todayStr() + '|' + S.log.length + '|' + CURRICULUM.map(x => x.id).join();
+  if (!evenPast || evenPast.sig!==sig){
+    const m = {}, pts = {}; CURRICULUM.forEach(sb => sb.cards.forEach(c => c.p.forEach((_, i) => { pts[pk(c.id, i)] = ptLvl(c, i); })));
+    const days = Object.keys(S.hist||{}).filter(x => S.hist[x].e_all==null).sort().reverse(), log = S.log.slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); let li = log.length - 1;
+    days.forEach(day => { while (li >= 0 && log[li].d > day){ Object.entries(log[li].prevPts || {}).forEach(([k, v]) => { pts[k] = v; }); li--; }
+      const o = m[day] = {}, one = (k, cards) => { const was = S.hist[day][k]; if (was==null) return; const st = progressOf(cards, 'strict', pts), ev = progressOf(cards, 'even', pts); o[k] = Math.min(100, st ? Math.round(ev * was / st) : was); };
+      one('all', CURRICULUM.flatMap(x => x.cards)); CURRICULUM.forEach(sb => one(sb.id, sb.cards)); });
+    evenPast = {sig, m}; }
+  return (evenPast.m[d] || {})[key] ?? null;
+}
+const histVal = (d, key) => key.startsWith('w_') || confMode()==='strict' ? S.hist[d][key] : S.hist[d]['e_' + key] ?? evenOn(d, key);
 /* work done: minutes. A topic from scratch (very weak, never studied) takes about FULL_MIN with this plan:
    45 revise + 30 revise again + 30 revise again + 35 of refreshers. What's left depends on where the topic is now;
    the difference is the time it would have taken to get you to where you are. Unrated and "off" topics are left out. */
@@ -4053,7 +4101,7 @@ const PIE_COLS = ['#5aa9ff','#c6f432','#ff9f43','#b78cff','#2dd4bf','#f472b6','#
 function learnPanel(){
   const sp = spentBy(), total = Object.values(sp).reduce((a, b) => a + b, 0);
   const tabs = `<div class="seg ldtabs" role="group" aria-label="Show">${[['subj','By subject'],['pie','Time split']].map(([k,l]) => `<button type="button" data-ldtab="${k}" aria-pressed="${ldTab===k}">${l}</button>`).join('')}</div>`;
-  const tip = tipHTML('What does this show?', '<p><b>Learned</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p><p><b>Spent</b> is the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p><p><b>Time split</b> shows how all the time you’ve spent is shared between your subjects.</p>');
+  const tip = tipHTML('What does this show?', '<p><b>The percentage</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. A subject shows a figure once at least half of it is rated.</p><p><b>The hours</b> are the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p><p><b>Time split</b> shows how all the time you’ve spent is shared between your subjects.</p>');
   let body;
   if (ldTab==='pie'){
     const rows = CURRICULUM.map((sb, i) => ({sb, m: sp[sb.id]||0, col: PIE_COLS[i % PIE_COLS.length]})).filter(x => x.m > 0).sort((a,b) => b.m - a.m);
@@ -4369,6 +4417,7 @@ function renderPlan(){
         <div class="paprow paphead small muted"><span>Paper</span><span>Mock</span><span>Exam</span><span></span></div>
         <div class="paprows">${(s.papers[x.id]||[]).map(q => paperRow(q)).join('')}</div>
         <button class="btn small ghost" data-addpaper="${x.id}">+ Add paper</button></div>`).join('')}</div></section>
+    ${confSetHTML()}
     <div class="acctgrid">
     ${remindPanel()}
     <section class="panel" id="backup"><h2>Download your data</h2>
@@ -4659,7 +4708,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 09:39';
+const APP_VER = '2026-12-30 09:56';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

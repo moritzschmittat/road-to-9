@@ -57,7 +57,10 @@ to-dos, rating history.
 
 **Two progress measures**
 
-- Confidence: per spec point, very strong 100%, strong 50%, OK 25%, weak 12.5%, very weak 6.25%.
+- Confidence: average over every spec point, not rated = 0%. Even (default since 30 Dec 2026, for everyone): very weak 0%, weak 25%, OK 50%,
+  strong 75%, very strong 100%. Strict (Settings, "How confidence is counted", `S.settings.confScale`): 6.25%, 12.5%, 25%, 50%, 100%.
+  It only changes percentages, never the plan. `S.hist` keeps both per day (strict under the id, even under `e_<id>`); older days are
+  worked out from the sessions (`evenOn`). The "rate more strictly" hint next to a mock mark always uses strict.
 - Learning done: time behind you ÷ total time, where a topic from scratch costs 140 min with this
   plan. Unrated and "off" topics are left out.
 
