@@ -1335,13 +1335,13 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @container (max-width:115px){.wk-n b{margin-right:0}:root .wk-s .wk-k .rag{width:12px;height:12px}.wk-t,.wk-in{hyphens:auto;hyphenate-limit-chars:12 4 4}}
 @container (max-width:170px){.wk-s summary{padding:8px}.wk-in{padding:0 8px 10px}:root .wk-s .wk-k{gap:4px}:root .wk-s .wk-in .sd-pts,:root .wk-s .wk-in .sd-pts.nomin{display:block}
  :root .wk-s .wk-in .sd-pts li{display:block;margin-top:var(--s-close)}:root .wk-s .wk-in .sd-pts li > .rag{display:inline-block;margin-right:6px;vertical-align:0}:root .wk-s .wk-in .sd-pts li > span:last-child{display:block}}
-/* a day's button: top right; beside the hours when the column is too narrow for that */
+/* a day's button: top right; under the date when the column is too narrow for that. The day's total is under its cards, like a sum */
 @media (min-width:700px){.wk-day{container:wkday/inline-size}.wk-h{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s-close);align-items:start}.wk-meta{display:contents}.wk-meta > *{grid-column:1/-1;justify-self:start}
  .wk-date{grid-column:1;grid-row:1}:root .wk-h .wk-ov{grid-column:2;grid-row:1;margin:0;white-space:nowrap}.wk-l{grid-row:2}.wk-time{grid-row:3}
- @container wkday (max-width:192px){.wk-date{grid-column:1/-1}.wk-meta > .wk-time{grid-column:1}:root .wk-h .wk-ov{grid-column:2;grid-row:3;margin-top:5px}.wk-time{align-self:center}}
- @container wkday (max-width:225px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-date{grid-column:1/-1}.wk-h:has(.wk-ov:not([data-n="0"])) .wk-time{grid-column:1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:2;grid-row:3;margin-top:5px}.wk-time{align-self:center}}
- @container wkday (max-width:150px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-time{grid-column:1/-1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
+ @container wkday (max-width:192px){.wk-date{grid-column:1/-1}:root .wk-h .wk-ov{grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
+ @container wkday (max-width:225px){.wk-h:has(.wk-ov:not([data-n="0"])) .wk-date{grid-column:1/-1}:root .wk-h .wk-ov:not([data-n="0"]){grid-column:1/-1;grid-row:4;justify-self:start;margin-top:var(--s-close)}}
 }
+.wk-sum{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-close);border-top:2px solid var(--ink);padding:6px 2px 0;margin-top:4px;font-size:var(--t-text);font-variant-numeric:tabular-nums}.wk-sum b{font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4410,7 +4410,6 @@ function weekHTML(){
     const info = dayInfo(d);
     const done = S.log.map((l, i) => [l, i]).filter(([l]) => l.d===d).map(([l, i]) => ({n: l.t==='paper' ? {type:'paper', sid:l.s, cards:[]} : {type:l.t, cards:l.c, mins:l.mins, cm:l.cm, multi:l.multi}, r:l.r, i}));
     const plan = d >= today ? (d===today ? (current && TAB()!=='skip' ? [current] : []).concat(extraDay===today && TAB()!=='skip' ? extraQ : [], todayRest || []) : mixDay(fc[d]||[], startKind(d))) : [];
-    total += planDoneOn(d) + plan.reduce((x,n) => x + (n.mins || 45), 0);
     const item = (n, r, planned, now, li) => { const L = sessLabel(n);
       // a done box that is the topic's latest session says when the plan brings it back
       const bid = !planned && !n.multi && li != null && n.cards && n.cards.length ? n.cards[0] : null;
@@ -4426,14 +4425,17 @@ function weekHTML(){
       : [{n, r}]).map(x => ({...x, now: n === current}));
     const splitDone = x => split(x.n, x.r).map(y => ({...y, i: x.i}));
     const dm = doneOn(d);
+    // the day's total is exactly what its cards add up to
+    const sum = [...done.map(x => x.n), ...plan].flatMap(n => split(n, null)).reduce((a, x) => a + +(sessLabel(x.n).k.match(/(\d+) min/) || [0, 0])[1], 0);
+    total += sum;
     const missed = '';   // no 'not done' line: past days only show what was done
     return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
       <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span></span>
-        <div class="wk-meta"><div class="wk-l">${esc(info.label)}</div><div class="wk-time">${info.target ? (d <= today && dm ? `${fmtMin(dm)} of ${fmtMin(info.target)}` : fmtMin(info.target)) : (dm ? fmtMin(dm) : 'No study time')}</div>${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
+        <div class="wk-meta"><div class="wk-l">${esc(info.label)}</div>${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div>
         ${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">${info.skippedDay ? 'Undo skip' : 'Undo change'}</button>`
           : info.target===0 ? `<button class="wk-ov" data-wkov="${d}" data-n="90">Study instead</button>` : `<button class="wk-ov" data-wkov="${d}" data-n="0">Skip day</button>`) : ''}</div>
-      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul></div>`;
+      <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum ? `<div class="wk-sum"><span>Total</span><b>${fmtMin(sum)}</b></div>` : ''}</div>`;
   }).join('');
   return `<section class="panel"><div class="row" style="justify-content:space-between">
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
