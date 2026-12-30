@@ -298,7 +298,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split flip">
-  {shot('progress', 1200, 870, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
+  {shot('progress', 1200, 866, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
   <div>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">

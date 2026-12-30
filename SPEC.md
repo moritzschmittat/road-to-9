@@ -447,5 +447,6 @@ Phones: the month in Stats shows day and minutes only; goal and holiday are in t
 - Every card with a title has a header on a very light tint (`--zone`: #f1f5f9 by day, #122234 at night), and its buttons sit in a footer on
   the same tint. The content between is on the plain card colour. No lines.
 - Header = the title plus controls that belong to the whole card (days switch, legend, Add a result). Footer = only buttons for the whole card.
+- A card's question mark sits at the far right of its header. Strict counting shows no tag in Stats; the question mark says which count is on.
 - Cards without a title (the four tiles in Stats) stay plain. Set-up: the steps are the header, Back/Next the footer. Subject pages: each section's column has a header.
 - New cards: put the title first (`h2`, or a `.row` with one) and give the button row `.pfoot`; the padding variables `--px --pt --pb` do the rest.
