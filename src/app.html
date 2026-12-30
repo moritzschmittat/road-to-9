@@ -1253,6 +1253,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .ob > .obnav,:root[data-theme="dark"] .ob > .obnav{order:9;background:var(--zone);margin:0 calc(var(--px) * -1) calc(var(--py) * -1);padding:12px var(--px);border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
 .ob > .obnav .btn:not(.primary){background:var(--surface)}.ob > #obmsg:empty{display:none}
 :root .bcol-h{background:var(--zone);border-bottom:0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
+/* Stats: the numbers carry no words; Confidence has one number, so its bars run further than the ones below (wider again when mock marks stand beside it) */
+.sp .pp{position:relative}@media (min-width:521px){:root .sp.cf{grid-template-columns:150px minmax(0,1fr) 72px}:root .panel:has(.sp.cf .ppl) .sp.cf{grid-template-columns:150px minmax(0,1fr) 168px}}
 </style>
 </head>
 <body>
@@ -2781,10 +2783,10 @@ function renderHome(){
     ${monthPanel(today)}
     <div class="homecol">
     <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point: very strong counts 100%, strong 50%, OK 25%, weak 12.5% and very weak 6.25%.</p>`)}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
-      <div class="sp all"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="ppl">confident</small></span></span></div>
+      <div class="sp all cf"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="sr"> confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
-      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="ppl">confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
+      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards) - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards) - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
     ${learnPanel()}
     </div>
   </div>
@@ -4064,8 +4066,8 @@ function learnPanel(){
         <ul class="pieleg">${rows.map(x => `<li><i style="background:${x.col}"></i><span class="pn">${icon(x.sb.id,15)}${esc(x.sb.name)}</span><b>${Math.round(100*x.m/total)}%</b><span class="muted">${fmtMin(x.m)}</span></li>`).join('')}</ul></div>`;
     }
   } else {
-    body = `${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="ppl">learned</small></span><span>${spentHTML(total, 'mid')}<small class="ppl">spent</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
-      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="ppl">learned</small></span><span>${spentHTML(sp[sb.id]||0)}<small class="ppl">spent</small></span></span></a>`; }).join('')}</div>`;
+    body = `${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="sr"> learned</small></span><span>${spentHTML(total, 'mid')}<small class="sr"> of study</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
+      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="sr"> learned</small></span><span>${spentHTML(sp[sb.id]||0)}<small class="sr"> of study</small></span></span></a>`; }).join('')}</div>`;
   }
   return `<section class="panel" id="ldpanel"><div class="ldhead"><h2>Learning done${tip}</h2>${tabs}</div>${body}</section>`;
 }
