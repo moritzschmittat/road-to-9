@@ -268,7 +268,7 @@ def features():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('multi', 1800, 1830, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
+  {shot('multi', 1800, 1816, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
   <div>
     <h2>Several topics, one session</h2>
     <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>

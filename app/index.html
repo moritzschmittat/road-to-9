@@ -282,7 +282,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
   .clock{font-size:var(--t-title)}
 }
 /* multi-topic session: the topic list looks like a subject's page in Stats, one card per section */
-.mttop{display:flex;align-items:center;gap:var(--s-row);flex-wrap:wrap}.mttop h2{font-size:var(--t-title);margin:0 auto 0 0}.mttop .mtx{font-size:var(--t-head);min-width:40px}
+.mttop{display:flex;align-items:center;gap:var(--s-row);flex-wrap:wrap}.mttop h2{font-size:var(--t-title);margin:0 auto 0 0}
 .mtp{display:grid;gap:var(--s-row)}.mtp > p{margin:0}
 .mtpills{display:flex;gap:var(--s-close);flex-wrap:wrap}.mtpills button{display:inline-flex;align-items:center;gap:var(--s-close);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:inherit;font-size:var(--t-small);font-weight:700;padding:8px 14px;min-height:40px;cursor:pointer}
 .mtpills button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.mtpills button[aria-pressed="true"] svg{color:inherit}
@@ -341,21 +341,12 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .swatches button[aria-pressed="true"]{outline:2px solid var(--ink)}
 .swatches .clr{width:auto;padding:0 8px;background:var(--sunk);color:var(--muted);font-family:var(--f-body);font-size:var(--t-small)}
 .studybtn{margin-left:auto;background:var(--accent)!important;color:var(--accent-ink)!important;padding:6px 12px!important;font-size:var(--t-small)!important;border-radius:10px!important}
-.bch-f{display:flex;justify-content:space-between;align-items:center;gap:var(--s-close);flex-wrap:wrap}
-.bch-f .ctrl{display:flex;gap:4px}
 .more{position:relative;margin-left:auto}
 .more summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:0 9px;font-weight:700;color:var(--muted);line-height:22px}
 .more summary::-webkit-details-marker{display:none}
 .more[open] summary{color:var(--ink);border-color:var(--muted)}
-.bch-f .moremenu{position:absolute;right:0;bottom:30px;z-index:20;flex-direction:column;gap:4px;background:#121e2c;border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);min-width:170px}
-.bch-f .ctrl.moremenu button{text-align:left;border:0;padding:7px 10px;font-size:var(--t-small);white-space:nowrap}
-.bch-f .ctrl.moremenu button[aria-pressed="true"]::before{content:"✓ "}
 .panel.setup.parkp{border-color:var(--lv2)}
 .parklist{display:grid;gap:var(--s-close)}.parklist summary{cursor:pointer;font-weight:700;display:flex;gap:var(--s-close);align-items:center;list-style:none}.parklist summary::-webkit-details-marker{display:none}.parklist summary::after{content:'▸';color:var(--muted);transition:transform .15s}.parklist details[open] summary::after{transform:rotate(90deg)}.parklist .row{margin-top:var(--s-close)}
-.bch-f .ctrl button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:6px;padding:2px 8px;font-size:var(--t-small);font-weight:700}
-.bch-f .ctrl button[aria-pressed="true"]{background:var(--sunk);color:var(--ink);border-color:var(--ink)}
-.histbtn{border:0;background:none;color:var(--accent);font:inherit;font-size:var(--t-small);font-weight:700;cursor:pointer;padding:2px 4px;margin-left:auto;margin-right:6px}
-.histbtn[aria-expanded="true"]{text-decoration:underline}
 .thist{margin-top:var(--s-close);padding:10px;border-radius:8px;background:var(--sunk);display:flex;flex-direction:column;gap:var(--s-close)}
 .htodo{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;white-space:pre-wrap}
 .htodo b{display:block}
@@ -1149,7 +1140,6 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 :root .paprows{display:grid;gap:var(--s-close)}:root .paprows .paprow + .paprow{border-top:0;margin-top:0;padding-top:0}
 body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-box);padding:10px 16px}
 /* items */
-:root .bch-f .moremenu{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}
 :root .ob{border-radius:var(--r)}.obnav{align-items:center}.gstudy i{flex:none}.sprow small small{font-size:1em}:root .resform{padding:16px 18px 18px}:root .gmembers li{padding:9px 14px}
 :root input:not([type=checkbox]):not([type=radio]):not([type=range]),:root select,:root textarea,:root .minf,:root .wk-s,:root .mtopt,:root .gs,:root .mocksub,:root #aitext{background-color:var(--surface);border:1px solid var(--item);border-radius:var(--r-item);color:var(--ink)}
 :root .minf input:not([type=checkbox]):not([type=radio]):not([type=range]){border:0;background:transparent;border-radius:0}
@@ -1385,7 +1375,22 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .mtlv.bypts button{opacity:.35;border-color:transparent}.mtlv.bypts button:is(:hover,:focus-visible){opacity:1}
 /* Add topic: subject as an icon at the top right (name on hover), the next date with a calendar sign */
 .mtlist,.mtopt{position:relative}.mtopt .mtot{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--ink)}.mtot b{min-width:0;overflow-wrap:anywhere}.mtopt .mtoi{flex:none;display:flex;color:var(--accent)}
-.mtopt .mtod{display:flex;align-items:center;gap:6px;margin-top:2px}.mtod svg{flex:none}
+.mtod{display:flex;align-items:center;gap:6px;width:fit-content}.mtopt .mtod{margin-top:2px}:root .bch-when{margin-left:0;margin-top:0}.mtod svg{flex:none}
+.chf .chx{display:flex;flex-wrap:wrap;gap:var(--s-close);margin-left:auto}
+/* the columns are boxes like a day in the calendar: light grey, 12 px inside, the colour as their header, white items with 10/12 px */
+:root .moretab{margin-top:var(--s-close)}:root .mtcol{background:var(--box);border-radius:var(--r-box,14px);padding:12px;gap:var(--s-close)}
+:root .mtcol .mth{margin:-12px -12px 4px;padding:10px 14px;border-radius:var(--r-box,14px) var(--r-box,14px) 0 0}
+:root .mtopt{padding:10px 12px}:root .mtnone{padding:4px 2px}:root .mtall{padding:4px 2px 0}
+:root .moretab.seven{gap:8px}:root .seven .mtcol{padding:8px}:root .seven .mtcol .mth{margin:-8px -8px 0;padding:10px}:root .seven .mtopt{padding:8px 9px}.seven .mtoi svg{width:16px;height:16px}.seven .mtot{gap:4px!important}
+@media (max-width:760px){.chf .chx{margin-left:0}}
+.htip{position:fixed;z-index:9999;pointer-events:none;max-width:260px;padding:5px 11px;border-radius:9px;background:var(--ink);color:var(--surface);font-size:var(--t-small);font-weight:700;line-height:1.3;box-shadow:0 6px 20px rgba(0,0,0,.25)}.htip[hidden]{display:none}[data-tip]{cursor:help}button [data-tip],[data-mday] [data-tip]{cursor:inherit}
+/* subject page: the menu sits at the right of the date line and holds everything you can do with a topic; more air around the lines between topics */
+:root .bch-when{display:flex;justify-content:space-between;align-items:center;gap:var(--s-close)}.bmore{font-weight:400;flex:none}:root .bmore > summary{padding:0 10px;line-height:26px;color:var(--ink)}
+.bmore .moremenu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);box-shadow:0 12px 30px -8px rgba(0,0,0,.4)}.bmore.up .moremenu{top:auto;bottom:calc(100% + 4px)}
+.bmore .ctrl{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+:root .bmore .moremenu button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:8px!important;font-size:var(--t-small);font-weight:400;line-height:1.3;color:var(--ink);white-space:nowrap}:root .bmore .moremenu button:is(:hover,:focus-visible){background:var(--box)}:root .bmore .moremenu button:focus-visible{outline:2px solid var(--accent)}
+:root .bmore .moremenu .studybtn{background:none!important;padding:9px 10px!important;color:var(--accent)!important;font-weight:700;margin:0}:root .bmore .moremenu .studybtn:is(:hover,:focus-visible){background:var(--accent-soft)!important}.bmore [aria-pressed="true"]::before{content:"✓ "}
+:root .bchunk{padding:18px 14px 20px}.bchunk.dim:has(.bmore[open]){opacity:1}
 </style>
 </head>
 <body>
@@ -2590,7 +2595,8 @@ function streak(){
 }
 /* small "?" that opens a short explainer */
 function tipHTML(label, body){ return `<details class="tip"><summary aria-label="${esc(label)}" title="${esc(label)}">?</summary><div class="tipbox">${body}</div></details>`; }
-document.addEventListener('click', e => document.querySelectorAll('details.tip[open], details.howto[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('click', e => document.querySelectorAll('details.tip[open], details.howto[open], details.bmore[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('details.bmore[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 function tile(title, sub, st){
   const pct = st.planned ? Math.min(100, Math.round(100*st.done/st.planned)) : 0;
   return `<div class="tile"><div class="eyebrow">${esc(title)}</div>
@@ -2669,6 +2675,13 @@ const holSeason = p => { const n = p.name || '', m = +(p.from || '').slice(5, 7)
   return /christmas|xmas|new year/i.test(n) ? 'xmas' : /easter|spring|whitsun|\bmay\b/i.test(n) ? 'spring' : /summer|june|july|august/i.test(n) ? 'summer' : /autumn|october/i.test(n) ? 'autumn' : /winter|february/i.test(n) ? (m===12 ? 'xmas' : 'snow')
     : m===12 ? 'xmas' : m<=2 ? 'snow' : m<=5 ? 'spring' : m<=8 ? 'summer' : 'autumn'; };
 const holKind = (b, d) => b.kind==='mocks' || (b.kind==='holiday' && /\b(exams?|mocks?)\b/i.test(b.label)) ? 'exam' : b.kind==='holiday' ? holSeason(S.settings.periods.find(p => d>=p.from && d<=p.to) || {name:b.label, from:d}) : '';
+// Names of icons (holidays, subjects): shown at once under the pointer, or for two seconds after a tap. One label for the page, so nothing can cut it off.
+(() => { let tip, h; const hide = () => { clearTimeout(h); if (tip) tip.hidden = true; };
+  document.addEventListener('pointerover', e => { const t = e.target.closest && e.target.closest('[data-tip]'); if (!t){ if (e.pointerType==='mouse') hide(); return; }
+    if (!tip){ tip = document.createElement('div'); tip.className = 'htip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip); }
+    clearTimeout(h); tip.textContent = t.dataset.tip; tip.hidden = false; const r = t.getBoundingClientRect(), w = tip.offsetWidth, up = r.top - tip.offsetHeight - 6;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width/2 - w/2)) + 'px'; tip.style.top = (up > 8 ? up : r.bottom + 6) + 'px'; if (e.pointerType!=='mouse') h = setTimeout(hide, 2000); });
+  addEventListener('scroll', hide, true); document.addEventListener('click', e => { if (e.pointerType==='mouse' || !(e.target.closest && e.target.closest('[data-tip]'))) hide(); }); })();
 const holIcon = (k, label) => `<svg class="mhol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${HOLI[k]}</svg>`;
 function monthGrid(today, first){
   first = first || today.slice(0,8)+'01'; const start = mondayOf(first);
@@ -2683,7 +2696,7 @@ function monthGrid(today, first){
     else if (d < today || (d===today && dn > 0)) cls = t===0 ? (dn ? 'met' : 'off') : dn>=t ? 'met' : dn>0 ? 'part' : 'miss';   // today updates as soon as something is done
     else if (t===0) cls = 'off';
     const tap = cls !== 'pre';
-    cells += `<div class="mday ${cls} ${inM?'':'out'} ${d===today?'now':''}${mOpen===d ? ' open' : ''}"${tap ? ` data-mday="${d}" role="button" tabindex="0" aria-expanded="${mOpen===d}"` : ''} title="${esc(fmtDay(d))}${hol ? ' · ' + esc(hol) : ''}${cls==='fut' ? ': ' + t + ' min planned' : cls==='pre' ? '' : ': ' + dn + ' min studied' + (t ? ' of ' + t + ' scheduled' : '')}"><span class="mtop"><span class="md">${parse(d).getUTCDate()}</span>${hk ? holIcon(hk, hol) : ''}</span><span class="mc">${cls==='pre' ? '' : cls==='fut' ? (t ? `<b>${t}</b><small>min</small>` : '') : (t || dn) ? `<b>${dn}</b><small>${t ? '/' + t + ' ' : ''}min</small>` : ''}</span></div>`;
+    cells += `<div class="mday ${cls} ${inM?'':'out'} ${d===today?'now':''}${mOpen===d ? ' open' : ''}"${tap ? ` data-mday="${d}" role="button" tabindex="0" aria-expanded="${mOpen===d}"` : ''} title="${esc(fmtDay(d))}${hol ? ' · ' + esc(hol) : ''}${cls==='fut' ? ': ' + t + ' min planned' : cls==='pre' ? '' : ': ' + dn + ' min studied' + (t ? ' of ' + t + ' scheduled' : '')}"><span class="mtop"><span class="md">${parse(d).getUTCDate()}</span>${hk ? `<span class="wk-hol" data-tip="${esc(hol)}" title="">${holIcon(hk, hol)}</span>` : ''}</span><span class="mc">${cls==='pre' ? '' : cls==='fut' ? (t ? `<b>${t}</b><small>min</small>` : '') : (t || dn) ? `<b>${dn}</b><small>${t ? '/' + t + ' ' : ''}min</small>` : ''}</span></div>`;
     if (i % 7 === 6 && mOpen && mOpen >= addDays(d, -6) && mOpen <= d) cells += `<div class="mdetail" id="mdetail">${dayDetailHTML(mOpen, today)}</div>`;   // the open day's row, under its week
   }
   return `<div class="mgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x => `<div class="mh">${x}</div>`).join('')}${cells}</div>
@@ -3137,22 +3150,27 @@ function showSaved(){
    Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong.
    Topics not rated yet have a column of their own (0), in the order of the course, as long as there are any. */
 const MORE_MIN = {0:FIRST_LOOK, 3:45, 2.5:30, 2:20, 1.5:10, 1:5};
+let pickMu = false, pickUn = false;   // Add topic: the Muted and Not rated columns, off until asked for
 const chooseOpen = new Set();   // the confidence columns shown in full, any number at once
 const CALICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>';
-const optTop = (id, showSub) => `<span class="mtot"><b>${esc(CARD[id].n)}</b>${showSub ? `<span class="mtoi" title="${esc(SUBJ[CARD[id].sid].name)}">${icon(CARD[id].sid, 18)}<span class="sr">${esc(SUBJ[CARD[id].sid].name)}</span></span>` : ''}</span>`;
-const optDate = (txt, tip) => `<span class="mtod" title="${esc(tip)}">${CALICON}<span aria-hidden="true">${esc(txt)}</span><span class="sr">${esc(tip)}</span></span>`;
+const optTop = (id, showSub) => `<span class="mtot"><b>${esc(CARD[id].n)}</b>${showSub ? `<span class="mtoi" data-tip="${esc(SUBJ[CARD[id].sid].name)}">${icon(CARD[id].sid, 18)}<span class="sr">${esc(SUBJ[CARD[id].sid].name)}</span></span>` : ''}</span>`;
+const optDate = (txt, tip) => `<span class="mtod" data-tip="${esc(tip)}">${CALICON}<span aria-hidden="true">${esc(txt)}</span><span class="sr">${esc(tip)}</span></span>`;
 const nextShort = id => { const t = nextLine(id).replace(/^Next: (refresher|revising again|revision),? /, '').replace(/^on /, '').replace(/^not in the next 8 weeks$/, 'in over 8 weeks'); return t[0].toUpperCase() + t.slice(1); };   // only the day; the kind is in the hover text
 function pickerHTML(){
   const np = nextPlanned(), now = current && current.cards ? current.cards : [];
   const qd = extraDay===todayStr() ? extraQ.flatMap(n => n.cards || []) : [];
   const pool = CURRICULUM.flatMap(sb => sb.cards).filter(c => studyPlan(c.id) && !now.includes(c.id) && !qd.includes(c.id) && !muted(c.id));
   const mlist = muteList().filter(id => !chooseSid || CARD[id].sid===chooseSid);
-  const n = sid => pool.filter(c => !sid || c.sid===sid).length;
   const lv = c => cs(c.id).lvl==null ? 0 : snap(cs(c.id).lvl);
-  const cols = [...(pool.some(c => !lv(c)) ? [0] : []), 3, 2.5, 2, 1.5, 1].map(v => ({v, l: pool.filter(c => (!chooseSid || c.sid===chooseSid) && lv(c)===v)
+  const inS = sid => pool.filter(c => !sid || c.sid===sid), nUn = inS(chooseSid).filter(c => !lv(c)).length;
+  const only = sid => inS(sid).every(c => !lv(c));   // nothing rated yet: the unrated topics are all there is, so they show without the button
+  const showUn = pickUn || only(chooseSid);
+  const n = sid => inS(sid).filter(c => pickUn || lv(c) || only(sid)).length;   // counts match what is listed
+  const cols = [...(nUn && showUn ? [0] : []), 3, 2.5, 2, 1.5, 1].map(v => ({v, l: pool.filter(c => (!chooseSid || c.sid===chooseSid) && lv(c)===v)
     .sort((a, b) => (np[a.id] || '9999').localeCompare(np[b.id] || '9999') || (v ? a.n.localeCompare(b.n, 'en', {numeric: true}) : 0))}));
-  return `<div class="chf" role="group" aria-label="Subject">${[null, ...CURRICULUM.map(x => x.id)].map(id => `<button type="button" class="${n(id) ? '' : 'z'}" data-chsub="${id || ''}" aria-pressed="${(chooseSid || null)===id}">${id ? icon(id, 15) + esc(SUBJ[id].name) : 'All subjects'}<span class="chn2">${n(id)}</span></button>`).join('')}</div>
-    <div class="moretab" style="--mtn:${cols.length + (mlist.length ? 1 : 0)}">${mlist.length ? `<div class="mtcol mtmuted">
+  return `<div class="chf" role="group" aria-label="Subject">${[null, ...CURRICULUM.map(x => x.id)].map(id => `<button type="button" class="${n(id) ? '' : 'z'}" data-chsub="${id || ''}" aria-pressed="${(chooseSid || null)===id}">${id ? icon(id, 15) + esc(SUBJ[id].name) : 'All subjects'}<span class="chn2">${n(id)}</span></button>`).join('')}
+      ${mlist.length || (nUn && !only(chooseSid)) ? `<span class="chx">${mlist.length ? `<button type="button" data-pickshow="mu" aria-expanded="${pickMu}">${pickMu ? 'Hide' : 'Show'} muted<span class="chn2">${mlist.length}</span></button>` : ''}${nUn && !only(chooseSid) ? `<button type="button" data-pickshow="un" aria-expanded="${pickUn}">${pickUn ? 'Hide' : 'Show'} unrated<span class="chn2">${nUn}</span></button>` : ''}</span>` : ''}</div>
+    <div class="moretab${cols.length + (mlist.length && pickMu ? 1 : 0) > 6 ? ' seven' : ''}" style="--mtn:${cols.length + (mlist.length && pickMu ? 1 : 0)}">${mlist.length && pickMu ? `<div class="mtcol mtmuted">
       <div class="mth"><b>Muted</b><span>${mlist.length}</span></div>
       ${mlist.map(id => `<div class="mtopt mtm">${optTop(id, !chooseSid)}${optDate(fmtShort(S.settings.mute[id]), 'Muted, back on ' + fmtShort(S.settings.mute[id]))}<button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen.has(c.v), show = open ? c.l : c.l.slice(0, 3);
       return `<div class="mtcol v${String(c.v).replace('.', '')}${open ? ' open' : ''}" style="--c:var(--${c.v ? lvClass(c.v).replace('lv-', 'lv') : 'sunk'})">
@@ -3383,8 +3401,7 @@ function mtPickHTML(){
   const busy = !done && !mt.edit && current && timerOpen();
   const pill = (attr, on, label) => `<button type="button" ${attr} aria-pressed="${on}">${label}</button>`;
   return `<section class="panel mtp"><div class="mttop"><h2>${mt.edit ? 'Edit topics' : 'Multi-topic session'}</h2>
-      ${mt.edit ? '' : `<div class="seg" role="group" aria-label="When">${pill('data-mtmode="now"', !done, 'Start now')}${pill('data-mtmode="done"', done, 'Already done')}</div>`}
-      <button type="button" class="btn small ghost mtx" id="mtclose" aria-label="Close">×</button></div>
+      ${mt.edit ? '' : `<div class="seg" role="group" aria-label="When">${pill('data-mtmode="now"', !done, 'Start now')}${pill('data-mtmode="done"', done, 'Already done')}</div>`}</div>
     <p class="muted">${mt.edit ? 'Tick the topics you’re covering. The timer keeps going.' : done ? 'Studied somewhere else, for example with ChatGPT or on paper? Tick what you covered, then rate each topic.' : 'Pick a subject, then tick the topics you want to cover. Study or test yourself however you like, then rate each topic at the end.'}</p>
     ${busy ? `<div class="openwarn" role="note"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10.5v4.2M12 17.4v.1"/></svg>
       <p><b>You already have a session open: ${esc(sessLabel(current).t)}, ${clockText(timer.used)}.</b> If you start a new one, it pauses and stays in your plan. <button type="button" class="linkbtn" id="mtresume">Continue with it</button></p></div>` : ''}
@@ -3472,7 +3489,6 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (b.id==='mtopen') return mtOpen();
   if (b.id==='mtedit' && mt) return mtClose();
   if (mt && b.closest('.mtp')){
-    if (b.id==='mtclose') return mtClose();
     if (b.id==='mtgo') return mtStart();
     if (b.id==='mtresume'){ mt = null; if (current){ current.tab = 'timer'; timer.running ? render() : toggleTimer(); } window.scrollTo(0, 0); return; }   // back to the open session, timer going
     if (d.mtmode){ mt.mode = d.mtmode; return keep(); }
@@ -4054,6 +4070,7 @@ function bindNext(){
     document.querySelectorAll('#view .mtcol.open').forEach(c => at[c.querySelector('.mtall').dataset.mall] = c.querySelector('.mtlist').scrollTop);   // the others stay where they were scrolled to
     if (!chooseOpen.delete(v)) chooseOpen.add(v); render(); window.scrollTo(0, y);
     document.querySelectorAll('#view .mtcol.open').forEach(c => { c.querySelector('.mtlist').scrollTop = at[c.querySelector('.mtall').dataset.mall] || 0; }); });
+  document.querySelectorAll('#view [data-pickshow]').forEach(b => b.onclick = () => { const y = window.scrollY, k = b.dataset.pickshow; if (k==='mu') pickMu = !pickMu; else pickUn = !pickUn; render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-chsub]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseSid = b.dataset.chsub || null; chooseOpen.clear(); render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-more]').forEach(b => b.onclick = () => {
     const list = planExtra(+b.dataset.more);
@@ -4367,16 +4384,15 @@ function chunkHTML(c){
   const dim = x.st==='later' || x.st==='off';
   return `<div class="bchunk ${dim?'dim':''}">
     <div class="bch-h"><span class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></span><span class="nm">${esc(c.n)}</span></div>
-    <div class="bch-when">${esc(nextLine(c.id, nRated))}</div>
+    <div class="bch-when">${(t => t.startsWith('Next: ') ? optDate(nextShort(c.id), t) : `<span>${esc(t)}</span>`)(nextLine(c.id, nRated))}
+      <details class="more bmore"><summary aria-label="Options for ${esc(c.n)}: study now, history" title="Study now, history and more">⋯</summary><div class="moremenu">${studyBtn(c.id)}<button data-hist="${c.id}" aria-expanded="${openHist.has(c.id)}">${openHist.has(c.id) ? 'Hide history' : 'History'}</button><span class="ctrl" data-id="${c.id}">${todayStr() < laterCut() ? `<button data-v="later" aria-pressed="${x.st==='later'}">Not taught yet</button>` : ''}<button data-v="off" aria-pressed="${x.st==='off'}">Not on my course</button></span></div></details></div>
     ${c.opt ? `<div><span class="chip optchip">Option: ${esc(c.opt)}</span></div>` : ''}
     ${quick ? `<div class="allrow bquick" data-id="${c.id}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}"><div class="allin"><span class="alllbl">Whole topic:</span> ${LV.map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${!open && c.p.every((_, j) => ptLvl(c, j)===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>` : ''}
     <div class="bpts">${c.p.map((p,i) => { const k = pk(c.id,i); const v = ptLvl(c,i);
       return `<div class="bpt"><span class="code">${esc(p.c)}</span><span class="tx">${esc(p.t)}</span>
         <button class="cell lv-${lvCls(v)}" data-k="${k}" aria-label="${esc(p.c)}: ${v==null?'not rated':LVNAME[v]}. Change rating" aria-expanded="${editPt===k}" title="${v==null?'Not rated':LVNAME[v]}"></button></div>
         ${editPt===k ? `<div class="swatches" data-k="${k}">${LV.map(l => `<button class="lv-${lvCls(l)}" data-v="${l}" title="${LVNAME[l]}" aria-label="${LVNAME[l]}" aria-pressed="${v===l}"></button>`).join('')}<button class="clr" data-v="">Clear</button></div>` : ''}`; }).join('')}</div>
-    <div class="bch-f">${studyBtn(c.id)}
-      <button class="histbtn" data-hist="${c.id}" aria-expanded="${openHist.has(c.id)}">History</button>
-      <details class="more"><summary aria-label="More options for ${esc(c.n)}" title="More">⋯</summary><span class="ctrl moremenu" data-id="${c.id}">${todayStr() < laterCut() ? `<button data-v="later" aria-pressed="${x.st==='later'}">Not taught yet</button>` : ''}<button data-v="off" aria-pressed="${x.st==='off'}">Not on my course</button></span></details></div>${openHist.has(c.id) ? historyHTML(c.id) : ''}</div>`;
+    ${openHist.has(c.id) ? historyHTML(c.id) : ''}</div>`;
 }
 function renderTopics(sid){
   let html='';
@@ -4409,6 +4425,9 @@ function renderTopics(sid){
   document.querySelectorAll('#view .bquick button').forEach(b => b.onclick = () => { const id = b.closest('.bquick').dataset.id, v = +b.dataset.all; current = null; editPt = null;
     boardQuick.add(id); CARD[id].p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); });
   document.querySelectorAll('#view [data-study]').forEach(b => b.onclick = () => studyNow(b.dataset.study));
+  document.querySelectorAll('#view .bmore').forEach(m => m.ontoggle = () => { if (!m.open) return;   // one menu at a time; it opens upwards where there is no room below
+    document.querySelectorAll('#view .bmore[open]').forEach(o => { if (o !== m) o.open = false; }); m.classList.remove('up');
+    const bd = m.closest('.board').getBoundingClientRect(), b = m.querySelector('.moremenu').getBoundingClientRect(); m.classList.toggle('up', b.bottom > Math.min(innerHeight, bd.bottom) - 6 && b.top - b.height > 120); });
   document.querySelectorAll('#view [data-hist]').forEach(b => b.onclick = () => { const id = b.dataset.hist; openHist.has(id) ? openHist.delete(id) : openHist.add(id); renderTopics(sid); });
   document.querySelectorAll('#view .cell').forEach(b => b.onclick = () => { editPt = editPt===b.dataset.k ? null : b.dataset.k; renderTopics(sid); });
   document.querySelectorAll('#view .swatches').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -4510,7 +4529,7 @@ function weekHTML(){
     let note = info.label; if (hk || bi.target > 0) note = note.startsWith(bi.label) ? note.slice(bi.label.length).replace(/^[ ·]+/, '') : note;
     note = note.charAt(0).toUpperCase() + note.slice(1);
     return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
-      <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span>${hk ? `<span class="wk-hol" title="${esc(bi.label)}">${holIcon(hk, bi.label)}</span>` : ''}</span>
+      <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span>${hk ? `<span class="wk-hol" data-tip="${esc(bi.label)}">${holIcon(hk, bi.label)}</span>` : ''}</span>
         <div class="wk-meta">${note ? `<div class="wk-l">${esc(note)}</div>` : ''}${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div></div>
       <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum || d >= today ? `<div class="wk-foot">${sum ? `<b class="wk-sum" title="All of this day’s sessions together">${fmtMin(sum)}</b>` : ''}${d >= today ? (info.override
           ? `<button class="wk-ov" data-wkov="${d}" data-n="">${info.skippedDay ? 'Undo skip' : 'Undo change'}</button>`
@@ -4864,7 +4883,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 15:11';
+const APP_VER = '2026-12-30 15:37';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

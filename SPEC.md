@@ -440,6 +440,10 @@ Four layers, always in this order. New parts of the app use these variables and 
 - Settings and setup, subjects: the ones taken are rows with their exam boards, the others buttons below in groups (SP_GROUPS). Still checkboxes underneath
   (data-subj, data-obsubj). A subject with several boards is not saved until one is picked (spOpen). Remove keeps ratings and notes, with Undo in Settings.
 - First look: the question is the heading, colours at full strength, The colour is the rating: no Start studying button, the normal buttons are there but greyed out until a colour is tapped. It can be changed until the session starts. Not taught yet and Not on my course are in the Mute panel, for every topic, with Undo.
+- Add topic: Muted and Not rated are off until "Show muted" / "Show unrated" (right of the subjects, with their counts) is tapped; if nothing is rated yet, Not rated shows anyway. Subject counts leave hidden topics out.
+  Columns are boxes like calendar days (--box, 12 px inside, colour as the header; items 10/12 px) (30 Dec 2026).
+- Subject page (Stats): the line under a topic is the same calendar sign and date, in line with the spec point numbers. At its right a ⋯ menu: study now, history, Not taught yet, Not on my course (no buttons under the spec points any more). 18/20 px around the lines between topics (30 Dec 2026).
+- Icons that stand for a name (holidays in Calendar and Stats, subjects in Add topic) carry data-tip, in the look of the subject names in Plan: their name shows at once on hover, two seconds on a tap (30 Dec 2026).
 - Add topic cards: the subject's icon at the top right (name on hover, none when one subject is picked) and a calendar sign with the next date; the kind of session is only in the hover text (30 Dec 2026).
 - Add topic, "All" (any number of columns at once): the column runs to the bottom of the card (at least 560 px) and scrolls between its header and "Show fewer" (30 Dec 2026). Check: r9test/colall.js.
 - Add topic: a "Not rated" column (20 min first look, course order) in front of the five levels, only while there are unrated topics. A subject's count now always matches what is listed.
