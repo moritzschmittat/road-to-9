@@ -1223,6 +1223,11 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 /* the popup sits left of the icon, inside the row, so the scrolling list never cuts it off */
 .tdi::after{content:"";position:absolute;inset:-7px -10px -4px}
 @media (hover:hover){.tdi:hover::before{content:attr(data-n);position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);z-index:5;padding:5px 11px;border-radius:9px;background:var(--ink);color:var(--surface);font-size:var(--t-small);font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}:root .td.done .tds:hover{opacity:1}}
+/* the play sign in Plan is a button */
+button.tdmark{appearance:none;background:none;padding:0;margin:0;font-family:inherit;cursor:pointer;position:relative}button.tdmark::after{content:"";position:absolute;inset:-9px -8px}
+:root button.tdmark.go.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}@media (hover:hover){:root button.tdmark.go:hover{background:var(--accent);border-color:var(--accent);color:var(--surface)}}
+button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.firstlook.nudge{animation:nudge 1.1s ease}@keyframes nudge{0%,100%{box-shadow:0 0 0 0 transparent}30%,70%{box-shadow:0 0 0 3px var(--accent)}}
 </style>
 </head>
 <body>
@@ -2028,7 +2033,7 @@ function todayListHTML(){
   const sub = n => n.type==='paper' ? (SUBJ[n.sid] ? sic(n.sid) : '') : [...new Set((n.cards||[]).filter(id => CARD[id]).map(id => CARD[id].sid))].map(sic).join('');
   const topics = n => n.type==='paper' ? 'Past paper' : n.multi ? nTopics(n.cards.length) : (n.cards||[]).filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(' · ');
   // topic on the left; subject, and the minutes under it, on the right. Tapping a row shows that topic in Study, started or not.
-  const row = (cls, mark, k, n, attr, act, more) => `<li class="td ${cls}"${attr || ''}><span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span><div><span class="tdl1"><span class="tdt">${topics(n)}</span><span class="tdr"><span class="tds">${sub(n)}</span><span class="tdk">${act || ''}${k}</span></span></span>${more || ''}</div></li>`;
+  const row = (cls, mark, k, n, attr, act, more) => `<li class="td ${cls}"${attr || ''}>${mark[2] || `<span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span>`}<div><span class="tdl1"><span class="tdt">${topics(n)}</span><span class="tdr"><span class="tds">${sub(n)}</span><span class="tdk">${act || ''}${k}</span></span></span>${more || ''}</div></li>`;
   const rowMins = n => (/\d+ min\b/.exec(sessLabel(n).k) || [''])[0];
   const others = queued.concat(rest), seq = others.slice(), vd = doneSeen();
   if (current) seq.splice(Math.min(current.slot || 0, seq.length), 0, current);
@@ -2039,8 +2044,8 @@ function todayListHTML(){
   const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s, multi:l.multi};
       const seen = l===vd;
       return row((isJust(l) ? 'done just' : 'done') + (seen ? ' seen' : ''), ['✓', 'Done'], l.mins ? Math.round(l.mins) + ' min' : '', n, `${l.at ? ` data-done="${esc(l.at)}" role="button" tabindex="0" title="See how it went"` : ''}${seen ? ' aria-current="true"' : ''}`, ''); })
-    .concat(seq.map((n, i) => n===current && vd ? row('next', ['▶', 'Open in Study'], rowMins(n), n, ' data-doneback="1" role="button" tabindex="0"')
-      : n===current ? row('now', ['▶', 'Showing in Study'], rowMins(n), n, ' aria-current="true"', acts)
+    .concat(seq.map((n, i) => n===current && vd ? row('next', ['', '', goBtn()], rowMins(n), n, ' data-doneback="1" role="button" tabindex="0"')
+      : n===current ? row('now', ['', '', goBtn()], rowMins(n), n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `${clockText(n.held.used)} of ` : ''}${rowMins(n)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
   return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'Done for today' : 'Plan'}</h2></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
@@ -2050,6 +2055,18 @@ function todayListHTML(){
 /* A finished session, opened by tapping its row in Plan: what it was and how it went. Only a look: the open session stays as it is and a
    running timer keeps running. seenAt is the session's time stamp; anything else that opens in Study closes it. */
 let seenAt = null;
+// the play sign in Plan does what Start does. Already running: it opens the Timer. A topic that needs its first colour: it points there instead
+const needsColour = () => !!(current && current.type==='learn' && !current.multi && cs(current.cards[0]).st==='unrated');
+const goBtn = () => { const l = needsColour() ? 'Tap a colour first' : timer.running ? 'Timer is running' : timer.used > 0 ? 'Resume' : 'Start';
+  return `<button type="button" class="tdmark go${timer.running ? ' on' : ''}" aria-label="${l}" title="${l}">▶</button>`; };
+function planStart(){
+  if (!current) return;
+  seenAt = null; addOpen = false;
+  if (needsColour()){ render(); const f = document.querySelector('#view .firstlook'); if (f){ f.scrollIntoView({block:'center', behavior:'smooth'}); f.classList.add('nudge'); } return; }
+  current.tab = 'timer';
+  if (timer.running || onBreak()) render(); else toggleTimer();
+  showPop();
+}
 const doneSeen = () => { const l = seenAt && S.log.find(x => x.at===seenAt && x.d===todayStr()); return l && (l.t==='paper' ? SUBJ[l.s] : (l.c||[]).some(id => CARD[id])) ? l : null; };
 function seeDone(at){
   seenAt = at===seenAt ? null : at; addOpen = false; if (TAB()==='mute') current.tab = null;
@@ -2057,6 +2074,7 @@ function seeDone(at){
   const el = document.querySelector(seenAt ? '#view [aria-current="true"][data-done]' : `#view [data-done="${at}"]`); if (el) el.focus({preventScroll:true});
 }
 document.addEventListener('click', e => { const t = e.target; if (!t.closest) return; const b = t.closest('#view [data-doneback]'), d = t.closest('#view [data-done]');
+  if (t.closest('.tdmark.go')) return planStart();
   if (b) seeDone(seenAt); else if (d && !t.closest('details,a,button')) seeDone(d.dataset.done); });
 document.addEventListener('keydown', e => { if (e.key!=='Enter' && e.key!==' ') return; const d = e.target.matches && e.target.matches('#view .td[data-done],#view .td[data-doneback]') && e.target; if (!d) return;
   e.preventDefault(); seeDone(d.dataset.done || seenAt); });
@@ -4614,7 +4632,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 09:10';
+const APP_VER = '2026-12-30 09:13';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
