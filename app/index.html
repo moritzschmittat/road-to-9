@@ -1374,7 +1374,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .mtlv.bypts button{opacity:.35;border-color:transparent}.mtlv.bypts button:is(:hover,:focus-visible){opacity:1}
 /* Add topic: subject as an icon at the top right (name on hover), the next date with a calendar sign */
 .mtlist,.mtopt{position:relative}.mtopt .mtot{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--ink)}.mtot b{min-width:0;overflow-wrap:anywhere}.mtopt .mtoi{flex:none;display:flex;color:var(--accent)}
-.mtod{display:flex;align-items:center;gap:6px;width:fit-content}.mtopt .mtod{margin-top:2px}:root .bch-when{margin-left:0;margin-top:0}.mtod svg{flex:none}
+.mtod{position:relative;display:flex;align-items:center;gap:6px;width:fit-content}.mtoi{position:relative}.mtopt .mtod{margin-top:2px}:root .bch-when{margin-left:0;margin-top:0}.mtod svg{flex:none}
 .chf .chx{display:flex;flex-wrap:wrap;gap:var(--s-close);margin-left:auto}
 /* the columns are boxes like a day in the calendar: light grey, 12 px inside, the colour as their header, white items with 10/12 px */
 :root .moretab{margin-top:var(--s-close)}:root .mtcol{background:var(--box);border-radius:var(--r-box,14px);padding:12px;gap:var(--s-close)}
@@ -1393,6 +1393,19 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .qtip{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;border:1px solid var(--item);border-radius:50%;background:var(--surface);color:var(--ink);font-size:var(--t-tiny);font-weight:700;line-height:1;cursor:help;vertical-align:middle}.qtip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Plan: topic names in the size of the subject names in the calendar */
 :root .tdt{font-size:var(--t-small)}
+/* Settings: how confidence is counted, three ways and the curve editor */
+.confpick{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:860px){.confpick{grid-template-columns:minmax(0,1fr)}}
+.cvbox{background:var(--box);border-radius:var(--r-box);padding:16px 20px 18px;display:grid;gap:var(--s-close)}.cvbox p{margin:0}.cvtop{display:flex;flex-wrap:wrap;gap:var(--s-close) var(--s-row);justify-content:space-between;align-items:center}.cvfrom{display:flex;gap:var(--s-close);align-items:center;flex-wrap:wrap}
+.cvplot{position:relative;height:220px;margin:18px 0 0 44px}.cvplot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.cvplot path{fill:none;stroke:var(--ink);stroke-width:2.5}
+.cvline{position:absolute;left:0;right:0;border-top:1px solid var(--line)}.cvax{position:absolute;left:-44px;width:36px;text-align:right;transform:translateY(50%);font-size:var(--t-tiny);color:var(--muted);line-height:1.4}
+.cvcols,.cvnums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.cvcols{position:absolute;inset:0}.cvcols > div{position:relative}
+.cvbar.rag{position:absolute;left:10%;right:10%;bottom:0;width:auto;margin:0;min-height:2px;border-radius:8px 8px 2px 2px}
+.cvdot{position:absolute;left:50%;width:44px;height:44px;margin:0 0 -22px -22px;display:grid;place-items:center;touch-action:none;cursor:ns-resize;z-index:2;border-radius:50%}.cvdot::after{content:"";width:24px;height:24px;box-sizing:border-box;border-radius:50%;background:var(--surface);border:3px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}.cvdot:focus{outline:none}.cvdot:focus-visible::after{outline:3px solid var(--accent);outline-offset:2px}
+.cvnums{margin:14px 0 0 44px}.cvnums > div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}.cvnums b{font-size:var(--t-head);line-height:1.2;font-variant-numeric:tabular-nums}
+.cvpm{display:flex;gap:6px}.cvpm button{all:unset;box-sizing:border-box;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--item);border-radius:9px;background:var(--surface);color:var(--ink);font-size:18px;font-weight:700;line-height:1}.cvpm button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cvshape{display:flex;flex-wrap:wrap;gap:var(--s-close) 16px;align-items:center;margin-top:12px}.cvshape input{flex:1 1 240px;accent-color:var(--accent);height:28px;margin:0;min-width:0}
+@media (max-width:600px){.cvbox{padding:14px 12px 16px}.cvplot,.cvnums{margin-left:38px}.cvax{left:-40px}.cvpm{flex-direction:column-reverse}.cvnums .small{font-size:var(--t-tiny);line-height:1.3}.cvnums > div > .small:first-child{min-height:2.6em}.cvnums b{font-size:var(--t-text)}.cvshape input{order:5;flex-basis:100%}.cvshape span:last-of-type{margin-left:auto}}
+#confset{scroll-margin-top:100px}@media (max-width:999px){#confset{scroll-margin-top:120px}}@media (max-width:350px){.cvnums b{font-size:var(--t-small)}}
 </style>
 </head>
 <body>
@@ -1949,7 +1962,7 @@ function pushOnline(){
     });
 }
 function progressSnapshot(){
-  const o = {all: progressOf(CURRICULUM.flatMap(x => x.cards), 'strict'), e_all: progressOf(CURRICULUM.flatMap(x => x.cards), 'even')}; CURRICULUM.forEach(s => { o[s.id] = progressOf(s.cards, 'strict'); o['e_' + s.id] = progressOf(s.cards, 'even'); });
+  const o = {all: progressOf(CURRICULUM.flatMap(x => x.cards), 'strict'), e_all: progressOf(CURRICULUM.flatMap(x => x.cards), 'even')}; CURRICULUM.forEach(s => { o[s.id] = progressOf(s.cards, 'strict'); o['e_' + s.id] = progressOf(s.cards, 'even'); o['c_' + s.id] = lvCounts(s.cards); });   // c_: points per level, so any curve can be drawn over the past
   // work done is stored next to it as w_<subject>
   const wa = workOf(CURRICULUM.flatMap(x => x.cards), true).pct; if (wa!=null) o.w_all = wa;
   CURRICULUM.forEach(s => { const w = workOf(s.cards, true).pct; if (w!=null) o['w_'+s.id] = w; });
@@ -2940,7 +2953,7 @@ function renderHome(){
   <div class="homegrid2">
     ${monthPanel(today)}
     <div class="homecol">
-    <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point. ${confMode()==='even' ? 'Every colour you move up adds 25%.' : 'You’ve chosen strict: each colour counts double the one before.'}</p>${stairsHTML(confMode())}<p><a href="#settings" data-confgo="1">${confMode()==='even' ? 'There’s a stricter way to count in Settings' : 'Change it in Settings'}</a></p>`)}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
+    <section class="panel"><div class="sphead"><h2>Confidence${tipHTML('What does this show?', `<p><b>${greenPts} of ${allPts}</b> spec points are strong or very strong.</p><p><b>Confidence</b> averages your ratings over every spec point. ${{even:'Every colour you move up adds 25%.', strict:'You’ve chosen strict: each colour counts double the one before.', custom:'You’ve set your own curve.'}[confMode()]}</p>${stairsHTML(confMode())}<p><a href="#settings" data-confgo="1">${confMode()==='even' ? 'You can change how it’s counted in Settings' : 'Change it in Settings'}</a></p>`)}</h2><div class="legend barlegend">${(pc => [[3,'l3'],[2.5,'l25'],[2,'l2'],[1.5,'l15'],[1,'l1']].map(([v,k]) => `<span><i class="rag ${lvClass(v)}"></i>${pc[k]} ${LVNAME[v].toLowerCase()}</span>`).join('') + `<span><i class="rag lv-x"></i>${pc.x} not rated</span>`)(ptCounts(CURRICULUM.flatMap(x => x.cards)))}${tot.later?`<span>${tot.later} later</span>`:''}</div></div>
       ${!DEMO && confMode()==='even' && (S.settings.startedOn || '9') < '2026-12-30' && !(S.settings.hide || {}).evenNote ? '<p class="small muted spintro closable" style="margin:0">Confidence is now counted in even steps, so your percentages have changed. Your ratings haven’t.<button type="button" class="introx" data-hideintro="evenNote" aria-label="Close this note for good" title="Don’t show this again">×</button></p>' : ''}
       <div class="sp all cf"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="sr"> confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
@@ -4188,9 +4201,12 @@ function counts(s){
   return k;
 }
 /* confidence: every spec point counts, not rated = 0%, "off" topics are left out. Two ways to count, chosen in Settings (30 Dec 2026):
-   even (the default): every colour up adds 25%; strict: each colour counts double the one before. Only percentages change, never the plan. */
-const PW = {even:{3:0, 2.5:.25, 2:.5, 1.5:.75, 1:1}, strict:{3:.0625, 2.5:.125, 2:.25, 1.5:.5, 1:1}};
-const confMode = () => S.settings.confScale==='strict' ? 'strict' : 'even';
+   even (the default): every colour up adds 25%; strict: each colour counts double the one before; custom: the student's own curve. Only percentages change, never the plan. */
+const PW = {even:{3:0, 2.5:.25, 2:.5, 1.5:.75, 1:1}, strict:{3:.0625, 2.5:.125, 2:.25, 1.5:.5, 1:1}, get custom(){ const c = curveOf(); return {3:c[0]/100, 2.5:c[1]/100, 2:c[2]/100, 1.5:c[3]/100, 1:1}; }};
+const confMode = () => ['strict', 'custom'].includes(S.settings.confScale) ? S.settings.confScale : 'even';
+/* custom: S.settings.curve = what very weak, weak, OK and strong count, 0 to 100, never falling; very strong is always 100 */
+const CURVE0 = [0, 12, 35, 65];
+const curveOf = () => { const c = S.settings.curve; return Array.isArray(c) && c.length===4 && c.every((v, i) => Number.isInteger(v) && v >= (i ? c[i-1] : 0) && v <= 100) ? c : CURVE0; };
 function progressOf(cards, mode, pts){   // pts: other ratings than today's (to look back)
   let got = 0, n = 0; const W = PW[mode || confMode()];
   cards.forEach(c => { if (cs(c.id).st==='off') return;
@@ -4198,38 +4214,81 @@ function progressOf(cards, mode, pts){   // pts: other ratings than today's (to 
   return n ? Math.round(100*got/n) : 0;
 }
 // how much each colour counts, as a small staircase
-const stairsHTML = mode => `<span class="stairs" role="img" aria-label="${[3,2.5,2,1.5,1].map(v => `${LVNAME[v]} counts ${PW[mode][v]*100}%`).join(', ')}">${[3,2.5,2,1.5,1].map(v => `<span><b>${PW[mode][v]*100}%</b><i class="rag ${lvClass(v)}" style="height:${Math.max(3, Math.round(PW[mode][v]*60))}px"></i><small>${LVNAME[v]}</small></span>`).join('')}</span>`;
-const CONF_TEXT = {even:['Even', 'Every colour you move up adds the same, 25%. You see progress from the first session.'], strict:['Strict', 'Each colour counts double the one before. It grows slowly and only jumps near the end, for anyone who likes more pressure.']};
+const stairsHTML = mode => `<span class="stairs" role="img" aria-label="${[3,2.5,2,1.5,1].map(v => `${LVNAME[v]} counts ${+(PW[mode][v]*100).toFixed(2)}%`).join(', ')}">${[3,2.5,2,1.5,1].map(v => `<span><b>${+(PW[mode][v]*100).toFixed(2)}%</b><i class="rag ${lvClass(v)}" style="height:${Math.max(3, Math.round(PW[mode][v]*60))}px"></i><small>${LVNAME[v]}</small></span>`).join('')}</span>`;
+const CONF_TEXT = {even:['Even', 'Every colour you move up adds the same, 25%. You see progress from the first session.'], strict:['Strict', 'Each colour counts double the one before. It grows slowly and only jumps near the end, for anyone who likes more pressure.'], custom:['Custom', 'You decide what each colour is worth, from 0% to 100%.']};
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#view [data-hideintro]'); if (!b) return;   // × on a note: gone for good, on every device
   S.settings.hide = Object.assign({}, S.settings.hide, {[b.dataset.hideintro]: true}); b.closest('.spintro').remove(); save(true); });
+const confYou = k => progressOf(CURRICULUM.flatMap(x => x.cards), k) + '%';
 function confSetHTML(){
-  const all = CURRICULUM.flatMap(x => x.cards), m = confMode();
-  return `<section class="panel" id="confset"><h2>How confidence is counted</h2><p class="small muted" style="margin:0">This changes how your ratings add up to a percentage: even (linear) or strict (exponential). It only affects how your progress is shown to you. Your data and your plan stay the same, and you can switch anytime.</p>
-    <div class="confpick" role="radiogroup" aria-label="How confidence is counted">${['even', 'strict'].map(k => `<button type="button" role="radio" aria-checked="${k===m}" data-conf="${k}"><span class="cftop"><i></i><b>${CONF_TEXT[k][0]}</b><span class="cfyou"><span class="small muted">You:</span> <b>${progressOf(all, k)}%</b></span></span><span class="small muted">${CONF_TEXT[k][1]}</span>${stairsHTML(k)}</button>`).join('')}</div></section>`;
+  const m = confMode();
+  return `<section class="panel" id="confset"><h2>How confidence is counted</h2><p class="small muted" style="margin:0">This changes how your ratings add up to a percentage: even (linear), strict (exponential) or your own curve. It only affects how your progress is shown to you. Your data and your plan stay the same, and you can switch anytime.</p>
+    <div class="confpick" role="radiogroup" aria-label="How confidence is counted">${['even', 'strict', 'custom'].map(k => `<button type="button" role="radio" aria-checked="${k===m}" tabindex="${k===m ? 0 : -1}" data-conf="${k}"><span class="cftop"><i></i><b>${CONF_TEXT[k][0]}</b><span class="cfyou"><span class="small muted">You:</span> <b>${confYou(k)}</b></span></span><span class="small muted">${CONF_TEXT[k][1]}</span>${stairsHTML(k)}</button>`).join('')}</div>
+    ${m==='custom' ? curveHTML() : ''}</section>`;
 }
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#view [data-conf],#view [data-confgo]'); if (!t) return;
-  if (t.dataset.confgo){ e.preventDefault(); location.hash = '#settings'; setTimeout(() => { const el = document.getElementById('confset'); if (el) el.scrollIntoView({block:'center'}); }, 60); return; }
+/* the curve editor: a dot on each bar to drag (or arrow keys), minus and plus in steps of 5, and one slider that bends the whole curve from wherever red is */
+const CV = [3, 2.5, 2, 1.5, 1], curveBend = c => { const q = (c[2] - c[0]) / Math.max(1, 100 - c[0]); return q <= 0 ? 100 : q >= 1 ? 0 : Math.round(Math.min(100, Math.max(0, 50 + 50 * Math.log(Math.log(q) / Math.log(.5)) / Math.log(4)))); };
+function curvePath(c){   // smooth, and never dips between two points
+  const p = [...c, 100].map((v, i) => [10 + 20*i, 100 - v]), g = [1, 2, 3, 4].map(i => (p[i][1] - p[i-1][1]) / 20), t = [g[0], 0, 0, 0, g[3]], h = 20/3;
+  for (let i = 1; i < 4; i++) t[i] = g[i-1]*g[i] <= 0 ? 0 : 2*g[i-1]*g[i] / (g[i-1] + g[i]);
+  return 'M' + p[0].join(' ') + p.slice(1).map((b, i) => ` C${p[i][0] + h} ${p[i][1] + t[i]*h} ${b[0] - h} ${b[1] - t[i+1]*h} ${b.join(' ')}`).join('');
+}
+function curveHTML(){
+  const c = curveOf(), w = [...c, 100];
+  return `<div class="cvbox"><div class="cvtop"><div><b>Your curve</b><p class="small muted">Drag the dots, or use − and +. A better colour never counts less than a weaker one.</p></div><span class="cvfrom"><span class="small muted">Start from:</span><button type="button" class="btn small ghost" data-cvfrom="even">Even</button><button type="button" class="btn small ghost" data-cvfrom="strict">Strict</button></span></div>
+    <div class="cvplot">${[0, 25, 50, 75, 100].map(v => `<span class="cvline" style="bottom:${v}%"></span><span class="cvax" style="bottom:${v}%">${v}%</span>`).join('')}
+      <div class="cvcols">${w.map((v, i) => `<div data-cvcol="${i}"><i class="cvbar rag ${lvClass(CV[i])}" style="height:${v}%"></i>${i < 4 ? `<span class="cvdot" role="slider" tabindex="0" data-cv="${i}" aria-label="${LVNAME[CV[i]]} counts" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" aria-valuetext="${v}%" aria-orientation="vertical" style="bottom:${v}%"></span>` : ''}</div>`).join('')}</div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${curvePath(c)}" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="cvnums">${w.map((v, i) => `<div><span class="small">${LVNAME[CV[i]]}</span><b data-cvnum="${i}">${v}%</b>${i < 4 ? `<span class="cvpm"><button type="button" data-cvstep="${i},-1" aria-label="${LVNAME[CV[i]]}: 5% less">−</button><button type="button" data-cvstep="${i},1" aria-label="${LVNAME[CV[i]]}: 5% more">+</button></span>` : '<span class="small muted">always</span>'}</div>`).join('')}</div>
+    <label class="cvshape"><b>Shape</b><span class="small">Grows early</span><input type="range" id="cvbend" min="0" max="100" value="${curveBend(c)}" aria-label="Shape of the curve, from grows early to grows late"><span class="small">Grows late</span></label></div>`;
+}
+function setCurve(c, done){   // in place, so a drag never loses its dot; saved once it's let go
+  S.settings.curve = c; const w = [...c, 100], box = document.getElementById('confset'); if (!box) return;
+  w.forEach((v, i) => { const col = box.querySelector(`[data-cvcol="${i}"]`), d = col.querySelector('.cvdot'); col.querySelector('.cvbar').style.height = v + '%'; box.querySelector(`[data-cvnum="${i}"]`).textContent = v + '%';
+    if (d){ d.style.bottom = v + '%'; d.setAttribute('aria-valuenow', v); d.setAttribute('aria-valuetext', v + '%'); } });
+  box.querySelector('.cvplot path').setAttribute('d', curvePath(c)); const b = box.querySelector('#cvbend'); if (document.activeElement !== b) b.value = curveBend(c);
+  const card = box.querySelector('[data-conf="custom"]'); card.querySelector('.cfyou b').textContent = confYou('custom'); card.querySelector('.stairs').outerHTML = stairsHTML('custom');
+  if (done) save(true);
+}
+const curvePut = (i, v) => { v = Math.max(0, Math.min(100, Math.round(v))); return curveOf().map((x, j) => j===i ? v : j > i ? Math.max(x, v) : Math.min(x, v)); };   // the neighbours move along, so it never falls
+let cvDrag = null;
+document.addEventListener('pointerdown', e => { const d = e.target.closest && e.target.closest('#confset .cvdot'); if (!d || e.button) return; e.preventDefault(); d.focus({preventScroll:true}); cvDrag = {i:+d.dataset.cv, r:d.parentNode.getBoundingClientRect(), id:e.pointerId}; d.setPointerCapture(e.pointerId); });
+document.addEventListener('pointermove', e => { if (cvDrag && e.pointerId===cvDrag.id) setCurve(curvePut(cvDrag.i, 100 * (cvDrag.r.bottom - e.clientY) / cvDrag.r.height)); });
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (cvDrag && e.pointerId===cvDrag.id){ cvDrag = null; setCurve(curveOf().slice(), true); } }));
+document.addEventListener('input', e => { if (e.target.id!=='cvbend') return; const p = Math.pow(4, (e.target.value - 50) / 50), r = Math.min(95, curveOf()[0]); setCurve([0, .25, .5, .75].map(x => Math.round(r + (100 - r) * Math.pow(x, p)))); });
+document.addEventListener('change', e => { if (e.target.id==='cvbend') setCurve(curveOf().slice(), true); });
+document.addEventListener('keydown', e => { const d = e.target.matches && e.target.matches('#confset .cvdot') && e.target; if (!d) return; const i = +d.dataset.cv, v = curveOf()[i];
+  const n = {ArrowUp:v + 1, ArrowRight:v + 1, ArrowDown:v - 1, ArrowLeft:v - 1, PageUp:v + 10, PageDown:v - 10, Home:0, End:100}[e.key]; if (n==null) return; e.preventDefault(); setCurve(curvePut(i, n), true); });
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#view [data-conf],#view [data-confgo],#view [data-cvstep],#view [data-cvfrom]'); if (!t) return;
+  if (t.dataset.confgo){ e.preventDefault(); location.hash = '#settings'; setTimeout(() => { const el = document.getElementById('confset'); if (el) el.scrollIntoView({block:'start'}); }, 60); return; }
+  if (t.dataset.cvstep){ const [i, s] = t.dataset.cvstep.split(',').map(Number), v = curveOf()[i]; return setCurve(curvePut(i, s > 0 ? v + 5 - v % 5 : v - (v % 5 || 5)), true); }
+  if (t.dataset.cvfrom) return setCurve(CV.slice(0, 4).map(l => Math.round(PW[t.dataset.cvfrom][l] * 100)), true);
   if (t.dataset.conf===confMode()) return;
-  if (t.dataset.conf==='strict') S.settings.confScale = 'strict'; else S.settings.confScale = 'even';
+  S.settings.confScale = t.dataset.conf; if (t.dataset.conf==='custom') S.settings.curve = curveOf().slice();
   save(true); document.getElementById('confset').outerHTML = confSetHTML(); document.querySelector(`#confset [data-conf="${confMode()}"]`).focus({preventScroll:true}); });
 document.addEventListener('keydown', e => { const t = e.target.matches && e.target.matches('#view [data-conf]') && e.target; if (!t || !/^Arrow/.test(e.key)) return;
-  e.preventDefault(); const o = document.querySelector(`#confset [data-conf]:not([data-conf="${t.dataset.conf}"])`); if (o) o.click(); });
-/* Stats history: each day keeps both counts, strict under the subject's id (as before) and even under e_<id>. Days from before 30 Dec 2026 only
-   have strict: their even count is worked out by undoing the later sessions (every session keeps the ratings before it). Where that doesn't give
-   the strict figure saved that day (a topic rated by hand since), even is scaled by the same amount. */
-let evenPast = null;
-function evenOn(d, key){
+  e.preventDefault(); const a = [...document.querySelectorAll('#confset [data-conf]')], n = a.length; a[(a.indexOf(t) + (/Left|Up/.test(e.key) ? n - 1 : 1)) % n].click(); });
+/* Stats history: each day keeps the strict count under the subject's id, the even one under e_<id> and, from 30 Dec 2026, the points per level
+   under c_<id>, from which any curve can be worked out. For days without c_ the ratings of that day are found by undoing the later sessions
+   (every session keeps the ratings before it). Where that doesn't give the strict figure saved that day (a topic rated by hand since), the
+   result is scaled by the same amount. */
+const lvCounts = (cards, pts) => { const k = [0, 0, 0, 0, 0, 0]; cards.forEach(c => { if (cs(c.id).st==='off') return; c.p.forEach((_, i) => { const v = snap(pts ? pts[pk(c.id, i)] : ptLvl(c, i)); k[v==null ? 5 : CV.indexOf(v)]++; }); }); return k; };   // very weak to very strong, not rated
+const lvPct = (k, mode) => { const n = k.reduce((a, b) => a + b, 0), W = PW[mode]; return n ? Math.round(100 * CV.reduce((a, l, i) => a + k[i] * W[l], 0) / n) : 0; };
+const dayCounts = (d, key) => { if (key!=='all') return S.hist[d]['c_' + key]; const a = Object.keys(S.hist[d]).filter(x => x.startsWith('c_')).map(x => S.hist[d][x]); return a.length ? a.reduce((x, y) => x.map((v, i) => v + y[i])) : null; };
+let pastCnt = null;
+function pastVal(d, key, mode){
   const sig = todayStr() + '|' + S.log.length + '|' + CURRICULUM.map(x => x.id).join();
-  if (!evenPast || evenPast.sig!==sig){
+  if (!pastCnt || pastCnt.sig!==sig){
     const m = {}, pts = {}; CURRICULUM.forEach(sb => sb.cards.forEach(c => c.p.forEach((_, i) => { pts[pk(c.id, i)] = ptLvl(c, i); })));
-    const days = Object.keys(S.hist||{}).filter(x => S.hist[x].e_all==null).sort().reverse(), log = S.log.slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); let li = log.length - 1;
+    const days = Object.keys(S.hist||{}).filter(x => !dayCounts(x, 'all')).sort().reverse(), log = S.log.slice().sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); let li = log.length - 1;
     days.forEach(day => { while (li >= 0 && log[li].d > day){ Object.entries(log[li].prevPts || {}).forEach(([k, v]) => { pts[k] = v; }); li--; }
-      const o = m[day] = {}, one = (k, cards) => { const was = S.hist[day][k]; if (was==null) return; const st = progressOf(cards, 'strict', pts), ev = progressOf(cards, 'even', pts); o[k] = Math.min(100, st ? Math.round(ev * was / st) : was); };
-      one('all', CURRICULUM.flatMap(x => x.cards)); CURRICULUM.forEach(sb => one(sb.id, sb.cards)); });
-    evenPast = {sig, m}; }
-  return (evenPast.m[d] || {})[key] ?? null;
+      const o = m[day] = {all: lvCounts(CURRICULUM.flatMap(x => x.cards), pts)}; CURRICULUM.forEach(sb => { o[sb.id] = lvCounts(sb.cards, pts); }); });
+    pastCnt = {sig, m}; }
+  const k = (pastCnt.m[d] || {})[key], was = S.hist[d][key]; if (!k || was==null) return null;
+  const st = lvPct(k, 'strict'); return Math.min(100, st ? Math.round(lvPct(k, mode) * was / st) : was);
 }
-const histVal = (d, key) => key.startsWith('w_') || confMode()==='strict' ? S.hist[d][key] : S.hist[d]['e_' + key] ?? evenOn(d, key);
+const histVal = (d, key) => { const m = confMode(); if (key.startsWith('w_') || m==='strict') return S.hist[d][key];
+  if (m==='even') return S.hist[d]['e_' + key] ?? pastVal(d, key, m);
+  const k = dayCounts(d, key); return k ? lvPct(k, m) : pastVal(d, key, m); };
 /* work done: minutes. A topic from scratch (very weak, never studied) takes about FULL_MIN with this plan:
    45 revise + 30 revise again + 30 revise again + 35 of refreshers. What's left depends on where the topic is now;
    the difference is the time it would have taken to get you to where you are. Unrated and "off" topics are left out. */
@@ -4634,7 +4693,7 @@ function renderPlan(){
   const autosave = full => { clearTimeout(saveT); if (!document.body.contains(nameEl)) return;   // Settings is no longer on screen
     collect(); const y = window.scrollY; save(!full); if (full) window.scrollTo(0, y); setSync('Settings saved');
     const m = $('#savedmsg'); if (m) m.textContent = '✓ Saved'; };
-  const skipAuto = el => !el.closest || el.closest('#deldetails, .missbox, #invpanel, #backup, #feelbox, #remind') || el.matches('[data-theme-set]');
+  const skipAuto = el => !el.closest || el.closest('#confset, #deldetails, .missbox, #invpanel, #backup, #feelbox, #remind') || el.matches('[data-theme-set]');
   // #view stays in place between pages, so swap the listeners rather than add more each time Settings opens
   const view = $('#view');
   if (planListeners) planListeners.forEach(([t, f]) => view.removeEventListener(t, f));
@@ -4881,7 +4940,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 15:56';
+const APP_VER = '2026-12-30 16:49';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

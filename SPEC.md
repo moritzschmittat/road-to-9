@@ -59,8 +59,11 @@ to-dos, rating history.
 
 - Confidence: average over every spec point, not rated = 0%. Even (default since 30 Dec 2026, for everyone): very weak 0%, weak 25%, OK 50%,
   strong 75%, very strong 100%. Strict (Settings, "How confidence is counted", `S.settings.confScale`): 6.25%, 12.5%, 25%, 50%, 100%.
+  Custom (30 Dec 2026, asked for by students; mockup page "Your own curve"): `S.settings.curve` = [very weak, weak, OK, strong], whole numbers 0 to 100, never falling
+  (neighbours move along); very strong is always 100. Set by dragging dots, −/+ in steps of 5, arrow keys, or the Shape slider, which bends the curve from wherever red is.
+  Past days: `S.hist` keeps the points per level per subject as `c_<id>` from 30 Dec 2026, so any curve is exact from then on; older days are rebuilt from the sessions (`pastVal`).
   It only changes percentages, never the plan. `S.hist` keeps both per day (strict under the id, even under `e_<id>`); older days are
-  worked out from the sessions (`evenOn`). The "rate more strictly" hint next to a mock mark always uses strict.
+  worked out from the sessions (`pastVal`). The "rate more strictly" hint next to a mock mark always uses strict.
 - Learning done: time behind you ÷ total time, where a topic from scratch costs 140 min with this
   plan. Unrated and "off" topics are left out.
 
