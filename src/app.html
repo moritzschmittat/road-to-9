@@ -1352,6 +1352,14 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .gsubs{display:block;list-style:none;margin:0;padding:0 20px;background:var(--surface);border-radius:var(--r);border:1px solid var(--line)}
 .gsubs li{display:grid;grid-template-columns:22px minmax(110px,190px) minmax(0,1fr);gap:0 14px;align-items:center;padding:14px 0;font-size:var(--t-text)}.gsubs li + li{border-top:1px solid var(--line)}.gsubs li > span{color:var(--muted);white-space:nowrap}
 @media (max-width:480px){:root .gsubs{padding:0 16px}.gsubs li{grid-template-columns:22px minmax(0,1fr) auto}.gsubs li > span{font-size:var(--t-small)}}
+/* test drive: one text colour; the five levels as big tiles */
+:root .guide :is(.glead,.muted,.gsubs li > span,.gtiles span,.gst,.gstat,.code){color:var(--ink)}:root .guide :is(.gtiles span,.gmine .muted,.gadapt li,.gadapt p){font-size:var(--t-text);line-height:1.5}
+.glv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-row)}
+.glv li{display:grid;gap:10px;align-content:start}.glv b{display:grid;place-items:end start;height:120px;padding:12px 14px;border-radius:16px;font-size:18px;line-height:1.2;color:#0a1a2b}.glv b.lv-1,.glv b.lv-3{color:#fff}
+.glv span{font-size:var(--t-text);line-height:1.4;padding:0 2px}
+:root .gs .gsk{font-size:var(--t-text);font-weight:400;color:var(--ink);display:flex;align-items:flex-start;gap:8px}:root .gs .gsk > span{flex:1;min-width:0}:root .gs .gsk .rag{width:18px;height:18px;border-radius:5px;margin:2px 0 0}:root .gs .gst{font-weight:400;font-size:var(--t-text)}.gs .gtag{justify-self:start;margin:6px 0 0}.glv span{text-wrap:balance}
+@media (min-width:641px){.gmine.then li{display:grid;grid-template-columns:230px minmax(0,1fr)}.gmine.then .gthen{justify-self:start}}
+@media (max-width:640px){.glv{grid-template-columns:minmax(0,1fr);gap:10px}.glv li{grid-template-columns:124px minmax(0,1fr);align-items:center;gap:14px}.glv b{height:64px;place-items:center start;border-radius:14px;font-size:var(--t-text)}}
 </style>
 </head>
 <body>
@@ -5200,8 +5208,8 @@ function renderGuide(){
   } else if (st===2){
     body = `<h1>How it starts</h1>
       <p class="glead">To get started, Sam rates how confident they feel about every topic of every subject. From those ratings, Road to 9 plans every day until the exams.</p>
-      <div class="panel gkey"><div class="gkeyrow">${[3,2.5,2,1.5,1].map(v => `<span><i class="rag ${lvClass(v)}"></i>${LVNAME[v]}</span>`).join('')}</div>
-        <p class="small muted">Weaker topics come first and come back more often.</p></div>
+      <ul class="glv">${[...OB_LEVELS].reverse().map(([v, n, d]) => `<li><b class="${lvClass(v)}">${n}</b><span>${d}</span></li>`).join('')}</ul>
+      <p>Weaker topics come first and come back more often.</p>
       <p>In the next step you rate three of Sam’s topics, to see how it works. To save time, we’ve already rated all the others.</p>`;
     foot = next('Rate 3 topics for Sam');
   } else if (st===3){
@@ -5218,14 +5226,14 @@ function renderGuide(){
       <p>A real student rates all their topics themselves when they start.</p>
       <div class="panel gadapt"><h2>The schedule adapts</h2>
         <ol><li>Sam does a session from the plan.</li><li>Sam rates their confidence again.</li><li>The sessions ahead reshuffle to match: weak topics sooner, strong ones later.</li></ol>
-        <p class="small muted">Then the next session, and so on until the exams.</p></div>`;
+        <p>Then the next session, and so on until the exams.</p></div>`;
     foot = next('Show Sam’s schedule');
   } else if (st===5){
     const P = demoPlan;
     body = `<h1>Sam’s schedule, starting today</h1>
       <p class="glead">Weakest topics first, across all five subjects. The topics you rated are marked.</p>
       <div class="gdays">${P.days.map((d, i) => `<div class="gday"><div class="gdh">Day ${i + 1} · ${fmtMin(d.mins)}</div>${d.s.map(x => `<div class="gs${x.mine ? ' mine' : ''}">
-        <div class="gsk">${esc(x.k)}${x.mine ? '<span class="gtag">You rated</span>' : ''}<i class="rag ${lvClass(x.lv)}"></i></div><div class="gst">${esc(x.t)}</div><div class="small muted">${esc(x.sub)}</div></div>`).join('')}</div>`).join('')}</div>
+        <div class="gsk"><span><b>${esc(x.sub)}</b> <span class="wk-m">${(x.k.match(/\d+ min/) || [''])[0]}</span></span><i class="rag ${lvClass(x.lv)}"></i></div><div class="gst">${esc(x.t)}</div>${x.mine ? '<span class="gtag">You rated</span>' : ''}</div>`).join('')}</div>`).join('')}</div>
       <section class="panel"><h2>Your three topics</h2><ul class="gmine">${GUIDE_CARDS.map(id => { const v = P.then[id], d = P.first[id], nm = LVNAME[snap(v)].toLowerCase();
         const later = ', so weaker topics across all five subjects go first.';
         const why = d == null ? `Not in the first four weeks: you rated it ${nm}${later}` : `First comes up on day ${d}: you rated it ${nm}${d > 3 ? later : '.'}`;
