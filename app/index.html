@@ -1280,6 +1280,11 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .allrow.allsq{container-type:normal;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);font-size:var(--t-text)}:root .allsq .alllbl{flex:none;font-size:var(--t-text);color:var(--ink);font-weight:700}
 :root .grate .points .code{font-size:var(--t-text);padding-top:0;line-height:inherit}
 @media (max-width:520px){.allrow.allsq{display:grid;grid-template-columns:calc(var(--sqw,12px) + 3.6em + 10px) minmax(0,1fr)}}
+/* minutes: three fields of one size; the number is a white box you can type in, -5 and +5 are filled buttons */
+:root .mstep{display:inline-flex;align-items:center;gap:6px}
+:root .mstep > .btn.small,:root .mstep > input{box-sizing:border-box;width:64px;height:42px;min-height:0;margin:0;padding:0;border-radius:var(--btn-r,12px)!important;font-size:var(--t-text);font-weight:700;text-align:center;line-height:1}
+:root .mstep.mstep.mstep > .btn.small:not(.primary),:root .panel > .mtbar.mtbar .mstep > .btn.small:not(.primary):not(.on){background:var(--sunk);border:1px solid transparent;color:var(--ink)}@media (hover:hover){:root .mstep > .btn.small:not(.primary):hover{border-color:var(--ink)}}
+.mstep > input{appearance:textfield;-moz-appearance:textfield}.mstep > input::-webkit-inner-spin-button,.mstep > input::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
 </style>
 </head>
 <body>
@@ -4720,7 +4725,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 11:04';
+const APP_VER = '2026-12-30 11:15';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
