@@ -1228,6 +1228,31 @@ button.tdmark{appearance:none;background:none;padding:0;margin:0;font-family:inh
 :root button.tdmark.go.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}@media (hover:hover){:root button.tdmark.go:hover{background:var(--accent);border-color:var(--accent);color:var(--surface)}}
 button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .firstlook.nudge{animation:nudge 1.1s ease}@keyframes nudge{0%,100%{box-shadow:0 0 0 0 transparent}30%,70%{box-shadow:0 0 0 3px var(--accent)}}
+
+/* ===== Header and footer of a card (30 Dec 2026) =====
+   A card's title row and its buttons sit on a very light tint, the content between them on plain white. No lines. Small cards without a title stay
+   plain. --px --pt --pb = the card's own padding, so the tint reaches the edges. A footer is .pfoot, or one of the rows named below. */
+:root[data-theme="light"]{--zone:#f1f5f9}:root,:root[data-theme="dark"]{--zone:#122234}:root[data-theme="light"]{--zone:#f1f5f9}
+:root :is(.session,.panel,.spanel){--px:22px;--pt:20px;--pb:20px}
+:root :is(.session,.panel:not(.gtiles .panel),.spanel),:root .main.side > .todayl{padding:var(--pt) var(--px) var(--pb)}
+@media (max-width:640px){:root :is(.session,.panel,.spanel){--px:16px;--pt:16px;--pb:16px}}
+:root .spanel > .aip{display:contents}
+:root :is(.session > .nextup:first-child,.panel > h2:first-child,.panel > .row:first-child:has(h2),.panel > :is(.sphead,.ldhead,.mnav,.mttop):first-child,.spanel > h2:first-child,.spanel > .aip > h2:first-child){
+  background:var(--zone);margin:calc(var(--pt) * -1) calc(var(--px) * -1) 6px;padding:10px var(--px);min-height:52px;box-sizing:border-box;align-content:center;align-items:center!important;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;font-size:var(--t-head)}
+:root :is(.session > .nextup,.panel > h2,.spanel > h2,.spanel > .aip > h2):first-child{display:flex}
+:root .panel > :first-child h2,:root .panel > .mttop h1{margin-top:0;margin-bottom:0}:root .panel > .mttop h1{font-size:var(--t-head);margin-right:auto}
+:root :is(.session > .row:last-child,.todayl > .tdadd,.panel > .pfoot,.spanel > .pfoot,.spanel > .aip > .pfoot,.panel > .mtbar,.spanel > .timer > .row){
+  background:var(--zone);margin:6px calc(var(--px) * -1) calc(var(--pb) * -1);padding:12px var(--px);border:0;border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
+@media (min-width:1000px){:root .main.side :is(.session > .row:last-child,.todayl > .tdadd){margin-top:auto}}
+:root :is(.session,.todayl,.spanel,.panel) > :is(.row:last-child,.tdadd,.pfoot,.mtbar) .btn:not(.primary):not(.on){background:var(--surface)}
+/* the timer: clock and bar in the card, its buttons in the footer */
+:root .spanel > .timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}:root .spanel > .timer > :not(.tclock):not(.bar){grid-column:1/-1}:root .spanel > .timer.brk{border:0;padding:0}
+/* set-up card: the steps are its header, Back and Next its footer (messages sit above them). Section columns on a subject's page: header only */
+:root .ob{--px:clamp(16px,4vw,40px);--py:clamp(18px,3vw,28px);padding:var(--py) var(--px)}
+:root .ob > .obsteps{background:var(--zone);margin:calc(var(--py) * -1) calc(var(--px) * -1) 0;padding:13px var(--px);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
+:root .ob > .obnav,:root[data-theme="dark"] .ob > .obnav{order:9;background:var(--zone);margin:0 calc(var(--px) * -1) calc(var(--py) * -1);padding:12px var(--px);border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
+.ob > .obnav .btn:not(.primary){background:var(--surface)}.ob > #obmsg:empty{display:none}
+:root .bcol-h{background:var(--zone);border-bottom:0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
 </style>
 </head>
 <body>
@@ -2696,7 +2721,7 @@ function renderGroups(){
       <ul class="gmembers">${ms.map(u => { const st = activeStudy(G.shares[u]); const join = st && u!==me && mySubjFor(st.sid) && !(current && current.joined===shareName(u) && timerOpen());
         return `<li><span class="gname">${esc(shareName(u))}${u===me ? ' <span class="muted">(you)</span>' : ''}${(f => f ? ` <span class="gfeel" title="Feeling today">${FEEL[f].e} ${esc(FEEL[f].l)}</span>` : '')(shareFeel(u))}</span>${st ? `<span class="gstudy"><i></i>${studyingText(st)}${join ? `<button class="btn small primary gjoin" data-join="${esc(u)}" title="Start ${st.cid && mySubjFor(st.sid).id===st.sid ? 'the same topic' : 'your next ' + esc(mySubjFor(st.sid).name) + ' topic'} now">Join in</button>` : ''}</span>` : ''}</li>`; }).join('')}</ul>
       ${sharedExamsHTML(g)}
-      <div class="row" style="justify-content:space-between;align-items:center"><span class="small muted">${g.members.length} member${g.members.length>1?'s':''}</span><button class="btn small ghost" data-gleave="${g.id}">Leave group</button></div></section>`;
+      <div class="row pfoot" style="justify-content:space-between;align-items:center"><span class="small muted">${g.members.length} member${g.members.length>1?'s':''}</span><button class="btn small ghost" data-gleave="${g.id}">Leave group</button></div></section>`;
   };
   $('#view').innerHTML = `
     ${G.msg ? `<div class="gmsg ok">${esc(G.msg)}</div>` : ''}${G.err ? `<div class="gmsg err">${esc(G.err)}</div>` : ''}
@@ -3166,13 +3191,13 @@ function sessionHTML(){
   // the "?" (how to spend the time) sits at the end of the button row
   const howto = (body.match(/<details class="howto">[\s\S]*?<\/details>/) || [''])[0]; body = body.replace(howto, '');
   const journalBox = `<label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Blurted cell structure, did 4 exam questions (11/14), kept mixing up mitosis and meiosis">${esc(cur.note||'')}</textarea></label>`;
-  const saveRow = `${minsRowHTML()}<div class="row end"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
+  const saveRow = minsRowHTML(), saveFoot = `<div class="row end pfoot"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button class="btn primary" id="save" ${allRated(cards)?'':'disabled'}>Save</button></div>`;
   const one = cards.length===1;
   const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
         <div class="allrow" data-id="${c.id}" role="group" aria-label="Set all points"><div class="allin"><span class="alllbl">Set all:</span> ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(c, {rate:true, pick:cur.pr})}
         <label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? journalBox + saveRow : ''}</div>`).join('')}</div>
-      ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}` : '';
+      ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}${saveFoot}` : '';
   foot = sessButtons(cards, false, howto, ratePanel, unr);
   const todos = cards.filter(c => fromLast(c.id));
   const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="todoshow"><div class="eyebrow">From last time</div>${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
@@ -3257,7 +3282,7 @@ function multiHTML(){
           ${off ? '' : `<div class="mtlv" role="group" aria-label="${esc(c.n)}">${LV.map(v => `<button type="button" class="${was===v ? 'was' : ''}" style="--c:var(--lv${lvCls(v)});--ci:${v===1 || v===3 ? '#fff' : 'var(--cell-ink)'}" data-mtlv="${v}" data-id="${id}" aria-pressed="${cur.lv[id]===v}"${was===v ? ` title="${LVNAME[v]} before"` : ''}>${LVNAME[v]}</button>`).join('')}</div>`}</div>`; }).join('')}</div>
       <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. ChatGPT test, 34 out of 50. Kept mixing up two formulas.">${esc(cur.note||'')}</textarea><span class="small muted">Saved with every topic you covered, so you see it next time each one comes up.</span></label>
       ${minsRowHTML()}
-      <div class="row end"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div>`;
+      <div class="row end pfoot"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><button type="button" class="btn primary" id="mtsave" ${left || none ? 'disabled' : ''}>${none ? 'Nothing covered' : left ? `${left} still to rate` : 'Save session'}</button></div>`;
   const btns = sessButtons(cur.cards, false, '', rate);
   return `<section class="session mts ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Multi-topic session</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${mtKey()}
@@ -3401,10 +3426,10 @@ function aiHTML(){
   return `<div class="aip"><h2>Practise with AI</h2><p class="small muted">Copy a prompt for ${current.cards.length > 1 ? 'these topics' : 'this topic'} and paste it into the AI you use, such as ChatGPT, Claude or Gemini.</p>
     <div class="mtpills" role="group" aria-label="Kind of practice">${AI_KINDS.map(([v, l]) => `<button type="button" data-aik="${v}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
     <p>${d}${k==='explain' ? '' : ` <b>${P.q} question${P.q===1 ? '' : 's'}</b>${P.mins ? ` for about ${P.mins} minutes` : ''}.`}</p>
-    <div class="row"><button type="button" class="btn primary" id="aicopy">Copy prompt</button><button type="button" class="btn ghost" id="aisee" aria-expanded="${aiSee}">${aiSee ? 'Hide the prompt' : 'See the prompt'}</button>${timerOpen() ? '' : '<button type="button" class="btn ghost" id="aistart">Start the timer</button>'}</div>
     <div id="aimsg" class="small" role="status"></div>
     ${aiSee ? `<textarea id="aitext" readonly rows="14" aria-label="The prompt">${esc(aiPrompt(k))}</textarea>` : ''}
-    <p class="small muted">AI can mark wrongly or make things up, so check anything surprising in your book or notes. The prompt has your topics and how confident you feel, not your name, and Road to 9 sends nothing. AI tools have their own age rules; some need a parent’s OK if you’re under 18.</p></div>`;
+    <p class="small muted">AI can mark wrongly or make things up, so check anything surprising in your book or notes. The prompt has your topics and how confident you feel, not your name, and Road to 9 sends nothing. AI tools have their own age rules; some need a parent’s OK if you’re under 18.</p>
+    <div class="row pfoot"><button type="button" class="btn primary" id="aicopy">Copy prompt</button><button type="button" class="btn ghost" id="aisee" aria-expanded="${aiSee}">${aiSee ? 'Hide the prompt' : 'See the prompt'}</button>${timerOpen() ? '' : '<button type="button" class="btn ghost" id="aistart">Start the timer</button>'}</div></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#view .aip button'); if (!b || !current) return;
   const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
@@ -4333,7 +4358,7 @@ function renderPlan(){
     </div><div>
     <section class="panel"><h2>Minutes per day during holidays</h2>
       <div class="periods">${s.periods.map((p,i) => `<div class="prow"><input id="pn${i}" value="${esc(p.name)}" aria-label="Name"><input id="pf${i}" type="date" value="${p.from}" aria-label="From"><input id="pt${i}" type="date" value="${p.to}" aria-label="To"><label class="minf"><input id="pg${i}" type="number" min="0" max="600" step="15" value="${p.target}" aria-label="Minutes per day"><i>min</i></label><button class="x" data-del="${i}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
-      <div><button class="btn small" id="addp">Add a holiday</button></div></section>
+      <div class="row pfoot"><button class="btn small" id="addp">Add a holiday</button></div></section>
     </div></div>
     <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams, mocks and target grades</h2><span class="small muted">Leave a date empty until you know it</span></div>
       <div class="row icsrow"><button class="btn small" data-ics="exams">Add exam dates to my calendar</button><span class="small muted">A calendar file with every mock and exam below, and results day. Your phone or computer asks where to add them.</span></div>
@@ -4632,7 +4657,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 09:13';
+const APP_VER = '2026-12-30 09:26';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

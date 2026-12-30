@@ -439,3 +439,10 @@ App: --t-title 32 (26 on phones, the one main thing on a screen), --t-head 20 (e
 --t-small 14 (times, sections, spec numbers, help), --t-tiny 12 (month calendar, chart labels, counters; nothing smaller). Manrope everywhere (Sora was dropped the same evening): 700 for title and head, 400/700
 for the rest, day and night. No capitals, no monospace, no Newsreader. Website: the same sizes, plus 56 for a page's first line and 18 for reading text.
 Phones: the month in Stats shows day and minutes only; goal and holiday are in the day's detail. Check: r9test/fonts.js should report about 9 text styles for each.
+
+### 3aa. Header and footer of a card (30 Dec 2026, option 1 "Soft tint")
+- Every card with a title has a header on a very light tint (`--zone`: #f1f5f9 by day, #122234 at night), and its buttons sit in a footer on
+  the same tint. The content between is on the plain card colour. No lines.
+- Header = the title plus controls that belong to the whole card (days switch, legend, Add a result). Footer = only buttons for the whole card.
+- Cards without a title (the four tiles in Stats) stay plain. Set-up: the steps are the header, Back/Next the footer. Subject pages: each section's column has a header.
+- New cards: put the title first (`h2`, or a `.row` with one) and give the button row `.pfoot`; the padding variables `--px --pt --pb` do the rest.
