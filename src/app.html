@@ -709,7 +709,7 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .resh .chip.prac{background:color-mix(in srgb,#ff9f43 25%,var(--sunk))}
 .tgtchip{font-size:var(--t-small);font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk);margin-left:auto}
 .paph .tgt{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s-close)}.tgtsel{width:auto;min-width:76px;padding:4px 8px}
-.tgtbox{justify-items:end}.tline{margin:var(--s-close) 0 0}
+.tline{margin:var(--s-close) 0 0}
 .pmarks{display:grid;gap:var(--s-close);background:var(--sunk);border-radius:12px;padding:12px 14px}
 .icsrow{gap:var(--s-row);align-items:center;margin:var(--s-close) 0 var(--s-row)}.icsrow span.small{flex:1 1 260px}
 .firstlook{display:grid;gap:var(--s-edge);padding:18px 20px 20px;background:var(--sunk);border-radius:12px;margin-top:var(--s-row)}.firstlook p{margin:3px 0 0}.firstlook h3{font-size:var(--t-head)}
@@ -1190,7 +1190,6 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .wk-sub{font-size:var(--t-text)}:root .chip,:root .tgtchip,:root .mday .mc b{font-family:var(--f-body)}
 :root .pct small{font-family:var(--f-body);font-weight:400}
 /* the finer points of the five sizes */
-:root .tgtbox select{min-width:96px}
 :root .tline{margin-bottom:var(--s-row)}:root .tline:empty{margin:0}
 :root .tdk,:root .wk-s .wk-k,:root .bch-when,:root .spone .spb,:root .missbox label.small,:root .wk-back{font-weight:400}
 :root .todobox textarea{font-size:var(--t-text)}:root .thist .hlist li > *{white-space:normal}:root .thist .hlist li:only-child:not(:has(.hk)){display:block}
@@ -1391,6 +1390,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .bmore .moremenu button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:8px!important;font-size:var(--t-small);font-weight:400;line-height:1.3;color:var(--ink);white-space:nowrap}:root .bmore .moremenu button:is(:hover,:focus-visible){background:var(--box)}:root .bmore .moremenu button:focus-visible{outline:2px solid var(--accent)}
 :root .bmore .moremenu .studybtn{background:none!important;padding:9px 10px!important;color:var(--accent)!important;font-weight:700;margin:0}:root .bmore .moremenu .studybtn:is(:hover,:focus-visible){background:var(--accent-soft)!important}.bmore [aria-pressed="true"]::before{content:"✓ "}
 :root .bchunk{padding:18px 14px 20px}.bchunk.dim:has(.bmore[open]){opacity:1}
+.qtip{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;border:1px solid var(--item);border-radius:50%;background:var(--surface);color:var(--ink);font-size:var(--t-tiny);font-weight:700;line-height:1;cursor:help;vertical-align:middle}.qtip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -3757,15 +3757,13 @@ function targetFactor(sid){
 }
 const targetSel = sid => `<select class="tgtsel" data-target="${sid}" aria-label="Target grade for ${esc(SUBJ[sid].name)}"><option value="">None</option>${gradeScale(sid).map(g => `<option ${targetOf(sid)===g ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
 function targetLine(sid){
-  const t = targetOf(sid), r = latestGrade(sid); if (!t) return '';
-  const gap = r ? gradeNum(sid, t) - gradeNum(sid, r.g) : null;
-  return r ? `Latest grade ${esc(r.g)} (${r.k==='exam' ? 'exam' : r.k==='practice' ? 'practice paper' : 'mock'}, ${esc(fmtShort(r.d))}). ${gap > 0 ? 'Below your target, so it gets more time.' : gap < 0 ? 'Above your target, so it gets a bit less time.' : 'On target.'}`
-    : 'Add a mock or practice paper grade in Results and the planner compares it with your target.';
+  const t = targetOf(sid), r = latestGrade(sid); if (!t || !r) return '';
+  const gap = gradeNum(sid, t) - gradeNum(sid, r.g);
+  return `Latest grade ${esc(r.g)} (${r.k==='exam' ? 'exam' : r.k==='practice' ? 'practice paper' : 'mock'}, ${esc(fmtShort(r.d))}). ${gap > 0 ? 'Below your target, so it gets more time.' : gap < 0 ? 'Above your target, so it gets a bit less time.' : 'On target.'}`;
 }
 document.addEventListener('change', e => { const t = e.target.closest && e.target.closest('[data-target]'); if (!t) return;
   const o = Object.assign({}, S.settings.target); if (t.value) o[t.dataset.target] = t.value; else delete o[t.dataset.target];
   S.settings.target = o; if (!timerOpen()) current = null;
-  const line = document.querySelector(`[data-tline="${t.dataset.target}"]`); if (line) line.textContent = targetLine(t.dataset.target);
   document.querySelectorAll(`[data-target="${t.dataset.target}"]`).forEach(x => { if (x !== t) x.value = t.value; });
   save(true); });
 
@@ -4404,9 +4402,9 @@ function renderTopics(sid){
     const secs = []; s.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
     html += `<div class="bhead-top"><div><p style="margin:8px 0"><a href="#stats">← Back to Stats</a></p><h1 style="font-size:var(--t-title);display:flex;gap:12px;align-items:center">${iconTile(s.id,26)}${esc(s.name)}</h1>
       <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div>
-      <div class="pctpair"><div class="pctbox tgtbox"><div class="eyebrow">Target grade</div>${targetSel(s.id)}</div>${(w => `<div class="pctbox"><div class="eyebrow">Learning done</div>${workHTML(w,'big')}${w.pct==null ? '<div class="small muted">rate topics to see this</div>' : ''}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id]||0,'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div></div>
-      <div class="key">${LV.map(l => `<span><i class="cellkey lv-${lvCls(l)}"></i>${LVNAME[l]}</span>`).join('')}<span><i class="cellkey lv-x"></i>Not rated</span></div></div>
-      ${targetOf(s.id) ? `<p class="small muted tline" data-tline="${s.id}">${targetLine(s.id)}</p>` : `<p class="small muted tline" data-tline="${s.id}"></p>`}
+      <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Learning done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w,'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id]||0,'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div></div>
+</div>
+      ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}
       ${stackHTML(ptCounts(s.cards))}
       ${optsHTML(s)}
       <div class="board" data-sid="${s.id}" style="--codew:${Math.max(47, Math.ceil(Math.max(0, ...s.cards.flatMap(c => c.p.map(q => String(q.c||'').length))) * 8) + 4)}px">${secs.map(g => { const kk = counts({cards:g.cards});
