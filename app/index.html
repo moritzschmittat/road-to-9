@@ -1383,6 +1383,9 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @container (max-width:300px){:root .mtlv{gap:4px}:root .mtlv button{font-size:var(--t-tiny);padding:0}}
 /* rated point by point: the points are the rating, so the topic's own levels step back (still there: a tap sets all points) */
 .mtlv.bypts button{opacity:.35;border-color:transparent}.mtlv.bypts button:is(:hover,:focus-visible){opacity:1}
+/* Add topic: subject as an icon at the top right (name on hover), the next date with a calendar sign */
+.mtlist,.mtopt{position:relative}.mtopt .mtot{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--ink)}.mtot b{min-width:0;overflow-wrap:anywhere}.mtopt .mtoi{flex:none;display:flex;color:var(--accent)}
+.mtopt .mtod{display:flex;align-items:center;gap:6px;margin-top:2px}.mtod svg{flex:none}
 </style>
 </head>
 <body>
@@ -3135,6 +3138,10 @@ function showSaved(){
    Topics not rated yet have a column of their own (0), in the order of the course, as long as there are any. */
 const MORE_MIN = {0:FIRST_LOOK, 3:45, 2.5:30, 2:20, 1.5:10, 1:5};
 const chooseOpen = new Set();   // the confidence columns shown in full, any number at once
+const CALICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>';
+const optTop = (id, showSub) => `<span class="mtot"><b>${esc(CARD[id].n)}</b>${showSub ? `<span class="mtoi" title="${esc(SUBJ[CARD[id].sid].name)}">${icon(CARD[id].sid, 18)}<span class="sr">${esc(SUBJ[CARD[id].sid].name)}</span></span>` : ''}</span>`;
+const optDate = (txt, tip) => `<span class="mtod" title="${esc(tip)}">${CALICON}<span aria-hidden="true">${esc(txt)}</span><span class="sr">${esc(tip)}</span></span>`;
+const nextShort = id => { const t = nextLine(id).replace(/^Next: (refresher|revising again|revision),? /, '').replace(/^on /, '').replace(/^not in the next 8 weeks$/, 'in over 8 weeks'); return t[0].toUpperCase() + t.slice(1); };   // only the day; the kind is in the hover text
 function pickerHTML(){
   const np = nextPlanned(), now = current && current.cards ? current.cards : [];
   const qd = extraDay===todayStr() ? extraQ.flatMap(n => n.cards || []) : [];
@@ -3147,10 +3154,10 @@ function pickerHTML(){
   return `<div class="chf" role="group" aria-label="Subject">${[null, ...CURRICULUM.map(x => x.id)].map(id => `<button type="button" class="${n(id) ? '' : 'z'}" data-chsub="${id || ''}" aria-pressed="${(chooseSid || null)===id}">${id ? icon(id, 15) + esc(SUBJ[id].name) : 'All subjects'}<span class="chn2">${n(id)}</span></button>`).join('')}</div>
     <div class="moretab" style="--mtn:${cols.length + (mlist.length ? 1 : 0)}">${mlist.length ? `<div class="mtcol mtmuted">
       <div class="mth"><b>Muted</b><span>${mlist.length}</span></div>
-      ${mlist.map(id => `<div class="mtopt mtm"><b>${esc(CARD[id].n)}</b><span>${chooseSid ? '' : esc(SUBJ[CARD[id].sid].name) + ' · '}back on ${esc(fmtShort(S.settings.mute[id]))}</span><button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen.has(c.v), show = open ? c.l : c.l.slice(0, 3);
+      ${mlist.map(id => `<div class="mtopt mtm">${optTop(id, !chooseSid)}${optDate(fmtShort(S.settings.mute[id]), 'Muted, back on ' + fmtShort(S.settings.mute[id]))}<button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen.has(c.v), show = open ? c.l : c.l.slice(0, 3);
       return `<div class="mtcol v${String(c.v).replace('.', '')}${open ? ' open' : ''}" style="--c:var(--${c.v ? lvClass(c.v).replace('lv-', 'lv') : 'sunk'})">
       <div class="mth"><b>${c.v ? LVNAME[c.v] : 'Not rated'}</b><span>${MORE_MIN[c.v]} min</span></div>
-      <div class="mtlist">${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}"><b>${esc(x.n)}</b><span>${chooseSid ? '' : esc(SUBJ[x.sid].name) + ' · '}${esc(c.v ? nextLine(x.id).replace(/^Next: /, 'next: ') : x.sec || '')}</span></button>`).join('') : '<span class="mtnone">No topics here</span>'}</div>
+      <div class="mtlist">${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}">${optTop(x.id, !chooseSid)}${c.v ? optDate(nextShort(x.id), nextLine(x.id)) : x.sec ? `<span>${esc(x.sec)}</span>` : ''}</button>`).join('') : '<span class="mtnone">No topics here</span>'}</div>
       ${c.l.length > 3 ? `<button type="button" class="mtall" data-mall="${c.v}" aria-expanded="${open}">${open ? 'Show fewer' : `All ${c.l.length}`}</button>` : ''}</div>`; }).join('')}</div>`;
 }
 function studyFor(id, mins){   // a topic picked from the table: the length follows the column it was picked from
@@ -4857,7 +4864,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 14:55';
+const APP_VER = '2026-12-30 15:11';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

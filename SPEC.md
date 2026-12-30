@@ -440,6 +440,7 @@ Four layers, always in this order. New parts of the app use these variables and 
 - Settings and setup, subjects: the ones taken are rows with their exam boards, the others buttons below in groups (SP_GROUPS). Still checkboxes underneath
   (data-subj, data-obsubj). A subject with several boards is not saved until one is picked (spOpen). Remove keeps ratings and notes, with Undo in Settings.
 - First look: the question is the heading, colours at full strength, The colour is the rating: no Start studying button, the normal buttons are there but greyed out until a colour is tapped. It can be changed until the session starts. Not taught yet and Not on my course are in the Mute panel, for every topic, with Undo.
+- Add topic cards: the subject's icon at the top right (name on hover, none when one subject is picked) and a calendar sign with the next date; the kind of session is only in the hover text (30 Dec 2026).
 - Add topic, "All" (any number of columns at once): the column runs to the bottom of the card (at least 560 px) and scrolls between its header and "Show fewer" (30 Dec 2026). Check: r9test/colall.js.
 - Add topic: a "Not rated" column (20 min first look, course order) in front of the five levels, only while there are unrated topics. A subject's count now always matches what is listed.
 - The Plan card has no "done / to go" line: time done today is in Stats.
