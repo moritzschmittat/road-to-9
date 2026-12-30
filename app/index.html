@@ -2322,7 +2322,7 @@ let addOpen = false, dayDone = false;   // dayDone: today's goal is reached and 
 // change today's study time and keep the open session and the queue as they are (setOverride would redraw without them)
 function setTodayMins(n){ const t = todayStr(), o = Object.assign({}, S.settings.overrides||{}); o[t] = n; S.settings.overrides = o; window.__anyway = false; save(true); }
 function addToday(id, mins){
-  addOpen = false; chooseOpen = null;
+  addOpen = false; chooseOpen.clear();
   if (!current) return studyFor(id, mins);
   const t = todayStr();
   if (extraDay !== t){ extraQ = []; extraDay = t; }
@@ -3134,7 +3134,7 @@ function showSaved(){
    Each column lists the topics the plan would bring up soonest; "All" opens the whole column. "Easy Maths" = Maths, then Strong.
    Topics not rated yet have a column of their own (0), in the order of the course, as long as there are any. */
 const MORE_MIN = {0:FIRST_LOOK, 3:45, 2.5:30, 2:20, 1.5:10, 1:5};
-let chooseOpen = null;   // the confidence column shown in full
+const chooseOpen = new Set();   // the confidence columns shown in full, any number at once
 function pickerHTML(){
   const np = nextPlanned(), now = current && current.cards ? current.cards : [];
   const qd = extraDay===todayStr() ? extraQ.flatMap(n => n.cards || []) : [];
@@ -3147,7 +3147,7 @@ function pickerHTML(){
   return `<div class="chf" role="group" aria-label="Subject">${[null, ...CURRICULUM.map(x => x.id)].map(id => `<button type="button" class="${n(id) ? '' : 'z'}" data-chsub="${id || ''}" aria-pressed="${(chooseSid || null)===id}">${id ? icon(id, 15) + esc(SUBJ[id].name) : 'All subjects'}<span class="chn2">${n(id)}</span></button>`).join('')}</div>
     <div class="moretab" style="--mtn:${cols.length + (mlist.length ? 1 : 0)}">${mlist.length ? `<div class="mtcol mtmuted">
       <div class="mth"><b>Muted</b><span>${mlist.length}</span></div>
-      ${mlist.map(id => `<div class="mtopt mtm"><b>${esc(CARD[id].n)}</b><span>${chooseSid ? '' : esc(SUBJ[CARD[id].sid].name) + ' · '}back on ${esc(fmtShort(S.settings.mute[id]))}</span><button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen===c.v, show = open ? c.l : c.l.slice(0, 3);
+      ${mlist.map(id => `<div class="mtopt mtm"><b>${esc(CARD[id].n)}</b><span>${chooseSid ? '' : esc(SUBJ[CARD[id].sid].name) + ' · '}back on ${esc(fmtShort(S.settings.mute[id]))}</span><button type="button" class="btn small ghost" data-unmute="${id}">Unmute</button></div>`).join('')}</div>` : ''}${cols.map(c => { const open = chooseOpen.has(c.v), show = open ? c.l : c.l.slice(0, 3);
       return `<div class="mtcol v${String(c.v).replace('.', '')}${open ? ' open' : ''}" style="--c:var(--${c.v ? lvClass(c.v).replace('lv-', 'lv') : 'sunk'})">
       <div class="mth"><b>${c.v ? LVNAME[c.v] : 'Not rated'}</b><span>${MORE_MIN[c.v]} min</span></div>
       <div class="mtlist">${show.length ? show.map(x => `<button type="button" class="mtopt" data-mpick="${x.id}" data-mmin="${MORE_MIN[c.v]}"><b>${esc(x.n)}</b><span>${chooseSid ? '' : esc(SUBJ[x.sid].name) + ' · '}${esc(c.v ? nextLine(x.id).replace(/^Next: /, 'next: ') : x.sec || '')}</span></button>`).join('') : '<span class="mtnone">No topics here</span>'}</div>
@@ -3157,7 +3157,7 @@ function studyFor(id, mins){   // a topic picked from the table: the length foll
   leaveOpen([id]);
   current = cs(id).st==='review' ? {type:'review', cards:[id], mins, cm:{[id]:mins}, phase:'work', ratings:{}, pr:{}, chosen:true}
                                  : {type:'learn', cards:[id], mins, phase:'work', ratings:{}, pr:{}, chosen:true};
-  chooseOpen = null; resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'});
+  chooseOpen.clear(); resetTimer(); render(); window.scrollTo({top:0, behavior:'smooth'});
 }
 let popPanel = '';   // the open tab's box (timer, rating, AI, mute): below both cards, full width
 const showPop = () => { const el = document.querySelector('#view .popwrap'); if (!el) return; const r = el.getBoundingClientRect(), hd = document.querySelector('header.top'), top = (hd ? Math.max(0, hd.getBoundingClientRect().bottom) : 0) + 12;
@@ -4042,9 +4042,12 @@ function bindNext(){
   on('ovundo', () => setOverride(todayStr(), null));
   document.querySelectorAll('#view [data-mpick]').forEach(b => b.onclick = () => (b.closest('.addp') ? addToday : studyFor)(b.dataset.mpick, +b.dataset.mmin));
   { const ap = document.querySelector('#view .addp'); if (ap) ap.addEventListener('click', e => { if (e.target.closest('[data-quick],[data-more],[data-extra]')) addOpen = false; }, true); }
-  on('addmore', () => { const y = window.scrollY; mt = null; addOpen = !addOpen; chooseOpen = null; if (addOpen && current && !['rate','skip'].includes(current.tab)) current.tab = null; render(); window.scrollTo(0, y); if (addOpen) showPop(); });
-  document.querySelectorAll('#view [data-mall]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseOpen = chooseOpen===+b.dataset.mall ? null : +b.dataset.mall; render(); window.scrollTo(0, y); });
-  document.querySelectorAll('#view [data-chsub]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseSid = b.dataset.chsub || null; chooseOpen = null; render(); window.scrollTo(0, y); });
+  on('addmore', () => { const y = window.scrollY; mt = null; addOpen = !addOpen; chooseOpen.clear(); if (addOpen && current && !['rate','skip'].includes(current.tab)) current.tab = null; render(); window.scrollTo(0, y); if (addOpen) showPop(); });
+  document.querySelectorAll('#view [data-mall]').forEach(b => b.onclick = () => { const y = window.scrollY; const v = +b.dataset.mall, at = {};
+    document.querySelectorAll('#view .mtcol.open').forEach(c => at[c.querySelector('.mtall').dataset.mall] = c.querySelector('.mtlist').scrollTop);   // the others stay where they were scrolled to
+    if (!chooseOpen.delete(v)) chooseOpen.add(v); render(); window.scrollTo(0, y);
+    document.querySelectorAll('#view .mtcol.open').forEach(c => { c.querySelector('.mtlist').scrollTop = at[c.querySelector('.mtall').dataset.mall] || 0; }); });
+  document.querySelectorAll('#view [data-chsub]').forEach(b => b.onclick = () => { const y = window.scrollY; chooseSid = b.dataset.chsub || null; chooseOpen.clear(); render(); window.scrollTo(0, y); });
   document.querySelectorAll('#view [data-more]').forEach(b => b.onclick = () => {
     const list = planExtra(+b.dataset.more);
     if (!list.length){ b.textContent = 'Nothing left to plan'; b.disabled = true; return; }
@@ -4854,7 +4857,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 14:51';
+const APP_VER = '2026-12-30 14:55';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
