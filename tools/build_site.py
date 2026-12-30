@@ -98,7 +98,7 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Road to 9">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.png?v=2">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050c14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -211,7 +211,7 @@ def home():
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Road to 9', 'url': SITE + '/'}
     say = lambda a, b, tag='h2': f'<{tag}>{a}<br><span class="hl">{b}</span></{tag}>'
     body = f'''
-<section class="scr side hero1 g0"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+<section class="scr side hero1 g0"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner <span style="display:block">By invitation only</span></p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
   {pic('session', 1980, 1342, "A Road to 9 revision session: the topic, its spec points and the timer", lazy=False)}</section>
 <section class="scr below g1"><div class="say">{say('Open it.', 'Your week is planned.')}</div>
   {pic('week', 1960, 1236, "The next four days in Road to 9: each day lists its sessions, with the time they add up to and Skip day at the bottom")}</section>

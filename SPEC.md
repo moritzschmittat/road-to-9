@@ -18,7 +18,7 @@ Owner and operator: Moritz Schmittat (adult). Users: students aged 14 to 18, inv
 | Supabase table `progress` | One row per user: their whole planner state as JSON. Row-level security: each user can only read and write their own row. |
 | Supabase Realtime | Pushes changes to the user's other open devices. Later: "who's studying" presence for study groups. |
 | GitHub Pages | Serves the site from this repository at roadto9.com. Every push to `main` goes live within about a minute. |
-| Domain | roadto9.com (roadtonine.com redirects). DNS at the registrar points to GitHub Pages. |
+| Domain | roadto9.com. roadto9.uk and roadto9.co.uk (bought 30 Dec 2026, SiteGround) should forward to it. roadtonine.com does not redirect: it shows a Bluehost page (checked 30 Dec 2026, registered 2012). DNS at the registrar points to GitHub Pages. |
 
 No server code of our own. The only key in the page is Supabase's public **anon** key, which is
 safe to publish because the database rules decide what it can do. The **service_role** key is never
