@@ -282,7 +282,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Practise with AI, Edit topics.
 - Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
   leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
-- Journal box on the rating screen: one note, kept with the session, shown under "From last time" and in the history of every topic
+- Journal box on the rating screen: one note, kept with the session, shown under the topic next time, in the same boxes and order as in Finish and rate (journal, then to-do), and in the history of every topic
   covered (not on the ones marked Not covered).
   It is added below the topic's own latest note there, never instead of it; to-dos are not touched.
 - Counts towards the day's goal with the real minutes. Ticked topics leave today's plan.

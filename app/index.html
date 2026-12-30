@@ -1364,6 +1364,12 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wk-hol{display:inline-flex;vertical-align:-3px;margin-left:8px}.wk-hol .mhol{width:20px;height:20px}
 .wk-h .wk-meta:empty{display:none}
 @media (min-width:700px){.wk-h{position:relative}@container wkday (max-width:150px){.wk-hol{position:absolute;right:0;bottom:3px;margin:0}}}
+/* test drive: as wide as the app; running text keeps a readable line */
+:root .guide,:root .guide.wide{max-width:none;width:100%}.guide > p{max-width:780px}
+@media (min-width:900px){.glv b{height:170px;font-size:20px;padding:16px 18px}.glv{gap:var(--s-edge)}:root .gtiles{gap:var(--s-edge)}}
+/* notes from last time: laid out like the fields they were written in */
+.jlast{display:grid;gap:var(--s-edge)}:root .session > .jlast{margin:calc(var(--s-sec) - var(--s-edge)) 0 0}.jlast .todoitem{display:grid;gap:var(--s-edge)}
+:root .jbox.jread{margin:0;gap:var(--s-close)}:root .jbox.jread p{margin:0;box-sizing:border-box;min-height:48px;padding:11px 13px;font-size:var(--t-text);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--item);border-radius:var(--r-item);background:var(--surface);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2234,7 +2240,7 @@ function doneHTML(l){
   else body = `<ul class="dtops">${ids.map(id => `<li><b>${code(id)}${esc(CARD[id].n)}</b>${ch(id)}<span class="muted">${back(id)}</span></li>`).join('')}</ul>`;
   const note = l.at && S.notes[l.at];
   return `<section class="session dview">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">${l.t==='paper' ? 'Past paper' : one ? esc(c.n) : nTopics(ids.length)}</h2><div class="trr"><div class="subj">${icon(sb.id,18)}${esc(sb.name)}</div></div></div>
-    <div class="sec">${esc(when)}</div></div>${body}${note ? `<div class="todoshow"><div class="eyebrow">Journal</div><p class="jtext">${esc(note)}</p></div>` : ''}
+    <div class="sec">${esc(when)}</div></div>${body}${note ? `<div class="jlast"><div class="jbox jread"><span class="eyebrow">Journal</span><p>${esc(note)}</p></div></div>` : ''}
     <div class="row sbtns"><button type="button" class="btn tabbtn" data-doneback="1">Close</button></div></section>`;
 }
 // Mute and Can't study today: opened from the plan
@@ -2756,7 +2762,7 @@ function matesInner(ids){
   if (!groupsReady() || !G.loaded) return '';
   const set = new Set(ids);
   const names = groupMates().filter(u => (G.shares[u] && G.shares[u].strong || []).some(id => set.has(id))).map(shareName);
-  return names.length ? `<span class="ml">Good at this</span><span>${names.slice(0, 3).map(n => `<b>${esc(n)}</b>`).join(', ')}${names.length > 3 ? ' +' + (names.length - 3) : ''}</span>` : '';
+  return names.length ? `<span class="ml">Good at this:</span><span>${names.slice(0, 3).map(n => `<b>${esc(n)}</b>`).join(', ')}${names.length > 3 ? ' +' + (names.length - 3) : ''}</span>` : '';
 }
 let matesTry = 0;
 function fillMates(){ document.querySelectorAll('#view [data-mates]').forEach(el => { el.innerHTML = matesInner(el.dataset.mates.split(',')); }); }
@@ -3309,7 +3315,7 @@ function sessionHTML(){
       ${one ? (first.p.length ? '<div>' + pointsHTML(first) + '</div>' : '') : `<div class="multi">${cards.map(c => `<div class="mcard"><div class="kind" style="justify-content:space-between"><span class="kind"><span class="rag ${lvClass(cs(c.id).lvl)}"></span><span class="subj">${icon(c.sid,16)}${esc(SUBJ[c.sid].name)}</span></span><span class="chip">${cur.cm && cur.cm[c.id] != null ? cur.cm[c.id] : refMin(c.id)} min</span></div>
       <h3>${esc(c.n)}</h3>${matesHTML([c.id])}
       ${c.p.length ? pointsHTML(c) : ''}
-      ${fromLast(c.id) ? `<div class="todoin"><div class="eyebrow">From last time</div>${fromLast(c.id)}</div>` : ''}</div>`).join('')}</div>`}`;
+      ${fromLast(c.id) ? `<div class="jlast">${fromLast(c.id)}</div>` : ''}</div>`).join('')}</div>`}`;
   }
   let foot;
   // the "?" (how to spend the time) sits at the end of the button row
@@ -3324,7 +3330,7 @@ function sessionHTML(){
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}${saveFoot}` : '';
   foot = sessButtons(cards, false, howto, ratePanel, unr);
   const todos = cards.filter(c => fromLast(c.id));
-  const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="todoshow"><div class="eyebrow">From last time</div>${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
+  const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="jlast">${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
   return `<section class="session ${sessCls()}">${STUDY_H}${head}${body + todoBlock}${foot}</section>`;
 }
 
@@ -4075,7 +4081,8 @@ function lastNotes(id){ let own = null, multi = null;
     const n = {d: l.d, t: S.notes[l.at], multi: !!l.multi}; if (l.multi) multi = multi || n; else own = n; }
   return [own, multi].filter(Boolean); }
 function fromLast(id){ const td = S.todo[id], jn = lastNotes(id); if (!td && !jn.length) return '';
-  return `${td ? `<div class="fl"><span class="fk">To-do</span><p>${esc(td)}</p></div>` : ''}${jn.map(n => `<div class="fl"><span class="fk">Journal · ${esc(fmtShort(n.d))}${n.multi ? ' · multi-topic session' : ''}</span><p>${esc(n.t)}</p></div>`).join('')}`; }
+  // the same boxes, in the same order, as where they were written in Finish and rate
+  return `${jn.map(n => `<div class="jbox jread"><span class="eyebrow">Journal · ${esc(fmtShort(n.d))}${n.multi ? ' · multi-topic session' : ''}</span><p>${esc(n.t)}</p></div>`).join('')}${td ? `<div class="jbox jread"><span class="eyebrow">To-do from last time</span><p>${esc(td)}</p></div>` : ''}`; }
 function keepNote(at){ const t = (current && current.note || '').trim(); if (t) S.notes[at] = t;
   // to-do lists for the next refresher, per topic (an emptied box clears it)
   if (current && current.todo) Object.keys(current.todo).forEach(id => { const v = current.todo[id].trim(); if (v) S.todo[id] = v; else delete S.todo[id]; }); }
@@ -4825,7 +4832,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 13:37';
+const APP_VER = '2026-12-30 13:44';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
