@@ -3442,7 +3442,7 @@ function aiPrompt(kind){
 const aiNow = () => aiKind || (current.multi ? 'exam' : current.type==='learn' ? (mtLvl(current.cards[0])==null || mtLvl(current.cards[0]) >= 2.5 ? 'explain' : 'exam') : 'quiz');
 function aiHTML(){
   const k = aiNow(), P = aiPlan(k), d = AI_KINDS.find(x => x[0]===k)[2];
-  return `<div class="aip"><h2>Practise with AI</h2><p class="small muted">Copy a prompt for ${current.cards.length > 1 ? 'these topics' : 'this topic'} and paste it into the AI you use, such as ChatGPT, Claude or Gemini.</p>
+  return `<div class="aip"><h2>Practise with AI</h2><p class="muted">Copy a prompt for ${current.cards.length > 1 ? 'these topics' : 'this topic'} and paste it into the AI you use, such as ChatGPT, Claude or Gemini.</p>
     <div class="mtpills" role="group" aria-label="Kind of practice">${AI_KINDS.map(([v, l]) => `<button type="button" data-aik="${v}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
     <p>${d}${k==='explain' ? '' : ` <b>${P.q} question${P.q===1 ? '' : 's'}</b>${P.mins ? ` for about ${P.mins} minutes` : ''}.`}</p>
     <div id="aimsg" class="small" role="status"></div>
@@ -4711,7 +4711,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 10:13';
+const APP_VER = '2026-12-30 10:16';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
