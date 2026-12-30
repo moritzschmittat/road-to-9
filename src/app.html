@@ -1220,6 +1220,9 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 .dtops{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dtops li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 14px;border-radius:var(--r-item);background:var(--box)}.dtops li b{grid-column:1/-1;line-height:1.3}.dtops li b .code{margin-right:8px;font-weight:400}.dtops .dch{font-size:var(--t-small);font-weight:400}
 .dch{white-space:nowrap}@media (max-width:520px){.dtops li{grid-template-columns:minmax(0,1fr)}}
 .tdi{display:inline-flex;position:relative}
+/* the popup sits left of the icon, inside the row, so the scrolling list never cuts it off */
+.tdi::after{content:"";position:absolute;inset:-7px -10px -4px}
+@media (hover:hover){.tdi:hover::before{content:attr(data-n);position:absolute;right:calc(100% + 9px);top:50%;transform:translateY(-50%);z-index:5;padding:5px 11px;border-radius:9px;background:var(--ink);color:var(--surface);font-size:var(--t-small);font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}:root .td.done .tds:hover{opacity:1}}
 </style>
 </head>
 <body>
@@ -2021,7 +2024,7 @@ function todayListHTML(){
   const done = S.log.filter(l => l.d===today && ['learn','review','quick','paper'].includes(l.t)).sort((a,b) => (a.at||'') < (b.at||'') ? -1 : 1);
   const off = TAB()==='skip';
   const rest = off ? [] : (todayRest || []), queued = !off && extraDay===today ? extraQ : [];
-  const sic = x => `<span class="tdi" title="${esc(SUBJ[x].name)}">${icon(x,20)}<span class="sr">${esc(SUBJ[x].name)}</span></span>`;   // the icon only; the name on hover and for screen readers
+  const sic = x => `<span class="tdi" title="" data-n="${esc(SUBJ[x].name)}">${icon(x,20)}<span class="sr">${esc(SUBJ[x].name)}</span></span>`;   // the icon only; the name in a popup on hover (title="" keeps the row's own hint away) and for screen readers
   const sub = n => n.type==='paper' ? (SUBJ[n.sid] ? sic(n.sid) : '') : [...new Set((n.cards||[]).filter(id => CARD[id]).map(id => CARD[id].sid))].map(sic).join('');
   const topics = n => n.type==='paper' ? 'Past paper' : n.multi ? nTopics(n.cards.length) : (n.cards||[]).filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(' · ');
   // topic on the left; subject, and the minutes under it, on the right. Tapping a row shows that topic in Study, started or not.
