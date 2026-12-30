@@ -281,12 +281,12 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   rating, and a session that was open waits, paused, and comes back afterwards).
 - A session already open: an amber warning in the picker (its topic and time) with "Continue with it", which goes back to it with the timer going (30 Dec 2026).
 - During: the same section cards and colours as the picking screen, with a Done box at the end of each row (optional), Practise with AI, Edit topics.
-- Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Not covered"
-  leaves a topic exactly as it was. Every topic needs a level or Not covered before it saves.
+- Rating: one tap per topic, applied to all its spec points; if the level is the one it had, the point ratings stay. "Didn't study this" (left of the levels)
+  leaves a topic exactly as it was. Every topic needs a level or Didn't study this before it saves.
 - Points, optional (30 Dec 2026, mockup A): once a topic has a level, "Rate its n points" under its name opens its spec points there. They start at the new level
   (or at their own ratings if the level hasn't changed). Changing one sets the topic's level from its points (deriveR); a tap on the topic's level sets them all again. Not for topics with one point.
 - Journal box on the rating screen: one note, kept with the session, shown under the topic next time, in the same boxes and order as in Finish and rate (journal, then to-do), and in the history of every topic
-  covered (not on the ones marked Not covered).
+  covered (not on the ones marked Didn't study this).
   It is added below the topic's own latest note there, never instead of it; to-dos are not touched.
 - Counts towards the day's goal with the real minutes. Ticked topics leave today's plan.
 - A never-studied topic counts as learned and goes to refreshers; weak or very weak ones get their own revise session (`rateCard`).
