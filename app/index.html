@@ -1320,7 +1320,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .panel > .gswitch + .eyebrow{margin-bottom:0}:root .panel.panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}:root .feelbox > :last-child{margin-bottom:0}
 :root .subjpick > .sprows:first-child,:root .subjpick > p:first-child + .sprows{margin-top:0}:root .subjpick .spaddh{margin-top:var(--s-sec)}
 :root .session.session > .nextup.nextup:first-child{margin-bottom:0}
-.panel > div:empty,.missbox > div:empty{display:none}
+#bkmsg:empty,#bkextra:empty,.missbox > div:empty{display:none}
 :root .gswitch{padding-top:0;padding-bottom:0}@media (max-width:360px){.top .hdrright{gap:5px}}
 :root .panel.panel > .gswitch + .eyebrow{margin:calc(var(--s-sec) - var(--s-row)) 0 0}
 </style>
@@ -4763,7 +4763,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 12:01';
+const APP_VER = '2026-12-30 12:05';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
