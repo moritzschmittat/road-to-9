@@ -1323,6 +1323,18 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #bkmsg:empty,#bkextra:empty,.missbox > div:empty{display:none}
 :root .gswitch{padding-top:0;padding-bottom:0}@media (max-width:360px){.top .hdrright{gap:5px}}
 :root .panel.panel > .gswitch + .eyebrow{margin:calc(var(--s-sec) - var(--s-row)) 0 0}
+/* calendar cards: subject, minutes and colour on one line; "Do this now" once opened */
+:root .wk-s.wk-s{padding:0}.wk-s summary{padding:10px 12px;border-radius:inherit}.wk-s summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+:root .wk-s .wk-k{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:var(--s-close);color:var(--ink);font-weight:400;line-height:20px}.wk-n{flex:1;min-width:0}.wk-n b{font-weight:700;margin-right:3px}.wk-m{white-space:nowrap}
+:root .wk-s .wk-rags{flex:none;max-width:50%;min-height:20px;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px;margin:0}:root .wk-s .wk-k .rag{width:16px;height:16px;margin:0}:root .wk-s .wk-tick{width:18px;height:18px;margin:0}
+.wk-s .wk-t{margin-top:2px}:root .wk-s details.sx summary .wk-t::after{content:none}
+.wk-in{padding:0 12px 12px}.wk-in .sd{margin-top:0}.wk-in .wk-back{margin-top:var(--s-close)}:root .wk-in .wk-go{margin-top:var(--s-row);padding:6px 12px}
+@media (hover:hover){:root .wk-s:hover{border-color:var(--ink)}}
+.wk-s{container-type:inline-size;overflow-wrap:break-word}
+@media (min-width:700px) and (max-width:900px){:root .wk{gap:8px}:root .wk-day{padding:10px 6px}}
+@container (max-width:115px){.wk-n b{margin-right:0}:root .wk-s .wk-k .rag{width:12px;height:12px}.wk-t,.wk-in{hyphens:auto;hyphenate-limit-chars:12 4 4}}
+@container (max-width:170px){.wk-s summary{padding:8px}.wk-in{padding:0 8px 10px}:root .wk-s .wk-k{gap:4px}:root .wk-s .wk-in .sd-pts,:root .wk-s .wk-in .sd-pts.nomin{display:block}
+ :root .wk-s .wk-in .sd-pts li{display:block;margin-top:var(--s-close)}:root .wk-s .wk-in .sd-pts li > .rag{display:inline-block;margin-right:6px;vertical-align:0}:root .wk-s .wk-in .sd-pts li > span:last-child{display:block}}
 </style>
 </head>
 <body>
@@ -4399,7 +4411,8 @@ function weekHTML(){
       const go = !planned ? '' : now ? '<button class="wk-go" data-wknow="1">Do this now</button>' : `<button class="wk-go" data-wkpick="${wkPlans.push(n) - 1}">Do this now</button>`;   // the current one just takes you to it
       // colour = confidence: the rating you gave if done, otherwise the topic's current level
       const v = r && r.length && r[0]!=null ? r[0] : (n.cards && n.cards.length ? cs(n.cards[0]).lvl : null);
-      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k">${planned ? '' : '<span class="wk-tick" title="Done" aria-label="Done">✓</span>'}${esc(L.k)}${r && r.length ? `<span class="wk-rags">${r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('')}</span>` : v==null ? '' : `<i class="rag ${lvClass(snap(v))}"></i>`}</div><div class="wk-sub">${esc(L.s)}</div><div class="wk-t">${esc(L.t)}</div></summary>${sessDetail(n)}</details>${back}${go}</li>`; };   // every box opens to show its spec points
+      const mins = (L.k.match(/\d+ min/) || [''])[0];   // subject, minutes, colour; the rest is inside
+      return `<li class="wk-s ${planned?'planned':''} t-${n.type}"><details class="sx"><summary><div class="wk-k"><span class="wk-n"><b>${esc(L.s)}</b>${mins ? ` <span class="wk-m">${mins}</span>` : ''}</span><span class="wk-rags">${planned ? '' : '<span class="wk-tick" role="img" title="Done" aria-label="Done">✓</span>'}${r && r.length ? r.map(x => `<i class="rag ${lvClass(x)}"></i>`).join('') : v==null ? '' : `<i class="rag ${lvClass(snap(v))}"></i>`}</span></div><div class="wk-t">${esc(L.t)}</div></summary><div class="wk-in">${sessDetail(n)}${back}${go}</div></details></li>`; };   // every box opens to show its spec points and "Do this now"
     // refresher packs are listed card by card
     const split = (n, r) => ((n.type==='review' || n.type==='quick') && n.cards.length > 1 && !n.multi
       ? n.cards.map((id, i) => { const m = n.cm && n.cm[id] != null ? n.cm[id] : refMin(id); return {n:{type:n.type, cards:[id], mins:m, cm:{[id]:m}}, r: r && r[i] != null ? [r[i]] : null}; })
@@ -4419,7 +4432,7 @@ function weekHTML(){
       <h2>${weekOffset===0 ? `Next ${N} days` : `${esc(fmtShort(mon))} to ${esc(fmtShort(sun))}`}</h2>
       <div class="row wkctl"><span class="seg wkzoom" role="group" aria-label="Days side by side"><span class="small muted">Days</span>${[3,4,5,6,7].map(k => `<button type="button" data-wkdays="${k}" aria-pressed="${k===N}">${k}</button>`).join('')}</span>
         <span class="row"><button class="btn small ghost" id="wkprev" aria-label="Earlier days">←</button><button class="btn small ghost" id="wknow">Today</button><button class="btn small ghost" id="wknext" aria-label="Later days">→</button></span></div></div>
-    <p class="small muted" style="margin:0">Sessions with a tick are done, the others are planned and shift after every rating. The coloured square is how confident you are. ${fmtMin(total)} of study in these ${N} days.</p>
+    <p class="small muted" style="margin:0">Sessions with a tick are done, the others are planned and shift after every rating. The coloured square is how confident you are. Tap one to open it. ${fmtMin(total)} of study in these ${N} days.</p>
     <div class="wk" style="--wkn:${N}">${cols}</div>${unratedNote()}</section>`;
 }
 // Unrated topics never get planned, so say so under the week and link to where they can be rated.
@@ -4763,7 +4776,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 12:05';
+const APP_VER = '2026-12-30 12:19';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

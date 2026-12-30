@@ -329,7 +329,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 
 - Calendar tab (#calendar): the "Next x days" week card, moved from the bottom of Study. renderCal runs Study's render
   (so today's session and plan are worked out the same way) and keeps only the week card. "Do this now" and picking a
-  box there go to Study.
+  box there go to Study. A box shows subject (bold), minutes and the colour on one line, the topic under it; no kind of session, no arrow.
+  Tapping it opens the spec points, when a done topic comes back, and "Do this now" (30 Dec 2026).
 - Stats keeps the month calendar with its four tiles. Tap a day: a row opens under its week with every session of
   that day (time, kind, subject, topics with the rating given, minutes, the note). A day ahead (up to 8 weeks) shows
   the plan as it stands. Tap again or × to close.

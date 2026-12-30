@@ -224,7 +224,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('week', 1960, 1766, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
+  {shot('week', 1960, 1294, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day")}
   <div>
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
@@ -455,7 +455,7 @@ def parents():
     <li>Students can cover several topics in one session, or log revision they did on paper or somewhere else.</li>
     <li>If the student switches it on, one reminder a day at a time they choose, only on study days and only if they haven't studied yet.</li>
   </ul>
-  ''' + shot('week', 1960, 1766, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
+  ''' + shot('week', 1960, 1294, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with how long the student has that day") + '''
 
   <h2>What it doesn't do</h2>
   <ul class="ticks no">
