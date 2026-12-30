@@ -4805,7 +4805,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 13:06';
+const APP_VER = '2026-12-30 13:20';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -5157,14 +5157,14 @@ function demoState(vis){   // vis: the test-drive visitor's ratings for GUIDE_CA
 function demoBanner(){
   document.body.classList.add('demo');
   document.body.insertAdjacentHTML('afterbegin', `<div class="demobar" role="note"><span><b>Test drive.</b> This is Sam, a made-up student. Try anything: nothing you do is saved.</span>
-    <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small primary" href="/#join">Get an invite</a></span></div>`);
+    <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small primary" href="/questions.html#join">Get an invite</a></span></div>`);
   demoBarFill();
 }
 function demoBarFill(){   // during the guided start the bar offers a way straight to the planner
   const bar = document.querySelector('.demobar'); if (!bar) return;
   bar.innerHTML = guide ? `<span><b>Test drive.</b> Nothing you do is saved.</span><span class="demobtns"><button class="btn small ghost" id="demoskip">Skip to Sam’s planner</button></span>`
     : `<span><b>Test drive.</b> This is Sam, a made-up student. Try anything: nothing you do is saved.</span>
-    <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small ghost" href="/" id="demohome"><span class="dlong">Back to the h</span><span class="dshort">H</span>omepage</a><a class="btn small primary" href="/#join">Get an invite</a></span>`;
+    <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small ghost" href="/" id="demohome"><span class="dlong">Back to the h</span><span class="dshort">H</span>omepage</a><a class="btn small primary" href="/questions.html#join">Get an invite</a></span>`;
   if (guide) $('#demoskip').onclick = () => guideDone();
   else $('#demoreset').onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
 }

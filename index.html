@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){var q=location.search,h=location.hash;if(/[?&](join|delete|code|error|token_hash)=/.test(q)||/access_token|refresh_token|error_description|type=/.test(h)||/^#(study|stats|settings|groups|subjects|topics|next|home|plan)\b/.test(h))location.replace('/app/'+q+h);})();</script><script>try{if(localStorage.getItem('r9-theme')==='day')document.documentElement.dataset.mode='day'}catch(e){}</script>
+<script>(function(){var q=location.search,h=location.hash;if(/[?&](join|delete|code|error|token_hash)=/.test(q)||/access_token|refresh_token|error_description|type=/.test(h)||/^#(study|stats|settings|groups|subjects|topics|next|home|plan)\b/.test(h))location.replace('/app/'+q+h);})();</script><script>try{if(sessionStorage.getItem('r9-home')==='day')document.documentElement.dataset.mode='day'}catch(e){}document.documentElement.classList.add('js')</script>
 <title>Road to 9 · Free GCSE revision planner for 2027</title>
 <meta name="description" content="Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.">
 
@@ -15,13 +15,13 @@
 <meta name="theme-color" content="#050c14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap">
-<link rel="stylesheet" href="/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Road to 9", "url": "https://roadto9.com/", "logo": "https://roadto9.com/icon-512.png", "email": "hello@roadto9.com", "parentOrganization": {"@type": "Organization", "name": "Schmittat Ltd"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Road to 9", "url": "https://roadto9.com/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Road to 9 free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free for students taking their GCSEs in summer 2027."}}, {"@type": "Question", "name": "Can I try it first?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Take a test drive at roadto9.com/demo: you follow Sam, a made-up student, from rating their first topics to six weeks into their revision, then try Sam’s planner yourself. There is nothing to sign up for and nothing you do is saved."}}, {"@type": "Question", "name": "How do I join?", "acceptedAnswer": {"@type": "Answer", "text": "Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in."}}, {"@type": "Question", "name": "Which subjects and exam boards does it cover?", "acceptedAnswer": {"@type": "Answer", "text": "30 courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us."}}, {"@type": "Question", "name": "Does it replace my notes, textbooks or lessons?", "acceptedAnswer": {"@type": "Answer", "text": "No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers, or with a ready-made prompt for an AI you use."}}, {"@type": "Question", "name": "Does it work on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices. If you like, it can send one reminder a day on study days; that is off until you switch it on."}}, {"@type": "Question", "name": "Does Road to 9 use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No AI runs inside Road to 9, and it sends nothing to any AI company. Your plan is worked out from your own ratings with fixed rules. If you want to practise with an AI you already use, Practise with AI gives you a ready-made prompt to copy. It has your topics and how confident you feel, never your name. AI can make mistakes, and AI tools have their own age rules, so check theirs first."}}, {"@type": "Question", "name": "What if I miss a day?", "acceptedAnswer": {"@type": "Answer", "text": "Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back."}}, {"@type": "Question", "name": "Can my parents see my plan?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet."}}, {"@type": "Question", "name": "Can other students message me?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices), topics you can help with and which subjects you take."}}, {"@type": "Question", "name": "What happens to my data?", "acceptedAnswer": {"@type": "Answer", "text": "We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings."}}, {"@type": "Question", "name": "Why \"Road to 9\"?", "acceptedAnswer": {"@type": "Answer", "text": "Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam."}}, {"@type": "Question", "name": "Who makes Road to 9?", "acceptedAnswer": {"@type": "Answer", "text": "It started as a dad building a revision plan for his son's GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company."}}]}</script>
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/home.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Road to 9", "url": "https://roadto9.com/", "logo": "https://roadto9.com/icon-512.png", "email": "hello@roadto9.com", "parentOrganization": {"@type": "Organization", "name": "Schmittat Ltd"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Road to 9", "url": "https://roadto9.com/"}</script>
 </head>
-<body>
+<body class=home>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="50 -55 730 730" aria-hidden="true"><g stroke-linejoin="round" stroke-width="14"><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="#1f5a96" stroke="#1f5a96" transform="rotate(180 413 305)"/><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="#a8ea2c" stroke="#a8ea2c"/></g></svg><span>Road to <b>9</b></span></a>
-  <nav aria-label="Main"><a href="/how.html">How it works</a><a href="/subjects/">Subjects</a><a href="/parents.html">Parents</a><a href="/demo/" class=navtry>Test drive</a></nav>
+  <nav aria-label="Main"><a href="/how.html">How it works</a></nav>
   <div class="mode" role="group" aria-label="Day or night">
     <button type="button" data-mode-set="day" aria-label="Day" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
     <button type="button" data-mode-set="night" aria-label="Night" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
@@ -30,171 +30,25 @@
 </div></header>
 <main>
 
-<section class="hero"><div class="wrap grid">
-  <div>
-    <h1>We do the planning.<br><span class="hl">You do the learning.</span></h1>
-    <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
-    <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
-  </div>
-  <div class="shot"><img class="for-night" src="/img/session-night.webp" width="1980" height="1342" alt="A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI"><img class="for-day" src="/img/session-day.webp" width="1980" height="1342" loading="lazy" alt="A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI"></div>
-</div></section>
-
-<section class="launch"><div class="wrap"><div class="card launchcard" id="launch" data-url="https://aabzydfrevhufprmmjnq.supabase.co" data-key="sb_publishable_U0bYmsiwR1jI5bGwYPbVUA_JmyayzZS">
-  <div class="lhead"><span class="lpill">Soft launch</span><p>Road to 9 opened to invited students in November 2026.</p></div>
-  <dl class="lstats" hidden><div data-k="active"><dd>&nbsp;</dd><dt>students studying</dt></div><div data-k="hours"><dd>&nbsp;</dd><dt>hours studied together</dt></div><div data-k="subjects"><dd>&nbsp;</dd><dt>subjects</dt></div><div data-k="week_hours" hidden><dd>&nbsp;</dd><dt>hours in the last 7 days</dt></div></dl>
-  <figure class="lgrowth" hidden>
-    <figcaption><span><span class="lcap">Students studying since 1 December</span> <span class="muted">· <span class="lsub">a session in the last 14 days</span></span></span>
-      <span class="ltabs" hidden><button type="button" data-tab="active" aria-pressed="true">Studying</button><button type="button" data-tab="hours" aria-pressed="false">Hours</button></span></figcaption>
-    <div class="lchart"><div class="ltip" hidden></div></div>
-    <table class="sr-only"><caption>Students studying per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
-  </figure>
-</div></div></section>
-<script src="/launch.js" defer></script>
-
-<section><div class="wrap">
-  <h2>Three steps, then just follow the plan</h2>
-  <div class="steps">
-    <div class="card"><h3>Rate what you know</h3><p>One tap per topic, from very weak to very strong: about 5 minutes a subject. Be honest: the weakest topics come first. Anything you skip comes up later as a first look.</p><div class="stepshot"><img class="for-night" src="/img/step-rate-night.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"><img class="for-day" src="/img/step-rate-day.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"></div></div>
-    <div class="card"><h3>Revise each topic once</h3><p>Each day you get a short list of sessions, mostly 45 minutes. Start the timer, revise from your own notes, then rate the topic again.</p><div class="stepshot"><img class="for-night" src="/img/step-session-night.webp" loading="lazy" alt="A revise session in Road to 9 with the timer running"><img class="for-day" src="/img/step-session-day.webp" loading="lazy" alt="A revise session in Road to 9 with the timer running"></div></div>
-    <div class="card"><h3>Refresh it before you forget</h3><p>Topics come back as 5 to 10 minute refreshers at growing gaps, so they stick until the exam instead of fading after a week.</p><div class="stepshot"><img class="for-night" src="/img/step-refresh-night.webp" loading="lazy" alt="A topic's history in Road to 9: revised, then refreshers, with the next one booked"><img class="for-day" src="/img/step-refresh-day.webp" loading="lazy" alt="A topic's history in Road to 9: revised, then refreshers, with the next one booked"></div></div>
-  </div>
-</div></section>
-
-<section><div class="wrap split">
-  <div class="shot"><img class="for-night" src="/img/week-night.webp" width="1960" height="1262" loading="lazy" alt="The next four days in Road to 9: each day lists its revise sessions and short refreshers, with the time they add up to at the bottom"><img class="for-day" src="/img/week-day.webp" width="1960" height="1262" loading="lazy" alt="The next four days in Road to 9: each day lists its revise sessions and short refreshers, with the time they add up to at the bottom"></div>
-  <div>
-    <h2>Open it, and your week is already planned</h2>
-    <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
-    <ul class="ticks">
-      <li>You set how long you can study each day, including holidays and days off.</li>
-      <li>Can’t study today? One tap, and everything planned moves on.</li>
-      <li>Want to get ahead? Tap any planned topic to see it and start it straight away, or add more to today.</li>
-      <li>Tired of a topic? Mute it for today, a few days or up to 2 weeks. It comes back by itself.</li>
-      <li>Not been taught something yet? One tap keeps it out of the plan until you have.</li>
-      <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
-      <li>A journal and a to-do for each topic, waiting for you next time.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section><div class="wrap split flip">
-  <div>
-    <h2>Practise with the AI you already use</h2>
-    <p>For any topic, Road to 9 writes the prompt. Copy it, paste it into ChatGPT, Claude, Gemini or any other AI, and start.</p>
-    <ul class="ticks">
-      <li>Three kinds: Explain to me, Quiz, or Exam questions with marks.</li>
-      <li>Made from your exam board’s spec points, with more questions on what you feel weakest in.</li>
-      <li>Different rules for each kind of subject: marks for working in maths, no made-up quotations in English Literature.</li>
-      <li>At the end the AI rates you in the same five levels, ready for your plan.</li>
-    </ul>
-    <p class="muted small" style="margin-top:18px">Nothing is sent from Road to 9: you copy the text yourself, and it doesn’t have your name in it. AI can get things wrong, so check anything surprising. AI tools have their own age rules.</p>
-  </div>
-  <div class="shot"><img class="for-night" src="/img/ai-night.webp" width="1800" height="1400" loading="lazy" alt="Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic"><img class="for-day" src="/img/ai-day.webp" width="1800" height="1400" loading="lazy" alt="Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic"></div>
-</div></section>
-
-<section><div class="wrap split">
-  <div class="shot"><img class="for-night" src="/img/multi-night.webp" width="1800" height="1830" loading="lazy" alt="Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics"><img class="for-day" src="/img/multi-day.webp" width="1800" height="1830" loading="lazy" alt="Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics"></div>
-  <div>
-    <h2>Several topics, one session</h2>
-    <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>
-    <ul class="ticks">
-      <li>Tick the topics of a subject, or a whole section with one tap.</li>
-      <li>30, 60 or 90 minutes, or no limit at all.</li>
-      <li>Rate them all on one screen at the end, one tap each.</li>
-      <li>Already done it on paper or somewhere else? Log it afterwards, and it still counts.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section><div class="wrap split flip">
-  <div>
-    <h2>Ready for exam day</h2>
-    <p>The closer a paper gets, the more the plan is about that paper. In the last 10 days, its subject gets most of your time and its own topics come first, refreshers and past papers included.</p>
-    <ul class="ticks">
-      <li>Mocks and exams pull refreshers forward, so nothing is cold on the day.</li>
-      <li>Past papers join the plan in the spring. Enter your marks, and the topics that cost you marks come back sooner.</li>
-      <li>The evening before every mock and exam: a checklist for the time and room, pens, calculator, water and sleep.</li>
-      <li>Your exam dates and results day in your phone’s calendar, with a reminder the evening before.</li>
-      <li>Results day ready: add your grades and keep them with your revision history.</li>
-    </ul>
-  </div>
-  <div class="shot"><img class="for-night" src="/img/examday-night.webp" width="1800" height="1572" loading="lazy" alt="Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers"><img class="for-day" src="/img/examday-day.webp" width="1800" height="1572" loading="lazy" alt="Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers"></div>
-</div></section>
-
-<section><div class="wrap split">
-  <div class="shot"><img class="for-night" src="/img/rate-night.webp" width="1980" height="1778" loading="lazy" alt="Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent"><img class="for-day" src="/img/rate-day.webp" width="1980" height="1778" loading="lazy" alt="Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent"></div>
-  <div>
-    <h2>Rate each topic, and the plan makes sure it sticks</h2>
-    <ul class="ticks">
-      <li>Five levels for every spec point, from very weak to very strong.</li>
-      <li>Weak points come back sooner, strong ones can wait.</li>
-      <li>Leave yourself a to-do for next time, and a line in your journal.</li>
-      <li>Say how long it really took, even if it ran over.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section><div class="wrap split flip">
-  <div class="shot"><img class="for-night" src="/img/progress-night.webp" width="1200" height="948" loading="lazy" alt="Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades"><img class="for-day" src="/img/progress-day.webp" width="1200" height="948" loading="lazy" alt="Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades"></div>
-  <div>
-    <h2>See how far you’ve come</h2>
-    <ul class="ticks">
-      <li>Learning done: how much of the revising and refreshing is behind you.</li>
-      <li>Confidence: how strong your own ratings are, subject by subject.</li>
-      <li>A target grade for each subject: the ones furthest below target get more time.</li>
-      <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>
-      <li>Your mocks and exams on the timeline, so you can see the time you have left.</li>
-      <li>A calendar of every day, and each topic’s history with your journal notes.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Small things that help</h2>
-  <div class="feats">
-    <div class="card"><h3>Reminders, only if you want them</h3><p>Off until you switch them on. One a day at the time you pick, only on study days, and only if you haven’t studied yet.</p></div>
-    <div class="card"><h3>An app on your home screen</h3><p>Add Road to 9 to your phone in a few taps, with no app store. It works offline too.</p></div>
-    <div class="card"><h3>Carry on where you stopped</h3><p>Closed the tab or changed device in the middle of a session? It’s waiting, with the timer paused.</p></div>
-    <div class="card"><h3>Study alongside friends</h3><p>Make a small group. See who’s studying now, join in with one tap, and see who’s good at a topic. You choose what to share.</p></div>
-    <div class="card"><h3>See where your time goes</h3><p>Hours per subject, the month at a glance, and every day’s sessions with one tap.</p></div>
-    <div class="card"><h3>Choose what you’re in the mood for</h3><p>Tap any topic in today’s plan to see it first, or add another by subject and how hard you want it. The plan adapts.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>30 subjects, every topic of the spec</h2>
-  <p class="muted" style="max-width:640px">Each subject follows its exam board's specification point by point. Pick the ones you take; topics your school doesn't teach can be switched off.</p>
-  <div class="group"><p class="eyebrow">Sciences, maths and technology</p><div class="subjects"><a class="subj" href="/subjects/edexcel-igcse-biology.html"><b>Biology</b><span>Edexcel IGCSE 4BI1 · 22 topics</span></a><a class="subj" href="/subjects/aqa-gcse-biology.html"><b>Biology</b><span>AQA GCSE 8461 · 43 topics</span></a><a class="subj" href="/subjects/edexcel-igcse-chemistry.html"><b>Chemistry</b><span>Edexcel IGCSE 4CH1 · 28 topics</span></a><a class="subj" href="/subjects/aqa-gcse-chemistry.html"><b>Chemistry</b><span>AQA GCSE 8462 · 35 topics</span></a><a class="subj" href="/subjects/ocr-gcse-physics-b.html"><b>Physics</b><span>OCR GCSE J259 (21st Century B) · 30 topics</span></a><a class="subj" href="/subjects/aqa-gcse-physics.html"><b>Physics</b><span>AQA GCSE 8463 · 33 topics</span></a><a class="subj" href="/subjects/edexcel-igcse-maths.html"><b>Maths</b><span>Edexcel IGCSE 4MA1 · 37 topics</span></a><a class="subj" href="/subjects/edexcel-gcse-maths.html"><b>Maths</b><span>Edexcel GCSE 1MA1 · 35 topics</span></a><a class="subj" href="/subjects/aqa-level-2-further-maths.html"><b>Further Maths</b><span>AQA Level 2 FM 8365 · 24 topics</span></a><a class="subj" href="/subjects/ocr-fsmq-additional-maths.html"><b>Additional Maths</b><span>OCR FSMQ 6993 · 20 topics</span></a><a class="subj" href="/subjects/edexcel-gcse-computer-science.html"><b>Computer Science</b><span>Edexcel GCSE 1CP2 · 20 topics</span></a><a class="subj" href="/subjects/aqa-gcse-design-and-technology.html"><b>Design and Technology</b><span>AQA GCSE 8552 · 24 topics</span></a></div></div><div class="group"><p class="eyebrow">Humanities, music and PE</p><div class="subjects"><a class="subj" href="/subjects/aqa-gcse-geography.html"><b>Geography</b><span>AQA GCSE 8035 · 62 topics</span></a><a class="subj" href="/subjects/aqa-gcse-history.html"><b>History</b><span>AQA GCSE 8145 · 49 topics</span></a><a class="subj" href="/subjects/edexcel-gcse-history.html"><b>History</b><span>Edexcel GCSE 1HI0 · 28 topics</span></a><a class="subj" href="/subjects/aqa-gcse-religious-studies-a.html"><b>Religious Studies</b><span>AQA GCSE 8062 (Spec A) · 31 topics</span></a><a class="subj" href="/subjects/eduqas-gcse-religious-studies-b.html"><b>Religious Studies</b><span>Eduqas GCSE Route B · 23 topics</span></a><a class="subj" href="/subjects/aqa-gcse-physical-education.html"><b>Physical Education</b><span>AQA GCSE 8582 · 30 topics</span></a><a class="subj" href="/subjects/edexcel-gcse-music.html"><b>Music</b><span>Edexcel GCSE 1MU0 · 14 topics</span></a></div></div><div class="group"><p class="eyebrow">English</p><div class="subjects"><a class="subj" href="/subjects/edexcel-igcse-english-literature.html"><b>English Literature</b><span>Edexcel IGCSE 4ET1 · 28 topics</span></a><a class="subj" href="/subjects/edexcel-gcse-english-literature.html"><b>English Literature</b><span>Edexcel GCSE 1ET0 · 24 topics</span></a><a class="subj" href="/subjects/edexcel-igcse-english-language-b.html"><b>English Language</b><span>Edexcel IGCSE 4EB1 · 8 topics</span></a><a class="subj" href="/subjects/edexcel-gcse-english-language.html"><b>English Language</b><span>Edexcel GCSE 1EN0 · 14 topics</span></a></div></div><div class="group"><p class="eyebrow">Languages</p><div class="subjects"><a class="subj" href="/subjects/edexcel-igcse-french.html"><b>French</b><span>Edexcel IGCSE 4FR1 · 45 topics</span></a><a class="subj" href="/subjects/aqa-gcse-french.html"><b>French</b><span>AQA GCSE 8652 · 23 topics</span></a><a class="subj" href="/subjects/edexcel-igcse-german.html"><b>German</b><span>Edexcel IGCSE 4GN1 · 45 topics</span></a><a class="subj" href="/subjects/edexcel-igcse-spanish.html"><b>Spanish</b><span>Edexcel IGCSE 4SP1 · 46 topics</span></a><a class="subj" href="/subjects/aqa-gcse-spanish.html"><b>Spanish</b><span>AQA GCSE 8692 · 26 topics</span></a><a class="subj" href="/subjects/ocr-gcse-latin.html"><b>Latin</b><span>OCR GCSE J282 · 30 topics</span></a><a class="subj" href="/subjects/ocr-gcse-classical-greek.html"><b>Classical Greek</b><span>OCR GCSE J292 · 28 topics</span></a></div></div>
-  <p class="muted small" style="margin-top:18px">Your board or subject missing? Email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
-</div></section>
-
-<section><div class="wrap split">
-  <div>
-    <h2>Calm, private, no tricks</h2>
-    <p class="muted">Revision is stressful enough. Road to 9 is built to lower the pressure, not to keep you on your phone.</p>
-    <div class="btns"><a class="btn" href="/parents.html">For parents and teachers</a></div>
-  </div>
-  <ul class="ticks no">
-    <li>No ads, and your data is never sold or shared.</li>
-    <li>No streaks, points or league tables to make you feel behind.</li>
-    <li>No messaging and no public profiles.</li>
-    <li>No tracking cookies or analytics.</li>
-  </ul>
-</div></section>
-
-<section><div class="wrap narrow">
-  <h2>Good to know</h2>
-  <div class="faq"><details><summary>Is Road to 9 free?</summary><p>Yes. It is free for students taking their GCSEs in summer 2027.</p></details><details id=try><summary>Can I try it first?</summary><p>Yes. Take a test drive at roadto9.com/demo: you follow Sam, a made-up student, from rating their first topics to six weeks into their revision, then try Sam’s planner yourself. There is nothing to sign up for and nothing you do is saved.</p></details><details id=join><summary>How do I join?</summary><p>Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in.</p></details><details><summary>Which subjects and exam boards does it cover?</summary><p>30 courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.</p></details><details><summary>Does it replace my notes, textbooks or lessons?</summary><p>No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers, or with a ready-made prompt for an AI you use.</p></details><details><summary>Does it work on my phone?</summary><p>Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices. If you like, it can send one reminder a day on study days; that is off until you switch it on.</p></details><details><summary>Does Road to 9 use AI?</summary><p>No AI runs inside Road to 9, and it sends nothing to any AI company. Your plan is worked out from your own ratings with fixed rules. If you want to practise with an AI you already use, Practise with AI gives you a ready-made prompt to copy. It has your topics and how confident you feel, never your name. AI can make mistakes, and AI tools have their own age rules, so check theirs first.</p></details><details><summary>What if I miss a day?</summary><p>Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.</p></details><details><summary>Can my parents see my plan?</summary><p>No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.</p></details><details><summary>Can other students message me?</summary><p>No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices), topics you can help with and which subjects you take.</p></details><details><summary>What happens to my data?</summary><p>We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.</p></details><details><summary>Why &quot;Road to 9&quot;?</summary><p>Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.</p></details><details><summary>Who makes Road to 9?</summary><p>It started as a dad building a revision plan for his son&#x27;s GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company.</p></details><script>(function(){function f(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}f();addEventListener('hashchange',f)})();</script></div>
-  <div class="cta"><h2>Try it before you join</h2><p>Take a test drive: rate a few topics for Sam, a made-up student, and see the plan they make. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
-    <div class="btns" style="margin-top:20px"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/#join">How to get an invite</a></div></div>
-</div></section>
+<section class="scr side hero1 g0"><div class="say"><h1>We do the planning.<br><span class="hl">You do the learning.</span></h1><p>The GCSE revision planner</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+  <div class="pic" style="aspect-ratio:1916/1278;--w:103.340%;--o:-1.670%"><img class="for-night" src="/img/session-night.webp" width="1980" height="1342" fetchpriority=high alt="A Road to 9 revision session: the topic, its spec points and the timer"><img class="for-day" src="/img/session-day.webp" width="1980" height="1342" loading=lazy alt="A Road to 9 revision session: the topic, its spec points and the timer"></div></section>
+<section class="scr below g1"><div class="say"><h2>Open it.<br><span class="hl">Your week is planned.</span></h2></div>
+  <div class="pic" style="aspect-ratio:1896/1198;--w:103.376%;--o:-1.688%"><img class="for-night" src="/img/week-night.webp" width="1960" height="1262" loading=lazy alt="The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom"><img class="for-day" src="/img/week-day.webp" width="1960" height="1262" loading=lazy alt="The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom"></div></section>
+<section class="scr side tall g2"><div class="say"><h2>How well do you<br><span class="hl">know it?</span></h2><p>One tap per topic. <br>The weakest come first.</p></div>
+  <div class="pic" style="aspect-ratio:752/1204;--w:108.511%;--o:-4.255%"><img class="for-night" src="/img/step-rate-night.webp" width="816" height="1268" loading=lazy alt="Rating a topic in Road to 9 in five colours, from very weak to very strong"><img class="for-day" src="/img/step-rate-day.webp" width="816" height="1268" loading=lazy alt="Rating a topic in Road to 9 in five colours, from very weak to very strong"></div></section>
+<section class="scr line g1"><div class="say"><h2>It comes back just before<br><span class="hl">you’d forget it.</span></h2></div><svg class="curve" viewBox="0 0 1000 400" preserveAspectRatio="none" role="img" aria-label="Without refreshers a topic fades within days. Each short refresher makes it fade more slowly."><path class="gone" d="M0,40 L50,156.0 L100,229.9 L150,277.0 L200,307.1 L250,326.3 L300,338.5 L350,346.3 L400,351.3 L450,354.4 L500,356.4 L550,357.7 L600,358.6 L650,359.1 L700,359.4 L750,359.6 L800,359.8 L850,359.8 L900,359.9 L950,359.9 L1000,360.0"/><path class="kept" d="M0,40 L3.8,79.2 L7.5,111.8 L11.2,139.0 L15.0,161.6 L18.8,180.4 L22.5,196.1 L26.2,209.1 L30.0,220.0 L33.8,229.0 L37.5,236.5 L41.2,242.8 L45.0,248.0 L45.0,40 L50.8,75.0 L56.7,104.1 L62.5,128.3 L68.3,148.5 L74.2,165.3 L80.0,179.2 L85.8,190.9 L91.7,200.6 L97.5,208.6 L103.3,215.4 L109.2,220.9 L115.0,225.6 L115.0,40 L123.8,70.1 L132.5,95.2 L141.2,116.1 L150.0,133.5 L158.8,148.0 L167.5,160.0 L176.2,170.1 L185.0,178.4 L193.8,185.4 L202.5,191.2 L211.2,196.0 L220.0,200.0 L220.0,40 L235.0,65.3 L250.0,86.4 L265.0,103.9 L280.0,118.6 L295.0,130.7 L310.0,140.8 L325.0,149.3 L340.0,156.3 L355.0,162.1 L370.0,167.0 L385.0,171.0 L400.0,174.4 L400.0,40 L425.0,59.3 L450.0,75.3 L475.0,88.7 L500.0,99.8 L525.0,109.1 L550.0,116.8 L575.0,123.2 L600.0,128.6 L625.0,133.0 L650.0,136.7 L675.0,139.8 L700.0,142.4 L700.0,40 L726.7,52.1 L753.3,62.1 L780.0,70.4 L806.7,77.4 L833.3,83.2 L860.0,88.0 L886.7,92.0 L913.3,95.4 L940.0,98.2 L966.7,100.5 L993.3,102.4 L1020.0,104.0"/><path class="dots" d="M45.0,40h0M115.0,40h0M220.0,40h0M400.0,40h0M700.0,40h0"/></svg></section>
+<section class="scr side g3"><div class="say"><h2>See how far<br><span class="hl">you’ve come.</span></h2><p>Your confidence, <br>week after week.</p></div>
+  <div class="pic" style="aspect-ratio:1936/1214;--w:103.306%;--o:-1.653%"><img class="for-night" src="/img/stats-night.webp" width="2000" height="1278" loading=lazy alt="Stats in Road to 9: confidence and learning done for each subject"><img class="for-day" src="/img/stats-day.webp" width="2000" height="1278" loading=lazy alt="Stats in Road to 9: confidence and learning done for each subject"></div></section>
+<section class="scr word"><div class="say"><h2>30 subjects.<br><span class="hl">Every topic of the spec.</span></h2><a class="more" href="/subjects/">Find yours</a></div></section>
+<section class="scr word g2"><div class="say"><h2>No ads. No&nbsp;streaks.<br><span class="hl">No tracking.</span></h2><p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div></section>
+<section class="scr word last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. <br>Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div></section>
 
 </main>
 <footer><div class="wrap">
   <span class="grow">© Schmittat Ltd · company no. 09452378</span>
-  <a href="/how.html">How it works</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a>
+  <a href="/how.html">How it works</a><a href="/features.html">Features</a><a href="/questions.html">Questions</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a>
   <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@roadto9.com">hello@roadto9.com</a>
 </div></footer>
-<script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))document.querySelectorAll('[data-signin]').forEach(function(a){a.textContent='Open my planner'})}catch(e){}</script><script>(function(){var r=document.documentElement,bs=document.querySelectorAll('[data-mode-set]');function show(){var d=r.dataset.mode==='day';bs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.modeSet==='day')===d)})}bs.forEach(function(b){b.onclick=function(){var d=b.dataset.modeSet==='day';if(d)r.dataset.mode='day';else delete r.dataset.mode;try{localStorage.setItem('r9-theme',d?'day':'night')}catch(e){}show()}});show()})();</script>
+<script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))document.querySelectorAll('[data-signin]').forEach(function(a){a.textContent='Open my planner'})}catch(e){}</script><script>(function(){var r=document.documentElement,bs=document.querySelectorAll('[data-mode-set]');function show(){var d=r.dataset.mode==='day';bs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.modeSet==='day')===d)})}bs.forEach(function(b){b.onclick=function(){var d=b.dataset.modeSet==='day';if(d)r.dataset.mode='day';else delete r.dataset.mode;try{localStorage.setItem('r9-theme',d?'day':'night')}catch(e){}show()}});show()})();</script><script>(function(){document.querySelectorAll('[data-mode-set]').forEach(function(b){b.addEventListener('click',function(){try{sessionStorage.setItem('r9-home',b.dataset.modeSet)}catch(e){}})});if(/^#(join|try)$/.test(location.hash))location.replace('/questions.html'+location.hash);var s=document.querySelectorAll('.scr');if(!('IntersectionObserver' in window)){s.forEach(function(x){x.classList.add('in')});return}var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.25});s.forEach(function(x){o.observe(x)})})();</script>
 </body>
 </html>

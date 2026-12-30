@@ -7,6 +7,7 @@ never the spec text itself (that stays inside the app).
 import datetime
 import html
 import json
+import math
 import pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -56,6 +57,13 @@ FORWARD = ("<script>(function(){var q=location.search,h=location.hash;"
            "if(/[?&](join|delete|code|error|token_hash)=/.test(q)||/access_token|refresh_token|error_description|type=/.test(h)"
            "||/^#(study|stats|settings|groups|subjects|topics|next|home|plan)\\b/.test(h))location.replace('/app/'+q+h);})();</script>")
 THEME = "<script>try{if(localStorage.getItem('r9-theme')==='day')document.documentElement.dataset.mode='day'}catch(e){}</script>"
+# The homepage always opens at night, whatever was picked before; the switch holds while the tab is open (Moritz, 30 Dec 2026).
+THEME_HOME = "<script>try{if(sessionStorage.getItem('r9-home')==='day')document.documentElement.dataset.mode='day'}catch(e){}document.documentElement.classList.add('js')</script>"
+HOME_CSS = '<link rel="stylesheet" href="/home.css">'
+HOME_JS = ("<script>(function(){document.querySelectorAll('[data-mode-set]').forEach(function(b){b.addEventListener('click',function(){try{sessionStorage.setItem('r9-home',b.dataset.modeSet)}catch(e){}})});"
+           "if(/^#(join|try)$/.test(location.hash))location.replace('/questions.html'+location.hash);"
+           "var s=document.querySelectorAll('.scr');if(!('IntersectionObserver' in window)){s.forEach(function(x){x.classList.add('in')});return}"
+           "var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.25});s.forEach(function(x){o.observe(x)})})();</script>")
 # Signed in on this device? Then the button opens the planner instead of asking to sign in.
 MODE = ("<script>(function(){var r=document.documentElement,bs=document.querySelectorAll('[data-mode-set]');"
         "function show(){var d=r.dataset.mode==='day';bs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.modeSet==='day')===d)})}"
@@ -74,16 +82,16 @@ def shot(name, w, h, alt, lazy=True):
     return f'<div class="shot">{imgs}</div>'
 
 
-def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, index=True):
+def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, index=True, home=False):
     url = SITE + path
-    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == active else ""}{" class=navtry" if h == "/demo/" else ""}>{t}</a>' for h, t in NAV)
+    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == active else ""}{" class=navtry" if h == "/demo/" else ""}>{t}</a>' for h, t in (NAV[:1] if home else NAV))
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
     out = f'''<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{FORWARD if forward else ''}{THEME}
+{FORWARD if forward else ''}{THEME_HOME if home else THEME}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {'' if index else '<meta name="robots" content="noindex">'}
@@ -95,10 +103,10 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
 <meta name="theme-color" content="#050c14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css">{HOME_CSS if home else ""}
 {ld}
 </head>
-<body>
+<body{" class=home" if home else ""}>
 <header class="top"><div class="wrap">
   <a class="brand" href="/">{MARK}<span>Road to <b>9</b></span></a>
   <nav aria-label="Main">{nav}</nav>
@@ -113,10 +121,10 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
 </main>
 <footer><div class="wrap">
   <span class="grow">© Schmittat Ltd · company no. 09452378</span>
-  <a href="/how.html">How it works</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a>
+  <a href="/how.html">How it works</a><a href="/features.html">Features</a><a href="/questions.html">Questions</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a>
   <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@roadto9.com">hello@roadto9.com</a>
 </div></footer>
-{SIGNED}{MODE}
+{SIGNED}{MODE}{HOME_JS if home else ''}
 </body>
 </html>
 '''
@@ -175,54 +183,57 @@ FAQ = [
 ]
 
 
-def launch_card():
-    """Soft-launch card. launch.js fills it in the browser from the public table site_stats (migration 016), written
-    each night with the privacy floors applied: hours rounded down to tens until 10 students are studying, the 7-day
-    figure only once 5+ studied that week, the chart's hours only from days with 10+ studying."""
-    cfg = json.loads((root / 'config.json').read_text())
-    stat = lambda k, label, hide=False: f'<div data-k="{k}"{" hidden" if hide else ""}><dd>&nbsp;</dd><dt>{label}</dt></div>'
-    return f'''
-<section class="launch"><div class="wrap"><div class="card launchcard" id="launch" data-url="{cfg['supabase_url']}" data-key="{cfg['supabase_key']}">
-  <div class="lhead"><span class="lpill">Soft launch</span><p>Road to 9 opened to invited students in November 2026.</p></div>
-  <dl class="lstats" hidden>{stat('active', 'students studying')}{stat('hours', 'hours studied together')}{stat('subjects', 'subjects')}{stat('week_hours', 'hours in the last 7 days', True)}</dl>
-  <figure class="lgrowth" hidden>
-    <figcaption><span><span class="lcap">Students studying since 1 December</span> <span class="muted">· <span class="lsub">a session in the last 14 days</span></span></span>
-      <span class="ltabs" hidden><button type="button" data-tab="active" aria-pressed="true">Studying</button><button type="button" data-tab="hours" aria-pressed="false">Hours</button></span></figcaption>
-    <div class="lchart"><div class="ltip" hidden></div></div>
-    <table class="sr-only"><caption>Students studying per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
-  </figure>
-</div></div></section>
-<script src="/launch.js" defer></script>'''
+def pic(name, w, h, alt, lazy=True):
+    """A screenshot without its outer margin (16 px at 2x), for the homepage."""
+    k, z = w - 64, h - 64
+    imgs = ''.join(f'<img class="for-{m}" src="/img/{name}-{m}.webp" width="{w}" height="{h}"{" loading=lazy" if lazy or m == "day" else " fetchpriority=high"} alt="{alt}">' for m in ('night', 'day'))
+    return f'<div class="pic" style="aspect-ratio:{k}/{z};--w:{w / k * 100:.3f}%;--o:{-32 / k * 100:.3f}%">{imgs}</div>'
+
+
+def curve():
+    """Memory of a topic: each refresher makes it fade more slowly. Drawn in a 1000 x 400 box that stretches with the screen."""
+    xs, low, top, hgt = [0, .045, .115, .22, .40, .70, 1.02], [.35, .42, .5, .58, .68, .80], 40, 320
+    k = 1 - math.exp(-2.2); d = f'M0,{top}'; dots = ''
+    for i in range(6):
+        a, b = xs[i] * 1000, xs[i + 1] * 1000
+        if i:
+            d += f' L{a:.1f},{top}'; dots += f'M{a:.1f},{top}h0'
+        for j in range(1, 13):
+            d += f' L{a + (b - a) * j / 12:.1f},{top + (1 - low[i]) * (1 - math.exp(-2.2 * j / 12)) / k * hgt:.1f}'
+    gone = f'M0,{top}' + ''.join(f' L{50 * j},{top + (1 - math.exp(-.45 * j)) * hgt:.1f}' for j in range(1, 21))
+    return (f'<svg class="curve" viewBox="0 0 1000 400" preserveAspectRatio="none" role="img" aria-label="Without refreshers a topic fades within days. Each short refresher makes it fade more slowly.">'
+            f'<path class="gone" d="{gone}"/><path class="kept" d="{d}"/><path class="dots" d="{dots}"/></svg>')
 
 
 def home():
-    ids = {'Can I try it first?': 'try', 'How do I join?': 'join'}
-    faq_html = ''.join(f'<details{f" id={ids[q]}" if q in ids else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
-    # roadto9.com/#join (the test drive's "Get an invite") opens that answer
-    faq_html += "<script>(function(){function f(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}f();addEventListener('hashchange',f)})();</script>"
-    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
-              'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
+    """One thought per screen (Moritz, 30 Dec 2026): very few words, very large, pictures running off the edge. Details live on
+    How it works, Features and Questions."""
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Road to 9', 'url': SITE + '/'}
+    say = lambda a, b, tag='h2': f'<{tag}>{a}<br><span class="hl">{b}</span></{tag}>'
     body = f'''
-<section class="hero"><div class="wrap grid">
-  <div>
-    <h1>We do the planning.<br><span class="hl">You do the learning.</span></h1>
-    <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
-    <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
-  </div>
-  {shot('session', 1980, 1342, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI", lazy=False)}
-</div></section>
-{launch_card()}
+<section class="scr side hero1 g0"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+  {pic('session', 1980, 1342, "A Road to 9 revision session: the topic, its spec points and the timer", lazy=False)}</section>
+<section class="scr below g1"><div class="say">{say('Open it.', 'Your week is planned.')}</div>
+  {pic('week', 1960, 1262, "The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom")}</section>
+<section class="scr side tall g2"><div class="say">{say('How well do you', 'know it?')}<p>One tap per topic. <br>The weakest come first.</p></div>
+  {pic('step-rate', 816, 1268, "Rating a topic in Road to 9 in five colours, from very weak to very strong")}</section>
+<section class="scr line g1"><div class="say">{say('It comes back just before', 'you’d forget it.')}</div>{curve()}</section>
+<section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
+  {pic('stats', 2000, 1278, "Stats in Road to 9: confidence and learning done for each subject")}</section>
+<section class="scr word"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div></section>
+<section class="scr word g2"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div></section>
+<section class="scr word last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. <br>Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div></section>
+'''
+    return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
+                'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',
+                body, jsonld=[ORG, site_ld], forward=True, home=True)
 
-<section><div class="wrap">
-  <h2>Three steps, then just follow the plan</h2>
-  <div class="steps">
-    <div class="card"><h3>Rate what you know</h3><p>One tap per topic, from very weak to very strong: about 5 minutes a subject. Be honest: the weakest topics come first. Anything you skip comes up later as a first look.</p><div class="stepshot"><img class="for-night" src="/img/step-rate-night.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"><img class="for-day" src="/img/step-rate-day.webp" loading="lazy" alt="Rating spec points in Road to 9, from very weak to very strong"></div></div>
-    <div class="card"><h3>Revise each topic once</h3><p>Each day you get a short list of sessions, mostly 45 minutes. Start the timer, revise from your own notes, then rate the topic again.</p><div class="stepshot"><img class="for-night" src="/img/step-session-night.webp" loading="lazy" alt="A revise session in Road to 9 with the timer running"><img class="for-day" src="/img/step-session-day.webp" loading="lazy" alt="A revise session in Road to 9 with the timer running"></div></div>
-    <div class="card"><h3>Refresh it before you forget</h3><p>Topics come back as 5 to 10 minute refreshers at growing gaps, so they stick until the exam instead of fading after a week.</p><div class="stepshot"><img class="for-night" src="/img/step-refresh-night.webp" loading="lazy" alt="A topic's history in Road to 9: revised, then refreshers, with the next one booked"><img class="for-day" src="/img/step-refresh-day.webp" loading="lazy" alt="A topic's history in Road to 9: revised, then refreshers, with the next one booked"></div></div>
-  </div>
-</div></section>
 
+def features():
+    body = f'''
+<div class="wrap"><p class="crumbs"><a href="/">Home</a> › Features</p>
+  <h1>Everything it does</h1>
+  <p class="lead muted" style="max-width:680px;font-size:18px">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it. <a href="/how.html">How it works, step by step</a>.</p></div>
 <section><div class="wrap split">
   {shot('week', 1960, 1262, "The next four days in Road to 9: each day lists its revise sessions and short refreshers, with the time they add up to at the bottom")}
   <div>
@@ -236,6 +247,33 @@ def home():
       <li>Not been taught something yet? One tap keeps it out of the plan until you have.</li>
       <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
       <li>A journal and a to-do for each topic, waiting for you next time.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap split flip">
+  {shot('rate', 1980, 1778, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
+  <div>
+    <h2>Rate each topic, and the plan makes sure it sticks</h2>
+    <ul class="ticks">
+      <li>Five levels for every spec point, from very weak to very strong.</li>
+      <li>Weak points come back sooner, strong ones can wait.</li>
+      <li>Leave yourself a to-do for next time, and a line in your journal.</li>
+      <li>Say how long it really took, even if it ran over.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  {shot('multi', 1800, 1830, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
+  <div>
+    <h2>Several topics, one session</h2>
+    <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>
+    <ul class="ticks">
+      <li>Tick the topics of a subject, or a whole section with one tap.</li>
+      <li>30, 60 or 90 minutes, or no limit at all.</li>
+      <li>Rate them all on one screen at the end, one tap each.</li>
+      <li>Already done it on paper or somewhere else? Log it afterwards, and it still counts.</li>
     </ul>
   </div>
 </div></section>
@@ -256,15 +294,16 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('multi', 1800, 1830, "Choosing topics for a multi-topic session in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
+  {shot('progress', 1200, 948, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
   <div>
-    <h2>Several topics, one session</h2>
-    <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>
+    <h2>See how far you’ve come</h2>
     <ul class="ticks">
-      <li>Tick the topics of a subject, or a whole section with one tap.</li>
-      <li>30, 60 or 90 minutes, or no limit at all.</li>
-      <li>Rate them all on one screen at the end, one tap each.</li>
-      <li>Already done it on paper or somewhere else? Log it afterwards, and it still counts.</li>
+      <li>Learning done: how much of the revising and refreshing is behind you.</li>
+      <li>Confidence: how strong your own ratings are, subject by subject.</li>
+      <li>A target grade for each subject: the ones furthest below target get more time.</li>
+      <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>
+      <li>Your mocks and exams on the timeline, so you can see the time you have left.</li>
+      <li>A calendar of every day, and each topic’s history with your journal notes.</li>
     </ul>
   </div>
 </div></section>
@@ -284,34 +323,6 @@ def home():
   {shot('examday', 1800, 1572, "Road to 9 the evening before Biology Paper 1: a checklist with the first two items ticked, and the final run-in counting down to the next four papers")}
 </div></section>
 
-<section><div class="wrap split">
-  {shot('rate', 1980, 1778, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
-  <div>
-    <h2>Rate each topic, and the plan makes sure it sticks</h2>
-    <ul class="ticks">
-      <li>Five levels for every spec point, from very weak to very strong.</li>
-      <li>Weak points come back sooner, strong ones can wait.</li>
-      <li>Leave yourself a to-do for next time, and a line in your journal.</li>
-      <li>Say how long it really took, even if it ran over.</li>
-    </ul>
-  </div>
-</div></section>
-
-<section><div class="wrap split flip">
-  {shot('progress', 1200, 948, "Progress over time in Road to 9: confidence and learning done as lines over the last month, and two practice paper results as dots labelled with their grades")}
-  <div>
-    <h2>See how far you’ve come</h2>
-    <ul class="ticks">
-      <li>Learning done: how much of the revising and refreshing is behind you.</li>
-      <li>Confidence: how strong your own ratings are, subject by subject.</li>
-      <li>A target grade for each subject: the ones furthest below target get more time.</li>
-      <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>
-      <li>Your mocks and exams on the timeline, so you can see the time you have left.</li>
-      <li>A calendar of every day, and each topic’s history with your journal notes.</li>
-    </ul>
-  </div>
-</div></section>
-
 <section><div class="wrap">
   <h2>Small things that help</h2>
   <div class="feats">
@@ -323,38 +334,29 @@ def home():
     <div class="card"><h3>Choose what you’re in the mood for</h3><p>Tap any topic in today’s plan to see it first, or add another by subject and how hard you want it. The plan adapts.</p></div>
   </div>
 </div></section>
-
-<section><div class="wrap">
-  <h2>{len(SUBJ)} subjects, every topic of the spec</h2>
-  <p class="muted" style="max-width:640px">Each subject follows its exam board's specification point by point. Pick the ones you take; topics your school doesn't teach can be switched off.</p>
-  {subjects_grid()}
-  <p class="muted small" style="margin-top:18px">Your board or subject missing? Email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
-</div></section>
-
-<section><div class="wrap split">
-  <div>
-    <h2>Calm, private, no tricks</h2>
-    <p class="muted">Revision is stressful enough. Road to 9 is built to lower the pressure, not to keep you on your phone.</p>
-    <div class="btns"><a class="btn" href="/parents.html">For parents and teachers</a></div>
-  </div>
-  <ul class="ticks no">
-    <li>No ads, and your data is never sold or shared.</li>
-    <li>No streaks, points or league tables to make you feel behind.</li>
-    <li>No messaging and no public profiles.</li>
-    <li>No tracking cookies or analytics.</li>
-  </ul>
-</div></section>
-
-<section><div class="wrap narrow">
-  <h2>Good to know</h2>
-  <div class="faq">{faq_html}</div>
-  <div class="cta"><h2>Try it before you join</h2><p>Take a test drive: rate a few topics for Sam, a made-up student, and see the plan they make. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
-    <div class="btns" style="margin-top:20px"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/#join">How to get an invite</a></div></div>
-</div></section>
+<section><div class="wrap narrow"><div class="cta" style="margin-top:0"><h2>Try it before you join</h2><p>Take a test drive: rate a few topics for Sam, a made-up student, and see the plan they make. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/questions.html#join">How to get an invite</a></div></div></div></section>
 '''
-    return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
-                'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',
-                body, jsonld=[ORG, site_ld, faq_ld], forward=True)
+    return page('/features.html', 'Features · Road to 9 GCSE revision planner',
+                'What Road to 9 does: a daily GCSE revision plan, five-colour ratings, multi-topic sessions, AI prompts from your spec, progress, mocks and exam days.', body)
+
+
+def questions():
+    ids = {'Can I try it first?': 'try', 'How do I join?': 'join'}
+    faq_html = ''.join(f'<details{f" id={ids[q]}" if q in ids else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    # /questions.html#join (the test drive's "Get an invite") opens that answer
+    faq_html += "<script>(function(){function f(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}f();addEventListener('hashchange',f)})();</script>"
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage',
+              'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
+    body = f'''
+<div class="wrap narrow prose"><p class="crumbs"><a href="/">Home</a> › Questions</p>
+  <h1>Questions</h1>
+  <div class="faq">{faq_html}</div>
+  <div class="cta"><h2>Something else?</h2><p>Email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>. Or take a test drive and look around: there is nothing to sign up for.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn primary" href="/demo/">Take a test drive</a></div></div></div>
+'''
+    return page('/questions.html', 'Questions about Road to 9 · GCSE revision planner',
+                'Is Road to 9 free, how do I join, which exam boards does it cover, what happens to my data, does it use AI? Short answers.', body, jsonld=[faq_ld])
 
 
 def subjects_index():
@@ -526,7 +528,7 @@ def not_found():
     return page('/404.html', 'Page not found · Road to 9', 'This page could not be found.', body, index=False)
 
 
-pages = [home(), subjects_index(), *[subject_page(s) for _, ids in GROUPS for s in ids], parents(), *[hand(*h) for h in HAND]]
+pages = [home(), features(), questions(), subjects_index(), *[subject_page(s) for _, ids in GROUPS for s in ids], parents(), *[hand(*h) for h in HAND]]
 not_found()
 demo_redirect()
 urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>' for p in pages)

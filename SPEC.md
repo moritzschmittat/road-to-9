@@ -462,3 +462,9 @@ Phones: the month in Stats shows day and minutes only; the goal is in the day's 
 Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row` 12 px (rows of one list), `--s-edge` 20 px (content to the edge of
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
+
+### 3ac. Homepage (30 Dec 2026, option 1 "Cut off")
+- One thought per screen, very large type, almost no text, pictures running off the edge like the link preview (img/og.png). Styles only for it: home.css. No student numbers.
+- Always opens at night, whatever was picked before (THEME_HOME); the switch holds for the open tab. Other pages keep the saved choice.
+- What used to be there: /features.html (all feature sections) and /questions.html (FAQ, #join and #try; old /#join links forward there).
+- Words, then the picture, arrive on scroll; nothing moves with reduced motion or without JavaScript. Check: r9test/home.js (7 sizes, no TALL, WIDE or OVER).
