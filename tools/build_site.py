@@ -210,7 +210,7 @@ def home():
     <p class="lead">Using spacing and self-testing, the two revision methods with the strongest evidence behind them, Road to 9 tells you what to revise each day, weakest topics first, and brings every topic back just before you’d forget it.</p>
     <div class="btns"><a class="btn primary big" href="/demo/">Take a test drive <span aria-hidden="true">→</span></a></div>
   </div>
-  {shot('session', 1980, 1342, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI", lazy=False)}
+  {shot('session', 1980, 1330, "A Road to 9 revision session: the topic, its spec points, the timer, and buttons to finish and rate or practise with AI", lazy=False)}
 </div></section>
 {launch_card()}
 
@@ -252,7 +252,7 @@ def home():
     </ul>
     <p class="muted small" style="margin-top:18px">Nothing is sent from Road to 9: you copy the text yourself, and it doesn’t have your name in it. AI can get things wrong, so check anything surprising. AI tools have their own age rules.</p>
   </div>
-  {shot('ai', 1800, 1412, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
+  {shot('ai', 1800, 1416, "Practise with AI in Road to 9: a choice of Explain to me, Quiz or Exam questions, a Copy prompt button, and the prompt for a Biology topic")}
 </div></section>
 
 <section><div class="wrap split">
@@ -285,7 +285,7 @@ def home():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('rate', 1980, 1714, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
+  {shot('rate', 1980, 1706, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
   <div>
     <h2>Rate each topic, and the plan makes sure it sticks</h2>
     <ul class="ticks">

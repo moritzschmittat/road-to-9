@@ -1288,6 +1288,9 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* labels above fields: bold, normal text size, everywhere a session is rated or changed; both text boxes start their text at the same spot */
 :root .spanel .eyebrow,:root .spanel .minsrow label,:root .jbox .eyebrow,:root .todobox .eyebrow,:root .session .minsrow label,:root .spanel .muterow > p[style*="700"],:root .spanel .muteor{font-size:var(--t-text);font-weight:700;color:var(--ink);text-transform:none;letter-spacing:0}
 :root .jbox textarea,:root .todobox textarea{padding:11px 13px;box-sizing:border-box}
+/* every button in the boxes under Study has the size of the buttons in the Study card (Timer, Finish and rate, Practise with AI) */
+:root .session .sbtns .btn.tabbtn,:root .spanel .aip .mtpills button,:root .spanel .pfoot .btn,:root .spanel > .timer > .row .btn,:root .spanel .muterow .btn,:root .spanel .muterow button{box-sizing:border-box;min-height:46px;padding:10px 12px;font-size:var(--t-text);border-radius:var(--btn-r,12px)!important}
+:root .spanel .aip .mtpills{gap:6px}:root .spanel .pfoot,:root .spanel > .timer > .row{gap:6px}
 </style>
 </head>
 <body>
@@ -4728,7 +4731,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-30 11:25';
+const APP_VER = '2026-12-30 11:32';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
