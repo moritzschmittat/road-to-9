@@ -189,7 +189,7 @@ FAQ = [
 SUBJ_PICS = json.loads((root / 'tools' / 'subjectpics.json').read_text())   # img/subjects: heading and two whole sections
 
 
-def pic(name, alt, m=None, lazy=True, cls=''):
+def pic(name, alt, m=None, lazy=True, cls='', delay=0):
     """A whole box of the app, never cut (students tried to scroll cut ones, 31 Dec 2026). h-<name> for wide screens, m-<name> for
     phones, where a picture made for a laptop is too small to read. Sizes come from tools/homepics.json."""
     size = json.loads((root / 'tools' / 'homepics.json').read_text())
@@ -198,7 +198,8 @@ def pic(name, alt, m=None, lazy=True, cls=''):
         src = f'<source media="(max-width:640px)" srcset="/img/m-{name}-{mode}.webp" width="{2 * mw}" height="{2 * mh}">' if m else ''
         load = 'loading="lazy"' if lazy or mode == 'day' else 'fetchpriority="high"'
         return f'<picture>{src}<img class="for-{mode}" src="/img/h-{name}-{mode}.webp" width="{2 * w}" height="{2 * h}" {load} alt="{alt}"></picture>'
-    return f'<div class="pic{" " + cls if cls else ""}" style="--w:{w};--h:{h};--mw:{mw};--mh:{mh}">{one("night")}{one("day")}</div>'
+    play = f' data-anim="{name}"' + (' data-m="1"' if m else '') + (f' data-delay="{delay}"' if delay else '')   # anim.js
+    return f'<div class="pic{" " + cls if cls else ""}"{play} style="--w:{w};--h:{h};--mw:{mw};--mh:{mh}">{one("night")}{one("day")}</div>'
 
 
 def launch_card():
@@ -250,12 +251,12 @@ def home():
 <section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
   {pic('stats', "Stats in Road to 9: Am I on track, with the answer yes, and confidence for each subject", m=True)}</section>
 <section class="scr below g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
-  <div class="trio">{pic('topics-bio', "A section of Biology in Road to 9: each spec point in the colour of how well the student knows it")}{pic('topics-maths', "A section of Maths in Road to 9")}{pic('topics-fre', "A section of French in Road to 9")}</div></section>
+  <div class="trio">{pic('topics-bio', "A section of Biology in Road to 9: each spec point in the colour of how well the student knows it")}{pic('topics-maths', "A section of Maths in Road to 9", delay=350)}{pic('topics-fre', "A section of French in Road to 9", delay=700)}</div></section>
 <section class="scr side g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
   {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on", m=True)}</section>
 <section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
   {pic('phone', "Road to 9 on a phone, with a topic and its timer", cls='handset')}</section>
-<script src="{ver("launch.js")}" defer></script>
+<script src="{ver("launch.js")}" defer></script><script src="{ver("anim.js")}" defer></script>
 '''
     return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
                 'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',

@@ -18,13 +18,33 @@
     return e;
   };
 
+  // the figures count up and the line draws itself once, when the card comes into view; not with "less motion" switched on
+  var grow = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window, counts = [];
+  if (grow) {
+    card.classList.add('grow');
+    load.then(function () { setTimeout(function () {
+      var o = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; o.disconnect();
+        card.classList.add('on'); setTimeout(function () { card.classList.remove('grow', 'on'); }, 3200);
+        var t0 = performance.now() + 350, D = 1300;
+        (function f(now) {
+          var p = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - p, 3);
+          counts.forEach(function (c) { c.dd.textContent = Math.round(c.v * e).toLocaleString('en-GB') + (p === 1 ? c.plus : ''); });
+          if (p < 1) requestAnimationFrame(f);
+        })(performance.now());
+      }, {threshold: .5}); o.observe(card);
+    }, 0); });
+  }
+
   load.then(function (all) {
     var s = all && all.length ? all[all.length - 1] : null;
     if (!s || !s.active) return;
     card.querySelectorAll('[data-k]').forEach(function (d) {
       var v = s[d.dataset.k]; if (v == null) return;
       // hours are rounded down to a multiple of 10 until 10 students are studying: shown as "50+"
-      d.hidden = false; d.querySelector('dd').textContent = Number(v).toLocaleString('en-GB') + (d.dataset.k === 'hours' && !s.hours_exact ? '+' : '');
+      var dd = d.querySelector('dd'), plus = d.dataset.k === 'hours' && !s.hours_exact ? '+' : '';
+      d.hidden = false; dd.textContent = Number(v).toLocaleString('en-GB') + plus;
+      if (grow) { dd.style.minWidth = dd.offsetWidth + 'px'; counts.push({dd: dd, v: Number(v), plus: plus}); dd.textContent = '0'; }
     });
     card.querySelector('.lstats').hidden = false;
   });
@@ -93,7 +113,7 @@
         if (!i) return 'M' + px + ' ' + py;
         return V.k === 'active' ? 'H' + px + ' V' + py : 'L' + px + ' ' + py;
       }).join(' ');
-      el('path', {d: d, class: 'lline ' + V.cls}, svg);
+      el('path', {d: d, class: 'lline ' + V.cls, pathLength: 1}, svg);
       var last = R[R.length - 1][V.k];
       el('circle', {cx: x(R.length - 1), cy: y(last), r: 4, class: 'ldot ' + V.cls}, svg);
       var t = el('text', {x: x(R.length - 1) + 10, y: y(last) + 4, class: 'lend'}, svg);

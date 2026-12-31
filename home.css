@@ -80,6 +80,18 @@
 .home footer .wrap{max-width:none;padding:0 var(--pad)}
 .home footer a{text-decoration:none}.home footer a:hover{color:var(--ink)}
 
+/* pictures that play (anim.js): a canvas over the still picture, a soft dot where a finger would tap, a small button underneath */
+.acv{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .5s ease;pointer-events:none}
+.adot{position:absolute;z-index:3;width:clamp(26px,2.4vw,38px);aspect-ratio:1;margin:0;border-radius:50%;opacity:0;pointer-events:none;background:rgba(255,255,255,.34);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 calc(var(--p,0)*16px) rgba(182,247,56,.34),0 6px 18px rgba(0,0,0,.4)}
+:root[data-mode="day"] .adot{background:rgba(20,40,70,.22);box-shadow:0 0 0 2px rgba(20,40,70,.7),0 0 0 calc(var(--p,0)*16px) rgba(40,90,220,.28),0 6px 18px rgba(20,40,70,.25)}
+.apl{position:absolute;z-index:3;right:var(--pad);bottom:clamp(10px,1.8vh,22px);display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 8px;border:0;background:none;color:var(--muted);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer;border-radius:8px}
+.apl:hover{color:var(--ink)}.apl svg{width:18px;height:18px}.apl[hidden]{display:none}
+@media (min-width:1101px){.last .apl{bottom:100px}}
+
+/* the usage card: the line draws itself, then its end appears */
+.launchcard.grow .lline{stroke-dasharray:1 1;stroke-dashoffset:1}.launchcard.grow .lline ~ .ldot,.launchcard.grow .lend{opacity:0}
+.launchcard.grow.on .lline{stroke-dashoffset:0;transition:stroke-dashoffset 1.7s cubic-bezier(.4,0,.2,1) .5s}.launchcard.grow.on .lline ~ .ldot,.launchcard.grow.on .lend{opacity:1;transition:opacity .4s ease 2.1s}
+
 /* arriving: words first, then the picture. Nothing moves for people who asked for less motion, or without JavaScript */
 @media (prefers-reduced-motion:no-preference){
   .js .scr .say,.js .scr .pic{opacity:0;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
