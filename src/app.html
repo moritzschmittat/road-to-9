@@ -1064,7 +1064,6 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .tdmark,.td.done .tdmark{width:26px;height:26px;font-size:var(--t-text)}.td.now .tdmark{font-size:var(--t-tiny)}.td.next .tdmark{font-size:var(--t-tiny)}
 .td[data-sel]{cursor:pointer}@media (hover:hover){.td[data-sel]:hover{border-color:var(--accent);border-style:solid}}.td[data-sel]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .td.now{box-shadow:inset 0 0 0 1px var(--accent)}
-.todayl.locked{opacity:.45;filter:grayscale(1)}
 .td{position:relative}.tdback{font-size:var(--t-small);font-weight:700;color:var(--accent);margin-top:3px;line-height:1.4}span.tdback{display:flex;align-items:center;gap:var(--s-close)}.tdback .rag{flex:none}.tdback summary{cursor:pointer}
 .tdback ul{list-style:none;margin:var(--s-close) 0 2px;padding:0;display:grid;gap:var(--s-close);color:var(--ink);font-size:var(--t-small)}.tdback li{display:flex;align-items:center;gap:var(--s-close);line-height:1.3}.tdback li b{flex:1;min-width:0;font-weight:700}.tdback li span{white-space:nowrap;font-weight:400}
 .tdact .btn.small{padding:3px 10px;font-size:var(--t-small);border-radius:var(--r-s)!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:var(--s-close)}.tdadd .btn{padding:10px 13px;font-size:var(--t-text)}
@@ -1510,6 +1509,8 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 :root .session .dpts > li{grid-template-columns:auto var(--cw) minmax(0,1fr)}:root .session .dpts > li > .dsq{margin-top:5px}
 @container (max-width:640px){:root .session .rategrid .points > li.rated{grid-template-columns:12px var(--cw) minmax(0,1fr);padding-bottom:14px}:root .session .rategrid .points > li.rated > .pr{grid-column:1/-1;margin-top:8px}}
 @media (min-width:1000px){:root .main.side .sbtns.pre{column-gap:16px}:root .main.side .sbtns.pre > .timer{flex-basis:200px}:root .main.side .sbtns.pre .bar{flex-basis:24px}}@media (max-width:640px){:root .sbtns.pre .rbtns .btn.primary{flex:1 1 100%!important}}
+/* rating beside the plan (Keep my plan in view): the rating is longer than the page, so the plan stays where it can be seen */
+@media (min-width:1000px){:root .main.side:has(> .session.rate) > .todayl{align-self:start;position:sticky;top:76px}}
 /* the card on its way from one step to the next (cardMove) */
 html.cardmove{overflow-x:clip}
 :root .session.cmove{position:relative;overflow:clip;display:flex;flex-direction:column;justify-self:start;align-self:start;min-width:0;max-width:none}:root .session.cmove > *{flex:none}
@@ -2368,7 +2369,7 @@ function todayListHTML(){
     .concat(seq.map((n, i) => n===current && vd ? row('next', ['', '', goBtn()], rowMins(n), n, ' data-doneback="1" role="button" tabindex="0"')
       : n===current ? row('now', ['', '', goBtn()], rowMins(n), n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `${clockText(n.held.used)} of ` : ''}${rowMins(n)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
-  return `<section class="panel todayl${TAB()==='rate' ? ' locked' : ''}"${TAB()==='rate' ? ' inert' : ''}><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'What you did' : 'Plan'}</h2></div>
+  return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'What you did' : 'Plan'}</h2></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : `<button type="button" class="btn${mt ? ' on' : ''}" id="mtopen" aria-expanded="${!!mt}">${mt ? 'Close' : 'Add several'}</button>`}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
 </section>`;
@@ -2444,7 +2445,7 @@ function openSession(n, slot){
   current = n.phase ? n : {...n, phase:'work', ratings:{}, pr:{}}; current.slot = slot || 0;
   const h = current.held; delete current.held; studyingSince = null; resetTimer();
   if (current.nolimit) timer.total = 150*60;
-  if (h){ timer.total = h.total; timer.used = timer.base = h.used; timer.rang = h.rang; current.tab = 'timer'; }
+  if (h){ timer.total = h.total; timer.used = timer.base = h.used; timer.rang = h.rang; current.tab = 'timer'; planPeek = true; }   // paused earlier: beside the plan like any other topic, until Resume
 }
 function dropLogging(){   // rating a session logged afterwards: bring back what was open before
   if (current && current.stash) mtUnstash(current); else if (current && current.logged) current = null;
@@ -3602,7 +3603,7 @@ const cardStep = m => !m ? '' : m.classList.contains('rating') ? 'rate' : m.clas
 const cardIds = () => current ? [current.type, current.sid, ...(current.cards||[])].join() : '';
 function cardFrom(){   // just before a page is drawn: where the card, the plan and the goal line are
   const m = document.querySelector('#view .main'), el = m && m.querySelector(':scope > .session:not(.firstv)');
-  if (!el || calView || document.hidden || !el.animate || matchMedia('(prefers-reduced-motion:reduce)').matches){ if (cardEnd) cardEnd(); return null; }
+  if (!el || calView || S.settings.planRun || document.hidden || !el.animate || matchMedia('(prefers-reduced-motion:reduce)').matches){ if (cardEnd) cardEnd(); return null; }
   const box = e => { if (!e) return null; const r = e.getBoundingClientRect(); return {node:e, x:r.left, y:r.top, w:r.width, h:r.height}; }, rg = el.querySelector('.rategrid .points > li > .pr'), l = m.querySelector('.tdl'), ft = el.querySelector(CARDFOOT);
   const f = {step:cardStep(m), ids:cardFrom.ids, up: ft ? Math.max(0, el.getBoundingClientRect().bottom - ft.getBoundingClientRect().bottom) : 0, note:!!el.querySelector('.why'), jour:!!el.querySelector('.jbox'), card:box(el), plan:box(m.querySelector(':scope > .todayl')), goal:box(document.querySelector('#view .goal')), lv: rg ? rg.getBoundingClientRect().width : 0, tdl: l ? l.scrollTop : 0};
   if (cardEnd) cardEnd();   // still on its way: go on from where it is now
@@ -3786,7 +3787,7 @@ const mtCards = sid => SUBJ[sid].cards.filter(c => cs(c.id).st !== 'off');
 const mtIds = () => mtCards(mt.sid).filter(c => mt.on.has(c.id)).map(c => c.id);
 const mtLvl = id => { const x = cs(id); return x.st==='unrated' || x.st==='later' || x.lvl==null ? null : snap(x.lvl); };
 function mtUnstash(o){ const k = o && o.stash; if (!k) return; delete o.stash;   // bring back the session that was open before
-  current = k.cur; brk = {end:0, h:null, over:false}; timer.total = k.total; timer.used = timer.base = k.used; timer.rang = k.rang; timer.running = false; }
+  current = k.cur; brk = {end:0, h:null, over:false}; timer.total = k.total; timer.used = timer.base = k.used; timer.rang = k.rang; timer.running = false; planPeek = true; }
 function mtOpen(){
   if (mt) return mtClose();
   const first = current ? (current.sid || (CARD[(current.cards||[])[0]] || {}).sid) : null;
@@ -4035,8 +4036,10 @@ const rateQ = many => `<p class="why">${INFOSVG}<span><b>Now rate ${many ? 'them
 /* From Start until it's saved or closed, a session has the page to itself: the plan is out of the way. "Show plan" brings it back. */
 let planPeek = false;
 const inSession = () => !!(current && TAB()!=='skip' && (timerOpen() || onBreak() || TAB()==='rate'));
-/* Alone on the page while it runs, unless Settings keeps the plan beside it (S.settings.planRun). A paused one has "Back to plan", so a wrong start is never a trap. Rating is always alone. */
-const focusOn = () => inSession() && (TAB()==='rate' || !(planPeek || S.settings.planRun)) && !calView && !doneSeen();
+/* The plan is hidden only while the student studies and rates: from Start until the session is saved. After that the next topic stands beside the plan again,
+   also one that was started and paused earlier (planPeek). A paused session has "Back to plan", so a wrong start is never a trap.
+   With "Keep my plan in view" in Settings (S.settings.planRun) the plan never leaves, not for the rating either, and nothing moves. */
+const focusOn = () => inSession() && !S.settings.planRun && (TAB()==='rate' || !planPeek) && !calView && !doneSeen();
 const timerOpen = () => timer.running || timer.used > 0;
 // current.tab: what is open. Practise with AI, Not now and Can't study today open a panel below; rate turns the card itself into the rating.
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
@@ -5080,7 +5083,7 @@ function renderPlan(){
       <div class="prow"><input value="Study leave" disabled aria-label="Name"><input id="lf" type="date" value="${s.leave.from}" aria-label="Study leave from"><input id="lt" type="date" value="${s.leave.to}" aria-label="Study leave to"><label class="minf"><input id="ln" type="number" min="0" max="600" step="15" value="${s.leave.target}" aria-label="Minutes per day during study leave"><i>min</i></label><span></span></div>
       </section>
     <section class="panel" id="sessset"><h2>During a session</h2>
-      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">When it’s off, only the topic is on the screen while the timer runs. Pause to get back to your plan.</span></span></label></section>`)}
+      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">When it’s off, your plan slides away while you study and rate, and comes back when you save. Pause to get to it sooner.</span></span></label></section>`)}
     ${sec('exams', `    <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams, mocks and target grades</h2><span class="small muted">Leave a date empty until you know it</span></div>
       <div class="row icsrow"><button class="btn small" data-ics="exams">Add exam dates to my calendar</button><span class="small muted">A calendar file with every mock and exam below, and results day. Your phone or computer asks where to add them.</span></div>
       

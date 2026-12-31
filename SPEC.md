@@ -507,6 +507,7 @@ Order there: ratings, journal, to-do, minutes.
 - **Rating is the card itself** (`.session.spanel.rate`), no longer a box of its own. `popPanel` is only for Practise with AI.
 - **Footer:** clock and bar from the start, the main button always last on the right (full width on a phone).
 - **Movement (`cardFrom()`, `cardMove()`):** 0.52 s. Start: the card grows to the full width and pushes the plan off the page, with the gap between them constant; going back lets it in again. Rating: the colours come in from the right and push the text aside. Phone: the plan steps down and fades, the colours open underneath. Every step starts at the top of the page. With reduced motion switched on, or in a hidden tab, there is none. A redraw in the middle shows the end.
+- **When the plan is hidden:** only from Start until the session is saved. After that the next topic stands beside the plan again, also when it's one that was started and paused earlier (`planPeek` in `openSession()`). A paused session keeps the page, with "Back to plan". With "Keep my plan in view" in Settings the plan never leaves, not for the rating either, and nothing moves; the plan works as usual then and stays in view while the longer rating card is scrolled. Test: `keep.js`.
 - **Tests:** `step.js` (positions in all steps, gap in every frame, quick clicks, tips); the other tests run with reduced motion.
 - **Pictures:** session, rate, phone (homepage) with `animshots.js` and `animpack.py`; rate, refresher, multirate with `siteshots2.js`.
 
