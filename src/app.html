@@ -1520,10 +1520,11 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 #track{gap:18px}#track > .btn{justify-self:start}#track p{margin:0;max-width:none}
 #track .tkh{display:flex;align-items:center;gap:14px}#track .tkh b{font-size:var(--t-title);line-height:1.2;text-wrap:balance}#track .ddtick{width:40px;height:40px;font-size:20px;flex:none}#track .tks{color:var(--ink)}
 .tkr{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 18px;align-items:center}.tkr small{display:block;font-size:var(--t-small);color:var(--muted);font-weight:400}.tkv{font-size:var(--t-head);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.tkbar{height:22px;display:flex}.tkbar i{display:block;height:100%;border-radius:7px;min-width:7px;box-sizing:border-box;background:var(--c) padding-box}.tkbar i + i{border-left:3px solid transparent}
-#track .d{--c:var(--accent)}#track .a{--c:color-mix(in srgb,var(--accent) 38%,var(--surface))}#track .m{--c:var(--sunk)}#track .g{--c:color-mix(in srgb,var(--ink) 62%,var(--surface))}#track .tkbar .m,#track .tkleg .m::before{box-shadow:inset 0 0 0 1.5px var(--item)}
-.tkleg{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:var(--t-small);color:var(--muted);margin-top:-4px}.tkleg b{color:var(--ink)}.tkleg span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px;background:var(--c)}
-@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:4px 12px}.tkr > b:nth-of-type(2){margin-top:10px}.tkr > .tkbar{grid-row:4;grid-column:1/-1}.tkr > .tkbar:nth-child(2){grid-row:2}.tkr > .tkleg{grid-row:5;grid-column:1/-1;margin-top:4px}}
+.tkbar{height:22px;display:flex}.tkbar i{display:block;height:100%;flex:none;box-sizing:border-box;background:var(--accent);border-radius:7px}.tkbar.need i{background:color-mix(in srgb,var(--ink) 62%,var(--surface))}
+:root .tkbar i.tkg{flex:1 1 0;min-width:6px;margin-left:3px;background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--item)}
+.tkr > b{grid-column:1}.tkgap{grid-column:2;position:relative;margin-top:-18px;padding-top:11px;font-size:var(--t-small);text-align:right}.tkgap::before{content:'';position:absolute;right:0;top:0;width:max(6px,calc(var(--g) - 3px));height:7px;box-sizing:border-box;border:1.5px solid var(--muted);border-top:0;border-radius:0 0 4px 4px}
+@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:4px 12px}.tkr > .tkbar,.tkr > .tkgap{grid-column:1/-1}.tkr > .tkgap{margin-top:0}
+  .tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > .tkgap.need{grid-row:3}.tkr > :is(b,.tkv).plan{grid-row:4;margin-top:10px}.tkr > .tkbar.plan{grid-row:5}.tkr > .tkgap.plan{grid-row:6}}
 /* ---------- one card for every step of a session (31 Dec 2026) ----------
    Bar: step left, subject right. Then headline, section, note, content, footer. The points have one size, one place and one line each in all steps;
    rating only adds a column of colours on the right (--lvw), or a row of them underneath on a narrow card. */
@@ -2805,7 +2806,7 @@ const QUOTES = [
 ];
 function quoteOf(d){ const n = diff('2026-01-01', d); return QUOTES[((n % QUOTES.length) + QUOTES.length) % QUOTES.length]; }
 const planEnd = () => CURRICULUM.map(x => examLast(x.id)).filter(Boolean).sort().pop() || '2027-06-18';   // the last exam; planned time runs to the day before it
-function allTime(){ const l = S.log.reduce((m, x) => x.d > m ? x.d : m, ''), e = addDays(planEnd(), -1); return periodStats(S.settings.startedOn, l > e ? l : e); }   // from the first day to the end: the tile and "Am I on track?" show the same total
+function allTime(){ const l = S.log.reduce((m, x) => x.d > m ? x.d : m, ''), e = addDays(planEnd(), -1); return periodStats(S.settings.startedOn, l > e ? l : e); }   // from the first day to the end: the tile "Since you started"
 function periodStats(from, to, only){   // only: optionally count just some days (e.g. school days)
   const today = todayStr(); let planned=0, plannedLeft=0, done=0;
   for (let d=from; d<=to; d=addDays(d,1)){
@@ -2838,8 +2839,8 @@ function tile(title, sub, st){
     <div class="tbar"><i style="width:${pct}%"></i></div></div>`;
 }
 /* "Am I on track?" (Moritz, 31 Dec 2026; it took the place of Revision done). The planner plays the plan through to the last exam (forecast()),
-   past papers included, so the answer is what would really happen: does every topic get revised in time? Two bars, the time you need and
-   the time you've planned (split into done, still ahead and gone by), and the difference as a note. Both come from the same play-through: what you need is what it used (free time it
+   past papers included, so the answer is what would really happen: does every topic get revised in time? Two bars, what's still to do and
+   the time still planned, and the difference as a note. Nothing from the past. Both come from the same play-through: what you need is what it used (free time it
    filled with extra past papers doesn't count) plus the topics that didn't fit. If it isn't enough, it says how much more time would fit the
    rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. Playing through
    takes a moment, so it runs after the page is drawn and is remembered until something changes. */
@@ -2875,23 +2876,24 @@ function trackHTML(){
   const k = trackKey(), v = trackMemo.k===k ? trackMemo.v : null;
   if (!v || v.more===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackWork(k), 60); }
   const cap = Math.round(p.cap/60), need = v ? v.left ? v.need : Math.min(v.need, cap) : 0, gap = Math.abs(cap - need), hrs = `${gap} hour${gap===1 ? '' : 's'}`, near = v && v.left && need <= cap;
-  // everything planned = done + still ahead + gone by, the same total as the tile "Since you started"
-  const all = allTime(), ahead = p.cap, gone = Math.max(0, all.planned - all.done - ahead), needAll = all.done + need*60, max = Math.max(all.planned, needAll, 1);
-  const seg = (m, c) => m > 0 ? `<i class="${c}" style="width:${(100*m/max).toFixed(2)}%"></i>` : '';
-  const bar = (name, sub, segs, n) => `<b>${name}<small>${sub}</small></b><div class="tkbar" aria-hidden="true">${segs}</div><span class="tkv">${n}</span>`;
-  const leg = [[all.done, 'd', 'done'], [ahead, 'a', 'still ahead'], [gone, 'm', 'gone by, not used']].filter(x => x[0] > 0).map(x => `<span class="${x[1]}"><b>${fmtMin(x[0])}</b> ${x[2]}</span>`).join('');
+  // only what's ahead (Moritz, 31 Dec 2026): what's done or was skipped is in the tile "Since you started"
+  const max = Math.max(cap, need, 1);
+  // the shorter bar is filled up with an outlined part, named under a bracket: spare, left over or short
+  const word = !v || !gap ? '' : need > cap ? 'short' : near ? 'left over' : 'spare', pc = n => (100*n/max).toFixed(1) + '%';
+  const bar = (name, sub, n, cls) => { const g = word && n < max ? max - n : 0;
+    return `<b class="${cls}">${name}<small>${sub}</small></b><div class="tkbar ${cls}" aria-hidden="true"><i style="width:${pc(n)}"></i>${g ? `<i class="tkg" style="width:${pc(g)}"></i>` : ''}</div><span class="tkv ${cls}">${n ? n + 'h' : '–'}</span>${g ? `<div class="tkgap ${cls}" style="--g:${pc(g)}"><b>${g}h</b> ${word}</div>` : ''}`; };
   let head = '<b class="muted">Working it out…</b>', say = '&nbsp;';
   if (v && !v.left){
     head = `<span class="ddtick" aria-hidden="true">✓</span><b>${gap < 5 ? 'Yes, just about' : 'Yes, your plan has enough time'}</b>`;
     say = gap < 5 ? '<b>Hardly any time spare.</b> If you skip a day, add the time to another one.' : `<b>${hrs} spare</b>, for days when life gets in the way${gap > cap/4 ? ' and for extra past papers' : ''}.`;
   } else if (v){   // near: enough hours in total, but some exams come before their topics do
     head = `<b>${near ? `Nearly: ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet` : 'Not for everything yet'}</b>`;
-    say = `${near ? gap < 5 ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.` : all.planned >= needAll ? `<b>${hrs} short</b>, because ${fmtMin(gone)} of what you planned has gone by.` : `<b>${hrs} short.</b>`} ${v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.'} Until then your weakest topics come first, so what’s left out is what you already know best.`;
+    say = `${near ? gap < 5 ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.` : `<b>${hrs} short.</b>`} ${v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.'} Until then your weakest topics come first, so what’s left out is what you already know best.`;
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
     ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
   return `${top}<p class="tkh" role="status">${head}</p>
-    <div class="tkr">${bar('You need', 'revision, refreshers, past papers', v ? seg(all.done, 'd') + seg(need*60, 'g') : '', v ? Math.round(needAll/60) + 'h' : '–')}${bar('You’ve planned', `first day to last exam, ${esc(parse(p.end).toLocaleDateString('en-GB', {day:'numeric', month:'long', timeZone:'UTC'}))}`, seg(all.done, 'd') + seg(ahead, 'a') + seg(gone, 'm'), fmtMin(all.planned))}<div class="tkleg">${leg}</div></div>
+    <div class="tkr">${bar('Still to do', 'revision, refreshers, past papers', need, 'need')}${bar('Still planned', `from today to your last exam, ${esc(parse(p.end).toLocaleDateString('en-GB', {day:'numeric', month:'long', timeZone:'UTC'}))}`, cap, 'plan')}</div>
     <p class="tks">${say}</p>${foot.length ? `<p class="small muted">${foot.join(' ')}</p>` : ''}${v && v.left ? '<button type="button" class="btn" data-setto="times">Change study times</button>' : ''}</section>`;
 }
 function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
