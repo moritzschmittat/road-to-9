@@ -501,13 +501,19 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3aq. Geography uses the picker, the old options box is gone (31 Dec 2026)
+- **What:** AQA 8035: hot deserts or cold environments, two of three UK landscapes, one of food, water and energy. The topics are the same as before; `tools/subjects/s_geog.py` only sets the groups (`optv` 8). What isn't picked leaves the subject instead of being switched off, so it no longer shows up anywhere.
+- **Existing planners:** complete picks carry over. The old box left a group in the plan until it had enough picks, so a group with too few keeps all its topics (`normalise()`), unless they were switched off by hand. The Study page then asks and names the groups with too few and too many (`askOpts()`).
+- **Code:** `optsHTML()` and the switching-off branch of `setOpt()` are removed. Every subject with options uses `booksHTML()`.
+- **Website:** the page lists the topics of every choice, as before, and now says which sections are a choice.
+
 ### 3ap. Latin and Classical Greek: five literature papers, pick two (31 Dec 2026)
 - **What:** OCR J282 and J292 ask for the language paper plus any two of Prose Literature A and B, Verse Literature A and B, and Literature and Culture (06). The app had the four text papers; Literature and Culture is new (Latin: Myths and Beliefs, The Romans in Britain; Greek: Athenian Society, The Olympic Games). Source: `tools/subjects/s_classics.py`. Topics follow the specification and the Prescribed Sources Booklet; sources are named only.
 - **Valid for 2027 and 2028** (OCR's fifth cycle). Greek has a new specification from summer 2028 that changes the language requirements: check the language topics then. New texts and topics for 2029.
 - **Picker:** the box of 3ak and 3al with one group. It is still called 'Set texts' in the data because students' picks are saved under that name; `h` is the heading they see. Picks from the old box carry over. A planner that never picked had all four texts: they stay, the box says "4 picked, 2 too many", and untapping removes only that one (`over` in `setOpt()`).
 - **Exam dates:** a choice can carry `paper: [name, date]`. `optPapers()` adds the exam of a picked paper, takes out one nobody picked once the group is complete, and keeps the student's own mock and exam dates in `settings.papersOut` in case it is picked again. Other papers are never touched.
 - **Website:** both pages list the topics of all five papers (`listall`).
-- **Open:** a Classics teacher should check the new topics. Geography still has the old box (options switched off instead of taken out).
+- **Open:** a Classics teacher should check the new topics.
 
 ### 3ao. Design and Technology: specialist material (31 Dec 2026)
 - **What:** AQA 8552 asks for Section B in depth through at least one of six categories: papers and boards, timber, metals, polymers, textiles, electronic and mechanical systems. Source: `tools/subjects/s_dt8552mat.py`.

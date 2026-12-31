@@ -1548,7 +1548,7 @@ const pickCount = (sb, g) => { const p = optPick(sb.id, g.g); return g.c.reduce(
 const booksToPick = sb => bookGroups(sb).filter(g => g.more ? pickCount(sb, g) < g.n : pickCount(sb, g)!==g.n);   // too many counts too: planners from before the choice can have all of them
 const gTitle = g => g.h || g.g;
 const optWord = (sb, one) => sb.what==='options' ? 'options' : (sb.what==='materials' ? 'material' : 'book') + (one ? '' : 's');
-const hadPicks = sb => Object.fromEntries((sb.opts||[]).filter(g => g.books).map(g => [g.g, g.c.filter(c => c.had).map(c => c.l)]));
+const hadPicks = sb => Object.fromEntries((sb.opts||[]).filter(g => g.books).map(g => { let n = 0; return [g.g, g.c.filter(c => c.had && (g.more || (n += c.k||1) <= g.n)).map(c => c.l)]; }));   // a full set of picks (Sam, tests)
 
 /* ---------- dates ---------- */
 const DAY = 86400000;
@@ -1697,7 +1697,8 @@ function normalise(x){
   s.cards = cards;
   const seen = +xs.booksV || 0; ALL_SUBJECTS.forEach(sb => { if (!sb.all || (sb.optv||1) <= seen) return; s.settings.booksV = Math.max(s.settings.booksV||0, sb.optv||1); if (!s.settings.subjects.includes(sb.id)) return;
     const o = s.settings.opts = Object.assign({}, s.settings.opts), m = o[sb.id] = Object.assign({}, o[sb.id]);
-    sb.opts.forEach(g => { if (!g.books || (m[g.g]||[]).length) return; const p = g.c.filter(c => { if (!c.had) return false; const x = c.ids.map(id => (s.cards[id]||{}).st);
+    sb.opts.forEach(g => { if (!g.books || (m[g.g]||[]).length >= g.n) return;   // fewer picks than needed: the box of before the picker left the whole group in the plan then, so it stays until the student has chosen
+      const p = g.c.filter(c => { if (!c.had) return false; const x = c.ids.map(id => (s.cards[id]||{}).st);
       return !x.every(v => v==='off') && (s.settings.onboarded || x.some(v => v && v!=='unrated')); }).map(c => c.l); if (p.length) m[g.g] = p; }); });
   return s;
 }
@@ -4208,9 +4209,7 @@ function icsExams(){
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ics]'); if (!b) return;
   saveFile(icsExams(), 'road-to-9-exams.ics', 'text/calendar'); });
 
-/* ---------- options within a subject (Geography's living world, landscapes and resources; Latin and Greek set texts) ----------
-   subject.opts = [{g, n (how many to take), c:[{l, ids}]}]. Once a student has picked n choices in a group, the topics of
-   the others are switched off ("Not on my course"); with fewer picked, everything in the group stays on. */
+/* ---------- options within a subject: the picker (set texts, exam options, materials); see pickBooks() ---------- */
 let bookEdit = null;   // the subject whose books are being changed on its page
 function booksHTML(sb, setup){
   const G = bookGroups(sb), wait = booksToPick(sb), cw = (sb.opts||[]).some(g => g.cw && g.c.length > 1), on = courseworkOn(sb.id); if (!G.length && !cw) return '';
@@ -4232,20 +4231,13 @@ document.addEventListener('change', e => { const sid = e.target.dataset && e.tar
 /* Books still to pick: asked on the Study page until it's done */
 function bookAskHTML(){ const w = CURRICULUM.filter(x => booksToPick(x).length); if (!w.length) return ''; const x = w[0], n = booksToPick(x);
   const one = n.length===1 && n[0].n===1, word = optWord(x, one), opt = x.what==='options';
-  return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${x.what==='materials' ? 'Schools specialise in different ones. Pick yours and your Section B topics name what you need for it.' : opt ? n.every(g => pickCount(x, g) > g.n) ? 'Your plan still has more than you need. Untap the ones you don’t study.' : `Schools choose different ones. Still to pick: ${esc(n.map(g => lowFirst(gTitle(g))).join(', '))}.` : `Schools choose different ones, so ${one ? `your ${esc(lowFirst(n[0].g))}${/(prose|drama|heritage)$/.test(n[0].g) ? ' book' : ''} isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
+  return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${x.what==='materials' ? 'Schools specialise in different ones. Pick yours and your Section B topics name what you need for it.' : opt ? askOpts(x, n) : `Schools choose different ones, so ${one ? `your ${esc(lowFirst(n[0].g))}${/(prose|drama|heritage)$/.test(n[0].g) ? ' book' : ''} isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
     <div class="row"><a class="btn primary" href="#study-${x.id}">Pick your ${word}</a></div></div></section>`; }
+function askOpts(x, n){ const many = n.filter(g => pickCount(x, g) > g.n), few = n.filter(g => !many.includes(g)), names = a => esc(a.map(g => lowFirst(gTitle(g))).join(', '));
+  return !few.length ? 'Your plan still has more than you need. Untap the ones you don’t study.' : `Schools choose different ones. Still to pick: ${names(few)}.${many.length ? ` Too many picked: ${names(many)}.` : ''}`; }
 const optLab = t => esc(t).replace(/c?\d{4}(–| to )c?(\d{4}|present)/g, '<span style="white-space:nowrap">$&</span>').replace(/ ([A-Z])$/, '&nbsp;$1');   // years stay on one line, and so does the letter of "Theme A"
 const lowFirst = t => /^(British|Shakespeare)/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
 window.addEventListener('hashchange', () => { bookEdit = null; }, true);
-function optsHTML(sb, setup){
-  if (!sb.opts || !sb.opts.length) return '';
-  if (sb.opts.some(g => g.books)) return booksHTML(sb, setup);
-  return `<section class="optbox" data-optsid="${sb.id}"><h2>Which options do you take?</h2>
-    <p class="small muted">Pick yours and the topics of the others leave your plan. You can change this any time.</p>
-    ${sb.opts.map((g, gi) => { const pick = optPick(sb.id, g.g); return `<div class="optg"><div class="optgh"><b>${esc(g.g)}</b><span class="small muted">${g.n===1 ? 'pick one' : 'pick ' + (['','one','two','three','four'][g.n] || g.n)}${pick.length && pick.length < g.n ? ` · ${g.n - pick.length} more to go` : ''}</span></div>
-      <div class="chips obchips">${g.c.map(c => `<button type="button" class="chip" data-opt="${sb.id}|${gi}|${esc(c.l)}" aria-pressed="${pick.includes(c.l)}">${esc(c.l)}</button>`).join('')}</div></div>`; }).join('')}
-  </section>`;
-}
 function setOpt(sid, gi, label){
   const sb = SUBJ[sid], g = sb.opts[gi]; const all = S.settings.opts = S.settings.opts || {}; const mine = all[sid] = all[sid] || {};
   let pick = (mine[g.g] || []).filter(l => g.c.some(c => c.l===l));
@@ -4253,20 +4245,13 @@ function setOpt(sid, gi, label){
   pick = add ? pick.filter(l => one(label).not!==l && one(l).not!==label).concat(label) : pick.filter(l => l!==label);
   while (!g.more && !over && size() > g.n && pick.length > 1) pick = pick.slice(1);   // over the limit: the oldest pick drops out. A planner that already had too many (from before the choice) loses only what the student untaps
   mine[g.g] = pick;
-  if (g.books){   // nothing is rated or switched off: the subject simply has other topics now. Topics of a picked book that were off come back
-    if (add && g.base && pick.length===1) one(label).ids.forEach((id, i) => { const b = g.base[i], x = S.cards[b];   // the student rated the general topic with this material in mind
-      if (!x || x.st==='off' || x.st==='unrated' || cs(id).st!=='unrated') return;
-      S.cards[id] = clone(x); CARD[b].p.forEach((_, j) => { if (S.pts[pk(b, j)] != null) S.pts[pk(id, j)] = S.pts[pk(b, j)]; }); if (S.rh[b]) S.rh[id] = clone(S.rh[b]); if (S.todo[b]) S.todo[id] = S.todo[b]; });
-    if (add) one(label).ids.forEach(id => { const x = S.cards[id]; if (!x || x.st!=='off') return; const v = deriveR(CARD[id].p.map((_, j) => ptLvl(CARD[id], j))); S.cards[id] = Object.assign({}, x, {st: v==null ? 'unrated' : 'new', lvl: v}); });
-    optPapers(sb); applySubjects(); if (current && !inSession() && (current.cards||[]).some(id => CARD[id].sid===sid && !sb.cards.includes(CARD[id]))) current = null;   // the open topic has just left the plan
-    if (sb.opts.some(q => q.n > 1 || q.more)) bookEdit = sid; else if (!booksToPick(sb).length && bookEdit===sid) bookEdit = null; const y = window.scrollY; save(); requestAnimationFrame(() => window.scrollTo(0, y)); return; }
-  const full = pick.length === g.n;
-  g.c.forEach(c => { const on = !full || pick.includes(c.l);
-    c.ids.forEach(id => { if (!CARD[id]) return; const x = cs(id);
-      if (!on && x.st!=='off') setRating(id, 'off');
-      else if (on && x.st==='off'){ const r = deriveR(CARD[id].p.map((_, j) => ptLvl(CARD[id], j)));
-        S.cards[id] = Object.assign({}, x, {st: r==null ? 'unrated' : 'new'}); if (r!=null) setRating(id, r); } }); });
-  const y = window.scrollY; save(); requestAnimationFrame(() => window.scrollTo(0, y));
+  // nothing is rated or switched off: the subject simply has other topics now. Topics of a picked book that were off come back
+  if (add && g.base && pick.length===1) one(label).ids.forEach((id, i) => { const b = g.base[i], x = S.cards[b];   // the student rated the general topic with this material in mind
+    if (!x || x.st==='off' || x.st==='unrated' || cs(id).st!=='unrated') return;
+    S.cards[id] = clone(x); CARD[b].p.forEach((_, j) => { if (S.pts[pk(b, j)] != null) S.pts[pk(id, j)] = S.pts[pk(b, j)]; }); if (S.rh[b]) S.rh[id] = clone(S.rh[b]); if (S.todo[b]) S.todo[id] = S.todo[b]; });
+  if (add) one(label).ids.forEach(id => { const x = S.cards[id]; if (!x || x.st!=='off') return; const v = deriveR(CARD[id].p.map((_, j) => ptLvl(CARD[id], j))); S.cards[id] = Object.assign({}, x, {st: v==null ? 'unrated' : 'new', lvl: v}); });
+  optPapers(sb); applySubjects(); if (current && !inSession() && (current.cards||[]).some(id => CARD[id].sid===sid && !sb.cards.includes(CARD[id]))) current = null;   // the open topic has just left the plan
+  if (sb.opts.some(q => q.n > 1 || q.more)) bookEdit = sid; else if (!booksToPick(sb).length && bookEdit===sid) bookEdit = null; const y = window.scrollY; save(); requestAnimationFrame(() => window.scrollTo(0, y));
 }
 /* The exams that come with the picks (Latin and Greek: prose, verse, Literature and Culture). A paper nobody picked leaves the exam dates once the
    group is complete, and comes back with its mock and exam date if it's picked again. Papers the student named or added are left alone. */
@@ -4829,7 +4814,7 @@ function renderTopics(sid){
 </div>
       ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}
       ${stackHTML(ptCounts(s.cards))}
-      ${optsHTML(s)}
+      ${booksHTML(s)}
       <div class="board" data-sid="${s.id}" style="--codew:${Math.max(47, Math.ceil(Math.max(0, ...s.cards.flatMap(c => c.p.map(q => String(q.c||'').length))) * 8) + 4)}px">${(() => { const n = Math.min(bcols(), secs.length), cols = Array.from({length:n}, () => ({n:0, h:''}));   // each section goes under the shortest column so far
         secs.forEach(g => { const c = cols.reduce((a, b) => b.n < a.n ? b : a); c.n += g.cards.length + 2; c.h += secHTML(g); }); return cols.map(c => `<div class="bstack">${c.h}</div>`).join(''); })()}</div>`;
   }
@@ -5438,7 +5423,7 @@ function renderOnboarding(){
       <div class="oblegend">${[...OB_LEVELS].reverse().map(([v, n, d]) => `<div><i class="rag ${lvClass(v)}"></i><b>${n}</b><span>${d}</span></div>`).join('')}
         <div><i class="rag lv-x"></i><b>Not taught yet</b><span>We haven’t covered it at school</span></div></div>`}
       ${i ? '' : `<div class="obprog"><div class="bar"><i style="width:${Math.round(100*rated/sb.cards.length)}%"></i></div><span class="small muted">${esc(sb.name)}: ${rated} of ${sb.cards.length} topics rated</span></div>`}
-      ${optsHTML(sb, true)}
+      ${booksHTML(sb, true)}
       ${secs.map(g => `<section class="obsec"><div class="obsech"><h2>${esc(g.name)}</h2>${(() => { const key = g.cards.map(c => c.id).join(',');
           const btn = (v, label) => { const u = obSecUndo[key + '|' + v], undo = u && u.ids.some(id => chunkChoice(id)===v);
             return `<button class="obtx" data-obsec="${esc(key)}" data-v="${v}" aria-pressed="${!!undo}"${undo ? ' data-undo="1"' : ''}>${undo ? 'Undo: ' + label.toLowerCase() : label}</button>`; };
