@@ -501,6 +501,15 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ak. English Literature books, Edexcel 4ET1 (31 Dec 2026)
+- **What:** all 18 set texts of the specification (Issue 3, August 2025): 7 modern prose, 5 modern drama, 6 literary heritage. The student picks one per group. Topics come from `tools/subjects/s_lit4et1.py`, in our own words, no quotations. The three original books (Things Fall Apart, An Inspector Calls, Macbeth) keep their ids because students have rated them.
+- **How:** `opts` groups with `books:1`; the pick is in `settings.opts.englit`. A book that isn't picked isn't part of the subject (`pickBooks()` filters `sb.cards`; `sb.all` and `CARD` keep everything), so plan, stats and projection never see it, and ratings survive a change of book.
+- **Coursework:** "We do coursework instead of Paper 2" (`settings.coursework.englit`) takes both Paper 2 groups and the Paper 2 exam out, and puts them back with their dates.
+- **Existing planners:** `normalise()` once (`settings.booksV`) picks the three original books, unless every topic of that book was switched off. Then the Study page asks, and "Am I on track?" says those books aren't counted yet.
+- **Set-up:** the box is on the rating step; Next asks once for missing books, a second press goes on without them.
+- **Website:** the subject page names every book and lists the topics of the original three as the example; the counts use one book per group.
+- **Open:** a teacher should check the new topics. GCSE English Literature 1ET0 has choices too, not built.
+
 ### 3aj. Study leave (31 Dec 2026)
 - Settings › Study times: S.settings.leave = {from, to, target}, default 240 min, empty until the student fills it in. With no end date it runs to the last exam. Order for a day: mock week, study leave, holidays, normal week.
 - It feeds everything that uses baseDayInfo(): the plan, "Am I on track?", the prediction, both calendars (house icon), the readable export. When time is short and no study leave is set, "Am I on track?" says it isn't counted yet. Tests: sl.js, slp.js.

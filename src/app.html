@@ -2874,7 +2874,7 @@ function trackHTML(){
   }
   return `${top}<p class="tkh" role="status">${head}</p>
     <div class="tkbar" role="img" aria-label="${lab}"><i style="width:${w.toFixed(1)}%"></i></div>
-    <p class="small muted">${say}${v && un ? ` Includes a guess for ${nTopics(un)} you haven’t rated yet.` : ''}</p>
+    <p class="small muted">${say}${v && un ? ` Includes a guess for ${nTopics(un)} you haven’t rated yet.` : ''}${v ? CURRICULUM.filter(x => booksToPick(x).length).map(x => ` <a href="#study-${x.id}">Pick your ${esc(x.name)} ${booksToPick(x).length===1 ? 'book' : 'books'}</a>: not counted yet.`).join('') : ''}</p>
     <div class="fvfacts">${st(cap + 'h', 'study time in your plan')}${st(v ? need + 'h' : '–', 'revision, refreshers and past papers to do')}${st(Math.round(all/6)/10 + 'h', 'studied so far')}</div></section>`;
 }
 function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
