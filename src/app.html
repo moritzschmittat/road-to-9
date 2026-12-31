@@ -1517,9 +1517,11 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 #main:focus{outline:none}#pgh1[hidden]{display:none}
 .foot{align-items:baseline}.foot a{display:inline-block;padding:4px 0}@media (min-width:901px){.setsec .paprow{grid-template-columns:minmax(0,1fr) 142px 142px 24px}}@media (min-width:521px) and (max-width:900px){.setsec .paprow{grid-template-columns:142px 142px minmax(24px,1fr);align-items:end}.setsec .paprow > button{justify-self:start}.setsec .paprow .pn{grid-column:1/-1;width:100%}.setsec .paprow + .paprow{margin-top:10px}.setsec .paphead{display:none}.setsec .paprow .pd span{display:block;font-size:var(--t-small);color:var(--muted);margin:0 0 3px 2px}}:root .tip > summary{width:26px;height:26px;line-height:24px}:root .hdrmode button{min-width:30px;min-height:28px}
 /* 15A, on trial */
-#track .tkh{display:flex;align-items:center;gap:14px;margin:0}#track .tkh b{font-size:var(--t-title);line-height:1.2}#track .ddtick{width:40px;height:40px;font-size:20px}
-.tkbar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden}.tkbar i{display:block;height:100%;background:var(--accent);border-radius:999px}#track p{margin:0}#track .fvfacts b{font-size:var(--t-title);line-height:1.2}
-@media (max-width:640px){#track .tkh b,#track .fvfacts b{font-size:26px}}
+#track{gap:18px}#track > .btn{justify-self:start}#track p{margin:0;max-width:none}
+#track .tkh{display:flex;align-items:center;gap:14px}#track .tkh b{font-size:var(--t-title);line-height:1.2;text-wrap:balance}#track .ddtick{width:40px;height:40px;font-size:20px;flex:none}#track .tks{color:var(--ink)}
+.tkr{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 18px;align-items:center}.tkr small{display:block;font-size:var(--t-small);color:var(--muted);font-weight:400}.tkv{font-size:var(--t-head);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.tkbar{height:22px}.tkbar i{display:block;height:100%;background:var(--accent);border-radius:7px}.tkbar.need i{background:color-mix(in srgb,var(--ink) 62%,var(--surface))}
+@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:4px 12px}.tkr > b:nth-of-type(2){margin-top:10px}.tkr > .tkbar{grid-row:2;grid-column:1/-1}.tkr > .tkbar:last-of-type{grid-row:4}}
 /* ---------- one card for every step of a session (31 Dec 2026) ----------
    Bar: step left, subject right. Then headline, section, note, content, footer. The points have one size, one place and one line each in all steps;
    rating only adds a column of colours on the right (--lvw), or a row of them underneath on a narrow card. */
@@ -1950,7 +1952,7 @@ function pickNext(mode){
       .sort((a,b) => (S.settings.exams[a.id]||'9') < (S.settings.exams[b.id]||'9') ? -1 : 1);
     const ok = subs.filter(s => !out('paper:'+s.id));
     const pick = ok.find(s => s.id!==last) || ok[0];
-    return pick ? {type:'paper', sid:pick.id, cards:[]} : null;
+    return pick ? {type:'paper', sid:pick.id, cards:[], fill:1} : null;   // fill: free time, not something the plan needs
   }
   // alternate between relearning and brand-new red topics so neither starves
   let lpool = pool;
@@ -2831,9 +2833,11 @@ function tile(title, sub, st){
     <div class="tbar"><i style="width:${pct}%"></i></div></div>`;
 }
 /* "Am I on track?" (Moritz, 31 Dec 2026; it took the place of Revision done). The planner plays the plan through to the last exam (forecast()),
-   past papers included, so the answer is what would really happen: does every topic get revised in time? If not, it says how many do and how
-   much more time would fit the rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't
-   guess. Playing through takes a moment, so it runs after the page is drawn and is remembered until something changes. */
+   past papers included, so the answer is what would really happen: does every topic get revised in time? Two whole bars, the time you need and
+   the time you've planned, and the difference as a note. Both come from the same play-through: what you need is what it used (free time it
+   filled with extra past papers doesn't count) plus the topics that didn't fit. If it isn't enough, it says how much more time would fit the
+   rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. Playing through
+   takes a moment, so it runs after the page is drawn and is remembered until something changes. */
 let trackMemo = {k:'', v:null}, trackT = null;
 const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.leave, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, S.log.length]);
   let h = 0; for (let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };
@@ -2846,11 +2850,13 @@ function playOut(end, more, mult){
     if (more || mult !== 1){ S = clone(keep); const o = S.settings.overrides = Object.assign({}, S.settings.overrides || {}); let bank = 0;
       for (let d = addDays(today, 1); d < end; d = addDays(d, 1)){ const t = dayInfo(d).target; if (!(t > 0)) continue;
         if (more){ o[d] = t + more; continue; } bank += t*mult; const g = bank >= Math.min(45, t) ? Math.round(Math.min(bank, t*Math.max(1, mult))) : 0; bank -= g; o[d] = g; } }
-    const seen = new Set(), at = {all:[]}, last = {}; let papers = 0, n = 0; CURRICULUM.forEach(x => { at[x.id] = []; const e = examLast(x.id); if (e) last[addDays(e, -1)] = 1; });
+    const seen = new Set(), at = {all:[]}, last = {}; let need = 0, n = 0; CURRICULUM.forEach(x => { at[x.id] = []; const e = examLast(x.id); if (e) last[addDays(e, -1)] = 1; });
     Object.values(forecast(addDays(end, -1), null, d => { n++; if (n%7 && !last[d] && d !== addDays(end, -1)) return;
       at.all.push([d, workOf(CURRICULUM.flatMap(x => x.cards), true).pct]); CURRICULUM.forEach(x => at[x.id].push([d, workOf(x.cards, true).pct])); }))
-      .flat().forEach(x => { if (x.type==='paper') papers += x.mins || 45; else x.cards.forEach(id => seen.add(id)); });
-    return {papers, at, left: trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id)).length};
+      .flat().forEach(x => { if (!x.fill) need += x.mins || 45; if (x.type!=='paper') x.cards.forEach(id => seen.add(id)); });
+    const left = trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id));
+    left.forEach(c => { const m = cs(c.id).st==='unrated' ? 45 : learnMin(c.id); need += 25 + (m===45 ? 56 : m + 7); });   // the session, a second one for some, about 25 min of refreshers (as in pace())
+    return {need: Math.round(need/60), at, left: left.length};
   } finally { S = keep; }
 }
 const planMemo = {k:'', m:{}};   // play-throughs already worked out, until ratings or times change
@@ -2859,26 +2865,25 @@ const s_leave = () => !!(S.settings.leave && S.settings.leave.from);
 function trackHTML(){
   if (!liveSubjects(todayStr()).length) return '';
   const p = pace(), cards = trackCards(), un = cards.filter(c => cs(c.id).st==='unrated').length;
-  const top = `<section class="panel" id="track"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2><span class="small muted">until your last exam on ${esc(fmtShort(p.end))}</span></div>`;
-  if (!cards.length || un > cards.length/2) return `${top}<p class="tkh"><b>Too early to say</b></p><p class="small muted">${cards.length ? `${un} of your ${nTopics(cards.length)} aren’t rated yet. Once you’ve rated half of them, this shows whether your study time is enough.` : 'This fills in once you’ve rated some topics.'}</p></section>`;
+  const top = `<section class="panel" id="track"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2></div>`;
+  if (!cards.length || un > cards.length/2) return `${top}<p class="tkh"><b>Too early to say</b></p><p class="tks">${cards.length ? `${un} of your ${nTopics(cards.length)} aren’t rated yet. Once you’ve rated half of them, this shows whether your study time is enough.` : 'This fills in once you’ve rated some topics.'}</p></section>`;
   const k = trackKey(), v = trackMemo.k===k ? trackMemo.v : null;
   if (!v || v.more===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackWork(k), 60); }
-  const all = Object.values(spentBy()).reduce((a, b) => a + b, 0), cap = Math.round(p.cap/60), need = Math.round((p.need*45 + (v ? v.papers : 0))/60), spare = cap - need, fits = cards.length - (v ? v.left : 0);
-  const st = (n, l) => `<div><b>${n}</b><span class="small muted">${l}</span></div>`;
-  let head = '<b class="muted">Working it out…</b>', say = '&nbsp;', w = 0, lab = '';
+  const cap = Math.round(p.cap/60), need = v ? v.left ? v.need : Math.min(v.need, cap) : 0, gap = Math.abs(cap - need), hrs = `${gap} hour${gap===1 ? '' : 's'}`, max = Math.max(cap, need, 1), near = v && v.left && need <= cap;
+  const bar = (name, sub, n, cls) => `<b>${name}<small>${sub}</small></b><div class="tkbar ${cls}" aria-hidden="true"><i style="width:${(100*n/max).toFixed(1)}%"></i></div><span class="tkv">${n ? n + 'h' : '–'}</span>`;
+  let head = '<b class="muted">Working it out…</b>', say = '&nbsp;';
   if (v && !v.left){
-    w = Math.min(100, 100*need/Math.max(1, cap)); lab = `${Math.round(w)}% of your planned time is needed`;
-    head = `<span class="ddtick" aria-hidden="true">✓</span><b>${spare < 5 ? 'Yes, just about' : `Yes, with ${spare} hours to spare`}</b>`;
-    say = `This assumes you study what you’ve planned. The filled part is the time you still need, past papers included.${spare < 5 ? '' : ' The rest is spare, for days when life gets in the way.'}`;
-  } else if (v){
-    w = 100*fits/cards.length; lab = `${fits} of ${cards.length} topics fit in before your exams`;
-    head = `<b>Enough time for ${fits} of your ${cards.length} topics</b>`;
-    say = `The filled part is what fits in before your exams, past papers included. In each subject the weakest topics come first, so the others are ones you already know better. ${v.more===undefined ? '' : v.more ? `About ${v.more} more minutes on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.'}${s_leave() ? '' : ' If your school gives you study leave, add its dates: that time isn’t counted yet.'} <a href="#settings" data-setto="times">Change study times</a>`;
+    head = `<span class="ddtick" aria-hidden="true">✓</span><b>${gap < 5 ? 'Yes, just about' : 'Yes, your plan has enough time'}</b>`;
+    say = gap < 5 ? '<b>Hardly any time spare.</b> If you skip a day, add the time to another one.' : `<b>${hrs} spare</b>, for days when life gets in the way${gap > cap/4 ? ' and for extra past papers' : ''}.`;
+  } else if (v){   // near: the hours add up, but some exams come before their topics do
+    head = `<b>${near ? `Nearly: ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet` : 'Not for everything yet'}</b>`;
+    say = `${near ? 'The hours add up, but not in time for every exam.' : `<b>${hrs} short.</b>`} ${v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.'} Until then your weakest topics come first, so what’s left out is what you already know best.`;
   }
+  const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
+    ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
   return `${top}<p class="tkh" role="status">${head}</p>
-    <div class="tkbar" role="img" aria-label="${lab}"><i style="width:${w.toFixed(1)}%"></i></div>
-    <p class="small muted">${say}${v && un ? ` Includes a guess for ${nTopics(un)} you haven’t rated yet.` : ''}${v ? CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => ` <a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`).join('') : ''}</p>
-    <div class="fvfacts">${st(cap + 'h', 'study time in your plan')}${st(v ? need + 'h' : '–', 'revision, refreshers and past papers to do')}${st(Math.round(all/6)/10 + 'h', 'studied so far')}</div></section>`;
+    <div class="tkr">${bar('You need', 'revision, refreshers, past papers', need, 'need')}${bar('You’ve planned', `until your last exam on ${esc(parse(p.end).toLocaleDateString('en-GB', {day:'numeric', month:'long', timeZone:'UTC'}))}`, cap, '')}</div>
+    <p class="tks">${say}</p>${foot.length ? `<p class="small muted">${foot.join(' ')}</p>` : ''}${v && v.left ? '<button type="button" class="btn" data-setto="times">Change study times</button>' : ''}</section>`;
 }
 function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
   if (!document.getElementById('track') || trackKey()!==k) return;
@@ -4503,17 +4508,6 @@ function setupPanel(){
     <p class="small muted" style="margin:0">Pick the subjects you take in Settings, then rate the topics. After that the planner tells you what to do every day.</p>
     <div class="row"><a class="btn primary" style="text-decoration:none" href="#settings">Choose subjects</a></div></section>`;
   return '';
-}
-
-function pacePanel(){
-  const p = pace(); const ok = p.need*45 <= p.cap;
-  return `<section class="panel"><div class="row" style="justify-content:space-between"><h2>${ok ? 'On track' : 'Tight'}</h2><span class="small muted">up to ${esc(fmtShort(p.end))}</span></div>
-    <div class="pace">
-      <div class="stat"><div class="n">${Math.round(p.cap/60)}h</div><div class="l">study time in your plan</div></div>
-      <div class="stat"><div class="n">${Math.round(p.learnNeed*45/60)}h</div><div class="l">revising needed</div></div>
-      <div class="stat"><div class="n">${Math.round(p.reviewNeed*45/60)}h</div><div class="l">refreshers needed (estimate)</div></div></div>
-    ${ok ? '' : `<p class="small note" style="margin:0">Your plan is about ${Math.round((p.need*45-p.cap)/60)} hours short. Add study time on some weekdays or holiday days in Settings, or the scheduler will cut down the refreshers of your strongest topics first.</p>`}
-    ${p.unrated ? `<p class="small muted" style="margin:0">Includes a guess for ${p.unrated} topics you haven't rated yet.</p>` : ''}</section>`;
 }
 
 function bindNext(){
