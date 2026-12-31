@@ -942,11 +942,35 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .feelpick button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--sunk)}
 .feelpick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gfeel{font-size:var(--t-small);font-weight:700;color:var(--muted);margin-left:6px;white-space:nowrap}
-.popnotes{position:fixed;left:50%;transform:translateX(-50%);z-index:80;display:grid;gap:var(--s-close);width:min(420px,calc(100vw - 32px));pointer-events:none}
-.popnote{all:unset;pointer-events:auto;cursor:pointer;background:var(--ink);color:var(--bg);border-radius:var(--btn-r);padding:10px 14px;font-size:var(--t-small);line-height:1.4;box-shadow:var(--shadow-top);animation:popin .25s ease;transition:opacity .4s ease,transform .4s ease}
-.popnote.withundo{display:flex;align-items:center;gap:var(--s-row);cursor:default}.popnote.withundo span{flex:1;min-width:0}.popnote.withundo button{all:unset;cursor:pointer;flex:none;font-weight:700;font-size:var(--t-small);padding:7px 12px;border-radius:var(--btn-r);border:1.5px solid currentColor}.popnote.withundo button:hover{background:color-mix(in srgb,var(--bg) 18%,transparent)}.popnote.withundo button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.popnote.out{opacity:0;transform:translateY(-6px)}
-@keyframes popin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* messages about what the student just did: in the header, between the logo and the menu (Moritz, 31 Dec 2026). Where that is too narrow they take the
+   logo's place for a moment, on a phone the whole header (the menu is at the bottom there). One at a time, two lines. */
+.top > .row{justify-self:stretch;align-self:stretch;flex-wrap:nowrap;min-width:0;position:relative}.popspot{flex:1;align-self:stretch;min-width:0;position:relative}
+.popnotes{position:absolute;inset:0 0 0 14px;display:flex;align-items:center}
+.popnote{display:flex;align-items:center;gap:11px;min-width:0;max-width:100%;cursor:pointer;font-size:var(--t-small);line-height:1.35;color:var(--ink);animation:popin .3s ease;transition:opacity .35s ease,transform .35s ease}
+.popnote.out{opacity:0;transform:translateX(-8px)}
+.popnote .pi{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--box);color:var(--ink)}.popnote .pi.ok{background:var(--good);color:#fff}.popnote .pi svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.popnote .pt{display:grid;min-width:0}.popnote b,.popnote .pd > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.popnote .pd{display:flex;gap:9px;min-width:0;color:var(--muted)}
+.popnote button{all:unset;position:relative;flex:none;cursor:pointer;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.popnote button::after{content:"";position:absolute;inset:-14px -12px}.popnote button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}:root[data-theme="dark"] .popnote button{color:var(--lime)}
+.top .brand{transition:opacity .25s ease}
+@media (max-width:1330px){.popspot{position:static}.popnotes{inset:0}.top:has(.popnote:not(.out)) .brand{opacity:0}}
+@media (min-width:761px) and (max-width:1000px){.popnote{font-size:13px}.popnote .pi{display:none}}
+@media (max-width:900px){.top > .row{position:static}.popnotes{inset:0 0 auto;height:100%}.top:has(.popnote:not(.out)) :is(.hdrright,nav){opacity:0;pointer-events:none}}
+@media (min-width:641px) and (max-width:760px){.popnotes{height:50px}.top:has(.popnote:not(.out)) nav{opacity:1!important;pointer-events:auto!important}}
+@media (max-width:640px){.top:has(.popnote:not(.out)) nav{opacity:1!important;pointer-events:auto!important}}
+/* friends in your groups who are studying right now: circles beside Day and Night, a tap opens the list; on narrow screens a number on Groups */
+.hdrwho{position:relative}.hdrwho[hidden]{display:none}
+.whobtn{all:unset;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 6px;border-radius:var(--btn-r)}.whobtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.whobtn .lab{margin-left:9px;font-size:var(--t-small);color:var(--muted);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}.whobtn:hover .lab,.whobtn[aria-expanded="true"] .lab{color:var(--ink)}
+.av{position:relative;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 17%,var(--surface));color:var(--ink);font-size:13px;font-weight:700;border:2px solid var(--bg)}.av + .av{margin-left:-8px}.av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:#2fae5f;border:2px solid var(--bg)}.av.more{background:var(--box)}.av.more::after{display:none}
+.av.new{animation:avin .5s cubic-bezier(.3,1.5,.5,1)}@keyframes avin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.whopop{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:350px;max-width:calc(100vw - 32px);box-sizing:border-box;padding:14px 16px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-top);font-size:var(--t-small);line-height:1.4}
+.whopop h2{margin:0 0 8px;padding:0;border:0;font-size:var(--t-text)}.whopop ul{list-style:none;margin:0;padding:0}.whopop li{display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--line)}.whopop li > div{flex:1;min-width:0}.whopop li b{display:block;font-size:var(--t-text)}.whopop li small{display:block;font-size:var(--t-small);color:var(--muted)}.whopop .av{border-color:var(--surface)}.whopop .av::after{border-color:var(--surface)}.whopop .wfoot{margin:0;padding-top:10px;border-top:1px solid var(--line)}
+#nav-groups{position:relative}#nav-groups .gb{display:none}
+@media (max-width:1279px){.whobtn .lab{display:none}}
+@media (max-width:1000px){.netpill .np2{display:none}}
+@media (max-width:1179px){.hdrwho{display:none}#nav-groups .gb{position:absolute;top:-4px;right:-3px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;display:grid;place-items:center;border-radius:9px;background:#1d7f43;color:#fff;font-size:11px;font-weight:700;line-height:1;box-shadow:0 0 0 2px var(--bg)}}
+@media (max-width:640px){#nav-groups .gb{top:0;right:auto;left:calc(50% + 6px)}}
+@media (prefers-reduced-motion:reduce){.popnote,.av.new{animation:none}.popnote,.top .brand{transition:none}}
+@keyframes popin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .gswitch{display:flex;gap:var(--s-row);align-items:flex-start;cursor:pointer;line-height:1.4}
 .gswitch input{width:18px;height:18px;flex:0 0 auto;margin-top:2px}
 .ghelp{display:grid;gap:var(--s-close);grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -1524,7 +1548,7 @@ html.cardmove{overflow-x:clip}
 <a class="skiplink" href="#main" id="skiplink">Skip the menu</a>
 <div class="wrap">
   <header class="top">
-    <div class="row" style="gap:12px"><a class="brand" href="#study" aria-label="Road to 9"><svg class="mark" viewBox="50 -55 730 730" aria-hidden="true"><g stroke-linejoin="round" stroke-width="14"><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="var(--mark-a)" stroke="var(--mark-a)" transform="rotate(180 413 305)"/><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="var(--mark-b)" stroke="var(--mark-b)"/></g></svg><span>Road to <b>9</b></span></a></div>
+    <div class="row" style="gap:12px"><a class="brand" href="#study" aria-label="Road to 9"><svg class="mark" viewBox="50 -55 730 730" aria-hidden="true"><g stroke-linejoin="round" stroke-width="14"><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="var(--mark-a)" stroke="var(--mark-a)" transform="rotate(180 413 305)"/><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="var(--mark-b)" stroke="var(--mark-b)"/></g></svg><span>Road to <b>9</b></span></a><div class="popspot"><div id="popnotes" class="popnotes" aria-live="polite"></div></div></div>
     <div class="hdrmeta" id="hdrmeta"></div>
     <nav aria-label="Views" id="mainnav">
       <a href="#study" id="nav-next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></svg>Study</a>
@@ -1533,13 +1557,12 @@ html.cardmove{overflow-x:clip}
       <a href="#groups" id="nav-groups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.600"/><path d="M2.800 20c.4-3.800 2.900-5.800 6.200-5.800s5.800 2 6.200 5.800"/><path d="M16 4.800a3.600 3.600 0 0 1 0 6.600M18 14.600c2 .8 3 2.600 3.200 5.400"/></svg>Groups</a>
       <a href="#settings" id="nav-plan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>Settings</a>
     </nav>
-    <div class="hdrright"><span class="hdrmode" role="group" aria-label="Day or night"><button type="button" data-hdrmode="day" aria-label="Day" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><button type="button" data-hdrmode="night" aria-label="Night" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button></span>
+    <div class="hdrright"><div class="hdrwho" id="hdrwho" hidden></div><span class="hdrmode" role="group" aria-label="Day or night"><button type="button" data-hdrmode="day" aria-label="Day" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button><button type="button" data-hdrmode="night" aria-label="Night" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button></span>
       <div class="netpill off" id="netpill" role="status"><i></i><b>Offline · this device only</b></div></div>
   </header>
   <main tabindex="-1" id="main"><h1 class="sr" id="pgh1">Road to 9</h1><div id="view"></div></main>
   <footer class="foot small muted" id="foot"><span>© Schmittat Ltd · company no. 09452378</span><a href="/how.html">How it works</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@roadto9.com">hello@roadto9.com</a><span id="footacct"></span></footer>
 </div>
-<div id="popnotes" class="popnotes" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 
 <script>
@@ -2084,7 +2107,7 @@ function merge(a, b){
   out.updated = Math.max(a.updated||0, b.updated||0);
   return out;
 }
-function setState(st){ syncState = st; const el = document.getElementById('netpill'); if (!el) return;
+function setState(st){ syncState = st; setTimeout(fillWho, 0); const el = document.getElementById('netpill'); if (!el) return;
   const L = {ok:['Online · synced','ok'], saving:['Online · saving…','saving'], local:['Offline · this device only','off'], error:['Not synced · retrying','off'], demo:['Test drive','demo']}[st];
   el.className = 'netpill ' + L[1]; el.title = L[0];
   // on small phones only the first part shows ("Online", "Offline"), so the header stays on one line
@@ -2475,7 +2498,7 @@ function notToday(){   // the topic shown in Study leaves today's plan, and its 
   if (n.multi) S.settings.dropped = was.dr || {d:t, ids:[]};   // only the session goes: its topics and today's time stay as they were
   const base = todayPlanned != null ? todayPlanned : Math.max(dayInfo(t).target, planDoneOn(t)); current = null; resetTimer(); frozen = null;
   const y = window.scrollY; if (n.multi) save(true); else setTodayMins(Math.max(planDoneOn(t), base - (n.mins || 45))); render(); window.scrollTo(0, y);
-  popNote(`<b>${esc(n.type==='paper' ? SUBJ[n.sid].name + ' past paper' : n.multi ? 'Several topics' : CARD[n.cards[0]].n)}</b> ${n.multi ? 'session is removed. Nothing was saved.' : 'is out of today’s plan.'}`, () => {
+  popNote(n.type==='paper' ? SUBJ[n.sid].name + ' past paper' : n.multi ? 'Several topics' : CARD[n.cards[0]].n, n.multi ? 'Removed, nothing saved' : 'Out of today’s plan', 'out', () => {
     if (was.ov) S.settings.overrides = was.ov; else S.settings.overrides = {}; if (was.dr) S.settings.dropped = was.dr; else delete S.settings.dropped;
     if (!timerOpen()){ extraQ = was.q; extraDay = t; frozen = was.fr; current = n; resetTimer(); if (tm.used){ timer.used = timer.base = tm.used; timer.total = tm.total; timer.rang = tm.rang; n.tab = 'timer'; } }
     const y2 = window.scrollY; save(true); render(); window.scrollTo(0, y2); });
@@ -2994,7 +3017,7 @@ async function loadGroups(force){
       G.groups = (g.data||[]).sort((a,b) => a.created_at < b.created_at ? -1 : 1).map(gr => ({...gr, members:(m.data||[]).filter(x => x.group_id===gr.id).map(x => x.user_id)}));
       G.loaded = true; G.at = Date.now(); G.err = '';
     } catch(e){ G.err = 'Couldn’t load your groups. Check your connection and try again.'; }
-    G.loading = null;
+    G.loading = null; fillWho();
   })();
   return G.loading;
 }
@@ -3041,7 +3064,7 @@ function studyingText(st){
   return 'Studying ' + (sb2 ? esc(sb2.name) : 'now') + (st.paper ? ' · past paper' : c ? ' · ' + esc(c.n) : '');
 }
 // on a session: group mates who rated this topic very strong and offer help with it
-/* Friends in your groups who marked a topic as very strong (and chose to share that): their names sit at the top right
+/* Friends in your groups who marked a topic as very strong (and chose to share that): their names sit under the headline
    of the session. Filled in place once the groups have loaded, so nothing re-renders while a session is open. */
 function matesInner(ids){
   if (!groupsReady() || !G.loaded) return '';
@@ -3095,30 +3118,44 @@ function sharedExamsHTML(g){
     : `<p class="small muted" style="margin:0">${common.length ? 'No exams left that you all take.' : 'No exam that you all take (same subject and exam board).'}</p>`}</div>`;
 }
 let gpoll = null;
-/* While the app is open: check the groups once a minute and pop up a short note when a friend starts studying or picks a new feeling.
+/* While the app is open: check the groups once a minute and show in the header which friends are studying (Moritz, 31 Dec 2026: no pop-ups about friends).
    Only friends in a shared group, only what they chose to share, only while the app is on screen. Nothing is kept. */
-let friendSeen = null;
-function friendNow(){ const out = {}; groupMates().forEach(u => { const st = activeStudy(G.shares[u]); out[u] = {st: st ? st.sid + '|' + (st.cid || '') : '', f: shareFeel(u) || ''}; }); return out; }
-function friendDiff(){
-  const now = friendNow();
-  if (friendSeen) Object.entries(now).forEach(([u, b]) => { const a = friendSeen[u] || {st:'', f:''};
-    if (b.st && !a.st){ const st = activeStudy(G.shares[u]); popNote(`<b>${esc(shareName(u))}</b> just started studying ${studyingText(st).replace(/^Studying /, '')}`); }
-    if (b.f && b.f !== a.f) popNote(`<b>${esc(shareName(u))}</b> ${FEEL[b.f].say} ${FEEL[b.f].e}`); });
-  friendSeen = now;
+const studyingMates = () => S && S.settings.onboarded && groupsReady() && G.loaded && !['local', 'error'].includes(syncState) ? groupMates().filter(u => activeStudy(G.shares[u])).sort((a, b) => shareName(a).localeCompare(shareName(b), 'en')) : [];
+let whoOpen = false, whoSig = '', whoHad = null;   // whoHad: who was there before, so only a new circle moves
+const avHTML = (u, cls) => `<span class="av${cls || ''}" aria-hidden="true">${esc([...shareName(u).trim()][0] || '?').toUpperCase()}</span>`;
+const canJoin = u => { const st = activeStudy(G.shares[u]); return !!(st && mySubjFor(st.sid) && !(current && current.joined===shareName(u) && timerOpen())); };
+function fillWho(){
+  const el = document.getElementById('hdrwho'), nav = document.getElementById('nav-groups'); if (!el || !nav) return;
+  const l = studyingMates(), n = l.length, names = l.map(shareName); if (!n) whoOpen = false;
+  const sig = JSON.stringify([l.map(u => [u, shareName(u), G.shares[u].studying, shareFeel(u), canJoin(u)]), whoOpen]); if (sig===whoSig) return; whoSig = sig;
+  const b = nav.querySelector('.gb'); if (b) b.remove(); if (n) nav.insertAdjacentHTML('beforeend', `<span class="gb"><span aria-hidden="true">${n}</span><span class="sr">, ${n} studying now</span></span>`);
+  el.hidden = !n; if (!n){ el.innerHTML = ''; whoHad = new Set(); return; }
+  const isNew = u => whoHad && !whoHad.has(u), show = n > 3 ? l.slice(0, 2) : l, focus = el.contains(document.activeElement) && document.activeElement.id==='whobtn';
+  el.innerHTML = `<button type="button" class="whobtn" id="whobtn" aria-expanded="${whoOpen}" aria-controls="whopop" aria-label="${esc(names.join(', '))} ${n===1 ? 'is' : 'are'} studying now">${show.map(u => avHTML(u, isNew(u) ? ' new' : '')).join('')}${n > 3 ? `<span class="av more" aria-hidden="true">+${n - 2}</span>` : ''}<span class="lab" aria-hidden="true">${n===1 ? esc(names[0]) + ' is studying' : n + ' studying'}</span></button>
+    ${whoOpen ? `<section class="whopop" id="whopop" aria-label="Studying now"><h2>Studying now</h2><ul>${l.map(u => { const st = activeStudy(G.shares[u]), f = shareFeel(u); return `<li>${avHTML(u)}<div><b>${esc(shareName(u))}${f ? ` <span title="Feeling today: ${esc(FEEL[f].l)}">${FEEL[f].e}</span>` : ''}</b><small>${studyingText(st).replace(/^Studying /, '')}</small></div>${canJoin(u) ? `<button type="button" class="btn small primary" data-join="${esc(u)}">Join in</button>` : ''}</li>`; }).join('')}</ul><p class="wfoot"><a href="#groups">Open Groups</a></p></section>` : ''}`;
+  whoHad = new Set(l); if (focus) document.getElementById('whobtn').focus({preventScroll:true});
 }
+const whoSet = on => { whoOpen = on; fillWho(); };
+document.addEventListener('click', e => { const t = e.target; if (!t.closest) return; if (t.closest('#whobtn')) return whoSet(!whoOpen);
+  if (whoOpen && (!t.closest('#whopop') || t.closest('[data-join],a'))) whoSet(false); });
+document.addEventListener('keydown', e => { if (e.key==='Escape' && whoOpen){ whoSet(false); const b = document.getElementById('whobtn'); if (b) b.focus({preventScroll:true}); } });
 function startFriendWatch(){
   if (gpoll || !groupsReady()) return;
-  const tick = async () => { if (document.hidden) return; await loadGroups(true); if (!G.loaded) return; friendDiff();
+  const tick = async () => { if (document.hidden) return; await loadGroups(true); if (!G.loaded) return; fillWho();
     if (route()==='groups' && !(document.activeElement && document.activeElement.matches('input'))) render(); };
-  loadGroups().then(() => { if (G.loaded) friendSeen = friendNow(); });
+  loadGroups();
   gpoll = setInterval(tick, DEMO ? 20000 : 60000);
 }
-function popNote(html, undo){   // a short note under the menu, gone after 7 seconds or on tap; with undo: an Undo button, and 10 seconds
-  let box = document.getElementById('popnotes');
-  const hdr = document.querySelector('header.top'); box.style.top = ((hdr ? hdr.getBoundingClientRect().bottom : 60) + 8) + 'px';
-  const el = document.createElement(undo ? 'div' : 'button'); if (!undo) el.type = 'button'; el.className = 'popnote' + (undo ? ' withundo' : ''); el.innerHTML = undo ? `<span>${html}</span><button type="button">Undo</button>` : html; el.title = undo ? '' : 'Close';
-  if (undo) el.querySelector('button').onclick = e => { e.stopPropagation(); el.remove(); undo(); };
-  el.onclick = () => el.remove(); box.appendChild(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, undo ? 10000 : 7000);
+/* A message about what the student just did, in the header: what it is about, and below it what happened (short: there is room for about 30 letters beside Undo).
+   Gone after 7 seconds, 10 with Undo, or on a tap; it waits while the pointer is on it. A new one takes the place of the last. */
+const PICON = {ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>', wait:'<path d="M9 6v12M15 6v12"/>', out:'<path d="M6 12h12"/>'};
+function popNote(title, text, icon, undo){
+  const box = document.getElementById('popnotes'), el = document.createElement('div'); el.className = 'popnote' + (undo ? ' withundo' : '');
+  el.innerHTML = `<span class="pi ${icon}"><svg viewBox="0 0 24 24" aria-hidden="true">${PICON[icon]}</svg></span><span class="pt"><b title="${esc(title)}">${esc(title)}</b><span class="pd"><span>${esc(text)}</span>${undo ? '<button type="button">Undo</button>' : ''}</span></span>`;
+  let t; const go = () => { el.classList.add('out'); setTimeout(() => el.remove(), 350); }, wait = ms => { clearTimeout(t); t = setTimeout(go, ms); };
+  if (undo) el.querySelector('button').onclick = e => { e.stopPropagation(); clearTimeout(t); el.remove(); undo(); };
+  el.onclick = () => { clearTimeout(t); go(); }; el.onpointerenter = () => clearTimeout(t); el.onpointerleave = () => wait(2500);
+  box.replaceChildren(el); wait(undo ? 10000 : 7000);
 }
 let gShareOpen = false;   // Groups: the sharing choices, folded away under one line
 function renderGroups(){
@@ -3376,7 +3413,7 @@ function drawPage(){
   else if (r.startsWith('topics')){ history.replaceState(null, '', location.pathname + location.search + '#stats'); renderHome(); const el = document.querySelector('.sprog'); if (el) el.scrollIntoView(); }
   else if (r==='plan') renderPlan();
   else renderNext();
-  setSync(syncMsg);
+  setSync(syncMsg); fillWho();
   pageName({home:'Stats', next:'Study', cal:'Calendar', groups:'Groups', plan:'Settings'}[r] || (r.startsWith('topics-') && SUBJ[r.slice(7)] ? SUBJ[r.slice(7)].name : 'Study'), r.startsWith('topics-'));
 }
 /* Every page has its own name in the browser tab and one main heading (for screen readers, except on a subject's page, which shows its own) */
@@ -3414,6 +3451,9 @@ const isJust = l => !!(justRated && l.at===justRated.at && justRated.d===todaySt
 const backText = id => { const d = nextPlanned()[id], due = cs(id).due, today = todayStr();   // "in 33 days, Sunday 31 Jan"
   if (!d) return due && due > today ? `after ${fmtDay(due)}` : 'not in the next 8 weeks';
   const gap = Math.round((parse(d) - parse(today)) / DAY); return gap <= 0 ? 'later today' : gap === 1 ? `tomorrow, ${fmtDay(d)}` : `in ${gap} days, ${fmtDay(d)}`; };
+const backBrief = id => { const d = nextPlanned()[id], due = cs(id).due, today = todayStr(); if (!d) return due && due > today ? `after ${dayMonth(due)}` : 'in over 8 weeks';   // "in 36 days, Fri 5 Feb": short enough for the header
+  const gap = Math.round((parse(d) - parse(today)) / DAY); return gap <= 0 ? 'later today' : gap === 1 ? 'tomorrow' : `in ${gap} days, ${dayMonth(d)}`; };
+const dayMonth = d => parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}).replace(',', '');
 // after Save: the next topic is already in Study; the finished one is brought into view in the plan's own list. Where that row can't be seen
 // (a phone, or a session logged for yesterday) a note says when it comes back
 function showSaved(){
@@ -3424,7 +3464,7 @@ function showSaved(){
   const ids = justRated.cards, np = nextPlanned(), first = ids.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9'))[0];
   if (gtip === 1) return;   // the test drive's third tip says it
   if (gtip === 2) gtip = null;
-  popNote(`Saved. ${ids.length === 1 ? `<b>${esc(CARD[ids[0]].n)}</b> comes` : `${nTopics(ids.length)}: the first one comes`} back ${esc(backText(first))}.`);
+  popNote(ids.length === 1 ? CARD[ids[0]].n : nTopics(ids.length), `Saved. ${ids.length === 1 ? 'Back' : 'First one back'} ${backBrief(first)}`, 'ok');
 }
 /* Picking a topic yourself (Add topic, and "In the mood for more?" after the day's goal): one layout.
    Subject chips on top, then a column per confidence level with its session length, the weaker the longer.
@@ -3698,7 +3738,7 @@ document.addEventListener('click', e => { const t = e.target.closest && e.target
   spOpen.delete(n); const was = ins.find(x => x.checked);
   if (!was){ spSync(); return; }
   const id = was.dataset[pick.dataset.attr]; was.checked = false; fire(was); spSync();
-  if (settings) popNote(`<b>${esc(n)}</b> is out of your plan. Your ratings and notes are kept.`, () => { const x = document.querySelector(`[data-subj="${id}"]`); if (x){ x.checked = true; x.dispatchEvent(new Event('change', {bubbles:true})); } else { S.settings.subjects = [...S.settings.subjects, id]; if (!timerOpen()) current = null; save(); } });
+  if (settings) popNote(n, 'Taken out, ratings kept', 'out', () => { const x = document.querySelector(`[data-subj="${id}"]`); if (x){ x.checked = true; x.dispatchEvent(new Event('change', {bubbles:true})); } else { S.settings.subjects = [...S.settings.subjects, id]; if (!timerOpen()) current = null; save(); } });
 });
 document.addEventListener('change', e => { const t = e.target;   // capture phase, so the savers below see the unticked sibling
   if (!t.matches || !t.matches('.sprow input[type=checkbox]')) return;
@@ -4135,7 +4175,7 @@ document.addEventListener('click', e => {
     Object.keys(S.settings.mute).forEach(k => { if (S.settings.mute[k] <= todayStr()) delete S.settings.mute[k]; });   // tidy old ones
     S.settings.mute[id] = addDays(todayStr(), n);
     current = null; frozen = null; save(true); render(); window.scrollTo({top:0, behavior:'smooth'});
-    popNote(`<b>${esc(CARD[id].n)}</b> is set aside until ${esc(fmtShort(S.settings.mute[id]))}.`, undo);
+    popNote(CARD[id].n, `Set aside until ${dayMonth(S.settings.mute[id])}`, 'wait', undo);
   } else if (u){
     delete (S.settings.mute || {})[u.dataset.unmute];
     const y = window.scrollY; save(true); render(); window.scrollTo(0, y);
@@ -4560,7 +4600,7 @@ function bindNext(){
   on('planpeek', () => { planPeek = true; addOpen = false; render(); window.scrollTo(0, 0); const b = document.getElementById('tpause'); if (b) refocus(b); });
   document.querySelectorAll('#view [data-flskip]').forEach(b => b.onclick = () => { const id = current.cards[0], v = b.dataset.flskip, card = S.cards[id] ? clone(S.cards[id]) : null, rh = S.rh[id] ? clone(S.rh[id]) : null, back = muteUndo(id);
     current = null; frozen = null; setRating(id, v); window.scrollTo({top:0, behavior:'smooth'});
-    popNote(`<b>${esc(CARD[id].n)}</b> is out of your plan: ${v==='later' ? 'not taught yet' : 'not on your course'}.`, () => { if (card) S.cards[id] = card; else delete S.cards[id]; if (rh) S.rh[id] = rh; else delete S.rh[id]; back(); }); });
+    popNote(CARD[id].n, v==='later' ? 'Not taught yet' : 'Not on your course', 'out', () => { if (card) S.cards[id] = card; else delete S.cards[id]; if (rh) S.rh[id] = rh; else delete S.rh[id]; back(); }); });
   document.querySelectorAll('#view [data-quick]').forEach(b => b.onclick = () => { if (!startQuick()){ b.textContent = 'Nothing to refresh yet'; b.disabled = true; } });
 }
 // what the student left for themselves last time on a topic: the to-do and the latest journal entry
@@ -5043,13 +5083,13 @@ function routineSettingsHTML(s){ return `
 let planListeners = null;   // Settings autosave listeners on #view (see renderPlan)
 /* Settings in six sections with a menu (30 Dec 2026). All of them are always in the page, because they are saved together; one at a time shows.
    On a phone the menu is a page of its own and each section has a way back. setSec: the open one, null = the menu (on wider screens: the first). */
-const SETSECS = [['subjects', 'Subjects'], ['times', 'Study times'], ['exams', 'Exams and grades'], ['look', 'Confidence and colours'], ['remind', 'Reminders'], ['account', 'Account and data']];
+const SETSECS = [['subjects', 'Subjects'], ['times', 'Study times'], ['exams', 'Exams and grades'], ['look', 'Personalisation'], ['remind', 'Reminders'], ['account', 'Account and data']];
 let setSec = null;
 function setSum(k){   // the line under each name on a phone: what's set now
   const s = S.settings, wk = Object.values(s.week || {}).reduce((a, b) => a + (+b || 0), 0), t = todayStr(), n = s.subjects.length;
   const next = kind => CURRICULUM.flatMap(x => paperDates(x.id, s, kind)).filter(d => d >= t).sort()[0], m = next('mock'), e = next('exam');
   return {subjects: n===1 ? '1 subject' : n + ' subjects', times: `${fmtMin(wk)} in a normal week`, exams: m ? `Next mock on ${fmtShort(m)}` : e ? `First exam on ${fmtShort(e)}` : 'No dates yet',
-    look: `${CONF_TEXT[confMode()][0]}, ${scaleOn() ? 'dark to light' : 'red to green'}`, remind: 'One a day, if you want it', account: USER ? USER.email : ''}[k];
+    look: 'Plan in view, colours, confidence', remind: 'One a day, if you want it', account: USER ? USER.email : ''}[k];
 }
 function setShow(k, focus){
   setSec = k; const v = $('#view .setgrid'); if (!v) return; const at = k || 'subjects'; v.classList.toggle('menu', !k);
@@ -5081,9 +5121,7 @@ function renderPlan(){
     <section class="panel" id="leaveset"><h2>Minutes per day during study leave</h2>
       <p class="small muted">Study leave is when you stop going to school and revise at home for your exams. Leave it empty if your school doesn’t have it. With no end date it runs to your last exam.</p>
       <div class="prow"><input value="Study leave" disabled aria-label="Name"><input id="lf" type="date" value="${s.leave.from}" aria-label="Study leave from"><input id="lt" type="date" value="${s.leave.to}" aria-label="Study leave to"><label class="minf"><input id="ln" type="number" min="0" max="600" step="15" value="${s.leave.target}" aria-label="Minutes per day during study leave"><i>min</i></label><span></span></div>
-      </section>
-    <section class="panel" id="sessset"><h2>During a session</h2>
-      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">When it’s off, your plan slides away while you study and rate, and comes back when you save. Pause to get to it sooner.</span></span></label></section>`)}
+      </section>`)}
     ${sec('exams', `    <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams, mocks and target grades</h2><span class="small muted">Leave a date empty until you know it</span></div>
       <div class="row icsrow"><button class="btn small" data-ics="exams">Add exam dates to my calendar</button><span class="small muted">A calendar file with every mock and exam below, and results day. Your phone or computer asks where to add them.</span></div>
       
@@ -5091,7 +5129,8 @@ function renderPlan(){
         <div class="paprow paphead small muted"><span>Paper</span><span>Mock</span><span>Exam</span><span></span></div>
         <div class="paprows">${(s.papers[x.id]||[]).map(q => paperRow(q)).join('')}</div>
         <button class="btn small ghost" data-addpaper="${x.id}">+ Add paper</button></div>`).join('')}</div></section>`)}
-    ${sec('look', `${scaleSetHTML()}${confSetHTML()}`)}
+    ${sec('look', `<section class="panel" id="sessset"><h2>During a session</h2>
+      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">When it’s off, your plan slides away while you study and rate, and comes back when you save. Pause to get to it sooner.</span></span></label></section>${scaleSetHTML()}${confSetHTML()}`)}
     ${sec('remind', remindPanel() || '<section class="panel"><h2>Reminders</h2><p class="small muted">Not available on this device.</p></section>')}
     ${sec('account', `    <section class="panel"><h2>You</h2><div class="you3"><div>
       <input id="uname" value="${esc(s.name||'')}" maxlength="30" autocomplete="given-name" placeholder="First name or nickname" aria-label="First name or nickname"></div><div>
@@ -5647,7 +5686,7 @@ function demoClient(){
       {user_id:'demo-leo', name:'Leo', subjects:['bio','chem','maths','hist'], strong: pickIds('chem', 5, 0), studying: null, feeling:null, feeling_day:null},
       {user_id:'demo-maya', name:'Maya', strong: [], studying: null, feeling:'tired', feeling_day: todayStr()}],
   };
-  // the made-up friends do something now and then, so the pop-ups can be seen in the test drive
+  // the made-up friends do something now and then, so the circles in the header can be seen changing in the test drive
   const chem = ALL_SUBJECTS.find(x => x.id==='chem');
   setTimeout(() => { const l = rows.shares[1]; if (chem) l.studying = {sid:'chem', cid: chem.cards[3].id, until: new Date(Date.now() + 40*6e4).toISOString()}; }, 25000);
   setTimeout(() => { const m = rows.shares[2]; m.feeling = 'break'; m.feeling_day = todayStr(); }, 50000);

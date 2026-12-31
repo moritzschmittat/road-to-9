@@ -501,6 +501,13 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3as. Messages and friends in the header; Personalisation (31 Dec 2026, version A "quiet")
+- **Messages (`popNote(title, text, icon, undo)`)** are only about what the student just did: saved, set aside, out of today's plan, not taught, not on the course, subject removed. Two lines of plain text between the logo and the menu: what it is about, and what happened (up to about 30 letters beside Undo). One at a time, 7 s, 10 s with Undo, a tap closes it, the pointer on it holds it.
+- **Width:** from 1331 px beside the logo; 901 to 1330 px in the logo's place; 641 to 900 px and on phones across the header (on a phone the menu is at the bottom).
+- **Friends (`fillWho()`)**: who is studying now, as circles beside Day and Night, with "Ana is studying" or "2 studying" from 1280 px. A tap opens a list with subject, topic, today's feeling and Join in. Below 1180 px a number on Groups. Nobody studying, not in a group, offline, or during set-up: nothing. It replaces the pop-ups "just started studying" and "feels ...". Same data and same audience as the Groups page; checked once a minute.
+- **Settings:** "Confidence and colours" is now "Personalisation" and starts with "During a session" (Keep my plan in view), which was under Study times.
+- **Test:** `pop2.js` (11 widths).
+
 ### 3ar. One card for every step of a session, and the way between them (31 Dec 2026, version A)
 - **One layout:** the bar has the step on the left (Study, Finish and rate, Finished session) and the subject on the right. Below: headline, section (with "Good at this"), one note, the content, the footer. The same for one topic, a refresher, several topics, a past paper and a finished session. `stepBar()`, `cardHead()`, `rateQ()`.
 - **Points:** one size (16 px), one place, a line above each, the weakest bold in every step. The code column is as wide as the topic's longest code (`--cn`). Rating adds a column of colours on the right (`--lvw`), or a row of them underneath on a narrow card. The exam question takes the place of the note.
