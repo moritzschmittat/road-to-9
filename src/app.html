@@ -1030,46 +1030,8 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 @media (max-width:359px){.netpill.demo b{display:none}.netpill.demo{padding:6px}}@media (max-width:420px){.top .hdrright{gap:var(--s-close)}.hdrmode{padding:2px}.hdrmode button{width:25px;height:22px}.hdrmode svg{width:14px;height:14px}.netpill .np2{display:none}}
 .netpill{white-space:nowrap}
 .wk-back{font-size:var(--t-small);font-weight:700;color:var(--muted);margin-top:3px}
-/* the guided start of the test drive */
-body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #foot{display:none}
-.guide{max-width:680px;margin:0 auto;padding:12px 0 64px;display:flex;flex-direction:column;gap:var(--s-edge)}
-.gtop{display:flex;flex-direction:column;gap:var(--s-close)}
-.gprog{display:flex;gap:var(--s-close)}.gprog i{flex:1;height:5px;border-radius:var(--r-xs);background:var(--line)}.gprog i.on{background:var(--accent)}
-.guide h1{font-size:var(--t-title)}
-.guide>p{margin:0;font-size:var(--t-text);line-height:1.6}
-.guide .glead{font-size:var(--t-text);line-height:1.55;color:var(--muted)}
-.guide .panel{margin-top:0}
-.gsubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:var(--s-row)}
-.gsub{display:flex;align-items:center;gap:var(--s-row);padding:12px 14px;border-radius:var(--btn-r);background:var(--surface);border:1px solid var(--line)}
-.gsub .muted{margin-left:auto;font-size:var(--t-small);font-weight:700}
-.gkeyrow{display:flex;flex-wrap:wrap;gap:var(--s-row) var(--s-edge);font-weight:700;font-size:var(--t-small)}.gkeyrow span{display:flex;align-items:center;gap:var(--s-close)}
-.gkey p,.gadapt p{margin:0}
-.gadapt ol{margin:0;padding-left:22px;display:grid;gap:var(--s-close);font-size:var(--t-text);line-height:1.5}
-.grate h2{font-size:var(--t-head)}.gok{color:var(--green)}
-.gfoot{display:flex;align-items:center;justify-content:flex-end;gap:var(--s-edge);padding-top:6px}
-.guide.wide{max-width:1000px}
-.gfoot .gcount{margin-right:auto;font-weight:700}
-.gnext{font-size:var(--t-text);padding:14px 24px}
-.gnext[disabled]{opacity:.45;cursor:not-allowed}
-.gdays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-row)}
-.gday{display:flex;flex-direction:column;gap:var(--s-close)}
-.gdh{font-weight:700;font-size:var(--t-text)}
-.gs{border:1px dashed var(--line);border-left:5px solid var(--grey);border-radius:var(--btn-r);padding:9px 11px;background:var(--surface);display:grid;gap:2px}
-.gs.mine{border-style:solid;border-color:var(--accent);border-left-width:5px}
-.gsk{font-size:var(--t-small);font-weight:700;color:var(--muted);display:flex;flex-wrap:wrap;gap:var(--s-close);align-items:center}
-.gst{font-weight:700;font-size:var(--t-text);line-height:1.35}
-.gtag{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 8px;font-size:var(--t-small)}
-.gmine{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-row)}
-.gmine li{display:flex;gap:var(--s-row);align-items:flex-start;line-height:1.45}.gmine li>.rag{margin-top:4px;flex:none}
-.gthen{display:flex;align-items:center;gap:var(--s-close);flex:none;flex-wrap:wrap}
-.gchip{display:inline-flex;align-items:center;gap:var(--s-close);font-size:var(--t-small);font-weight:700;padding:3px 9px;border-radius:999px;background:var(--sunk);white-space:nowrap}
-.gtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-row)}.gtiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.gtiles .panel{display:flex;flex-direction:column;gap:2px}.gtiles b{font-size:var(--t-title);font-family:var(--f-display);line-height:1.1}.gtiles span{color:var(--muted);font-size:var(--t-small);font-weight:400}
-@media (max-width:600px){.gdays{grid-template-columns:repeat(2,minmax(0,1fr))}.gday:nth-child(3){display:none}
-  .gtiles,.gtiles.two{grid-template-columns:1fr}.gtiles .panel{flex-direction:row;align-items:baseline;gap:var(--s-row)}.gtiles b{font-size:var(--t-title)}
-  .gmine.then li{flex-direction:column;gap:var(--s-close)}
-  .gfoot{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.gfoot .gnext{flex:1;justify-content:center}}
-.gring{box-shadow:0 0 0 3px var(--lime)!important;border-radius:var(--btn-r);position:relative;z-index:2}
+/* the tips of the test drive */
+.gring{outline:3px solid var(--accent)!important;outline-offset:6px;border-radius:var(--btn-r);position:relative;z-index:2}
 .gtip{position:absolute;z-index:60;width:min(330px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow-top);display:grid;gap:var(--s-close)}
 .gtip p{margin:0;font-size:var(--t-text);font-weight:700;line-height:1.45}
 .gtip .gtn{font-size:var(--t-small);font-weight:700;opacity:.7}
@@ -1134,7 +1096,7 @@ body.guiding #mainnav,body.guiding #hdrmeta,body.guiding #netpill,body.guiding #
 body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-box);padding:10px 16px}
 /* items */
 :root .ob{border-radius:var(--r)}.obnav{align-items:center}.gstudy i{flex:none}.sprow small small{font-size:1em}:root .resform{padding:16px 18px 18px}:root .gmembers li{padding:9px 14px}
-:root input:not([type=checkbox]):not([type=radio]):not([type=range]),:root select,:root textarea,:root .minf,:root .wk-s,:root .mtopt,:root .gs,:root .mocksub,:root #aitext{background-color:var(--surface);border:1px solid var(--item);border-radius:var(--r-item);color:var(--ink)}
+:root input:not([type=checkbox]):not([type=radio]):not([type=range]),:root select,:root textarea,:root .minf,:root .wk-s,:root .mtopt,:root .mocksub,:root #aitext{background-color:var(--surface);border:1px solid var(--item);border-radius:var(--r-item);color:var(--ink)}
 :root .minf input:not([type=checkbox]):not([type=radio]):not([type=range]){border:0;background:transparent;border-radius:0}
 :root .btn:not(.primary),:root .cardrow .ctrl button,:root .bch-f .ctrl button,:root .more > summary,:root .chf button,:root .mtpills button,:root .feelpick button,:root .obtx,:root .obchips .chip,:root .wk-ov,:root .wk-go,:root .hbtn{
   background:var(--surface);border:1px solid var(--item);color:var(--ink);box-shadow:none}
@@ -1155,7 +1117,6 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .wk-go{padding:3px 9px;margin-top:var(--s-close)}:root .wk-day.is-today .wk-meta{color:var(--ink)}
 /* small squares and month days: a plain line where nothing is rated or planned yet */
 :root .hc:not(.y):not(.n),:root .hc-k:not(.y):not(.n),:root .cell.lv-x,:root .cellkey.lv-x{border:1.5px solid var(--item)}:root .mday.fut{border:1px solid var(--line)}:root .mtmuted .mth{border:0}
-:root .gs.mine{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}.gsk .rag{margin-left:auto}.guide h1:focus{outline:none}
 :root .resg{border:0;background:var(--box)}
 /* Settings and setup: your subjects first, the rest below as buttons */
 .sprows{display:grid;gap:var(--s-close);margin-top:var(--s-row)}.sprow{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr) auto;gap:var(--s-close) var(--s-edge);align-items:center;padding:9px 16px}
@@ -1221,7 +1182,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
    plain. --px --pt --pb = the card's own padding, so the tint reaches the edges. A footer is .pfoot, or one of the rows named below. */
 :root,:root[data-theme="dark"]{--zone:#122234}:root[data-theme="light"]{--zone:#f1f5f9}
 :root :is(.session,.panel,.spanel){--px:20px;--pt:20px;--pb:20px}
-:root :is(.session,.panel:not(.gtiles .panel),.spanel),:root .main.side > .todayl{padding:var(--pt) var(--px) var(--pb)}
+:root :is(.session,.panel,.spanel),:root .main.side > .todayl{padding:var(--pt) var(--px) var(--pb)}
 @media (max-width:640px){:root :is(.session,.panel,.spanel){--px:16px;--pt:16px;--pb:16px}}
 :root .spanel > .aip{display:contents}
 :root :is(.session > .nextup:first-child,.panel > h2:first-child,.panel > .row:first-child:has(h2),.panel > :is(.sphead,.mnav,.mttop):first-child,.spanel > h2:first-child,.spanel > .aip > h2:first-child){
@@ -1265,7 +1226,6 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .spanel .points .code{padding-top:0;margin-top:0;line-height:inherit}
 /* Set all: the same five squares as every line below, in the same column, with a thin line under them */
 .allrow.allsq{container-type:normal;display:flex;justify-content:space-between;align-items:center;gap:var(--s-row);padding-bottom:12px;margin-bottom:var(--s-row);border-bottom:1px solid var(--line);font-size:var(--t-text)}:root .allsq .alllbl{flex:none;font-size:var(--t-text);color:var(--ink);font-weight:700}
-:root .grate .points .code{font-size:var(--t-text);padding-top:0;line-height:inherit}
 @media (max-width:520px){.allrow.allsq{display:grid;grid-template-columns:calc(var(--sqw,12px) + 3.6em + 10px) minmax(0,1fr)}}
 /* minutes: three fields of one size; the number is a white box you can type in, -5 and +5 are filled buttons */
 :root .mstep{display:inline-flex;align-items:center;gap:var(--s-close)}
@@ -1289,7 +1249,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .spanel .rategrid:not(.one) > .rateitem{gap:0}:root .spanel .rategrid:not(.one) > .rateitem > .eyebrow{margin-bottom:var(--s-row)}:root .spanel .rategrid:not(.one) > .rateitem > .jbox:first-child{margin-top:0}
 :root .spanel:has(.pfoot #rateclose) > .pfoot{margin-top:calc(var(--s-edge) - var(--s-row))}:root .spanel:has(.pfoot #rateclose) > h2:first-child{margin-bottom:calc(var(--s-edge) - var(--s-row))}
 /* cards: 20 between them in every direction, 20 from the title and to the edge; 28 between the sections of a card, 12 inside one */
-:root :is(.panel,.cols,.tiles){margin-top:var(--s-edge)}:root .homecol > .panel:first-child,:root .guide .panel,:root .main.side > *{margin-top:0}
+:root :is(.panel,.cols,.tiles){margin-top:var(--s-edge)}:root .homecol > .panel:first-child,:root .main.side > *{margin-top:0}
 :root :is(.tiles,.cols,.plangrid){gap:var(--s-edge)}:root .homegrid2{gap:var(--s-edge)}:root .homegrid2 > *,:root .homecol > :first-child{margin-top:0}:root :is(.acctgrid,.ggrid,.plangrid){gap:0 var(--s-edge)}
 :root :is(.panel,.spanel){gap:var(--s-row)}:root .session{gap:var(--s-edge)}
 :root :is(.panel,.spanel) > :is(h2,.row,.sphead,.mnav,.mttop):first-child:not(:only-child),:root .spanel > .aip > h2:first-child{margin-bottom:calc(var(--s-edge) - var(--s-row))}:root .session > .nextup:first-child{margin-bottom:0}
@@ -1335,22 +1295,11 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
  .obsteps{flex-wrap:nowrap}.obsteps li:not(.now){font-size:0;gap:0}.obsteps li:not(.now) span{font-size:var(--t-small)}
  .obnav:has(.obnr){flex-wrap:wrap}.obnr{display:contents!important}.obtotal{order:-1;flex:1 0 100%;text-align:left!important}.obtotal small{display:none!important}}
 /* test drive, step 1: Sam's subjects as a plain list */
-:root .gsubs{display:block;list-style:none;margin:0;padding:0 20px;background:var(--surface);border-radius:var(--r);border:1px solid var(--line)}
-.gsubs li{display:grid;grid-template-columns:22px minmax(110px,190px) minmax(0,1fr);gap:0 14px;align-items:center;padding:14px 0;font-size:var(--t-text)}.gsubs li + li{border-top:1px solid var(--line)}.gsubs li > span{color:var(--muted);white-space:nowrap}
-@media (max-width:480px){:root .gsubs{padding:0 16px}.gsubs li{grid-template-columns:22px minmax(0,1fr) auto}.gsubs li > span{font-size:var(--t-small)}}
 /* test drive: one text colour; the five levels as big tiles */
-:root .guide :is(.glead,.muted,.gsubs li > span,.gtiles span,.gst,.gstat,.code){color:var(--ink)}:root .guide :is(.gtiles span,.gmine .muted,.gadapt li,.gadapt p){font-size:var(--t-text);line-height:1.5}
-.glv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-row)}
-.glv li{display:grid;gap:10px;align-content:start}.glv b{display:grid;place-items:end start;height:120px;padding:12px 14px;border-radius:var(--r);font-size:18px;line-height:1.2;color:var(--cell-ink)}.glv b.lv-1,.glv b.lv-3{color:#fff}
-.glv span{font-size:var(--t-text);line-height:1.4;padding:0 2px}
-:root .gs .gsk{font-size:var(--t-text);font-weight:400;color:var(--ink);display:flex;align-items:flex-start;gap:8px}:root .gs .gsk > span{flex:1;min-width:0}:root .gs .gsk .rag{width:18px;height:18px;border-radius:var(--r-xs);margin:2px 0 0}:root .gs .gst{font-weight:400;font-size:var(--t-text)}.gs .gtag{justify-self:start;margin:6px 0 0}.glv span{text-wrap:balance}
-@media (min-width:641px){.gmine.then li{display:grid;grid-template-columns:230px minmax(0,1fr)}.gmine.then .gthen{justify-self:start}}
-@media (max-width:640px){.glv{grid-template-columns:minmax(0,1fr);gap:10px}.glv li{grid-template-columns:124px minmax(0,1fr);align-items:center;gap:14px}.glv b{height:64px;place-items:center start;border-radius:var(--r);font-size:var(--t-text)}}
 .wk-hol{display:inline-flex}.wk-hol .mhol{width:20px;height:20px}
 .wk-h .wk-meta:empty{display:none}
 /* test drive: as wide as the app; running text keeps a readable line */
-:root .guide,:root .guide.wide{max-width:none;width:100%}.guide > p{max-width:780px}
-@media (min-width:900px){.glv b{height:170px;font-size:20px;padding:16px 18px}.glv{gap:var(--s-edge)}:root .gtiles{gap:var(--s-edge)}}
+
 /* notes from last time: laid out like the fields they were written in */
 .jlast{display:grid;gap:var(--s-edge)}:root .session > .jlast{margin:calc(var(--s-sec) - var(--s-edge)) 0 0}.jlast .todoitem{display:grid;gap:var(--s-edge)}
 :root .jbox.jread{margin:0;gap:var(--s-close)}:root .jbox.jread p{margin:0;box-sizing:border-box;min-height:48px;padding:11px 13px;font-size:var(--t-text);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--item);border-radius:var(--r-item);background:var(--surface);color:var(--ink)}
@@ -1506,7 +1455,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 nav a svg{display:none}
 @media (max-width:640px){
  :root{--navh:calc(62px + env(safe-area-inset-bottom,0px))}
- body.signedout,body.onboarding,body.guiding{--navh:0px}
+ body.signedout,body.onboarding{--navh:0px}
  :root header.top{flex-wrap:nowrap;padding-block:10px 8px}
  :root header.top nav#mainnav{position:fixed;left:0;right:0;bottom:0;z-index:60;width:100%;transform:none;box-sizing:border-box;max-width:none;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.4)}
  :root header.top nav#mainnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:51px;padding:0;border-radius:var(--btn-r);background:none;box-shadow:none;font-size:var(--t-tiny);color:var(--muted)}:root header.top nav#mainnav a[aria-current="page"]{color:var(--accent);background:none;box-shadow:none}:root header.top nav#mainnav a svg{display:block}
@@ -3399,8 +3348,6 @@ function drawPage(){
   if (S && S.settings) applyTheme(S.settings.theme);
   if (USER) setTimeout(saveRun, 0);
   const hm = document.getElementById('hdrmeta'); if (hm) hm.innerHTML = headerMeta();
-  if (guide && location.hash.slice(1)){ guide = null; document.body.classList.remove('guiding'); demoBarFill(); }   // any link out of the guide (logo, back button) goes to the planner
-  if (guide){ renderGuide(); return; }
   const r = route();
   // Study = today's session + the subjects list; a subject's own page sits under Study too
   const tab = r.startsWith('topics') ? 'home' : r;
@@ -3459,6 +3406,8 @@ function showSaved(){
   if (l && l.scrollHeight > l.clientHeight) l.scrollTop = Math.max(0, el.offsetTop - l.offsetTop - 8);
   const m = document.getElementById('main'); if (m) m.focus({preventScroll:true});
   const ids = justRated.cards, np = nextPlanned(), first = ids.slice().sort((a, b) => (np[a] || '9').localeCompare(np[b] || '9'))[0];
+  if (gtip === 1) return;   // the test drive's third tip says it
+  if (gtip === 2) gtip = null;
   popNote(`Saved. ${ids.length === 1 ? `<b>${esc(CARD[ids[0]].n)}</b> comes` : `${nTopics(ids.length)}: the first one comes`} back ${esc(backText(first))}.`);
 }
 /* Picking a topic yourself (Add topic, and "In the mood for more?" after the day's goal): one layout.
@@ -5399,8 +5348,7 @@ function startApp(user){
   $('#footacct').innerHTML = `<button id="footsignout">${DEMO ? 'Leave the test drive' : 'Sign out'}</button>`; $('#footsignout').onclick = () => signOut();
   if (/access_token|error_description|type=/.test(location.hash)) history.replaceState(null, '', location.pathname + (DELETE_CONFIRMED ? '#settings' : '#study'));
   if (location.search && !DEMO) history.replaceState(null, '', location.pathname + location.hash);   // drop ?join= once signed in
-  if (DEMO && !location.hash.slice(1)) guide = {step: 1, pts: {}};   // a fresh visit starts with the guided start; #study and other links go straight in
-  if (DEMO){ demoBanner(); render(); setState('demo'); setSync('Test drive: nothing is saved'); startFriendWatch(); return; }
+  if (DEMO){ demoBanner(); if (location.hash.slice(1)) render(); else tipsStart(); setState('demo'); setSync('Test drive: nothing is saved'); startFriendWatch(); return; }
   restoreRun();
   render(); connect(); startPresence(); startFriendWatch(); checkServerRun();
 }
@@ -5649,7 +5597,7 @@ function demoClient(){
 }
 // Sam: five subjects rated honestly, then three and a half weeks of following the plan, worked out by the real planner day by day
 // (the same way the week forecast is), so every refresher, chart and number in the test drive is what the app really does.
-function demoState(vis){   // vis: the test-drive visitor's ratings for GUIDE_CARDS, from the guided start
+function demoState(){
   const real = todayStr(), start = addDays(real, -42);   // six weeks of made-up history, up to yesterday
   // steady "random" 0..1, the same on every visit; mixed, because similar keys (one date after the next) hash alike
   const h = k => { let x = hash(k); x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
@@ -5668,19 +5616,6 @@ function demoState(vis){   // vis: the test-drive visitor's ratings for GUIDE_CA
     c.p.forEach((_, i) => S.pts[pk(c.id,i)] = lv(base[sub.id] + (h(c.id + '#' + i) - .5) * 1.6));
     const r = deriveR(c.p.map((_, i) => S.pts[pk(c.id,i)]));
     S.cards[c.id] = {st:'new', lvl:r}; S.rh[c.id] = [{d:start, v:r}]; }));
-  demoPlan = null;
-  if (vis){   // the visitor's three topics, then Sam's real first days as the planner sees them before any session
-    GUIDE_CARDS.forEach(id => { const c = CARD[id];
-      c.p.forEach((_, i) => { if (vis[pk(id,i)] != null) S.pts[pk(id,i)] = vis[pk(id,i)]; });
-      const r = deriveR(c.p.map((_, i) => S.pts[pk(id,i)])); S.cards[id] = {st:'new', lvl:r}; S.rh[id] = [{d:start, v:r}]; });
-    const fc = forecast(addDays(start, 27), start), days = Object.keys(fc).sort(), first = {};
-    days.forEach((d, i) => fc[d].forEach(n => (n.cards || []).forEach(id => { if (GUIDE_CARDS.includes(id) && first[id] == null) first[id] = i + 1; })));
-    demoPlan = {first, then: Object.fromEntries(GUIDE_CARDS.map(id => [id, cs(id).lvl])),
-      days: days.slice(0, 3).map(d => ({mins: dayInfo(d).target, s: fc[d].map(n => { const L = sessLabel(n), id = n.cards && n.cards[0];
-        return {k: L.k, sub: L.s, t: n.type==='paper' ? L.t : n.cards.length > 1 ? n.cards.map(x => CARD[x].g || CARD[x].n).join(', ') : CARD[id].g || CARD[id].n,
-          lv: id ? cs(id).lvl : null, mine: (n.cards || []).some(x => GUIDE_CARDS.includes(x))}; })}))};
-    FORCE_DAY = start;
-  }
   const NOTES = [t => `Made a one-page summary of ${t}. The diagram helped most.`, t => `Did the practice questions on ${t}. Got stuck on the last two, so I checked the mark scheme.`,
     t => `Flashcards for ${t}. Getting quicker.`, t => `Explained ${t} out loud without notes. Mostly fine.`];
   const TODOS = ['Redo the last practice question', 'Learn the key definitions by heart', 'Try one exam question on this', 'Draw the diagram from memory'];
@@ -5732,134 +5667,58 @@ function demoBanner(){
     <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small primary" href="/questions.html#join">Get an invite</a></span></div>`);
   demoBarFill();
 }
-function demoBarFill(){   // during the guided start the bar offers a way straight to the planner
+function demoBarFill(){
   const bar = document.querySelector('.demobar'); if (!bar) return;
-  bar.innerHTML = guide ? `<span><b>Test drive.</b> Nothing you do is saved.</span><span class="demobtns"><button class="btn small ghost" id="demoskip">Skip to Sam’s planner</button></span>`
-    : `<span><b>Test drive.</b> This is Sam, a made-up student. Try anything: nothing you do is saved.</span>
+  bar.innerHTML = `<span><b>Test drive.</b> This is Sam, a made-up student. Try anything: nothing you do is saved.</span>
     <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small ghost" href="/" id="demohome"><span class="dlong">Back to the h</span><span class="dshort">H</span>omepage</a><a class="btn small primary" href="/questions.html#join">Get an invite</a></span>`;
-  if (guide) $('#demoskip').onclick = () => guideDone();
-  else $('#demoreset').onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+  $('#demoreset').onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
 }
 
-/* ---------- the guided start of the test drive ----------
-   Visitors follow Sam from the first step: meet Sam, see how ratings start the plan, rate three topics,
-   see the schedule they produce, skip six weeks ahead, then try the planner with three pointers. */
-const GUIDE_CARDS = ['bio-2.2', 'bio-2.7', 'bio-2.15'];
-let guide = null, demoPlan = null, gtip = null, gtipSeen = -1;
-const gName = id => CARD[id].g || CARD[id].n;
-const gChip = v => `<span class="gchip"><i class="rag ${lvClass(v)}"></i>${LVNAME[snap(v)]}</span>`;
-function guideGo(step){ guide.step = step; render(); window.scrollTo(0, 0); const h = $('#view h1'); if (h){ h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); } }
-function guideDone(){
-  guide = null; gtip = 0; gtipSeen = -1;
-  document.body.classList.remove('guiding'); demoBarFill();
-  if (location.hash !== '#study') location.hash = '#study'; else render();
-  window.scrollTo(0, 0);
+/* ---------- the test drive's tips ----------
+   Sam's planner opens straight away. Three tips go through one real session: what to study now, finish and rate it, and how the plan changed.
+   The step follows what the visitor does, so using the app's own buttons works as well as Next. */
+let gtip = null, gtipSeen = '', gtipFrom = null;   // 0 to 2, or null once the tips are over; gtipFrom: the last session saved before them
+function tipsStart(){
+  gtip = 0; gtipSeen = ''; gtipFrom = justRated && justRated.at;
+  if (location.hash !== '#study') history.replaceState(null, '', location.pathname + location.search + '#study');
+  render();   // a past paper or several topics at once would make a poor first example: take today's first single topic instead
+  if (current && (current.type==='paper' || (current.cards||[]).length!==1)){ const n = todayRest.find(n => n.type!=='paper' && (n.cards||[]).length===1);
+    if (n){ current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}}; resetTimer(); render(); } }
 }
-function renderGuide(){
-  document.body.classList.add('guiding');
-  const g = guide, st = g.step, next = (label, id, off) => `<button class="btn primary gnext" id="${id || 'gnext'}" ${off ? 'disabled' : ''}>${label} <span aria-hidden="true">→</span></button>`;
-  let body = '', foot = '';
-  if (st===1){
-    body = `<h1>Meet Sam</h1>
-      <p class="glead">Sam is a made-up student who takes their GCSEs next summer. Sam uses Road to 9 to revise these five subjects:</p>
-      <ul class="gsubs">${CURRICULUM.map(x => `<li>${icon(x.id, 22)}<b>${esc(x.name)}</b><span>${esc(x.board)}</span></li>`).join('')}</ul>
-      <p>Follow Sam from the very first step.</p>`;
-    foot = next('Let’s start');
-  } else if (st===2){
-    body = `<h1>How it starts</h1>
-      <p class="glead">To get started, Sam rates how confident they feel about every topic of every subject. From those ratings, Road to 9 plans every day until the exams.</p>
-      <ul class="glv">${[...OB_LEVELS].reverse().map(([v, n, d]) => `<li><b class="${lvClass(v)}">${n}</b><span>${d}</span></li>`).join('')}</ul>
-      <p>Weaker topics come first and come back more often.</p>
-      <p>In the next step you rate three of Sam’s topics, to see how it works. To save time, we’ve already rated all the others.</p>`;
-    foot = next('Rate 3 topics for Sam');
-  } else if (st===3){
-    body = `<h1>Your turn: rate 3 of Sam’s Biology topics</h1>
-      <p class="glead">Imagine you’re Sam. How would you do on an exam question about each point tomorrow? Any answer works.</p>
-      ${GUIDE_CARDS.map(id => { const c = CARD[id]; return `<section class="panel grate" data-g="${id}"><div class="row" style="justify-content:space-between;align-items:baseline;gap:12px"><h2>${esc(gName(id))}</h2><span class="small gstat"></span></div>
-        <div class="allrow allsq" data-id="${id}" role="group" aria-label="Rate all points"><span class="alllbl">Rate all points</span><div class="pr">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${c.p.every((_, j) => g.pts[pk(c.id, j)]===v)}" title="${LVNAME[v]}" aria-label="Set all to ${LVNAME[v]}"></button>`).join('')}</div></div>
-        ${pointsHTML(c, {rate: true, pick: g.pts})}</section>`; }).join('')}`;
-    foot = `<span class="small muted gcount"></span>${next('Next', 'gnext', true)}`;
-  } else if (st===4){
-    body = `<h1>That’s all Road to 9 needs</h1>
-      <p class="glead">You rated 3 of Sam’s topics. To save time in this test drive, we’ve already rated the other ${CURRICULUM.reduce((a, x) => a + x.cards.length, 0) - GUIDE_CARDS.length} for Sam. With every topic rated, Road to 9 can build Sam’s study schedule.</p>
-      <div class="gtiles two"><div class="panel"><b>3</b><span>topics rated by you</span></div><div class="panel"><b>${CURRICULUM.reduce((a, x) => a + x.cards.length, 0) - GUIDE_CARDS.length}</b><span>topics rated in advance, to save you time</span></div></div>
-      <p>A real student rates all their topics themselves when they start.</p>
-      <div class="panel gadapt"><h2>The schedule adapts</h2>
-        <ol><li>Sam does a session from the plan.</li><li>Sam rates their confidence again.</li><li>The sessions ahead reshuffle to match: weak topics sooner, strong ones later.</li></ol>
-        <p>Then the next session, and so on until the exams.</p></div>`;
-    foot = next('Show Sam’s schedule');
-  } else if (st===5){
-    const P = demoPlan;
-    body = `<h1>Sam’s schedule, starting today</h1>
-      <p class="glead">Weakest topics first, across all five subjects. The topics you rated are marked.</p>
-      <div class="gdays">${P.days.map((d, i) => `<div class="gday"><div class="gdh">Day ${i + 1} · ${fmtMin(d.mins)}</div>${d.s.map(x => `<div class="gs${x.mine ? ' mine' : ''}">
-        <div class="gsk"><span><b>${esc(x.sub)}</b> <span class="wk-m">${(x.k.match(/\d+ min/) || [''])[0]}</span></span><i class="rag ${lvClass(x.lv)}"></i></div><div class="gst">${esc(x.t)}</div>${x.mine ? '<span class="gtag">You rated</span>' : ''}</div>`).join('')}</div>`).join('')}</div>
-      <section class="panel"><h2>Your three topics</h2><ul class="gmine">${GUIDE_CARDS.map(id => { const v = P.then[id], d = P.first[id], nm = LVNAME[snap(v)].toLowerCase();
-        const later = ', so weaker topics across all five subjects go first.';
-        const why = d == null ? `Not in the first four weeks: you rated it ${nm}${later}` : `First comes up on day ${d}: you rated it ${nm}${d > 3 ? later : '.'}`;
-        return `<li><i class="rag ${lvClass(v)}"></i><span><b>${esc(gName(id))}</b><br><span class="muted">${why}</span></span></li>`; }).join('')}</ul></section>`;
-    foot = next('Skip ahead six weeks');
-  } else {
-    const today = todayStr(), mins = S.log.reduce((a, l) => a + (l.mins || 0), 0);
-    const all = CURRICULUM.reduce((a, sb) => a + sb.cards.reduce((b, c) => b + c.p.length, 0), 0);
-    const strong = CURRICULUM.reduce((a, sb) => a + sb.cards.reduce((b, c) => b + c.p.filter((_, i) => { const v = ptLvl(c, i); return v != null && v <= 1.5; }).length, 0), 0);
-    body = `<h1>Six weeks later</h1>
-      <p class="glead">We’ve skipped ahead: Sam has followed the plan for six weeks, rating every session as they went.</p>
-      <div class="gtiles"><div class="panel"><b>${S.log.length}</b><span>sessions</span></div><div class="panel"><b>${Math.round(mins / 60)}h</b><span>of revision</span></div><div class="panel"><b>${strong}</b><span>of ${all} spec points now strong</span></div></div>
-      <section class="panel"><h2>The topics you rated, now</h2><ul class="gmine then">${GUIDE_CARDS.map(id => { const n = S.log.filter(l => (l.c || []).includes(id)).length, due = cs(id).due;
-        const gap = due ? Math.round((parse(due) - parse(today)) / DAY) : null;
-        const when = gap == null ? '' : gap <= 0 ? ', and it’s due again today' : gap === 1 ? ', next one tomorrow' : `, next one in ${gap} days`;
-        return `<li><span class="gthen">${gChip(demoPlan ? demoPlan.then[id] : cs(id).lvl)}<span aria-hidden="true">→</span>${gChip(cs(id).lvl)}</span><span><b>${esc(gName(id))}</b><br><span class="muted">${n ? `${n} session${n > 1 ? 's' : ''} so far${when}.` : 'Not revised yet: weaker topics went first.'}</span></span></li>`; }).join('')}</ul></section>`;
-    foot = next('Open Sam’s planner');
-  }
-  $('#view').innerHTML = `<section class="guide${st===5 ? ' wide' : ''}"><div class="gtop"><span class="small muted"><b>Step ${st} of 6</b></span><div class="gprog" aria-hidden="true">${[1,2,3,4,5,6].map(i => `<i class="${i <= st ? 'on' : ''}"></i>`).join('')}</div></div>
-    ${body}<div class="gfoot">${foot}</div></section>`;
-  const b = $('#gnext');
-  if (st===3){
-    const sync = () => {
-      let n = 0;
-      GUIDE_CARDS.forEach(id => { const c = CARD[id], k = c.p.filter((_, i) => g.pts[pk(id,i)] != null).length, box = document.querySelector(`[data-g="${id}"]`);
-        if (k === c.p.length) n++;
-        box.querySelector('.gstat').innerHTML = k === c.p.length ? '<b class="gok">Rated</b>' : `<span class="muted">${k} of ${c.p.length}</span>`;
-        box.querySelectorAll('.pr[data-k]').forEach(row => row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(g.pts[row.dataset.k] === +x.dataset.v))));
-        box.querySelectorAll('.allrow button').forEach(x => x.setAttribute('aria-pressed', String(c.p.every((_, i) => g.pts[pk(id, i)] === +x.dataset.all))));
-        box.querySelectorAll('.points li').forEach((li, i) => { const r = li.querySelector('.rag'); r.className = 'rag ' + lvClass(g.pts[pk(id,i)]); }); });
-      $('.gcount').textContent = `${n} of 3 rated`; b.disabled = n < 3;
-    };
-    document.querySelectorAll('#view .pr[data-k]').forEach(row => row.querySelectorAll('button').forEach(x => x.onclick = () => { g.pts[row.dataset.k] = +x.dataset.v; sync(); }));
-    document.querySelectorAll('#view .allrow').forEach(row => row.querySelectorAll('button').forEach(x => x.onclick = () => { CARD[row.dataset.id].p.forEach((_, i) => g.pts[pk(row.dataset.id, i)] = +x.dataset.all); sync(); }));
-    sync();
-    b.onclick = () => { b.disabled = true; b.textContent = 'Planning…'; setTimeout(() => { S = demoState(g.pts); lastSnap = clone(S); guideGo(4); }, 30); };
-  } else b.onclick = () => st < 6 ? guideGo(st + 1) : guideDone();
+function tipNow(){   // {key, el, text, next: button label and what it does, fixed: sits above a footer that stays in view}
+  if (gtip == null || route() !== 'next' || !current) return null;
+  const rating = TAB()==='rate', saved = justRated && justRated.at !== gtipFrom, q = x => [...document.querySelectorAll(x)].find(e => e.offsetParent), fin = () => { const b = $('#finish'); if (b) b.click(); };
+  if (gtip === 0 && rating) gtip = 1; else if (gtip === 1 && !rating) gtip = saved ? 2 : 0;
+  if (gtip === 0) return TAB()==='timer' ? {key:'0t', el:q('#finish'), text:'The timer counts Sam’s study time. When Sam stops, it’s time to finish and rate.', next:['Next', fin]}
+    : {key:'0', el:q('#view .session .head'), text:'This is Sam’s planner. Sam is a made-up student who rated every topic once. This is what Sam should study now.', next:['Next', fin]};
+  if (gtip === 1){ const b = q('#save'), ready = b && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && allRated(current.cards.map(id => CARD[id]));
+    return ready ? {key:'1b', el:b, fixed:true, text:'Now tap Save session.'} : {key:'1', el:q('#view .spanel .allrow'), text:'Let’s say Sam has just studied it. How did it go? Tap a colour.'}; }
+  const id = justRated.cards[0], back = backText(id), v = LVNAME[snap(cs(id).lvl)], lv = v==='OK' ? v : v.toLowerCase();
+  return {key:'2', el:q('#view .session .head'), text:`Saved. You rated it ${lv}, so it ${/^not/.test(back) ? 'doesn’t come back in the next 8 weeks' : 'comes back ' + esc(back)}. Sam’s next session is ready. Now try anything you like.`, next:['Got it', () => { gtip = null; placeTip(); }], last:true};
 }
-
-/* three pointers on Sam's planner, after the guided start */
-const GTIPS = [
-  ['This is what Sam should do now. It changes after every session.', () => document.querySelector('#view .session .head')],
-  ['Start the timer, then Finish and rate. The rating decides when the topic comes back.', () => document.querySelector('#view .session .sbtns')],
-  ['Sam’s plan for today. Tap any topic to see it in Study. The Calendar tab shows the days ahead.', () => document.querySelector('#view .todayl')]];
 function placeTip(){
   document.querySelectorAll('.gring').forEach(e => e.classList.remove('gring'));
-  let tip = $('#gtip');
-  const el = gtip != null && route() === 'next' && !guide ? GTIPS[gtip][1]() : null;
+  const t = tipNow(), el = t && t.el; let tip = $('#gtip');
   if (!el){ if (tip) tip.remove(); return; }
-  el.classList.add('gring');
+  if (t.key !== '1b') el.classList.add('gring');
   if (!tip){ document.body.insertAdjacentHTML('beforeend', '<div id="gtip" class="gtip" role="dialog" aria-live="polite" aria-label="Tip"></div>'); tip = $('#gtip'); }
-  if (+tip.dataset.i !== gtip){
-    tip.dataset.i = gtip;
-    tip.innerHTML = `<span class="gtn">${gtip + 1} of 3</span><p>${GTIPS[gtip][0]}</p><div class="row" style="justify-content:space-between">${gtip === 2 ? '<a class="gskip" href="/">Back to the homepage</a>' : '<button type="button" class="gskip">Skip tips</button>'}<button type="button" class="btn small gtgo">${gtip === 2 ? 'Got it' : 'Next'}</button></div>`;
-    if (gtip < 2) tip.querySelector('.gskip').onclick = () => { gtip = null; placeTip(); };
-    tip.querySelector('.gtgo').onclick = () => { gtip = gtip < 2 ? gtip + 1 : null; placeTip(); };
+  if (tip.dataset.k !== t.key){
+    tip.dataset.k = t.key;
+    tip.innerHTML = `<span class="gtn">${gtip + 1} of 3</span><p>${t.text}</p><div class="row" style="justify-content:space-between">${t.last ? '<span></span>' : '<button type="button" class="gskip">Skip tips</button>'}${t.next ? `<button type="button" class="btn small gtgo">${t.next[0]}</button>` : ''}</div>`;
+    const sk = tip.querySelector('.gskip'), go = tip.querySelector('.gtgo'); if (sk) sk.onclick = () => { gtip = null; placeTip(); }; if (go) go.onclick = t.next[1];
   }
-  const r = el.getBoundingClientRect(), w = tip.offsetWidth, th = tip.offsetHeight, sy = window.scrollY;
-  const below = r.bottom + sy + 12, docH = document.documentElement.scrollHeight;
-  const top = gtip === 2 || below + th > docH - 8 ? r.top + sy - th - 12 : below;
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, th = tip.offsetHeight, sy = window.scrollY, right = t.key==='1' || t.key==='1b';
+  tip.style.position = t.fixed ? 'fixed' : 'absolute';
+  tip.style.left = Math.min(Math.max(16, right ? r.right - w : r.left), document.documentElement.clientWidth - w - 16) + 'px';
+  if (t.fixed){ tip.style.top = Math.max(8, r.top - th - 14) + 'px'; gtipSeen = t.key; return; }
+  const below = r.bottom + sy + 16, top = t.key==='0t' ? r.top + sy - th - 12 : below;
   tip.style.top = Math.max(8, top) + 'px';
-  tip.style.left = Math.min(Math.max(16, r.left + window.scrollX + (gtip === 0 ? 0 : r.width - w)), document.documentElement.clientWidth - w - 16) + 'px';
-  if (gtipSeen !== gtip){ gtipSeen = gtip;   // bring the marked part and its tip into view once per pointer
-    const off = ['.demobar', 'header.top'].reduce((t, q) => { const e = document.querySelector(q); return t + (e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.offsetHeight : 0); }, 0);   // what stays stuck at the top
-    window.scrollTo({top: Math.max(0, Math.min(top, r.top + sy) - off - 16), behavior: 'smooth'}); }
+  if (gtipSeen !== t.key){ gtipSeen = t.key;   // bring the marked part and its tip into view once per tip
+    const off = ['.demobar', 'header.top'].reduce((a, q) => { const e = document.querySelector(q); return a + (e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.offsetHeight : 0); }, 0);   // what stays stuck at the top
+    const need = Math.min(top, r.top + sy) - off - 16, end = Math.max(top + th, r.bottom + sy) + 16 - window.innerHeight + (parseFloat(getComputedStyle(document.body).getPropertyValue('--navh')) || 0);
+    window.scrollTo({top: Math.max(0, end > 0 ? need : 0), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 }
+window.addEventListener('scroll', () => { if (gtip != null && $('#gtip') && $('#gtip').style.position==='fixed') placeTip(); }, {passive:true});
 window.addEventListener('resize', () => { if (gtip != null) placeTip(); });
 if (DEMO) new MutationObserver(() => { if (gtip != null) placeTip(); }).observe(document.getElementById('view'), {childList: true, subtree: true});
 window.addEventListener('hashchange', () => { if (USER) render(); });

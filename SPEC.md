@@ -501,6 +501,12 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3am. Test drive: straight into the planner (31 Dec 2026)
+- **Was:** six screens (meet Sam, how it starts, rate three topics, what happens next, the first days, six weeks later) before the planner. **Now:** `/app/?demo` opens Sam's planner at once, six weeks into revising, with three tips through one real session.
+- **Tips** (`tipNow()`): 1 what Sam should study now; 2 finish and rate it, then "Now tap Save session"; 3 saved, when it comes back, the next session is ready. The step follows what the visitor does, so the app's own buttons work as well as Next; closing the rating goes back to tip 1; starting the timer has its own line. The text of tip 3 comes from the real rating and the real plan.
+- The first example is always a single topic (today's first one, if the plan starts with a past paper or several topics). Links with a hash (`#study`, `#stats`) have no tips. "Start again" brings them back.
+- How a new student starts is explained on How it works.
+
 ### 3al. Exam options: History and Religious Studies (31 Dec 2026)
 - **What:** every option of AQA GCSE Religious Studies A 8062 (7 religions, Themes A to H), AQA GCSE History 8145 (16 options) and Edexcel GCSE History 1HI0 (17 options). Eduqas Religious Studies Route B has no choices. Sources: `tools/subjects/s_rs8062.py`, `s_hist8145.py`, `s_hist1hi0.py`, all through `optlib.py`, which refuses to drop a topic that already existed.
 - **Picker:** the same box as the books (3ak). A group says how many to pick (`n`). Religions: two, a third pushes the oldest out, and Christianity and Catholic Christianity exclude each other. Themes: four, more is fine (some schools teach five); St Mark's Gospel is Themes G and H together and counts as two (`k:2`). `what:'options'` on the subject changes the wording. Where a group takes more than one, the box stays open until Done.

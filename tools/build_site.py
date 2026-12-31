@@ -179,7 +179,7 @@ ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Road 
 
 FAQ = [
     ('Is Road to 9 free?', 'Yes. It is free for students taking their GCSEs in summer 2027.'),
-    ('Can I try it first?', 'Yes. Take a test drive at roadto9.com/demo: you follow Sam, a made-up student, from rating their first topics to six weeks into their revision, then try Sam’s planner yourself. There is nothing to sign up for and nothing you do is saved.'),
+    ('Can I try it first?', 'Yes. Take a test drive at roadto9.com/demo: the planner of Sam, a made-up student, opens straight away, and three short tips take you through one session. There is nothing to sign up for and nothing you do is saved.'),
     ('How do I join?', 'Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in.'),
     ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.'),
     ('Does it replace my notes, textbooks or lessons?', 'No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers, or with a ready-made prompt for an AI you use.'),
@@ -377,7 +377,7 @@ def features():
     <div class="card"><h3>Choose what you’re in the mood for</h3><p>Tap any topic in today’s plan to see it first, or add another by subject and how hard you want it. The plan adapts.</p></div>
   </div>
 </div></section>
-<section><div class="wrap narrow"><div class="cta" style="margin-top:0"><h2>Try it before you join</h2><p>Take a test drive: rate a few topics for Sam, a made-up student, and see the plan they make. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
+<section><div class="wrap narrow"><div class="cta" style="margin-top:0"><h2>Try it before you join</h2><p>Take a test drive: open the planner of Sam, a made-up student, finish a session and watch the plan change. When you’re ready, ask a friend for an invite or email <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
     <div class="btns" style="margin-top:20px"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/questions.html#join">How to get an invite</a></div></div></div></section>
 '''
     return page('/features.html', 'Features · Road to 9 GCSE revision planner',
@@ -537,7 +537,7 @@ def parents():
   ''' + shot('privacy', 2160, 1250, "Road to 9's Groups page: showing when you're studying, how you're feeling, your subjects and offering help are all switched off until you turn them on") + '''
 
   <h2>See it for yourself</h2>
-  <p>Take a <a href="/demo/">test drive</a>: follow Sam, a made-up student, from the first step, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>
+  <p>Take a <a href="/demo/">test drive</a>: open the planner of Sam, a made-up student, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>
   ''' + shot('h-phone', 780, 1560, "Road to 9 on a phone: the Study page with a topic, its spec point and the timer").replace('class="shot"', 'class="shot phone"') + '''
 
   <h2>Who we are</h2>
@@ -556,7 +556,7 @@ HAND = [('how', 'How Road to 9 works · GCSE revision planning', 'How Road to 9 
 def hand(name, title, desc, active):
     content = (root / 'src' / 'pages' / f'{name}.html').read_text(encoding='utf-8')
     content = content.split('-->', 1)[1] if content.startswith('<!--') else content
-    cta = ('<div class="cta"><h2>See it for yourself</h2><p>Take a test drive: follow Sam, a made-up student, from the first step, right in your browser. '
+    cta = ('<div class="cta"><h2>See it for yourself</h2><p>Take a test drive: open the planner of Sam, a made-up student, right in your browser. '
            'Nothing to sign up for, and nothing you do is saved.</p><div class="btns"><a class="btn primary" href="/demo/">Take a test drive</a></div></div>')
     return page(f'/{name}.html', title, desc, f'<div class="wrap narrow prose">\n{content}{cta}</div>', active=active)
 
