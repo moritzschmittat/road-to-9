@@ -506,6 +506,7 @@ Order there: ratings, journal, to-do, minutes.
 - **Total:** `allTime()`, used by both: from the first day to the day before the last exam (`planEnd()`, the last exam of the subjects the student takes). The tile used to run to the latest date in `settings.exams`, which could belong to a subject not taken.
 - **Bar "You've planned":** done + still ahead + gone by, not used. They always add up to the total. "Gone by" stands last, so done and still ahead can be compared with "You need", which now starts with what's done as well.
 - **The answer is unchanged:** still ahead against still to do. If the total looks long enough but too much of it has gone by, the note says "N hours short, because Xh of what you planned has gone by".
+- **Nearly:** two different notes, never "the hours add up" (Moritz: not with hours missing). Under 5 hours left over: "Just short. You need all the time that's still ahead, and N topics don't get their turn before the exams." Otherwise: "Some of your time comes too late. N hours are left over at the end, but N topics have their exams before then."
 - **Today:** studying longer than planned, or on a day off, adds to the planned time at once (before: from the next day).
 - **Test:** `trk.js`.
 
