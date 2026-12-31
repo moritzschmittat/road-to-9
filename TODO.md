@@ -49,3 +49,17 @@
 - [ ] Check Search Console in a few weeks: which pages are indexed, which searches find the site.
 - [x] Test drive at roadto9.com/demo (app/?demo): Sam, a made-up student, simulated by the real planner; nothing saved or sent. 16 Nov 2026.
 - [x] Unlimited invites per account: app_metadata.unlimited_invites = true (server key only). On for Casper, 21 Nov 2026. Up to 5 unused links waiting at a time.
+
+## Design audit (30 Dec 2026, all 20 points answered by Moritz the same evening)
+Built 31 Dec 2026, see SPEC.md 3aa. Before it: branch `backup-before-audit-2026-12-30`, table `snapshot.progress_20261230`.
+- [x] 1 Start with its length, blue, at the bottom of the card and always in view · 2 timer in the card, Study wider than Plan · 3 plan hidden during a session, Show plan
+- [x] 4 first visit · 5 dark-to-light colours in Settings · 6 goal line · 7 why this topic · 8 what is missing next to Save · 9 end of the day · 10 back after a break
+- [x] 11 darker month · 13 Settings in six sections · 14 Groups first · 16 subject page closed by default · 17 phone menu at the bottom · 18 keyboard and screen reader
+- [ ] 12 Rating pages after the first subject: Moritz wants to see the short one beside the first one (canvas, page "Audit 9 to 12"), then build it.
+- [ ] 15 "Am I on track?" is only behind roadto9.com/app/?try=track#stats until Moritz has tried it. Then: show it to everyone, or take it out.
+- [x] Wording: Mute → Not now, Whole project → Since you started, Learning done → Revision done, Set all → Rate all points, Add multi-topic → Add several, Start → Start, 45 min, Skip day → Can't study this day.
+- [x] Wording where there was none: beside Save, after saving, after a break.
+- [x] Visual consistency: button heights 3 (30, 36, 46), corners 4, shadows 3 kinds, named colours, forced CSS rules from 44 to about 30, one strong button per card.
+- [ ] Watch two or three students use the app for ten minutes without help.
+- [ ] Test with a real screen reader and a real iPhone.
+- [ ] After 14 Jan 2027: delete table snapshot.progress_20261230 and the backup branch.

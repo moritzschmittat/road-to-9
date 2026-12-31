@@ -428,6 +428,26 @@ A session that's started but not finished (topic, timer, notes, ratings so far) 
 - Unrated topics are planned as **first looks** (20 min, `FIRST_LOOK`): the session opens with a one-tap rating of the whole topic (or Not taught yet / Not on my course), with its spec points shown to read, then carries on as a normal revise session. In the subject balance an unrated topic weighs 1.5 and sorts just after OK topics.
 - Why: on 14 Dec, 7 of 9 students who finished setup had rated little or nothing, so their plans were empty; only the two who rated nearly everything were studying.
 
+## 3aa. After the design audit (31 Dec 2026)
+Where older sections say Mute, multi-topic session, Learning done, Skip day, Set all or a timer panel, this section counts.
+- Study card: title and subject, section, why this topic (`whyHTML`), points, journal and to-do, then one row of buttons that stays in view (sticky).
+  Start is the only strong button and names the length. While a session runs the row holds the clock, bar, Pause, break, AI and Finish and rate (`sessButtons`, `timerHTML`);
+  on phones the second row of buttons appears at the end of the card. Past papers use the same card: Start, then Save session.
+- A running, paused or being-rated session is alone on the page (`focusOn`). Show plan / Hide plan (`planPeek`). Looking at a finished session keeps the clock and "Back to ...".
+- Above both cards: Today, minutes done of the goal, topics left (`goalHTML`). Study to Plan is 2 to 1.
+- Rating: "Rate all points" with the five names; points below in the same columns; `.savemsg` says what is missing, Save with something missing marks those rows
+  (`data-notyet`). Stays in view, on phones without Close without saving, which comes after the last point. Escape closes it.
+- First visit (`firstVisitHTML`): what was planned and one 10-minute task from a topic rated strong. End of the day (`dayDoneHTML`): time, what moved up, tomorrow.
+  Back after 5 days or more (`backHTML`): plan starts from today, 10 minutes or a normal day. Days without study are grey "No study", never red.
+- Rating colours: red to green, or dark to light (`S.settings.scale = 'dl'`). Only --lv…, --li…, --lvmix… change. Status colours (--good --bad --warn --note) are separate.
+- Settings: six sections (`SETSECS`), all in the page because collect() reads every field; phones get a menu page and a way back.
+- Groups: groups first, "What I share" folded with a one-line summary. Subject page: sections stacked in columns, topics closed, Open all.
+- Phones: one-row header, main menu fixed at the bottom (--navh). The menu stays when a text field has the focus: hiding it moved the page and the first tap on Save missed.
+- Stats: "Am I on track?" (`trackHTML`, from pace()) replaces Revision done only with ?try=track.
+- Accessibility: page names in the tab title and an h1, skip link, one live region for messages, focus stays on the same button after a redraw (`focusKey`, `FOCUS_NEXT`), no text below 4.5 to 1.
+- Look: corners --r-xs 4, --r-s 8, --btn-r and --r-box 12, --r 16, 999px; shadows --shadow, --shadow-top, --glow; button heights --bh-xs 30, --bh-s 36, --bh 46. No colours outside the named ones.
+- Words: Not now · Set aside / Bring back · Add several · Several topics · Since you started · Revision done · Rate all points · Can't study today / this day · Past paper.
+
 ## 3y. One look for every box (29 Dec 2026)
 Four layers, always in this order. New parts of the app use these variables and nothing else (see the block "Four layers, everywhere" at the end of the styles).
 
