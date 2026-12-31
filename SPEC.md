@@ -501,6 +501,11 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3af. Website width, several topics, focus ring (31 Dec 2026)
+- Every website page has the homepage's margins (--pad in site.css); from 1100 px the text grows with the width.
+- A several-topics session: one section fills the card, two share it, three or more make three columns.
+- The focus ring only shows for people using the keyboard (refocus(), .quiet); the glow around fields is blue by day.
+
 ### 3ae. Homepage: every picture plays (31 Dec 2026, option A "plays once")
 - Each picture is a short recording of the real app (2 to 6 s). It plays once when it can be seen, then the still picture stands there, with "Play again" underneath; "Pause" while it plays. No looping.
 - Not video: tools/shots/animshots.js takes the states from the app, animpack.py packs the first picture and the patches that change into img/a/<name>.webp with a timeline in .json; anim.js plays them on a canvas over the still picture. Night, day, wide screen and phone each have their own.
