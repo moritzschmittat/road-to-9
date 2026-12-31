@@ -5,6 +5,7 @@ Spec points are the exam boards' wording, so the public pages list topic names a
 never the spec text itself (that stays inside the app).
 """
 import datetime
+import hashlib
 import html
 import json
 import math
@@ -59,7 +60,9 @@ FORWARD = ("<script>(function(){var q=location.search,h=location.hash;"
 THEME = "<script>try{if(localStorage.getItem('r9-theme')==='day')document.documentElement.dataset.mode='day'}catch(e){}</script>"
 # The homepage always opens at night, whatever was picked before; the switch holds while the tab is open (Moritz, 30 Dec 2026).
 THEME_HOME = "<script>try{if(sessionStorage.getItem('r9-home')==='day')document.documentElement.dataset.mode='day'}catch(e){}document.documentElement.classList.add('js')</script>"
-HOME_CSS = '<link rel="stylesheet" href="/home.css">'
+# The address changes with the content, so nobody sees new pages with an old style sheet from the browser's cache.
+ver = lambda f: f'/{f}?v=' + hashlib.md5((root / f).read_bytes()).hexdigest()[:8]
+HOME_CSS = f'<link rel="stylesheet" href="{ver("home.css")}">'
 HOME_JS = ("<script>(function(){document.querySelectorAll('[data-mode-set]').forEach(function(b){b.addEventListener('click',function(){try{sessionStorage.setItem('r9-home',b.dataset.modeSet)}catch(e){}})});"
            "if(/^#(join|try)$/.test(location.hash))location.replace('/questions.html'+location.hash);"
            "var s=document.querySelectorAll('.scr');if(!('IntersectionObserver' in window)){s.forEach(function(x){x.classList.add('in')});return}"
@@ -103,7 +106,7 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
 <meta name="theme-color" content="#050c14">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {FONTS}
-<link rel="stylesheet" href="/site.css">{HOME_CSS if home else ""}
+<link rel="stylesheet" href="{ver("site.css")}">{HOME_CSS if home else ""}
 {ld}
 </head>
 <body{" class=home" if home else ""}>
@@ -183,6 +186,9 @@ FAQ = [
 ]
 
 
+SUBJ_PICS = json.loads((root / 'tools' / 'subjectpics.json').read_text())   # img/subjects: heading and two whole sections
+
+
 def pic(name, alt, m=None, lazy=True, cls=''):
     """A whole box of the app, never cut (students tried to scroll cut ones, 31 Dec 2026). h-<name> for wide screens, m-<name> for
     phones, where a picture made for a laptop is too small to read. Sizes come from tools/homepics.json."""
@@ -249,7 +255,7 @@ def home():
   {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on", m=True)}</section>
 <section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
   {pic('phone', "Road to 9 on a phone, with a topic and its timer", cls='handset')}</section>
-<script src="/launch.js" defer></script>
+<script src="{ver("launch.js")}" defer></script>
 '''
     return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
                 'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',
@@ -454,8 +460,8 @@ def subject_page(sid):
   </div>
   <div class="sec"><h2>{e(s["name"])} in Road to 9</h2>
     <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day. For any topic you can copy a ready-made prompt that turns the AI you use into a tutor, a quiz or an examiner for this course.</p>
-    {shot('subjects/' + sid, 2128, 1224, f'{s["name"]} in Road to 9: its topics in columns, each spec point coloured from very weak to very strong, with buttons to revise or refresh')}
-    <p class="small muted">Shown with made-up ratings from the test drive.</p>
+    {shot('subjects/' + sid, *SUBJ_PICS[sid], f'{s["name"]} in Road to 9: two of its sections, each spec point coloured from very weak to very strong')}
+    <p class="small muted">Two of the sections, with made-up ratings from the test drive.</p>
   </div>
   <div class="cta"><h2>Let Road to 9 plan it for you</h2><p>Rate the spec points once, and every day you get a short list of sessions for {e(s["name"])} and your other subjects, weakest first, with refreshers before you forget.</p>
     <div class="btns"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/how.html">How it works</a></div></div>

@@ -504,6 +504,8 @@ Order there: ratings, journal, to-do, minutes.
 ### 3ad. Homepage: whole pictures and usage figures (31 Dec 2026, replaces the cut-off pictures of 3ac)
 - Students tried to scroll inside the cut pictures. Every picture on the website now shows a whole box of the app; nothing runs off an edge. A screen is at least as tall as the window and grows if the picture needs it.
 - Pictures made for the homepage: img/h-* (wide screens) and img/m-* (phones, taken at phone width so the text stays readable); sizes in tools/homepics.json, read by pic() in build_site.py.
+- Subject pages: the subject's heading and two whole sections, as many topics open as fit (img/subjects, sizes in tools/subjectpics.json). Features: the whole topic list. Parents: a phone screen that fits.
+- Style sheets and launch.js carry a version in their address (?v=), so a changed page never meets an old style sheet from the browser's cache.
 - The usage figures are back as the second screen (launch_card(), launch.js, public table site_stats, same privacy floors). If the database doesn't answer, only the words show.
 
 ### 3ac. Homepage (30 Dec 2026, option 1 "Cut off")
