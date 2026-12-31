@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem('r9-theme')==='day')document.documentElement.dataset.mode='day'}catch(e){}</script>
+<script>try{var m=sessionStorage.getItem('r9-visit')||localStorage.getItem('r9-theme')||'night';sessionStorage.setItem('r9-visit',m);if(m==='day')document.documentElement.dataset.mode='day'}catch(e){}</script>
 <title>Edexcel GCSE Computer Science (1CP2) revision checklist · Road to 9</title>
 <meta name="description" content="All 20 topics and 74 spec points of Edexcel GCSE Computer Science (1CP2), as a revision checklist, with links to the official specification and past papers.">
 
@@ -61,6 +61,6 @@
   <a href="/how.html">How it works</a><a href="/features.html">Features</a><a href="/questions.html">Questions</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a>
   <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@roadto9.com">hello@roadto9.com</a>
 </div></footer>
-<script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))document.querySelectorAll('[data-signin]').forEach(function(a){a.textContent='Open my planner'})}catch(e){}</script><script>(function(){var r=document.documentElement,bs=document.querySelectorAll('[data-mode-set]');function show(){var d=r.dataset.mode==='day';bs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.modeSet==='day')===d)})}bs.forEach(function(b){b.onclick=function(){var d=b.dataset.modeSet==='day';if(d)r.dataset.mode='day';else delete r.dataset.mode;try{localStorage.setItem('r9-theme',d?'day':'night')}catch(e){}show()}});show()})();</script>
+<script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))document.querySelectorAll('[data-signin]').forEach(function(a){a.textContent='Open my planner'})}catch(e){}</script><script>(function(){var r=document.documentElement,bs=document.querySelectorAll('[data-mode-set]');function show(){var d=r.dataset.mode==='day';bs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.modeSet==='day')===d)})}bs.forEach(function(b){b.onclick=function(){var d=b.dataset.modeSet==='day';if(d)r.dataset.mode='day';else delete r.dataset.mode;try{localStorage.setItem('r9-theme',d?'day':'night');sessionStorage.setItem('r9-visit',d?'day':'night')}catch(e){}show()}});show()})();</script>
 </body>
 </html>

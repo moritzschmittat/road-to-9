@@ -57,13 +57,17 @@ assert sorted(sum((g[1] for g in GROUPS), [])) == sorted(SUBJ)
 FORWARD = ("<script>(function(){var q=location.search,h=location.hash;"
            "if(/[?&](join|delete|code|error|token_hash)=/.test(q)||/access_token|refresh_token|error_description|type=/.test(h)"
            "||/^#(study|stats|settings|groups|subjects|topics|next|home|plan)\\b/.test(h))location.replace('/app/'+q+h);})();</script>")
-THEME = "<script>try{if(localStorage.getItem('r9-theme')==='day')document.documentElement.dataset.mode='day'}catch(e){}</script>"
-# The homepage always opens at night, whatever was picked before; the switch holds while the tab is open (Moritz, 30 Dec 2026).
-THEME_HOME = "<script>try{if(sessionStorage.getItem('r9-home')==='day')document.documentElement.dataset.mode='day'}catch(e){}document.documentElement.classList.add('js')</script>"
+# Day or night. The homepage opens at night, whatever was picked before (Moritz, 30 Dec 2026); the other pages open with the choice saved in
+# this browser. Whatever a visit starts with stays for the whole visit (this tab), so nothing flips from page to page (31 Dec 2026).
+def theme(home):
+    first = "null" if home else "localStorage.getItem('r9-theme')"
+    return ("<script>try{var m=sessionStorage.getItem('r9-visit')||" + first + "||'night';sessionStorage.setItem('r9-visit',m);"
+            "if(m==='day')document.documentElement.dataset.mode='day'}catch(e){}" + ("document.documentElement.classList.add('js')" if home else "") + "</script>")
+THEME, THEME_HOME = theme(False), theme(True)
 # The address changes with the content, so nobody sees new pages with an old style sheet from the browser's cache.
 ver = lambda f: f'/{f}?v=' + hashlib.md5((root / f).read_bytes()).hexdigest()[:8]
 HOME_CSS = f'<link rel="stylesheet" href="{ver("home.css")}">'
-HOME_JS = ("<script>(function(){document.querySelectorAll('[data-mode-set]').forEach(function(b){b.addEventListener('click',function(){try{sessionStorage.setItem('r9-home',b.dataset.modeSet)}catch(e){}})});"
+HOME_JS = ("<script>(function(){"
            "if(/^#(join|try)$/.test(location.hash))location.replace('/questions.html'+location.hash);"
            "var s=document.querySelectorAll('.scr');if(!('IntersectionObserver' in window)){s.forEach(function(x){x.classList.add('in')});return}"
            "var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.25});s.forEach(function(x){o.observe(x)})})();</script>")
@@ -71,7 +75,7 @@ HOME_JS = ("<script>(function(){document.querySelectorAll('[data-mode-set]').for
 MODE = ("<script>(function(){var r=document.documentElement,bs=document.querySelectorAll('[data-mode-set]');"
         "function show(){var d=r.dataset.mode==='day';bs.forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.modeSet==='day')===d)})}"
         "bs.forEach(function(b){b.onclick=function(){var d=b.dataset.modeSet==='day';if(d)r.dataset.mode='day';else delete r.dataset.mode;"
-        "try{localStorage.setItem('r9-theme',d?'day':'night')}catch(e){}show()}});show()})();</script>")
+        "try{localStorage.setItem('r9-theme',d?'day':'night');sessionStorage.setItem('r9-visit',d?'day':'night')}catch(e){}show()}});show()})();</script>")
 SIGNED = ("<script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))"
           "document.querySelectorAll('[data-signin]').forEach(function(a){a.textContent='Open my planner'})}catch(e){}</script>")
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
