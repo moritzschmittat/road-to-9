@@ -4263,13 +4263,13 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 let bookEdit = null;   // the subject whose books are being changed on its page
 function booksHTML(sb, setup){
   const G = bookGroups(sb), wait = booksToPick(sb), cw = (sb.opts||[]).some(g => g.cw && g.c.length > 1), on = courseworkOn(sb.id); if (!G.length && !cw) return '';
-  if (!setup && !wait.length && bookEdit!==sb.id) return `<section class="optbox bkline" data-optsid="${sb.id}"><p><b>Your ${optWord(sb, G.length===1)}:</b> ${G.flatMap(g => g.c.filter(c => optPick(sb.id, g.g).includes(c.l)).map(c => esc(c.l))).join(', ')}${on ? ' · coursework instead of Paper 2' : ''}</p><button type="button" class="linkbtn" data-bookedit="${sb.id}">Change</button></section>`;
+  if (!setup && !wait.length && bookEdit!==sb.id) return `<section class="optbox bkline" data-optsid="${sb.id}"><p><b>Your ${optWord(sb, G.length===1)}:</b> ${G.flatMap(g => g.c.filter(c => optPick(sb.id, g.g).includes(c.l)).map(c => optLab(c.l))).join(' · ')}${on ? ' · coursework instead of Paper 2' : ''}</p><button type="button" class="linkbtn" data-bookedit="${sb.id}">Change</button></section>`;
   const one = G.length===1, opt = sb.what==='options', NUM = ['', 'one', 'two', 'three', 'four'], tick = cw ? `<label class="gswitch bkcw"><input type="checkbox" data-cw="${sb.id}" ${on ? 'checked' : ''}><span><b>We do coursework instead of Paper 2</b><br><span class="small muted">Takes the Paper 2 books and the Paper 2 exam out of your plan.</span></span></label>` : '';
   return `<section class="optbox bkbox${wait.length ? '' : ' done'}" data-optsid="${sb.id}"><div class="bkhead"><h2>Which ${optWord(sb, one)} are you studying?</h2>${setup || wait.length ? '' : '<button type="button" class="btn small" data-bookedit="">Done</button>'}</div>
     <p class="small muted">${opt ? 'Pick yours in each group. Only the options you pick go into your plan.' : one ? 'Only the book you pick goes into your plan.' : 'Pick one in each group. Only the books you pick go into your plan.'} You can change this any time, and your ratings stay saved. Not sure? Ask your teacher.</p>
     ${sb.opts.map((g, gi) => { if (!G.includes(g)) return ''; const pick = optPick(sb.id, g.g), n = pickCount(sb, g), left = g.n - n;
       return `<div class="optg" role="group" aria-label="${esc(g.g)}"><div class="optgh"><b>${esc(g.g)}</b><span class="small muted">${esc(g.w)} · ${!n ? 'pick ' + NUM[g.n] + (g.more ? ', more is fine' : '') : `${n} picked${left > 0 ? `, ${left} more to go` : ''}`}</span></div>
-      <div class="chips obchips bkgrid">${g.c.map(c => `<button type="button" class="chip" data-opt="${sb.id}|${gi}|${esc(c.l)}" aria-pressed="${pick.includes(c.l)}"><b>${esc(c.l)}</b>${c.by ? `<small>${esc(c.by)}</small>` : ''}</button>`).join('')}</div></div>${g.g==='Modern prose' ? tick : ''}`; }).join('')}
+      <div class="chips obchips bkgrid">${g.c.map(c => `<button type="button" class="chip" data-opt="${sb.id}|${gi}|${esc(c.l)}" aria-pressed="${pick.includes(c.l)}"><b>${optLab(c.l)}</b>${c.by ? `<small>${optLab(c.by)}</small>` : ''}</button>`).join('')}</div></div>${g.g==='Modern prose' ? tick : ''}`; }).join('')}
   </section>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-bookedit]'); if (!b) return; bookEdit = b.dataset.bookedit || null; const y = window.scrollY; render(); window.scrollTo(0, y); });
@@ -4283,6 +4283,7 @@ function bookAskHTML(){ const w = CURRICULUM.filter(x => booksToPick(x).length);
   const one = n.length===1, word = optWord(x, one), opt = x.what==='options';
   return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${opt ? `Schools choose different ones. Still to pick: ${esc(n.map(g => lowFirst(g.g)).join(', '))}.` : `Schools choose different ones, so ${one ? `your ${esc(n[0].g.toLowerCase())} book isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
     <div class="row"><a class="btn primary" href="#study-${x.id}">Pick your ${word}</a></div></div></section>`; }
+const optLab = t => esc(t).replace(/c?\d{4}(–| to )c?(\d{4}|present)/g, '<span style="white-space:nowrap">$&</span>').replace(/ I$/, '&nbsp;I');   // years stay on one line
 const lowFirst = t => /^British/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
 window.addEventListener('hashchange', () => { bookEdit = null; }, true);
 function optsHTML(sb, setup){

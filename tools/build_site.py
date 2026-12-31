@@ -10,6 +10,7 @@ import html
 import json
 import math
 import pathlib
+import re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://roadto9.com'
@@ -447,7 +448,7 @@ def subject_page(sid):
         for sec, cards in secs)
     groups = [g for g in s.get('opts', []) if g.get('books')]
     what = s.get('what', 'books')
-    shown = [b['l'] for g in groups for b in g['c'] if b.get('had')]
+    shown = [re.sub(r', c?\d{4}–c?\d{4}$', '', b['l']) for g in groups for b in g['c'] if b.get('had')]
     num = {1: 'pick one', 2: 'pick two', 4: 'pick four'}
     books = '' if not groups else (f'<div class="sec"><h2>Pick your {what}</h2><p class="muted">Schools choose different ones. In Road to 9 you pick yours, and only those go into your plan. '
         f'Each has its own topics; the list below shows {e(", ".join(shown[:-1]))} and {e(shown[-1])} as an example.</p><ul>' + ''.join(
