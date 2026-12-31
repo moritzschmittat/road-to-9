@@ -47,7 +47,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:v
 h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;margin:0;line-height:1.15;letter-spacing:-.01em}
 a{color:var(--accent)}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.quiet:focus-visible{outline:none!important}
 .muted{color:var(--muted)}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .small{font-size:var(--t-small)}
@@ -291,10 +291,10 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .mtsec header{display:flex;align-items:center;gap:var(--s-close);padding:10px 6px 10px 14px;border-bottom:2px solid var(--ink)}.mtsec header > :first-child{flex:1;min-width:0}
 .mtsec h2{font-size:var(--t-text);line-height:1.25;margin:0;font-family:var(--f-body);font-weight:700;letter-spacing:0}.mtsec header .on{color:var(--accent);font-weight:700}
 .mtsec header button{border:0;background:none;color:var(--accent);font:inherit;font-size:var(--t-small);font-weight:700;min-height:40px;padding:0 8px;white-space:nowrap;cursor:pointer}
-.mtrow{display:flex;align-items:center;gap:var(--s-row);min-height:44px;padding:4px 14px;border-top:1px solid var(--line);cursor:pointer;font-weight:400;font-size:var(--t-text);line-height:1.25}.mtsec header + .mtrow{border-top:0}
+.mtrow{display:flex;align-items:center;gap:var(--s-row);min-height:44px;padding:9px 14px;border-top:1px solid var(--line);cursor:pointer;font-weight:400;font-size:var(--t-text);line-height:1.25}.mtsec header + .mtrow{border-top:0}
 .mtrow input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}.mtrow span{flex:1;min-width:0;overflow-wrap:anywhere}
 .mtrow:has(input:checked){background:var(--accent-soft)}.mtrow.plain{cursor:default}.mtrow em{font-style:normal;font-size:var(--t-small);color:var(--muted);margin-left:4px}.mtrow:has(input:checked) em{color:var(--accent)}
-.mtsecs.run{columns:3 300px}.mtsecs.run .mtsec header{padding:12px 14px}
+.mtsecs.run .mtsec:last-child{margin-bottom:0}.mtsecs.run .mtsec header{padding:12px 14px}
 .mtbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:var(--s-row) var(--s-sec);flex-wrap:wrap;margin:0 -18px -18px;padding:14px 18px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
 .mtopts{display:flex;align-items:center;gap:var(--s-row);flex-wrap:wrap}#mtgo{margin-left:auto;min-height:46px}
 .mtrate{border:1px solid var(--line);border-radius:var(--btn-r);overflow:hidden;container-type:inline-size}
@@ -1514,6 +1514,8 @@ nav a svg{display:none}
  :root .hdrmode button{min-width:34px;min-height:32px}
 }
 /* ----- small repairs ----- */
+:root[data-theme="light"]{--ring:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}   /* by day the glow around a field is blue, not green */
+:root input:is([type=checkbox],[type=radio]):focus{box-shadow:none}:root input:is([type=checkbox],[type=radio]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}   /* tick boxes: a ring for the keyboard only */
 .tl-tog.rpred i{width:20px;height:4px;border-radius:0;background:radial-gradient(circle at 2px 2px,var(--c) 1.9px,transparent 2.1px) 0 0/8px 4px repeat-x}
 #tlpanel{grid-template-columns:minmax(0,1fr)}@media (max-width:350px){:root .tl-head .seg button{padding-left:3px;padding-right:3px;min-width:0;flex:1 1 auto;font-size:var(--t-tiny)}}
 .tl-say{display:grid;gap:2px;padding:12px 16px;margin-bottom:12px;border-radius:var(--r-box);background:var(--box)}.tl-say b{font-size:var(--t-head);line-height:1.3}
@@ -3346,18 +3348,22 @@ function headerMeta(){
 }
 /* The page is drawn again after most taps. For anyone using the keyboard or a screen reader, the focus stays on the button they used,
    or goes to the one that took its place. Text fields are left alone (on a phone, focusing one opens the keyboard). */
-const FOCUS_NEXT = {tgo:'tpause', tbreak:'tbrend', tbrend:'tpause', mtgo:'tpause', fvstart:'tpause', save:'tgo', mtsave:'tgo', rateclose:'finish'};
+const FOCUS_NEXT = {tgo:'tpause', tpause:'tgo', tbreak:'tbrend', tbrend:'tpause', mtgo:'tpause', fvstart:'tpause', save:'tgo', mtsave:'tgo', rateclose:'finish'};
 function focusKey(el){
   if (!el || !el.closest || !el.closest('#view') || el.matches('textarea,select,input:not([type="checkbox"]):not([type="radio"])')) return null;
   const sel = x => x.id ? '#' + CSS.escape(x.id) : [...x.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('');
   const own = sel(el); if (!own) return null; if (el.id) return {q: own, id: el.id};
   const up = el.parentElement.closest('#view [data-k],#view [data-id]'); return {q: (up ? sel(up) + ' ' : '') + own};
 }
+let byKey = false; const unquiet = () => document.querySelectorAll('.quiet').forEach(x => x.classList.remove('quiet'));
+document.addEventListener('keydown', e => { if (!/^(Meta|Shift|Control|Alt)$/.test(e.key)){ byKey = true; unquiet(); } }, true);
+document.addEventListener('pointerdown', () => { byKey = false; }, true);
+function refocus(el){ if (!byKey){ el.classList.add('quiet'); el.addEventListener('blur', () => el.classList.remove('quiet'), {once:true}); } el.focus({preventScroll:true}); }   // the ring only shows for people using the keyboard
 function render(){
   const k = focusKey(document.activeElement); drawPage();
   if (!k || (document.activeElement && document.activeElement !== document.body)) return;
   const el = document.querySelector('#view ' + k.q) || (k.id && FOCUS_NEXT[k.id] && document.getElementById(FOCUS_NEXT[k.id]));
-  if (el) el.focus({preventScroll:true});
+  if (el) refocus(el);
 }
 function drawPage(){
   if (S && S.settings) applyTheme(S.settings.theme);
@@ -3808,9 +3814,10 @@ function multiHTML(){
       ${minsRowHTML()}
       <div class="row end pfoot"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><span class="savemsg" role="status">${none ? 'Nothing studied, so nothing to save' : left ? `Rate ${left===cur.cards.length ? (left > 1 ? 'all ' + left : 'the') : left + ' more'} ${left===1 ? 'topic' : 'topics'} to save` : 'Ready to save'}</span><button type="button" class="btn primary${left || none ? ' notyet' : ''}" id="mtsave" ${left || none ? 'data-notyet="1"' : ''}>Save session</button></div>`;
   const btns = sessButtons(cur.cards, false, '', rate, false, `<button type="button" class="btn tabbtn${mt && mt.edit ? ' on' : ''}" id="mtedit" aria-expanded="${!!(mt && mt.edit)}">Edit topics</button>`);
+  const secs = mtSecs(cur.cards.map(id => CARD[id]));   // with one section its box fills the card, and the count is only said once, under the heading
   return `<section class="session mts ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Several topics</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
     ${mtKey()}
-    <div class="mtsecs run">${mtSecs(cur.cards.map(id => CARD[id])).map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum>${mtSum(g.cards.map(c => c.id))}</span></div></header>
+    <div class="mtsecs run" style="columns:${Math.min(3, secs.length)} 300px">${secs.map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum${secs.length < 2 ? ' hidden' : ''}>${mtSum(g.cards.map(c => c.id))}</span></div></header>
       ${g.cards.map(c => cur.logged ? `<div class="mtrow plain"><span>${esc(c.n)}</span>${mtCell(c.id)}</div>` : `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
     ${cur.logged ? '<div class="row sbtns"><button type="button" class="btn tabbtn" id="mtback">Back to the topics</button></div>'
       : btns}</section>`;
@@ -4402,7 +4409,7 @@ function bindNext(){
   on('tbreak', () => startBreak(5));
   on('tbrend', () => endBreak());
   on('keepfull', () => { S.settings.feel = Object.assign({}, S.settings.feel, {full:true}); if (!timerOpen()) current = null; save(); });
-  on('finish', () => { stopTimer(); mt = null; addOpen = false; current.tab = 'rate'; render(); window.scrollTo(0, 0); const b = document.querySelector('#view .spanel :is(.allsq,.mtlv) button'); if (b) b.focus({preventScroll:true}); });
+  on('finish', () => { stopTimer(); mt = null; addOpen = false; current.tab = 'rate'; render(); window.scrollTo(0, 0); const b = document.querySelector('#view .spanel :is(.allsq,.mtlv) button'); if (b) refocus(b); });
   // "Do this now" on a planned box in the week calendar
   document.querySelectorAll('#view [data-wknow]').forEach(b => b.onclick = () => { const el = $('#view .session'); if (!el){ location.hash = '#study'; return; }
     const off = ['.demobar', 'header.top'].reduce((t, q) => { const e = document.querySelector(q); return t + (e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.offsetHeight : 0); }, 0);   // clear anything stuck at the top
@@ -4469,8 +4476,8 @@ function bindNext(){
     const c = CARD[g.dataset.id], v = +b.dataset.all; c.p.forEach((_,i) => current.pr[pk(c.id,i)] = v);
     if (g.classList.contains('flcol')){ c.p.forEach((_, i) => S.pts[pk(c.id, i)] = v); current.fl = true; setRating(c.id, v); } })));   // first look: that's the rating, the buttons come alive
   on('save', () => { if (allRated(current.cards.map(id => CARD[id]))) return doSave();   // too early: the points still to rate light up
-    current.miss = true; const y = window.scrollY; render(); window.scrollTo(0, y); const el = document.querySelector('#view .points .miss'); if (el){ const r = el.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 90) el.scrollIntoView({block:'center', behavior:'smooth'}); const b = el.querySelector('button'); if (b) b.focus({preventScroll:true}); } });
-  on('planpeek', () => { planPeek = true; addOpen = false; render(); window.scrollTo(0, 0); const b = document.getElementById('tpause'); if (b) b.focus({preventScroll:true}); });
+    current.miss = true; const y = window.scrollY; render(); window.scrollTo(0, y); const el = document.querySelector('#view .points .miss'); if (el){ const r = el.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 90) el.scrollIntoView({block:'center', behavior:'smooth'}); const b = el.querySelector('button'); if (b) refocus(b); } });
+  on('planpeek', () => { planPeek = true; addOpen = false; render(); window.scrollTo(0, 0); const b = document.getElementById('tpause'); if (b) refocus(b); });
   document.querySelectorAll('#view [data-flskip]').forEach(b => b.onclick = () => { const id = current.cards[0], v = b.dataset.flskip, card = S.cards[id] ? clone(S.cards[id]) : null, rh = S.rh[id] ? clone(S.rh[id]) : null, back = muteUndo(id);
     current = null; frozen = null; setRating(id, v); window.scrollTo({top:0, behavior:'smooth'});
     popNote(`<b>${esc(CARD[id].n)}</b> is out of your plan: ${v==='later' ? 'not taught yet' : 'not on your course'}.`, () => { if (card) S.cards[id] = card; else delete S.cards[id]; if (rh) S.rh[id] = rh; else delete S.rh[id]; back(); }); });
@@ -4992,7 +4999,7 @@ function renderPlan(){
     <section class="panel"><h2>Minutes per day during mock exam week</h2><div class="prow"><input value="Mock exams" disabled aria-label="Name"><input id="mf" type="date" value="${s.mocks.from}" aria-label="From"><input id="mt" type="date" value="${s.mocks.to}" aria-label="To"><label class="minf"><input id="mn" type="number" min="0" max="600" step="15" value="${s.mocks.target}" aria-label="Minutes per day"><i>min</i></label><span></span></div>
       </section>
     <section class="panel" id="sessset"><h2>During a session</h2>
-      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">Off, only the topic is on the screen while the timer runs. Pause to get back to your plan.</span></span></label></section>`)}
+      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">When it’s off, only the topic is on the screen while the timer runs. Pause to get back to your plan.</span></span></label></section>`)}
     ${sec('exams', `    <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams, mocks and target grades</h2><span class="small muted">Leave a date empty until you know it</span></div>
       <div class="row icsrow"><button class="btn small" data-ics="exams">Add exam dates to my calendar</button><span class="small muted">A calendar file with every mock and exam below, and results day. Your phone or computer asks where to add them.</span></div>
       
@@ -5435,7 +5442,7 @@ function renderOnboarding(){
   }
   $('#view').innerHTML = `<div class="ob">${steps}${body}</div>`;
   const go = (step, i, done) => { obSet({step, i: i||0, done: done || null}); window.scrollTo({top:0}); };
-  const what = $('#obwhat'); if (what) what.onclick = () => { const y = window.scrollY, id = CURRICULUM[Math.min(ob.i||0, CURRICULUM.length-1)].id; obWhat = obWhat===id ? null : id; render(); window.scrollTo(0, y); const b = $('#obwhat'); if (b) b.focus({preventScroll:true}); };
+  const what = $('#obwhat'); if (what) what.onclick = () => { const y = window.scrollY, id = CURRICULUM[Math.min(ob.i||0, CURRICULUM.length-1)].id; obWhat = obWhat===id ? null : id; render(); window.scrollTo(0, y); const b = $('#obwhat'); if (b) refocus(b); };
   const back = $('#obback'); if (back) back.onclick = () => {
     if (step==='rate' && (ob.i||0) > 0) return go('rate', ob.i - 1);
     go(OB_STEPS[Math.max(0, idx-1)][0], step==='time' ? CURRICULUM.length-1 : 0); };
