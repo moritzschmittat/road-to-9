@@ -501,6 +501,12 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ae. Homepage: every picture plays (31 Dec 2026, option A "plays once")
+- Each picture is a short recording of the real app (2 to 6 s). It plays once when it can be seen, then the still picture stands there, with "Play again" underneath; "Pause" while it plays. No looping.
+- Not video: tools/shots/animshots.js takes the states from the app, animpack.py packs the first picture and the patches that change into img/a/<name>.webp with a timeline in .json; anim.js plays them on a canvas over the still picture. Night, day, wide screen and phone each have their own.
+- "Less motion", data saver, no JavaScript or a missing file: the whole still picture, nothing else.
+- The usage card's figures count up and its line draws itself once (launch.js).
+
 ### 3ad. Homepage: whole pictures and usage figures (31 Dec 2026, replaces the cut-off pictures of 3ac)
 - Students tried to scroll inside the cut pictures. Every picture on the website now shows a whole box of the app; nothing runs off an edge. A screen is at least as tall as the window and grows if the picture needs it.
 - Pictures made for the homepage: img/h-* (wide screens) and img/m-* (phones, taken at phone width so the text stays readable); sizes in tools/homepics.json, read by pic() in build_site.py.
