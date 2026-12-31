@@ -87,7 +87,7 @@ def shot(name, w, h, alt, lazy=True):
 
 def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, index=True, home=False):
     url = SITE + path
-    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == active else ""}{" class=navtry" if h == "/demo/" else ""}>{t}</a>' for h, t in (NAV[:1] if home else NAV))
+    nav = ''.join(f'<a href="{h}"{" aria-current=page" if h == active else ""}{" class=navtry" if h == "/demo/" else ""}>{t}</a>' for h, t in NAV)
     ld = ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (jsonld or []))
     out = f'''<!doctype html>
 <html lang="en-GB">

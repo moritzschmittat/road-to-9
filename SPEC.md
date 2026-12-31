@@ -501,6 +501,9 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ai. Full menu on the homepage (31 Dec 2026)
+- The homepage shows the same links as every other page (How it works, Subjects, Parents, Test drive), before only How it works. Up to 760 px wide they get their own row under the logo. Test: r9test/hn.js.
+
 ### 3ah. One still background on the website (31 Dec 2026)
 - Every page has the same glow (green top right, blue bottom left). It stands still; only the content moves over it. body::before in site.css, a fixed layer because iPhones ignore background-attachment:fixed. The homepage's changing glows per screen are gone. Test: r9test/bg.js.
 
