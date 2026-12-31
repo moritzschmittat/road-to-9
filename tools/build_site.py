@@ -450,7 +450,8 @@ def subject_page(sid):
     what = s.get('what', 'books')
     shown = [re.sub(r', c?\d{4}–c?\d{4}$', '', b['l']) for g in groups for b in g['c'] if b.get('had')]
     num = {1: 'pick one', 2: 'pick two', 4: 'pick four'}
-    books = '' if not groups else (f'<div class="sec"><h2>Pick your {what}</h2><p class="muted">Schools choose different ones. In Road to 9 you pick yours, and only those go into your plan. '
+    books = '' if not groups else ('<div class="sec"><h2>Pick your material</h2><p class="muted">Section B is about the material your school specialises in. In Road to 9 you pick yours, or more than one, '
+        'and the Section B topics change to match. The list below shows the general version.</p><ul><li>' + '</li><li>'.join(e(b['l']) for g in groups for b in g['c']) + '</li></ul></div>') if what == 'materials' else (f'<div class="sec"><h2>Pick your {what}</h2><p class="muted">Schools choose different ones. In Road to 9 you pick yours, and only those go into your plan. '
         f'Each has its own topics; the list below shows {e(", ".join(shown[:-1]))} and {e(shown[-1])} as an example.</p><ul>' + ''.join(
         f'<li><b>{e(g["g"])}</b> ({e(g["w"])}, {num[g["n"]]}): ' + '; '.join(e(b['l'] + (f' ({b["by"]})' if what == 'options' and b.get('by') and g['n'] > 1 else '')) for b in g['c']) + '</li>' for g in groups) + '</ul></div>')
     title = f'{name} ({code}) revision checklist'
@@ -463,7 +464,7 @@ def subject_page(sid):
   <p class="crumbs"><a href="/">Home</a> › <a href="/subjects/">Subjects</a> › {e(s["name"])}</p>
   <h1>{e(name)} ({code})</h1>
   <p class="lead muted" style="font-size:18px;margin:0">Every topic of the course, grouped the way the specification is. Use it as a checklist, or let Road to 9 turn it into a daily plan.</p>
-  {f'<p class="muted" style="margin:10px 0 0">{e(s["note"])}. Taking different options? Tell us and we\'ll add them.</p>' if s.get('note') else ''}<ul class="facts"><li><b>{len(secs)}</b>sections</li><li><b>{n}</b>topics</li><li><b>{p}</b>spec points</li></ul>
+  {f'<p class="muted" style="margin:10px 0 0">{e(s["note"].rstrip("."))}.</p>' if s.get('note') else ''}<ul class="facts"><li><b>{len(secs)}</b>sections</li><li><b>{n}</b>topics</li><li><b>{p}</b>spec points</li></ul>
   <div class="links"><a class="btn small" href="{e(s["spec"])}" rel="noopener">Official specification</a><a class="btn small" href="{e(pp)}" rel="noopener">Past papers and mark schemes</a></div>
   {books}{sec_html}
   <div class="sec"><h2>How to revise {e(s["name"])} with this list</h2>

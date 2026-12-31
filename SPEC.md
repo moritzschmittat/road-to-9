@@ -501,6 +501,12 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ao. Design and Technology: specialist material (31 Dec 2026)
+- **What:** AQA 8552 asks for Section B in depth through at least one of six categories: papers and boards, timber, metals, polymers, textiles, electronic and mechanical systems. Source: `tools/subjects/s_dt8552mat.py`.
+- **How:** five topics of Section B depend on the material. Until a student picks, the general ones stay in the plan (`base` on the group), so nothing is missing meanwhile and "Am I on track?" says nothing. After that the same five topics per material take their place. One pick is needed, more is fine (`more`).
+- **Ratings:** the general topics and each material's topics match point for point. The first material picked takes over ratings, refresher dates, history and to-dos (`setOpt()`); a second one starts unrated. With none picked the general ones are back.
+- **Open:** AQA lists no source for systems under 3.2.4; the topic says to learn the one the teacher chose. A D&T teacher should check the new topics.
+
 ### 3an. English Literature books, Edexcel GCSE 1ET0 (31 Dec 2026)
 - **What:** all 6 Shakespeare plays, 12 post-1914 plays and novels, 7 19th-century novels and 4 poetry collections (15 poems each, named only). One pick per group. Source: `tools/subjects/s_lit1et0.py` (through `optlib.py`, with `seq` numbering and `what=None`, so the box says "books").
 - Macbeth, Boys Don't Cry, Jekyll and Hyde and Conflict keep their topics and ids; `optv` 5. The unseen poetry topic belongs to everyone and has its own section now.
