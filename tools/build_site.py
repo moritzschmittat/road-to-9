@@ -279,7 +279,7 @@ def features():
     <h2>Open it, and your week is already planned</h2>
     <p>No more Sunday evenings colour-coding a timetable that falls apart by Wednesday. The plan works itself out again after every session, so a missed day or a hard topic just moves things along.</p>
     <ul class="ticks">
-      <li>You set how long you can study each day, including holidays and days off.</li>
+      <li>You set how long you can study each day, including holidays, days off and study leave.</li>
       <li>Can’t study today? One tap, and everything planned moves on.</li>
       <li>Want to get ahead? Tap any planned topic to see it and start it straight away, or add more to today.</li>
       <li>Tired of a topic? Tap Not now and leave it out for today, a few days or up to 2 weeks. It comes back by itself.</li>

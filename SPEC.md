@@ -501,6 +501,11 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3aj. Study leave (31 Dec 2026)
+- Settings › Study times: S.settings.leave = {from, to, target}, default 240 min, empty until the student fills it in. With no end date it runs to the last exam. Order for a day: mock week, study leave, holidays, normal week.
+- It feeds everything that uses baseDayInfo(): the plan, "Am I on track?", the prediction, both calendars (house icon), the readable export. When time is short and no study leave is set, "Am I on track?" says it isn't counted yet. Tests: sl.js, slp.js.
+- Website: whatever mode a visit starts with stays for the whole visit (sessionStorage r9-visit; the homepage still starts at night in a new visit). Test: dn.js.
+
 ### 3ai. Full menu on the homepage (31 Dec 2026)
 - The homepage shows the same links as every other page (How it works, Subjects, Parents, Test drive), before only How it works. Up to 760 px wide they get their own row under the logo. Test: r9test/hn.js.
 
