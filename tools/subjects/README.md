@@ -12,5 +12,5 @@ To change one: edit the script, run it in this folder (`python3 s_bio.py` writes
 then replace that subject in `data/curriculum.json` and run `python3 tools/build.py`.
 
 Subjects with options or set books are built in two steps: the first script made the original topics; `s_lit4et1.py`, `s_rs8062.py`,
-`s_hist8145.py` and `s_hist1hi0.py` add the other choices straight to `data/curriculum.json` (run in this folder, any number of times).
+`s_hist8145.py`, `s_hist1hi0.py` and `s_lit1et0.py` add the other choices straight to `data/curriculum.json` (run in this folder, any number of times).
 AQA's historic environment sites change every year: see `s_hist8145.py`.

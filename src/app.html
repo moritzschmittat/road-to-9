@@ -4230,10 +4230,10 @@ document.addEventListener('change', e => { const sid = e.target.dataset && e.tar
 /* Books still to pick: asked on the Study page until it's done */
 function bookAskHTML(){ const w = CURRICULUM.filter(x => booksToPick(x).length); if (!w.length) return ''; const x = w[0], n = booksToPick(x);
   const one = n.length===1, word = optWord(x, one), opt = x.what==='options';
-  return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${opt ? `Schools choose different ones. Still to pick: ${esc(n.map(g => lowFirst(g.g)).join(', '))}.` : `Schools choose different ones, so ${one ? `your ${esc(n[0].g.toLowerCase())} book isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
+  return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${opt ? `Schools choose different ones. Still to pick: ${esc(n.map(g => lowFirst(g.g)).join(', '))}.` : `Schools choose different ones, so ${one ? `your ${esc(lowFirst(n[0].g))}${/(prose|drama|heritage)$/.test(n[0].g) ? ' book' : ''} isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
     <div class="row"><a class="btn primary" href="#study-${x.id}">Pick your ${word}</a></div></div></section>`; }
 const optLab = t => esc(t).replace(/c?\d{4}(–| to )c?(\d{4}|present)/g, '<span style="white-space:nowrap">$&</span>').replace(/ I$/, '&nbsp;I');   // years stay on one line
-const lowFirst = t => /^British/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
+const lowFirst = t => /^(British|Shakespeare)/.test(t) ? t : t[0].toLowerCase() + t.slice(1);
 window.addEventListener('hashchange', () => { bookEdit = null; }, true);
 function optsHTML(sb, setup){
   if (!sb.opts || !sb.opts.length) return '';

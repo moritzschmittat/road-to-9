@@ -501,6 +501,11 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3an. English Literature books, Edexcel GCSE 1ET0 (31 Dec 2026)
+- **What:** all 6 Shakespeare plays, 12 post-1914 plays and novels, 7 19th-century novels and 4 poetry collections (15 poems each, named only). One pick per group. Source: `tools/subjects/s_lit1et0.py` (through `optlib.py`, with `seq` numbering and `what=None`, so the box says "books").
+- Macbeth, Boys Don't Cry, Jekyll and Hyde and Conflict keep their topics and ids; `optv` 5. The unseen poetry topic belongs to everyone and has its own section now.
+- **Open:** a teacher should check the new topics.
+
 ### 3am. Test drive: straight into the planner (31 Dec 2026)
 - **Was:** six screens (meet Sam, how it starts, rate three topics, what happens next, the first days, six weeks later) before the planner. **Now:** `/app/?demo` opens Sam's planner at once, six weeks into revising, with three tips through one real session.
 - **Tips** (`tipNow()`): 1 what Sam should study now; 2 finish and rate it, then "Now tap Save session"; 3 saved, when it comes back, the next session is ready. The step follows what the visitor does, so the app's own buttons work as well as Next; closing the rating goes back to tip 1; starting the timer has its own line. The text of tip 3 comes from the real rating and the real plan.
@@ -521,7 +526,7 @@ Order there: ratings, journal, to-do, minutes.
 - **Existing planners:** `normalise()` once (`settings.booksV`) picks the three original books, unless every topic of that book was switched off. Then the Study page asks, and "Am I on track?" says those books aren't counted yet.
 - **Set-up:** the box is on the rating step; Next asks once for missing books, a second press goes on without them.
 - **Website:** the subject page names every book and lists the topics of the original three as the example; the counts use one book per group.
-- **Open:** a teacher should check the new topics. GCSE English Literature 1ET0 has choices too, not built.
+- **Open:** a teacher should check the new topics. GCSE English Literature 1ET0: see 3an.
 
 ### 3aj. Study leave (31 Dec 2026)
 - Settings › Study times: S.settings.leave = {from, to, target}, default 240 min, empty until the student fills it in. With no end date it runs to the last exam. Order for a day: mock week, study leave, holidays, normal week.
