@@ -142,12 +142,10 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
     return path
 
 
-USUAL = {'Things Fall Apart', 'An Inspector Calls', 'Macbeth'}   # the book whose topics are listed for each group; the others are named above the list
-
 def topics(sid):
     """The app splits long topics into chunks ("Nutrition (1/4)"); the public pages show each topic once."""
     out = []
-    skip = {i for g in SUBJ[sid].get('opts', []) if g.get('books') for b in g['c'] if b['l'] not in USUAL for i in b['ids']}   # one book per group: nobody studies all of them
+    skip = {i for g in SUBJ[sid].get('opts', []) if g.get('books') for b in g['c'] if not b.get('had') for i in b['ids']}   # nobody studies every option: the ones the app started with are the example, the page names the others
     for c in SUBJ[sid]['cards']:
         if c['id'] in skip:
             continue
@@ -448,9 +446,12 @@ def subject_page(sid):
             f'<span class="c">{t["pts"]} spec point{"s" if t["pts"] != 1 else ""}</span></li>' for t in cards) + '</ol></div>'
         for sec, cards in secs)
     groups = [g for g in s.get('opts', []) if g.get('books')]
-    books = '' if not groups else ('<div class="sec"><h2>Pick your books</h2><p class="muted">Schools choose one book from each group. In Road to 9 you pick yours, and only those go into your plan. '
-        'Every book has its own topics; the list below shows Things Fall Apart, An Inspector Calls and Macbeth as an example.</p><ul>' + ''.join(
-        f'<li><b>{e(g["g"])}</b> ({e(g["w"])}): ' + ', '.join(e(b['l']) for b in g['c']) + '</li>' for g in groups) + '</ul></div>')
+    what = s.get('what', 'books')
+    shown = [b['l'] for g in groups for b in g['c'] if b.get('had')]
+    num = {1: 'pick one', 2: 'pick two', 4: 'pick four'}
+    books = '' if not groups else (f'<div class="sec"><h2>Pick your {what}</h2><p class="muted">Schools choose different ones. In Road to 9 you pick yours, and only those go into your plan. '
+        f'Each has its own topics; the list below shows {e(", ".join(shown[:-1]))} and {e(shown[-1])} as an example.</p><ul>' + ''.join(
+        f'<li><b>{e(g["g"])}</b> ({e(g["w"])}, {num[g["n"]]}): ' + '; '.join(e(b['l'] + (f' ({b["by"]})' if what == 'options' and b.get('by') and g['n'] > 1 else '')) for b in g['c']) + '</li>' for g in groups) + '</ul></div>')
     title = f'{name} ({code}) revision checklist'
     crumbs_ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},

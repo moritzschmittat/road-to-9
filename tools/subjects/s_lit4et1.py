@@ -155,14 +155,14 @@ first = [x for x in s['cards'] if x['id'].startswith(('englit-P1A', 'englit-P1B'
 def group(name, where, sec, books, old, coursework=False):
     items = [(t, a, cards(sec, c, t, topics)) for c, t, a, topics in books] + [old]
     items.sort(key=lambda b: b[0].lower().removeprefix('the '))
-    g = {'g': name, 'w': where, 'n': 1, 'books': 1, 'c': [{'l': t, 'by': a, 'ids': [x['id'] for x in cs]} for t, a, cs in items]}
+    g = {'g': name, 'w': where, 'n': 1, 'books': 1, 'c': [{'l': t, 'by': a, 'ids': [x['id'] for x in cs], **({'had': 1} if t == old[0] else {})} for t, a, cs in items]}
     if coursework: g['cw'] = 1
     return g, [x for _, _, cs in items for x in cs]
 G = [group('Modern prose', 'Paper 1 Section C', P, PROSE, ('Things Fall Apart', 'Chinua Achebe', kept['TFA'])),
      group('Modern drama', 'Paper 2 Section A', D, DRAMA, ('An Inspector Calls', 'J B Priestley', kept['AIC']), True),
      group('Literary heritage', 'Paper 2 Section B', H, HERITAGE, ('Macbeth', 'William Shakespeare', kept['MAC']), True)]
 s['cards'] = first + [x for _, cs in G for x in cs]
-s['opts'] = [g for g, _ in G]
+s['opts'] = [g for g, _ in G]; s['optv'] = 1
 ids = [c['id'] for c in s['cards']]
 assert len(ids) == len(set(ids)) and all(kept.values()) and len(first) == 6
 assert not any('—' in p['t'] for c in s['cards'] for p in c['p'])
