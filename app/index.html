@@ -386,13 +386,6 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .bhead-top .pctpair{margin-left:auto}
 .pp{display:inline-flex;gap:var(--s-row);justify-content:flex-end;align-items:baseline}
 .sp .pp > span{min-width:62px;text-align:right}
-.ldhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s-row);flex-wrap:wrap;margin-bottom:var(--s-row)}.ldhead h2{margin:0}
-.ldpie{display:flex;align-items:center;gap:var(--s-sec);flex-wrap:wrap;justify-content:center}.ldpie svg{flex:none;max-width:100%;height:auto}
-.pietot{font-family:var(--f-display);font-weight:700;font-size:var(--t-title);fill:var(--ink)}.pielbl{font-size:var(--t-small);fill:var(--muted)}
-.pieleg{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-close);flex:0 1 380px;min-width:0}
-.pieleg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:var(--s-row);align-items:center;font-size:var(--t-text)}
-.pieleg i{width:12px;height:12px;border-radius:var(--r-xs)}.pieleg .pn{display:flex;align-items:center;gap:var(--s-close);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pieleg b{font-variant-numeric:tabular-nums;text-align:right;min-width:3ch}.pieleg .muted{font-size:var(--t-small);text-align:right;min-width:5.5em}   /* the figures line up in columns */
 .pp > span{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.05}
 .ppl{font-size:var(--t-small);color:var(--muted)}
 .srow .meta .pp{margin-bottom:4px}
@@ -1231,7 +1224,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root :is(.session,.panel:not(.gtiles .panel),.spanel),:root .main.side > .todayl{padding:var(--pt) var(--px) var(--pb)}
 @media (max-width:640px){:root :is(.session,.panel,.spanel){--px:16px;--pt:16px;--pb:16px}}
 :root .spanel > .aip{display:contents}
-:root :is(.session > .nextup:first-child,.panel > h2:first-child,.panel > .row:first-child:has(h2),.panel > :is(.sphead,.ldhead,.mnav,.mttop):first-child,.spanel > h2:first-child,.spanel > .aip > h2:first-child){
+:root :is(.session > .nextup:first-child,.panel > h2:first-child,.panel > .row:first-child:has(h2),.panel > :is(.sphead,.mnav,.mttop):first-child,.spanel > h2:first-child,.spanel > .aip > h2:first-child){
   background:var(--zone);margin:calc(var(--pt) * -1) calc(var(--px) * -1) 6px;padding:10px var(--px);min-height:52px;box-sizing:border-box;align-content:center;align-items:center!important;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;font-size:var(--t-head)}
 :root :is(.session > .nextup,.panel > h2,.spanel > h2,.spanel > .aip > h2):first-child{display:flex}
 :root .panel > :first-child h2,:root .panel > .mttop h2{margin-top:0;margin-bottom:0}:root .panel > .mttop h2{font-size:var(--t-head);margin-right:auto}
@@ -1258,10 +1251,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .cftop{display:flex;align-items:center;gap:var(--s-row)}.cftop > i{width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid var(--item);background:var(--surface);flex:none}[aria-checked="true"] .cftop > i{border:7px solid var(--accent)}.cfyou{margin-left:auto;white-space:nowrap}.cfyou b{font-size:var(--t-head)}
 /* the ? of a card sits at the far right of its header; its box opens below it, as wide as fits */
 .tipbox{white-space:normal}.tipbox a{color:var(--accent)}
-:root .panel > :is(.sphead,.ldhead,.tl-head,.row,h2):first-child:has(.tip){position:relative;padding-right:calc(var(--px) + 34px)}.panel > :first-child h2:has(.tip),.panel > :first-child > div:has(> h2 .tip){position:static}
+:root .panel > :is(.sphead,.tl-head,.row,h2):first-child:has(.tip){position:relative;padding-right:calc(var(--px) + 34px)}.panel > :first-child h2:has(.tip),.panel > :first-child > div:has(> h2 .tip){position:static}
 .panel > :first-child .tip{position:absolute;right:var(--px);top:15px;margin:0;z-index:2}.panel > :first-child .tip[open]{z-index:40}@media (min-width:1000px){.panel > :first-child .tip{top:calc(50% - 11px)}}
 .panel > :first-child .tipbox{left:auto;right:0;width:min(340px,calc(100vw - 68px));box-sizing:border-box}
-@media (max-width:520px){:root .panel:not(.results) > :is(.sphead,.ldhead):first-child:has(.tip){padding-right:var(--px)}.panel:not(.results) > :is(.sphead,.ldhead) > h2{margin-right:34px}}
+@media (max-width:520px){:root .panel:not(.results) > :is(.sphead):first-child:has(.tip){padding-right:var(--px)}.panel:not(.results) > :is(.sphead) > h2{margin-right:34px}}
 @media (max-width:999px){:root .panel > .tl-head:first-child:has(.tip){padding-right:var(--px)}.panel > .tl-head > div:first-child{flex:1 1 100%}}
 .confpick button{grid-template-rows:auto 1fr auto;align-content:stretch}
 @media (min-width:641px) and (max-width:819px){:root header.top nav a,:root header.top nav button{padding-left:9px;padding-right:9px}}
@@ -1299,8 +1292,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root :is(.panel,.cols,.tiles){margin-top:var(--s-edge)}:root .homecol > .panel:first-child,:root .guide .panel,:root .main.side > *{margin-top:0}
 :root :is(.tiles,.cols,.plangrid){gap:var(--s-edge)}:root .homegrid2{gap:var(--s-edge)}:root .homegrid2 > *,:root .homecol > :first-child{margin-top:0}:root :is(.acctgrid,.ggrid,.plangrid){gap:0 var(--s-edge)}
 :root :is(.panel,.spanel){gap:var(--s-row)}:root .session{gap:var(--s-edge)}
-:root :is(.panel,.spanel) > :is(h2,.row,.sphead,.ldhead,.mnav,.mttop):first-child:not(:only-child),:root .spanel > .aip > h2:first-child{margin-bottom:calc(var(--s-edge) - var(--s-row))}:root .session > .nextup:first-child{margin-bottom:0}
-:root :is(.panel,.spanel) > :is(h2,.row,.sphead,.ldhead,.mnav,.mttop):first-child + *{margin-top:0}
+:root :is(.panel,.spanel) > :is(h2,.row,.sphead,.mnav,.mttop):first-child:not(:only-child),:root .spanel > .aip > h2:first-child{margin-bottom:calc(var(--s-edge) - var(--s-row))}:root .session > .nextup:first-child{margin-bottom:0}
+:root :is(.panel,.spanel) > :is(h2,.row,.sphead,.mnav,.mttop):first-child + *{margin-top:0}
 :root .panel > :last-child:not(.pfoot,.tdadd,.mtbar,:only-child){margin-bottom:0}
 :root .panel > p{margin-top:0;margin-bottom:0}
 :root .panel > :is(.feelbox,.feelbox + .gswitch,.gswitch + .eyebrow,.ressub + .ressub,.missbox,.papgrid,.gexhint,.sprog){margin-top:calc(var(--s-sec) - var(--s-row))}:root .panel > :is(.feelbox,.gmembers,.gexhint){margin-bottom:0}:root .panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
@@ -1549,7 +1542,7 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 #main:focus{outline:none}#pgh1[hidden]{display:none}
 .foot{align-items:baseline}.foot a{display:inline-block;padding:4px 0}@media (min-width:901px){.setsec .paprow{grid-template-columns:minmax(0,1fr) 142px 142px 24px}}@media (min-width:521px) and (max-width:900px){.setsec .paprow{grid-template-columns:142px 142px minmax(24px,1fr);align-items:end}.setsec .paprow > button{justify-self:start}.setsec .paprow .pn{grid-column:1/-1;width:100%}.setsec .paprow + .paprow{margin-top:10px}.setsec .paphead{display:none}.setsec .paprow .pd span{display:block;font-size:var(--t-small);color:var(--muted);margin:0 0 3px 2px}}:root .tip > summary{width:26px;height:26px;line-height:24px}:root .hdrmode button{min-width:30px;min-height:28px}
 /* 15A, on trial */
-#track .tkh{display:flex;align-items:center;gap:14px;margin:0}#track .tkh b{font-size:var(--t-title);line-height:1.2}#track .ddtick{width:40px;height:40px;font-size:20px}#track .ddtick.no{background:var(--amber)}
+#track .tkh{display:flex;align-items:center;gap:14px;margin:0}#track .tkh b{font-size:var(--t-title);line-height:1.2}#track .ddtick{width:40px;height:40px;font-size:20px}
 .tkbar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden}.tkbar i{display:block;height:100%;background:var(--accent);border-radius:999px}#track p{margin:0}#track .fvfacts b{font-size:var(--t-title);line-height:1.2}
 @media (max-width:640px){#track .tkh b,#track .fvfacts b{font-size:26px}}
 </style>
@@ -2770,18 +2763,58 @@ function tile(title, sub, st){
     <div class="tnum"><b>${fmtMin(st.done)}</b><span>/ ${fmtMin(st.planned)}</span></div>
     <div class="tbar"><i style="width:${pct}%"></i></div></div>`;
 }
-/* "Am I on track?": the time the plan still has against the time that's still needed (pace()). Being tried out: only with ?try=track in the
-   address, where it stands in for Revision done. */
-const TRY_TRACK = new URLSearchParams(location.search).get('try')==='track';
-function trackHTML(){
-  const p = pace(), need = Math.round(p.need*45/60), cap = Math.round(p.cap/60), spare = cap - need, ok = spare >= 0, all = Object.values(spentBy()).reduce((a, b) => a + b, 0);
-  const st = (n, l) => `<div><b>${n}h</b><span class="small muted">${l}</span></div>`;
-  return `<section class="panel" id="track"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2><span class="small muted">until your last exam on ${esc(fmtShort(p.end))}</span></div>
-    <p class="tkh"><span class="ddtick${ok ? '' : ' no'}" aria-hidden="true">${ok ? '✓' : '!'}</span><b>${ok ? (spare < 5 ? 'Yes, just about' : `Yes, with ${spare} hours to spare`) : `Not yet: about ${-spare} hours short`}</b></p>
-    <div class="tkbar" role="img" aria-label="${ok ? `${Math.round(100*need/Math.max(1, cap))}% of your study time is needed` : 'You need more time than your plan has'}"><i style="width:${Math.min(100, 100*need/Math.max(1, cap))}%"></i></div>
-    <p class="small muted">${ok ? 'The filled part is the time you still need. The rest is spare, for days when life gets in the way.' : 'Add some time on a few days in <a href="#settings">Settings</a>, or the plan leaves out refreshers of your strongest topics first.'}${p.unrated ? ` Includes a guess for ${nTopics(p.unrated)} you haven’t rated yet.` : ''}</p>
-    <div class="fvfacts">${st(cap, 'study time in your plan')}${st(need, 'revision and refreshers still to do')}${st(Math.round(all/6)/10, 'studied so far')}</div></section>`;
+/* "Am I on track?" (Moritz, 31 Dec 2026; it took the place of Revision done). The planner plays the plan through to the last exam (forecast()),
+   past papers included, so the answer is what would really happen: does every topic get revised in time? If not, it says how many do and how
+   much more time would fit the rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't
+   guess. Playing through takes a moment, so it runs after the page is drawn and is remembered until something changes. */
+let trackMemo = {k:'', v:null}, trackT = null;
+const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, S.log.length]);
+  let h = 0; for (let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };
+const trackCards = () => liveSubjects(todayStr()).flatMap(x => x.cards).filter(c => !['off', 'later'].includes(cs(c.id).st));
+function playOut(end, more){   // more: extra minutes on every study day
+  const keep = S;
+  try {
+    if (more){ S = clone(keep); const up = v => v > 0 ? v + more : v; Object.keys(S.settings.week).forEach(d => { S.settings.week[d] = up(S.settings.week[d]); }); (S.settings.periods || []).forEach(p => { p.target = up(p.target); }); if (S.settings.mocks) S.settings.mocks.target = up(S.settings.mocks.target); }
+    const seen = new Set(); let papers = 0;
+    Object.values(forecast(addDays(end, -1))).flat().forEach(n => { if (n.type==='paper') papers += n.mins || 45; else n.cards.forEach(id => seen.add(id)); });
+    return {papers, left: trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id)).length};
+  } finally { S = keep; }
 }
+function trackHTML(){
+  if (!liveSubjects(todayStr()).length) return '';
+  const p = pace(), cards = trackCards(), un = cards.filter(c => cs(c.id).st==='unrated').length;
+  const top = `<section class="panel" id="track"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2><span class="small muted">until your last exam on ${esc(fmtShort(p.end))}</span></div>`;
+  if (!cards.length || un > cards.length/2) return `${top}<p class="tkh"><b>Too early to say</b></p><p class="small muted">${cards.length ? `${un} of your ${nTopics(cards.length)} aren’t rated yet. Once you’ve rated half of them, this shows whether your study time is enough.` : 'This fills in once you’ve rated some topics.'}</p></section>`;
+  const k = trackKey(), v = trackMemo.k===k ? trackMemo.v : null;
+  if (!v || v.more===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackWork(k), 60); }
+  const all = Object.values(spentBy()).reduce((a, b) => a + b, 0), cap = Math.round(p.cap/60), need = Math.round((p.need*45 + (v ? v.papers : 0))/60), spare = cap - need, fits = cards.length - (v ? v.left : 0);
+  const st = (n, l) => `<div><b>${n}</b><span class="small muted">${l}</span></div>`;
+  let head = '<b class="muted">Working it out…</b>', say = '&nbsp;', w = 0, lab = '';
+  if (v && !v.left){
+    w = Math.min(100, 100*need/Math.max(1, cap)); lab = `${Math.round(w)}% of your planned time is needed`;
+    head = `<span class="ddtick" aria-hidden="true">✓</span><b>${spare < 5 ? 'Yes, just about' : `Yes, with ${spare} hours to spare`}</b>`;
+    say = `This assumes you study what you’ve planned. The filled part is the time you still need, past papers included.${spare < 5 ? '' : ' The rest is spare, for days when life gets in the way.'}`;
+  } else if (v){
+    w = 100*fits/cards.length; lab = `${fits} of ${cards.length} topics fit in before your exams`;
+    head = `<b>Enough time for ${fits} of your ${cards.length} topics</b>`;
+    say = `The filled part is what fits in before your exams, past papers included. In each subject the weakest topics come first, so the others are ones you already know better. ${v.more===undefined ? '' : v.more ? `About ${v.more} more minutes on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.'} <a href="#settings" data-setto="times">Change study times</a>`;
+  }
+  return `${top}<p class="tkh" role="status">${head}</p>
+    <div class="tkbar" role="img" aria-label="${lab}"><i style="width:${w.toFixed(1)}%"></i></div>
+    <p class="small muted">${say}${v && un ? ` Includes a guess for ${nTopics(un)} you haven’t rated yet.` : ''}</p>
+    <div class="fvfacts">${st(cap + 'h', 'study time in your plan')}${st(v ? need + 'h' : '–', 'revision, refreshers and past papers to do')}${st(Math.round(all/6)/10 + 'h', 'studied so far')}</div></section>`;
+}
+function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
+  if (!document.getElementById('track') || trackKey()!==k) return;
+  const show = v => { trackMemo = {k, v}; const el = document.getElementById('track'); if (el) el.outerHTML = trackHTML(); clearTimeout(trackT); }, end = pace().end;
+  let v = trackMemo.k===k ? trackMemo.v : null;
+  if (!v){ v = playOut(end, 0); if (!v.left) v.more = 0; show(v); if (!v.left) return; }
+  const next = (m, best) => { if (!document.getElementById('track') || trackKey()!==k) return; const ok = !playOut(end, m).left;   // 60, then 30, then 15 or 45
+    if (ok) best = m; const n = m===60 ? (ok ? 30 : 0) : m===30 ? (ok ? 15 : 45) : 0;
+    if (n) trackT = setTimeout(() => next(n, best), 60); else show({...v, more: best}); };
+  trackT = setTimeout(() => next(60, 0), 60);
+}
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#view [data-setto]'); if (!t) return; e.preventDefault(); setSec = t.dataset.setto; location.hash = '#settings'; });
 let monthOffset = 0;
 /* The four tiles above the calendar follow the month shown. This month: today, this week, this month, whole project.
    Another month: its school days, its weekends and holidays, the month itself, and the whole project. */
@@ -3117,7 +3150,7 @@ function renderHome(){
   const greenPts = CURRICULUM.reduce((a,sb) => a + sb.cards.reduce((b,c) => b + (cs(c.id).st==='off' ? 0 : c.p.filter((_,i) => { const v = ptLvl(c,i); return v!=null && v<=1.5; }).length), 0), 0);
   const weekAgo = addDays(today,-6);
   const toMocks = s.mocks ? diff(today, s.mocks.from) : -1; const firstExam = Object.values(s.exams).sort()[0];
-  $('#view').innerHTML = `${tilesHTML()}${TRY_TRACK ? trackHTML() : ''}
+  $('#view').innerHTML = `${tilesHTML()}${trackHTML()}
   <div class="homegrid2">
     ${monthPanel(today)}
     <div class="homecol">
@@ -3127,7 +3160,6 @@ function renderHome(){
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
         return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
       <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
-    ${TRY_TRACK ? '' : learnPanel()}
     </div>
   </div>
   ${resultsHTML()}
@@ -4591,37 +4623,9 @@ function spentBy(){
     const ids = (l.c||[]).filter(id => CARD[id]); ids.forEach(id => { const sid = CARD[id].sid; out[sid] = (out[sid]||0) + m/ids.length; }); });
   return out;
 }
-/* "Learning done" panel: two tabs. By subject: learned % and hours spent. Time split: a pie of the time spent, 100% = all of it. */
-let ldTab = 'subj'; try { if (localStorage.getItem('gcse-ld-tab')==='pie') ldTab = 'pie'; } catch(e){}
-const PIE_COLS = ['#5aa9ff','#c6f432','#ff9f43','#b78cff','#2dd4bf','#f472b6','#facc15','#fb7185','#94a3b8','#38bdf8','#a3e635','#e879f9'];
-function learnPanel(){
-  const sp = spentBy(), total = Object.values(sp).reduce((a, b) => a + b, 0);
-  const tabs = `<div class="seg ldtabs" role="group" aria-label="Show">${[['subj','By subject'],['pie','Time split']].map(([k,l]) => `<button type="button" data-ldtab="${k}" aria-pressed="${ldTab===k}">${l}</button>`).join('')}</div>`;
-  const tip = tipHTML('What does this show?', '<p><b>The percentage</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated. It doesn’t start at 0: a topic you already rated strong needs less time, so part of it counts as done. A subject shows a figure once at least half of it is rated.</p><p><b>The hours</b> are the time you actually studied each subject, from your finished sessions. A session on topics from two subjects counts half for each.</p><p><b>Time split</b> shows how all the time you’ve spent is shared between your subjects.</p>');
-  let body;
-  if (ldTab==='pie'){
-    const rows = CURRICULUM.map((sb, i) => ({sb, m: sp[sb.id]||0, col: PIE_COLS[i % PIE_COLS.length]})).filter(x => x.m > 0).sort((a,b) => b.m - a.m);
-    if (!total) body = '<p class="small muted" style="margin:0">Nothing studied yet. Finish a session and your time shows up here.</p>';
-    else {
-      const R = 80, C = 2*Math.PI*R; let off = 0;
-      const segs = rows.map(x => { const f = x.m/total, len = f*C; const seg = `<circle r="${R}" cx="100" cy="100" fill="none" stroke="${x.col}" stroke-width="40" stroke-dasharray="${Math.max(0, len - (rows.length > 1 ? 1.5 : 0))} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"><title>${esc(x.sb.name)}: ${Math.round(100*f)}%, ${fmtMin(x.m)}</title></circle>`; off += len; return seg; }).join('');
-      body = `<div class="ldpie"><svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Time spent per subject">${segs}
-          <text x="100" y="98" text-anchor="middle" class="pietot">${(Math.round(total/6)/10)}h</text><text x="100" y="118" text-anchor="middle" class="pielbl">in total</text></svg>
-        <ul class="pieleg">${rows.map(x => `<li><i style="background:${x.col}"></i><span class="pn">${icon(x.sb.id,15)}${esc(x.sb.name)}</span><b>${Math.round(100*x.m/total)}%</b><span class="muted">${fmtMin(x.m)}</span></li>`).join('')}</ul></div>`;
-    }
-  } else {
-    body = `${(w => `<div class="sp all"><span class="nm">Everything</span>${workBar(w)}<span class="pp"><span>${workHTML(w, 'mid')}<small class="sr"> learned</small></span><span>${spentHTML(total, 'mid')}<small class="sr"> of study</small></span></span></div>`)(workOf(CURRICULUM.flatMap(x => x.cards), true))}
-      <div class="sprog">${CURRICULUM.map(sb => { const w = workOf(sb.cards); return `<a class="sp" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${workBar(w)}<span class="pp"><span>${workHTML(w)}<small class="sr"> learned</small></span><span>${spentHTML(sp[sb.id]||0)}<small class="sr"> of study</small></span></span></a>`; }).join('')}</div>`;
-  }
-  return `<section class="panel" id="ldpanel"><div class="ldhead"><h2>Revision done${tip}</h2>${tabs}</div>${body}</section>`;
-}
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ldtab]'); if (!b) return;
-  ldTab = b.dataset.ldtab; try { localStorage.setItem('gcse-ld-tab', ldTab); } catch(err){}
-  const el = document.getElementById('ldpanel'); if (el) el.outerHTML = learnPanel(); });
 const spentHTML = (m, cls) => `<span class="pct ${cls||''}">${m >= 60 ? (Math.round(m/6)/10) + '<small>h</small>' : Math.round(m||0) + '<small>m</small>'}</span>`;
 const workHTML = (w, cls) => w.pct==null ? `<span class="pct ${cls||''}">–</span>` : pctHTML(w.pct, cls);
 const pctHTML = (v, cls) => `<span class="pct ${cls||''}">${v}<small>%</small></span>`;
-const workBar = w => `<div class="stack">${w.pct==null ? '<i style="width:100%;background:var(--grey)"></i>' : `<i style="width:${w.pct}%;background:#5aa9ff"></i><i style="width:${100-w.pct}%;background:var(--grey)"></i>`}</div>`;   // learning done: behind you (blue) and still to go
 /* colour bars count spec points (the smallest unit), not chunks */
 function ptCounts(cards){
   const k = {l3:0,l25:0,l2:0,l15:0,l1:0,x:0,later:0};
@@ -5243,7 +5247,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-31 01:04';
+const APP_VER = '2026-12-31 01:10';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

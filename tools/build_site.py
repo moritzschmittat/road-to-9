@@ -212,14 +212,14 @@ def home():
     say = lambda a, b, tag='h2': f'<{tag}>{a}<br><span class="hl">{b}</span></{tag}>'
     body = f'''
 <section class="scr side hero1 g0"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner <span style="display:block">By invitation only</span></p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
-  {pic('session', 1980, 1338, "A Road to 9 revision session: the topic, its spec points and the timer", lazy=False)}</section>
+  {pic('session', 1980, 1330, "A Road to 9 revision session: the topic, its spec points and the timer", lazy=False)}</section>
 <section class="scr below g1"><div class="say">{say('Open it.', 'Your week is planned.')}</div>
   {pic('week', 1960, 1240, "The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom")}</section>
 <section class="scr side tall g2"><div class="say">{say('How well do you', 'know it?')}<p>One tap per topic. <br>The weakest come first.</p></div>
   {pic('step-rate', 816, 1218, "Rating a topic in Road to 9 in five colours, from very weak to very strong")}</section>
 <section class="scr line g1"><div class="say">{say('It comes back just before', 'you’d forget it.')}</div>{curve()}</section>
 <section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
-  {pic('stats', 2000, 1278, "Stats in Road to 9: confidence and revision done for each subject")}</section>
+  {pic('stats', 2000, 1260, "Stats in Road to 9: Am I on track, with the answer yes, and confidence for each subject")}</section>
 <section class="scr below off g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
   {pic('topics', 2560, 1624, "Biology in Road to 9: every topic of the course in columns, each spec point in the colour of how well the student knows it", margin=0)}</section>
 <section class="scr side calm g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
@@ -301,7 +301,7 @@ def features():
   <div>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">
-      <li>Revision done: how much of the revising and refreshing is behind you.</li>
+      <li>Am I on track? Your plan played through to the last exam, with a straight answer.</li>
       <li>Confidence: how strong your own ratings are, subject by subject.</li>
       <li>A target grade for each subject: the ones furthest below target get more time.</li>
       <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>

@@ -56,7 +56,7 @@ Built 31 Dec 2026, see SPEC.md 3aa. Before it: branch `backup-before-audit-2026-
 - [x] 4 first visit · 5 dark-to-light colours in Settings · 6 goal line · 7 why this topic · 8 what is missing next to Save · 9 end of the day · 10 back after a break
 - [x] 11 darker month · 13 Settings in six sections · 14 Groups first · 16 subject page closed by default · 17 phone menu at the bottom · 18 keyboard and screen reader
 - [x] 12 From the second subject the rating page starts with the topics; "What do they mean?" opens the explanation (31 Dec).
-- [ ] 15 "Am I on track?" is only behind roadto9.com/app/?try=track#stats until Moritz has tried it. Then: show it to everyone, or take it out.
+- [x] 15 "Am I on track?" for everyone (31 Dec), based on playing the plan through. The Time split pie went with the old card (git: before 31 Dec, learnPanel).
 - [x] Wording: Mute → Not now, Whole project → Since you started, Learning done → Revision done, Set all → Rate all points, Add multi-topic → Add several, Start → Start, 45 min, Skip day → Can't study this day.
 - [x] Wording where there was none: beside Save, after saving, after a break.
 - [x] Visual consistency: button heights 3 (30, 36, 46), corners 4, shadows 3 kinds, named colours, forced CSS rules from 44 to about 30, one strong button per card.
