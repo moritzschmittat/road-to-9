@@ -501,6 +501,15 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ar. One card for every step of a session, and the way between them (31 Dec 2026, version A)
+- **One layout:** the bar has the step on the left (Study, Finish and rate, Finished session) and the subject on the right. Below: headline, section (with "Good at this"), one note, the content, the footer. The same for one topic, a refresher, several topics, a past paper and a finished session. `stepBar()`, `cardHead()`, `rateQ()`.
+- **Points:** one size (16 px), one place, a line above each, the weakest bold in every step. The code column is as wide as the topic's longest code (`--cn`). Rating adds a column of colours on the right (`--lvw`), or a row of them underneath on a narrow card. The exam question takes the place of the note.
+- **Rating is the card itself** (`.session.spanel.rate`), no longer a box of its own. `popPanel` is only for Practise with AI.
+- **Footer:** clock and bar from the start, the main button always last on the right (full width on a phone).
+- **Movement (`cardFrom()`, `cardMove()`):** 0.52 s. Start: the card grows to the full width and pushes the plan off the page, with the gap between them constant; going back lets it in again. Rating: the colours come in from the right and push the text aside. Phone: the plan steps down and fades, the colours open underneath. Every step starts at the top of the page. With reduced motion switched on, or in a hidden tab, there is none. A redraw in the middle shows the end.
+- **Tests:** `step.js` (positions in all steps, gap in every frame, quick clicks, tips); the other tests run with reduced motion.
+- **Pictures:** session, rate, phone (homepage) with `animshots.js` and `animpack.py`; rate, refresher, multirate with `siteshots2.js`.
+
 ### 3aq. Geography uses the picker, the old options box is gone (31 Dec 2026)
 - **What:** AQA 8035: hot deserts or cold environments, two of three UK landscapes, one of food, water and energy. The topics are the same as before; `tools/subjects/s_geog.py` only sets the groups (`optv` 8). What isn't picked leaves the subject instead of being switched off, so it no longer shows up anywhere.
 - **Existing planners:** complete picks carry over. The old box left a group in the plan until it had enough picks, so a group with too few keeps all its topics (`normalise()`), unless they were switched off by hand. The Study page then asks and names the groups with too few and too many (`askOpts()`).

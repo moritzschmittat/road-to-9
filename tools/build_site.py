@@ -295,7 +295,7 @@ def features():
 </div></section>
 
 <section><div class="wrap split flip">
-  {shot('rate', 1980, 2260, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
+  {shot('rate', 1980, 2506, "Rating a topic in Road to 9: each spec point gets one of five levels, with a to-do for the next refresher, a journal line and the minutes actually spent")}
   <div>
     <h2>Rate each topic, and the plan makes sure it sticks</h2>
     <ul class="ticks">

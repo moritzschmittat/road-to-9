@@ -102,8 +102,6 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .ratenote a{color:var(--accent);font-weight:700;text-decoration:none}
 .wkunr{margin-top:var(--s-row);padding:10px 14px;border:1.5px solid var(--accent);border-radius:var(--btn-r);font-size:var(--t-small);color:var(--muted);line-height:1.5}.wkunr b{color:var(--ink)}.wkunr a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
 .torate{color:var(--accent);font-weight:700}
-.session .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-row)}
-.session .toprow .trr{flex-shrink:0;max-width:48%;display:grid;justify-items:end;gap:4px;margin-top:4px;text-align:right}
 .mates{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:2px var(--s-close);font-size:var(--t-small);color:var(--ink);cursor:help}
 .mates:empty{display:none}.mates .ml{font-size:var(--t-small);font-weight:700;color:var(--muted)}
 .mcard > .mates{justify-content:flex-start;margin:-2px 0 4px}
@@ -977,7 +975,6 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .spanel .rategrid.one > .rateitem{background:none;padding:0}   /* one topic: no grey box inside the blue one; several keep a box each */
 @media (max-width:600px){.spanel{padding:14px}}
 .session > *{transition:opacity .15s ease,filter .15s ease}
-.session.dim > :not(.sbtns):not(.spanel):not(.nextup){opacity:.35;filter:grayscale(1)}
 @media (prefers-reduced-motion:reduce){.session > *{transition:none}}
 .session .rategrid{margin:0}
 .rateitem .minsrow{margin-top:4px}
@@ -1242,12 +1239,10 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
    --s-close: belongs together (a label and its field) · --s-row: rows of one list · --s-edge: to the edge of a card · --s-sec: between sections.
    Everywhere in the app since 30 Dec 2026; 1 to 5 px only inside one item. New things use these, not a number of their own. */
 :root{--s-close:8px;--s-row:12px;--s-edge:20px;--s-sec:28px}
-:root .spanel:has(.pfoot #rateclose){gap:var(--s-row)}:root .spanel .rategrid.one > .rateitem{gap:0}
-:root .spanel .rategrid .allsq{padding-bottom:var(--s-row);margin-bottom:var(--s-row)}:root .spanel .rategrid .points{gap:var(--s-row)}
+:root .spanel .rategrid.one > .rateitem{gap:0}
 :root .spanel :is(.jbox,.todobox){gap:var(--s-close);margin:var(--s-sec) 0 0}:root .spanel .minsrow,:root .rateitem .minsrow{margin:var(--s-sec) 0 0}
 :root .spanel > :is(.jbox,.minsrow){margin-top:calc(var(--s-sec) - var(--s-row))}
 :root .spanel .rategrid:not(.one) > .rateitem{gap:0}:root .spanel .rategrid:not(.one) > .rateitem > .eyebrow{margin-bottom:var(--s-row)}:root .spanel .rategrid:not(.one) > .rateitem > .jbox:first-child{margin-top:0}
-:root .spanel:has(.pfoot #rateclose) > .pfoot{margin-top:calc(var(--s-edge) - var(--s-row))}:root .spanel:has(.pfoot #rateclose) > h2:first-child{margin-bottom:calc(var(--s-edge) - var(--s-row))}
 /* cards: 20 between them in every direction, 20 from the title and to the edge; 28 between the sections of a card, 12 inside one */
 :root :is(.panel,.cols,.tiles){margin-top:var(--s-edge)}:root .homecol > .panel:first-child,:root .main.side > *{margin-top:0}
 :root :is(.tiles,.cols,.plangrid){gap:var(--s-edge)}:root .homegrid2{gap:var(--s-edge)}:root .homegrid2 > *,:root .homecol > :first-child{margin-top:0}:root :is(.acctgrid,.ggrid,.plangrid){gap:0 var(--s-edge)}
@@ -1368,10 +1363,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .session > .sbtns{position:sticky;bottom:var(--navh,0px);z-index:3}@media (min-width:641px){:root .spanel > .pfoot,:root .spanel .mtfoot,:root .popwrap .spanel .pfoot{position:sticky;bottom:0;z-index:3}}
 :root .session .sbtns .btn.tabbtn{padding:10px 14px}:root .session .sbtns .btn.primary{display:inline-flex;align-items:center;gap:9px;padding:10px 20px}
 /* a session is running: only the topic, with clock and buttons in the card's footer */
-.main.focus{display:grid;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box;gap:var(--s-edge);margin:0;min-width:0}.main.focus > .popwrap{margin:0}.main.rating > .session{display:none}
+.main.focus{display:grid;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box;gap:var(--s-edge);margin:0;min-width:0}.main.focus > .popwrap{margin:0}
 .session > .nextup > h2{font:inherit;font-weight:700;letter-spacing:inherit;margin:0}.session > .nextup > .btn{margin-left:auto}
-.main.focus .session .points.few li{font-size:var(--t-head);line-height:1.4}.main.focus .session .points.few{gap:14px}.main.focus .session .points.few .code{font-size:var(--t-text)}.main.focus .session .points.few .rag{margin-top:8px}
-@media (max-width:640px){.main.focus .session .points.few li{font-size:18px}.main.focus .session .points.few .rag{margin-top:6px}}
 .sbtns.run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-row) var(--s-edge)}
 :root .sbtns.run > .timer{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:14px;background:none;border:0;padding:0;border-radius:0}.sbtns.run .clock{font-size:var(--t-title);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.sbtns.run .bar{flex:1 1 80px;margin:0}.sbtns.run .tlabel{white-space:nowrap;font-size:var(--t-small);color:var(--muted)}.sbtns.run .timer.done .tlabel{color:var(--lv1);font-weight:700}:root[data-theme="dark"] .sbtns.run .timer.done .tlabel{color:#7fdca5}
 .sbtns.run .timer.brk .tlabel{white-space:normal}
@@ -1381,20 +1374,19 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
  .rbtns{width:100%}.rbtns #tpause,.rbtns #tbrend{order:-2}.rbtns .btn.primary{order:-1;flex:4 1 60%!important}.sbtns.run .clock{font-size:26px}}
 :root .main.side .session > .row.sbtns{padding-right:var(--px)}
 /* rating: every colour has its name; the squares of each point stand below them */
-.rtopic{display:inline-flex;align-items:center;gap:var(--s-close);margin-left:auto;font-size:var(--t-text);font-weight:700;color:var(--accent);text-align:right}.spanel > h2:first-child{flex-wrap:wrap;gap:2px var(--s-row)}
+.spanel > h2:first-child{flex-wrap:wrap;gap:2px var(--s-row)}
 .pr button{opacity:1;background:color-mix(in srgb,var(--c) var(--lvmix),var(--surface));box-shadow:inset 0 0 0 1px var(--lvline)}.pr button:hover{opacity:1;background:color-mix(in srgb,var(--c) 65%,var(--surface))}.pr button[aria-pressed="true"]{background:var(--c);outline:3px solid var(--ink);outline-offset:-1px}
 .rategrid{--lvw:min(475px,52%)}
 :root .rategrid .pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;justify-items:center}
 :root .rategrid .points li.rated .pr button{width:40px;height:34px;border-radius:var(--btn-r)}
-:root .rategrid .points{gap:0}:root .rategrid .points li.rated{grid-template-columns:auto 58px minmax(0,1fr) var(--lvw);align-items:center;padding:10px;border-top:1px solid var(--line);margin:0}.rategrid .points li.rated > span{align-self:start}.rategrid .points li.rated > .rag{margin-top:5px}
-:root .rategrid .allrow.allsq{display:grid;grid-template-columns:minmax(0,1fr) var(--lvw);gap:var(--s-row);padding:0 10px 14px;margin:0;border:0}
+:root .rategrid .allrow.allsq{display:grid;grid-template-columns:minmax(0,1fr) var(--lvw);gap:var(--s-row);padding:0 0 14px;margin:0;border:0}
 :root .rategrid .allsq .pr .lvb{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:46px;display:grid;place-items:center;text-align:center;padding:2px 4px;border-radius:var(--btn-r);font-size:var(--t-small);font-weight:700;line-height:1.2;color:var(--ink);background:color-mix(in srgb,var(--c) var(--lvmixb),var(--surface));border:1px solid var(--lvline)}
 :root .rategrid .allsq .pr .lvb:hover{background:color-mix(in srgb,var(--c) 45%,var(--surface))}:root .rategrid .allsq .pr .lvb[aria-pressed="true"]{background:var(--c);color:var(--ci)}:root .rategrid .allsq .pr .lvb:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .points li.miss,.mtr.miss{background:var(--accent-soft);border-radius:var(--r-item);outline:2px solid var(--accent);outline-offset:-2px}
 .savemsg{margin-left:auto;font-size:var(--t-small);font-weight:700;color:var(--muted)}:root .pfoot{align-items:center}
 :root .btn.primary.notyet{background:var(--box);border-color:var(--item)!important;color:var(--muted);box-shadow:none}
 @container (max-width:640px){
- :root .rategrid .points li.rated{grid-template-columns:auto auto minmax(0,1fr);padding:12px 8px;margin:0 -8px}:root .rategrid .points li.rated .pr{grid-column:1/-1}:root .rategrid .points li.rated .pr button{width:100%;height:40px}
+ :root .rategrid .points li.rated .pr button{width:100%;height:40px}
  :root .rategrid .allrow.allsq{grid-template-columns:minmax(0,1fr);padding:0 0 12px}:root .rategrid .allsq .pr .lvb{font-size:13px;padding:2px 1px}
 }
 /* phones: what is missing and Save stay in view above the menu; closing without saving comes after the last point */
@@ -1479,7 +1471,6 @@ nav a svg{display:none}
 :root{--bh-xs:30px;--bh-s:36px;--bh:46px}
 :root .btn:not(.small){min-height:var(--bh);padding-block:9px}:root .btn.small{min-height:var(--bh-s);padding-block:4px}:root .tdact .btn.small{min-height:var(--bh-xs);padding-block:2px}
 a.btn{display:inline-flex;align-items:center;justify-content:center}
-@media (max-width:640px){:root .session .toprow{flex-wrap:wrap;justify-content:space-between}:root .session .toprow .topic{flex:0 1 auto;max-width:100%}:root .session .toprow .trr{margin-left:0;text-align:left;justify-items:start}}
 :root :is(.chf button,.feelpick button,.wk-ov){box-sizing:border-box}:root .chf button{min-height:var(--bh-s)}:root .feelpick button{min-height:var(--bh)}:root .wk-ov{min-height:var(--bh-xs)}
 :root .seg.wkzoom{border-radius:var(--btn-r)}
 .bch-h[aria-expanded="true"] > .small{visibility:hidden}   /* the date stands right below when a topic is open */
@@ -1503,6 +1494,28 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 #track .tkh{display:flex;align-items:center;gap:14px;margin:0}#track .tkh b{font-size:var(--t-title);line-height:1.2}#track .ddtick{width:40px;height:40px;font-size:20px}
 .tkbar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden}.tkbar i{display:block;height:100%;background:var(--accent);border-radius:999px}#track p{margin:0}#track .fvfacts b{font-size:var(--t-title);line-height:1.2}
 @media (max-width:640px){#track .tkh b,#track .fvfacts b{font-size:26px}}
+/* ---------- one card for every step of a session (31 Dec 2026) ----------
+   Bar: step left, subject right. Then headline, section, note, content, footer. The points have one size, one place and one line each in all steps;
+   rating only adds a column of colours on the right (--lvw), or a row of them underneath on a narrow card. */
+:root .session > .nextup:first-child{flex-wrap:nowrap}.session > .nextup > .step{white-space:nowrap}.session > .nextup > .subj{margin-left:auto;font-size:var(--t-text);text-align:right}
+.session .secrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+:root .session.spanel{gap:var(--s-edge)}:root .session.spanel > .nextup:first-child:not(:only-child){margin-bottom:0}:root .session.spanel > .pfoot{margin-top:0}
+:root .session.spanel .topic{font-size:var(--t-title)}@media (max-width:640px){:root .session.spanel .topic{font-size:26px}}
+:root .session > div > .points,:root .rategrid .points,:root .session > .points{display:block}
+:root .session :is(div,section) > .points > li,:root .session > .points > li{--cw:clamp(44px,calc(var(--cn,4)*8.6px),118px);display:grid;grid-template-columns:12px var(--cw) minmax(0,1fr);gap:0 var(--s-row);align-items:start;margin:0;padding:11px 0;border-top:1px solid var(--line);font-size:var(--t-text);line-height:24px}
+:root .session .rategrid .points > li.rated{grid-template-columns:12px var(--cw) minmax(0,1fr) var(--lvw)}
+:root .session .points > li > span:not(.rag):not(.dsq){padding:5px 0;margin:0;font-size:inherit;line-height:inherit}:root .session .points > li > .code{font-size:var(--t-small);overflow-wrap:anywhere}:root .session .points > li > .rag{margin:11px 0 0}
+:root .session .points > li > .pr{align-self:center}
+:root .session .points > li.miss{margin:0 -10px;padding-left:10px;padding-right:10px}
+:root .session .dpts > li{grid-template-columns:auto var(--cw) minmax(0,1fr)}:root .session .dpts > li > .dsq{margin-top:5px}
+@container (max-width:640px){:root .session .rategrid .points > li.rated{grid-template-columns:12px var(--cw) minmax(0,1fr);padding-bottom:14px}:root .session .rategrid .points > li.rated > .pr{grid-column:1/-1;margin-top:8px}}
+@media (min-width:1000px){:root .main.side .sbtns.pre{column-gap:16px}:root .main.side .sbtns.pre > .timer{flex-basis:200px}:root .main.side .sbtns.pre .bar{flex-basis:24px}}@media (max-width:640px){:root .sbtns.pre .rbtns .btn.primary{flex:1 1 100%!important}}
+/* the card on its way from one step to the next (cardMove) */
+html.cardmove{overflow-x:clip}
+:root .session.cmove{position:relative;overflow:clip;display:flex;flex-direction:column;justify-self:start;align-self:start;min-width:0;max-width:none}:root .session.cmove > *{flex:none}
+:root .session.cmove > :is(.sbtns,.pfoot):last-child{position:absolute!important;left:0;right:0;margin:0!important}
+:root .cmove .allsq{overflow-y:clip}:root .cmove .rategrid :is(.points > li.rated > .pr,.allsq > .pr){width:var(--lvend,100%)}
+.cghost{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;z-index:1}.cghost > *{width:100%!important;height:100%!important;box-sizing:border-box;margin:0!important}
 </style>
 </head>
 <body>
@@ -2402,12 +2415,11 @@ function doneHTML(l){
     if (res && (res.got != null || res.g)) body = `<div class="dres"><b>${[res.p, res.got != null ? `${res.got}${res.max ? ' out of ' + res.max : ''}` : '', res.g ? 'Grade ' + res.g : ''].filter(Boolean).map(esc).join(' · ')}</b></div>`; }
   else if (one){ const p = ptsAround(l, c.id), known = p.b && !l.multi;
     body = `<div class="dres">${ch(c.id)}<span class="muted">${back(c.id)}</span></div>
-      ${c.p.length ? `<ul class="points dpts">${c.p.map((x, i) => `<li><span class="dsq">${known ? sq(p.b[i]) + '<span class="arr" aria-label="then">→</span>' : ''}${sq(p.a[i])}</span><span class="code">${esc(x.c)}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>` : ''}`; }
+      ${c.p.length ? `<ul class="points dpts" style="--cn:${Math.max(...c.p.map(x => x.c.length))}">${c.p.map((x, i) => `<li><span class="dsq">${known ? sq(p.b[i]) + '<span class="arr" aria-label="then">→</span>' : ''}${sq(p.a[i])}</span><span class="code">${esc(x.c)}</span><span>${esc(x.t)}</span></li>`).join('')}</ul>` : ''}`; }
   else body = `<ul class="dtops">${ids.map(id => `<li><b>${code(id)}${esc(CARD[id].n)}</b>${ch(id)}<span class="muted">${back(id)}</span></li>`).join('')}</ul>`;
   const note = l.at && S.notes[l.at];
-  return `<section class="session dview">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">${l.t==='paper' ? 'Past paper' : one ? esc(c.n) : nTopics(ids.length)}</h2><div class="trr"><div class="subj">${icon(sb.id,18)}${esc(sb.name)}</div></div></div>
-    <div class="sec">${esc(when)}</div></div>${body}${note ? `<div class="jlast"><div class="jbox jread"><span class="eyebrow">Journal</span><p>${esc(note)}</p></div></div>` : ''}
-    ${current && (timerOpen() || onBreak()) ? `<div class="row sbtns run one">${timerHTML()}<div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Back to ${esc(current.type==='paper' ? 'the past paper' : current.multi ? 'your session' : CARD[current.cards[0]].n)}</button></div></div>` : '<div class="row sbtns"><button type="button" class="btn tabbtn" data-doneback="1">Close</button></div>'}</section>`;
+  return `<section class="session dview">${stepBar('Finished session', sb.id)}${cardHead(l.t==='paper' ? 'Past paper' : one ? esc(c.n) : nTopics(ids.length), esc(when))}${body}${note ? `<div class="jlast"><div class="jbox jread"><span class="eyebrow">Journal</span><p>${esc(note)}</p></div></div>` : ''}
+    ${current && (timerOpen() || onBreak()) ? `<div class="row sbtns run one">${timerHTML()}<div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Back to ${esc(current.type==='paper' ? 'the past paper' : current.multi ? 'your session' : CARD[current.cards[0]].n)}</button></div></div>` : '<div class="row sbtns run pre"><div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Close</button></div></div>'}</section>`;
 }
 // Mute and Can't study today: opened from the plan
 function planPanelHTML(){
@@ -3375,13 +3387,13 @@ document.addEventListener('keydown', e => { if (e.key!=='Escape' || !current || 
 function pointsHTML(c, opts){
   opts = opts || {};
   const lv = c.p.map((p,i) => opts.pick && opts.pick[pk(c.id,i)]!=null ? opts.pick[pk(c.id,i)] : ptLvl(c,i));
-  const worst = Math.max(0, ...lv.map(v => v||0));
-  return `<ul class="points${c.p.length <= 6 ? ' few' : ''}">`+c.p.map((p,i) => {
+  const was = c.p.map((_, i) => ptLvl(c, i)), worst = Math.max(0, ...was.map(v => v||0));   // the weakest before this session: bold in every step
+  return `<ul class="points" style="--cn:${Math.max(...c.p.map(p => p.c.length))}">`+c.p.map((p,i) => {
     const pv = opts.pick ? opts.pick[pk(c.id,i)] : undefined;
     const on = v => opts.live ? snap(lv[i])===v : pv===v;
     const ctl = opts.rate ? `<div class="pr" data-k="${pk(c.id,i)}" role="group" aria-label="Rate ${esc(p.c)}">
         ${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-v="${v}" aria-pressed="${on(v)}" aria-label="${LVNAME[v]}" title="${LVNAME[v]}"></button>`).join('')}</div>` : '';
-    return `<li class="${opts.rate?'rated ':''}${opts.rate && opts.pick && opts.miss && pv==null ? 'miss ' : ''}${!opts.rate && lv[i] && lv[i]===worst && worst>=2.5 ? 'focus':''}"><span class="rag ${lvClass(lv[i])}" title="${lv[i]==null?'Not rated':LVNAME[snap(lv[i])]}"></span><span class="code">${esc(p.c)}</span><span>${esc(p.t)}</span>${ctl}</li>`;
+    return `<li class="${opts.rate?'rated ':''}${opts.rate && opts.pick && opts.miss && pv==null ? 'miss ' : ''}${was[i] && was[i]===worst && worst>=2.5 ? 'focus':''}"><span class="rag ${lvClass(lv[i])}" title="${lv[i]==null?'Not rated':LVNAME[snap(lv[i])]}"></span><span class="code">${esc(p.c)}</span><span>${esc(p.t)}</span>${ctl}</li>`;
   }).join('')+'</ul>';
 }
 
@@ -3520,7 +3532,7 @@ function whyHTML(){
   else if (targetFactor(c.sid) > 1){ a = `${sub} gets more time.`; b = ' Your last result was below your target grade.'; }
   else if (x.lvl >= 2.5) a = `One of your weakest topics in ${sub}.`;
   else { a = 'New in your plan.'; b = x.lvl!=null ? ` You rated it ${LVNAME[snap(x.lvl)]} at the start.` : ''; }
-  return `<p class="why"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.600v.1"/></svg><span><b>${a}</b>${b}</span></p>`;
+  return `<p class="why">${INFOSVG}<span><b>${a}</b>${b}</span></p>`;
 }
 function renderNext(){
   const today = todayStr(); const info = dayInfo(today); const done = doneOn(today);
@@ -3568,14 +3580,67 @@ function renderNext(){
   if (mt) mt.cur = current;   // the plan may just have opened its first session
   planToday(info);
   const list = todayListHTML(), focus = focusOn();   // the list is always worked out: its rows are what the plan can open
-  if (focus) html = html.replace('<div class="main side">', `<div class="main focus${TAB()==='rate' && popPanel ? ' rating' : ''}">`);
+  if (focus) html = html.replace('<div class="main side">', `<div class="main focus${TAB()==='rate' ? ' rating' : ''}">`);
   if (isBack()) html = html.replace('<div class="cols">', backHTML() + '<div class="cols hasback">');
   else if (!focus){ const ask = bookAskHTML(); if (ask) html = html.replace('<div class="cols">', ask + '<div class="cols hasback">'); }
   if (!focus && !calView && !dayDone) html = html.replace(/<div class="cols( hasback)?">/, m => goalHTML(info) + m);
   html += (focus ? '' : list) + (popPanel && !mt ? `<div class="popwrap fs">${popPanel}</div>` : '') + planPanelHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
-  $('#view').innerHTML = html;
+  const from = cardFrom(); $('#view').innerHTML = html;
   { const l = document.querySelector('#view .tdl'); if (l) l.scrollTop = tdlY; }
-  bindNext();
+  bindNext(); cardMove(from);
+}
+
+/* ---------- from one step to the next ----------
+   The card you study in is the same card in every step, so it moves there instead of jumping. Before you start it stands beside the plan; with the timer
+   running it grows to the full width and its edge pushes the plan off the page (same distance, time and curve, so the gap between them never changes);
+   going back lets the plan in again. For the rating the colours come in from the right and push the text of the points aside; on a narrow card they open
+   underneath. All of it is worked out from where things were before drawing and where they are after it: a redraw in the middle simply shows the end. */
+const CARDMS = 520, CARDEASE = 'cubic-bezier(.45,0,.15,1)', CARDFOOT = ':scope > :is(.sbtns,.pfoot):last-child';
+try { CSS.registerProperty({name:'--lvw', syntax:'<length-percentage>', inherits:true, initialValue:'475px'}); } catch(e){}   // so the column of colours can grow
+let cardEnd = null;
+const cardStep = m => !m ? '' : m.classList.contains('rating') ? 'rate' : m.classList.contains('focus') ? 'run' : 'plan';
+const cardIds = () => current ? [current.type, current.sid, ...(current.cards||[])].join() : '';
+function cardFrom(){   // just before a page is drawn: where the card, the plan and the goal line are
+  const m = document.querySelector('#view .main'), el = m && m.querySelector(':scope > .session:not(.firstv)');
+  if (!el || calView || document.hidden || !el.animate || matchMedia('(prefers-reduced-motion:reduce)').matches){ if (cardEnd) cardEnd(); return null; }
+  const box = e => { if (!e) return null; const r = e.getBoundingClientRect(); return {node:e, x:r.left, y:r.top, w:r.width, h:r.height}; }, rg = el.querySelector('.rategrid .points > li > .pr'), l = m.querySelector('.tdl'), ft = el.querySelector(CARDFOOT);
+  const f = {step:cardStep(m), ids:cardFrom.ids, up: ft ? Math.max(0, el.getBoundingClientRect().bottom - ft.getBoundingClientRect().bottom) : 0, note:!!el.querySelector('.why'), jour:!!el.querySelector('.jbox'), card:box(el), plan:box(m.querySelector(':scope > .todayl')), goal:box(document.querySelector('#view .goal')), lv: rg ? rg.getBoundingClientRect().width : 0, tdl: l ? l.scrollTop : 0};
+  if (cardEnd) cardEnd();   // still on its way: go on from where it is now
+  return f;
+}
+function cardMove(f){
+  const m = document.querySelector('#view .main'), el = m && m.querySelector(':scope > .session:not(.firstv)'), ids = cardIds(), same = f && f.ids===ids; cardFrom.ids = ids;
+  if (!f || !el || cardStep(m)===f.step) return;
+  window.scrollTo(0, 0);   // every step starts at the top; the way there is part of the movement
+  const to = cardStep(m), r = el.getBoundingClientRect(), dx = r.width - f.card.w, o = {duration:CARDMS, easing:CARDEASE, fill:'both'}, list = [], wide = matchMedia('(min-width:1000px)').matches;
+  const go = (e, k, t) => { if (e) list.push(e.animate(k, Object.assign({}, o, t))); }, all = q => [...el.querySelectorAll(q)];
+  const foot = el.querySelector(CARDFOOT), up = foot ? Math.max(0, r.bottom - foot.getBoundingClientRect().bottom) : 0;   // a long card: its footer stays in view
+  const plan = m.querySelector(':scope > .todayl'), goal = document.querySelector('#view .goal'), ghosts = [];
+  const ghost = (b, cls, k, t) => { const w = document.createElement('div'); w.className = cls + ' cghost'; w.setAttribute('aria-hidden', 'true'); w.inert = true; b.node.removeAttribute('id'); b.node.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+    w.style.cssText = `left:${b.x + scrollX}px;top:${b.y + scrollY}px;width:${b.w}px;height:${b.h}px`; w.append(b.node); document.body.append(w); const l = b.node.querySelector('.tdl'); if (l) l.scrollTop = f.tdl; ghosts.push(w); go(w, k, t); };
+  // the colours, measured before anything moves
+  const pr = to==='rate' ? el.querySelector('.rategrid .points > li > .pr') : null, prw = pr ? pr.getBoundingClientRect() : null, beside = pr && prw.top < pr.parentNode.getBoundingClientRect().bottom - prw.height - 4 && prw.left > r.left + r.width / 3;
+  const allsq = pr && el.querySelector('.rategrid .allsq'), ah = allsq ? allsq.getBoundingClientRect().height : 0, ph = pr ? prw.height : 0;
+  document.documentElement.classList.add('cardmove'); el.classList.add('cmove'); if (beside) el.style.setProperty('--lvend', prw.width + 'px');
+  go(el, [{width:f.card.w + 'px', height:f.card.h + 'px', transform:`translate(${f.card.x - r.left}px,${f.card.y - r.top}px)`}, {width:r.width + 'px', height:r.height + 'px', transform:'none'}]);
+  if (foot) go(foot, [{bottom:f.up + 'px'}, {bottom:up + 'px'}]);
+  // the plan: pushed out to the right, or let back in; where it stands below the card (a phone) it steps down and fades
+  if (f.plan && !plan) wide ? ghost(f.plan, 'main side', [{transform:'none', opacity:1}, {opacity:1, offset:.45}, {transform:`translateX(${dx}px)`, opacity:0}]) : ghost(f.plan, 'main side', [{transform:'none', opacity:1}, {transform:'translateY(28px)', opacity:0}], {duration:240});
+  if (plan && !f.plan) go(plan, wide && dx < 0 ? [{transform:`translateX(${-dx}px)`, opacity:0}, {opacity:1, offset:.55}, {transform:'none', opacity:1}] : [{transform:'translateY(28px)', opacity:0}, {transform:'none', opacity:1}]);
+  if (f.goal && !goal) ghost(f.goal, '', [{opacity:1}, {opacity:0}], {duration:180}); if (goal && !f.goal) go(goal, [{opacity:0}, {opacity:1}]);
+  const show = (e, wait) => go(e, [{opacity:0}, {opacity:1}], {duration:CARDMS * .6, delay:wait || 0, easing:'ease-out'});
+  if (to==='rate' || f.step==='rate'){ const y = el.querySelector('.why'); show(el.querySelector('.step')); if (y) f.note ? [...y.children].forEach(e => show(e)) : show(y); if (foot) [...foot.children].forEach(e => show(e)); }   // the note's box stays, its words change
+  if (pr){
+    if (beside) go(el.querySelector('.rategrid'), [{'--lvw':'0px'}, {'--lvw':prw.width + 'px'}]);
+    else all('.rategrid .points > li > .pr').forEach(e => go(e, [{height:'0px', marginTop:'0px', opacity:0}, {height:ph + 'px', opacity:1}]));
+    all('.rategrid .points .pr,.rategrid .allsq .pr').forEach(e => { if (beside) show(e); });
+    if (allsq) go(allsq, [{height:'0px', paddingBottom:'0px', opacity:0}, {height:ah + 'px', opacity:1}]);
+    all('.rategrid :is(.jbox,.todobox,.minsrow)').forEach(e => { if (!(f.jour && e.matches('.jbox'))) show(e, CARDMS * .3); });
+  } else if (to==='rate') [...el.children].forEach(e => { if (!e.matches('.nextup,.head,.why,.pfoot')) show(e, 80); });
+  else if (f.step==='rate' && same && f.lv && wide) all('.points').forEach(e => go(e, [{paddingRight:f.lv + 12 + 'px'}, {paddingRight:'0px'}]));   // the text takes its room back
+  else if (!same) [...el.children].forEach(e => { if (!e.matches('.nextup,.sbtns')) show(e); });   // another topic
+  const end = cardEnd = () => { if (cardEnd !== end) return; cardEnd = null; clearTimeout(t); list.forEach(a => a.cancel()); ghosts.forEach(g => g.remove()); el.classList.remove('cmove'); el.style.removeProperty('--lvend'); document.documentElement.classList.remove('cardmove'); if (typeof gtip !== 'undefined' && gtip != null) placeTip(); };
+  const t = setTimeout(end, CARDMS + 40);
 }
 
 /* Where each subject's past papers and mark schemes are (the exam board's own pages) */
@@ -3648,8 +3713,7 @@ const PAPER_HOW = `<details class="howto"><summary title="How to do a past-paper
 function paperHTML(){
   const cur = current;
   const subj = SUBJ[current.sid];
-  return `<section class="session ${sessCls()}">${STUDY_H}<div class="head">
-    <div class="toprow"><h2 class="topic">Past paper</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div></div></div><div class="sec">${esc(subj.board)}</div></div>
+  return `<section class="session ${sessCls()}">${stepBar('Study', subj.id)}${cardHead('Past paper', esc(subj.board))}
     <p class="small" style="margin:0">${pastOf(subj.id) ? `${ppLink(subj.id)} and mark schemes (opens the exam board’s site). ` : ''}<a href="#study-${subj.id}">Your ${esc(subj.name)} topics</a></p>
     <div class="pmarks"><div class="eyebrow">After marking</div>
       <div class="resgrid"><label><span class="small muted">Paper</span><select id="pp_p"><option value="">Whole subject</option>${(S.settings.papers[subj.id]||[]).map(q => `<option ${cur.pp && cur.pp.p===q.n ? 'selected' : ''}>${esc(q.n)}</option>`).join('')}</select></label>
@@ -3659,7 +3723,7 @@ function paperHTML(){
     <details class="mocksub"><summary>Which topics cost you marks?</summary>${lostListHTML(subj, 'data-plost')}</details>
     <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Paper 1 2023, 61/80, lost marks on enzymes and osmosis">${esc(cur.note||'')}</textarea></label>
     ${minsRowHTML()}
-    ${sessButtons([], true, PAPER_HOW)}</section>`;
+    ${sessButtons(true)}</section>`;
 }
 
 function sessionHTML(){
@@ -3678,15 +3742,13 @@ function sessionHTML(){
           <p class="muted">Tap a colour. A quick guess is fine: you rate each point after the session.</p></div>
         <div class="allrow flcol" data-id="${first.id}" role="group" aria-labelledby="flq">${[3,2.5,2,1.5,1].map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${!unr && snap(st.lvl)===v}">${LVNAME[v]}</button>`).join('')}</div></div>` : '';
   if (isLearn){
-    head = `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`;
+    head = cardHead(esc(first.n), esc(first.sec), matesHTML([first.id]));
     body = `${askHTML}${first.p.length ? '<div>' + pointsHTML(first) + '</div>' : ''}
       <details class="howto"><summary title="How to spend the ${cur.mins || 45} minutes"><span class="q" aria-hidden="true">?</span><span class="sr">How to spend the ${cur.mins || 45} minutes</span></summary><ol class="steps">${((cur.mins||45) <= SHORT_REV ? LEARN_SHORT : (cur.mins||45) < 45 ? LEARN_AGAIN : (LEARN[first.k]||LEARN.content)).map(([a,b]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol></details>`;
   } else {
     const one = cards.length === 1;
     // One topic: same layout as a revise session (title, subject top right, section), spec points hidden until tried.
-    head = one
-      ? `<div class="head"><div class="toprow"><h2 class="topic">${esc(first.n)}</h2><div class="trr"><div class="subj">${icon(subj.id,18)}${esc(subj.name)}</div>${matesHTML([first.id])}</div></div><div class="sec">${esc(first.sec)}</div></div>`
-      : '';
+    head = one ? cardHead(esc(first.n), esc(first.sec), matesHTML([first.id])) : cardHead(nTopics(cards.length));
     const kinds = [...new Set(cards.map(c => c.k))];
     body = `<details class="howto"><summary title="How to do a review"><span class="q" aria-hidden="true">?</span><span class="sr">How to do a review</span></summary><ul class="howlist">${kinds.map(k => `<li>${esc(REVIEW[k]||REVIEW.content)}</li>`).join('')}<li>Try ${one ? 'the topic' : 'each topic'} from memory first, then check yourself against the spec points.</li></ul></details>
       ${one ? (first.p.length ? '<div>' + pointsHTML(first) + '</div>' : '') : `<div class="multi">${cards.map(c => `<div class="mcard"><div class="kind" style="justify-content:space-between"><span class="kind"><span class="rag ${lvClass(cs(c.id).lvl)}"></span><span class="subj">${icon(c.sid,16)}${esc(SUBJ[c.sid].name)}</span></span><span class="chip">${cur.cm && cur.cm[c.id] != null ? cur.cm[c.id] : refMin(c.id)} min</span></div>
@@ -3698,18 +3760,19 @@ function sessionHTML(){
   // the "?" (how to spend the time) sits at the end of the button row
   const howto = (body.match(/<details class="howto">[\s\S]*?<\/details>/) || [''])[0]; body = body.replace(howto, '');
   const journalBox = `<label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. Blurted cell structure, did 4 exam questions (11/14), kept mixing up mitosis and meiosis">${esc(cur.note||'')}</textarea></label>`;
-  const saveRow = minsRowHTML(), miss = cards.reduce((a, c) => a + c.p.filter((_, i) => cur.pr[pk(c.id, i)]==null).length, 0), all = cards.reduce((a, c) => a + c.p.length, 0),
+  const saveRow = minsRowHTML(), rating = TAB()==='rate', miss = cards.reduce((a, c) => a + c.p.filter((_, i) => cur.pr[pk(c.id, i)]==null).length, 0), all = cards.reduce((a, c) => a + c.p.length, 0),
     saveFoot = `<div class="row end pfoot"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><span class="savemsg" role="status">${miss ? `Rate ${miss===all ? (all > 1 ? 'all ' + all : 'the') : miss + ' more'} ${miss===1 ? 'point' : 'points'} to save` : 'Ready to save'}</span><button class="btn primary${miss ? ' notyet' : ''}" id="save" ${miss ? 'data-notyet="1"' : ''}>Save session</button></div>`;
   const one = cards.length===1;
-  const ratePanel = TAB()==='rate' ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
+  const ratePanel = rating ? `<div class="rategrid ${one ? 'one' : ''}">${cards.map(c => `<div class="rateitem">${one ? '' : `<div class="eyebrow">${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</div>`}
         <div class="allrow allsq" data-id="${c.id}" role="group" aria-label="Rate all points"><span class="alllbl">Rate all points</span><div class="pr">${LV.map(v => `<button class="lvb ${lvClass(v)}" style="--c:var(--lv${lvCls(v)});--ci:${lvInk(v)}" data-all="${v}" aria-pressed="${c.p.length > 0 && c.p.every((_, j) => (cur.pr)[pk(c.id, j)]===v)}">${LVNAME[v]}</button>`).join('')}</div></div>
         ${pointsHTML(c, {rate:true, pick:cur.pr, miss:cur.miss})}
         ${one ? journalBox : ''}<label class="todobox"><span class="eyebrow">To-do for the next refresher</span><textarea data-todo="${c.id}" rows="2" placeholder="e.g. learn the 5 kingdoms by heart, redo Q3, ask about osmosis">${esc(cur.todo && cur.todo[c.id] != null ? cur.todo[c.id] : (S.todo[c.id]||''))}</textarea></label>${one ? saveRow : ''}</div>`).join('')}</div>
       ${one ? '' : `<div class="rateitem">${journalBox}${saveRow}</div>`}${saveFoot}` : '';
-  foot = sessButtons(cards, false, howto, ratePanel, unr);
+  if (rating) return `<section class="session spanel rate">${stepBar('Finish and rate', subj.id)}${head}${rateQ(!one)}${ratePanel}</section>`;
+  foot = sessButtons(false, unr);
   const todos = cards.filter(c => fromLast(c.id));
   const todoBlock = todos.length && (cur.type==='learn' || cards.length === 1) ? `<div class="jlast">${todos.map(c => `<div class="todoitem">${cards.length > 1 ? `<b>${esc(SUBJ[c.sid].name)} · ${esc(c.n)}</b>` : ''}${fromLast(c.id)}</div>`).join('')}</div>` : '';
-  return `<section class="session ${sessCls()}">${STUDY_H}${head}${whyHTML()}${body + todoBlock}${foot}</section>`;
+  return `<section class="session ${sessCls()}">${stepBar('Study', subj.id)}${head}${whyHTML()}${body + todoBlock}${foot}</section>`;
 }
 
 /* ---------- Multi-topic session ----------
@@ -3786,7 +3849,7 @@ const mtPts = id => { const c = CARD[id], v = current.lv[id], same = v===mtLvl(i
 const mtWipe = id => CARD[id].p.forEach((_, i) => { delete current.pr[pk(id, i)]; });
 const mtProg = () => mtSum(current.cards);
 function multiHTML(){
-  const cur = current, sb2 = SUBJ[CARD[cur.cards[0]].sid], subj = `<div class="subj">${icon(sb2.id,18)}${esc(sb2.name)}</div>`;
+  const cur = current, sid = CARD[cur.cards[0]].sid;
   // the same as a one-topic session: buttons in the card, their boxes below both cards; only Edit topics and Stop are extra
   const left = cur.cards.filter(id => !cur.off[id] && cur.lv[id]==null).length, none = cur.cards.every(id => cur.off[id]);
   const rate = `<p class="small muted" style="margin:0">One tap per topic. The outline shows where it was before. If some parts of a topic went better than others, rate its points too.</p>
@@ -3796,9 +3859,10 @@ function multiHTML(){
       <label class="jbox"><span class="eyebrow">Journal · what did you do?</span><textarea id="note" rows="3" placeholder="e.g. ChatGPT test, 34 out of 50. Kept mixing up two formulas.">${esc(cur.note||'')}</textarea><span class="small muted">Saved with every topic you studied, so you see it next time each one comes up.</span></label>
       ${minsRowHTML()}
       <div class="row end pfoot"><button type="button" class="btn ghost" id="rateclose">Close without saving</button><span class="savemsg" role="status">${none ? 'Nothing studied, so nothing to save' : left ? `Rate ${left===cur.cards.length ? (left > 1 ? 'all ' + left : 'the') : left + ' more'} ${left===1 ? 'topic' : 'topics'} to save` : 'Ready to save'}</span><button type="button" class="btn primary${left || none ? ' notyet' : ''}" id="mtsave" ${left || none ? 'data-notyet="1"' : ''}>Save session</button></div>`;
-  const btns = sessButtons(cur.cards, false, '', rate, false, `<button type="button" class="btn tabbtn${mt && mt.edit ? ' on' : ''}" id="mtedit" aria-expanded="${!!(mt && mt.edit)}">Edit topics</button>`);
+  if (TAB()==='rate') return `<section class="session spanel rate mts">${stepBar('Finish and rate', sid)}${cardHead('Several topics', nTopics(cur.cards.length))}${rateQ(true)}${rate}${cur.logged ? '<button type="button" id="mtback" hidden>Back to the topics</button>' : ''}</section>`;
+  const btns = sessButtons(false, false, `<button type="button" class="btn tabbtn${mt && mt.edit ? ' on' : ''}" id="mtedit" aria-expanded="${!!(mt && mt.edit)}">Edit topics</button>`);
   const secs = mtSecs(cur.cards.map(id => CARD[id]));   // with one section its box fills the card, and the count is only said once, under the heading
-  return `<section class="session mts ${sessCls()}">${STUDY_H}<div class="head"><div class="toprow"><h2 class="topic">Several topics</h2><div class="trr">${subj}</div></div><div class="sec"><span id="mtprog">${mtProg()}</span></div></div>
+  return `<section class="session mts ${sessCls()}">${stepBar('Study', sid)}${cardHead('Several topics', `<span id="mtprog">${mtProg()}</span>`)}
     ${mtKey()}
     <div class="mtsecs run" style="columns:${Math.min(3, secs.length)} 300px">${secs.map(g => `<section class="mtsec"><header><div><h2>${esc(g.name)}</h2><span class="small muted" data-sum${secs.length < 2 ? ' hidden' : ''}>${mtSum(g.cards.map(c => c.id))}</span></div></header>
       ${g.cards.map(c => cur.logged ? `<div class="mtrow plain"><span>${esc(c.n)}</span>${mtCell(c.id)}</div>` : `<label class="mtrow"><span>${esc(c.n)}</span>${mtCell(c.id)}<em>Done</em><input type="checkbox" data-mttick="${c.id}" ${cur.tick[c.id] ? 'checked' : ''}></label>`).join('')}</section>`).join('')}</div>
@@ -3961,28 +4025,31 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 
 // the title of the left card; the right one is "Plan" (Moritz, 29 Dec 2026). The session's length is in the plan's Now row.
 const STUDY_H = '<h2 class="nextup">Study</h2>';
+/* One card for every step of a session (beside the plan, alone while the timer runs, rating), for refreshers, several topics, past papers and a finished
+   session too: the bar says the step and the subject, below it the headline, its section, one note, the content, and the footer with the main button on the right.
+   A step only changes what has to change, so nothing jumps. */
+const stepBar = (step, sid) => `<h2 class="nextup"><span class="step">${step}</span><span class="subj">${icon(sid,18)}${esc(SUBJ[sid].name)}</span></h2>`;
+const cardHead = (title, sec, mates) => `<div class="head"><h2 class="topic">${title}</h2>${sec || mates ? `<div class="secrow"><div class="sec">${sec || ''}</div>${mates || ''}</div>` : ''}</div>`;
+const INFOSVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.600v.1"></path></svg>';
+const rateQ = many => `<p class="why">${INFOSVG}<span><b>Now rate ${many ? 'them' : 'it'}.</b> How would you do on an exam question about ${many ? 'these' : 'this'} tomorrow?</span></p>`;
 /* From Start until it's saved or closed, a session has the page to itself: the plan is out of the way. "Show plan" brings it back. */
 let planPeek = false;
 const inSession = () => !!(current && TAB()!=='skip' && (timerOpen() || onBreak() || TAB()==='rate'));
 /* Alone on the page while it runs, unless Settings keeps the plan beside it (S.settings.planRun). A paused one has "Back to plan", so a wrong start is never a trap. Rating is always alone. */
 const focusOn = () => inSession() && (TAB()==='rate' || !(planPeek || S.settings.planRun)) && !calView && !doneSeen();
 const timerOpen = () => timer.running || timer.used > 0;
-// The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
+// current.tab: what is open. Practise with AI, Not now and Can't study today open a panel below; rate turns the card itself into the rating.
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
 const TAB = () => current && current.tab || null;
-const sessCls = () => TAB()==='skip' ? 'off' : TAB()==='rate' ? 'dim' : '';
+const sessCls = () => TAB()==='skip' ? 'off' : '';
 const PLAYSVG = '<svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M2.5 1 10.5 6 2.5 11Z" fill="currentColor"/></svg>';
-function sessButtons(cards, paper, howto, ratePanel, wait, extra){   // wait: greyed out until a new topic has its first colour
-  const t = TAB(), run = timerOpen() || onBreak();
-  const tab = (id, label, k, cls) => `<button class="btn tabbtn${cls || ''}${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}" ${wait ? 'disabled title="Tap a colour first"' : ''}>${label}</button>`;
-  // every tab's box: a heading, one line, then its content (the same as Add topic)
-  const these = cards.length > 1 ? 'these' : 'this', c0 = cards[0] && (cards[0].id ? cards[0] : CARD[cards[0]]);
-  const what = c0 ? `<span class="rtopic">${icon(c0.sid,18)}${esc(current.multi ? 'Several topics' : cards.length > 1 ? nTopics(cards.length) : c0.n)}</span>` : '';
-  const panel = t==='rate' && ratePanel ? `<h2>Finish and rate${what}</h2><p class="small muted spintro">How would you do on an exam question about ${these} tomorrow?</p>` + ratePanel
-    : t==='ai' && !paper ? aiHTML() : '';
-  popPanel = panel ? `<div class="spanel">${panel}</div>` : '';
-  const fin = paper ? `<button class="btn${run ? ' primary' : ''} tabbtn" id="paperdone">Save session</button>` : tab('id="finish"', 'Finish and rate', 'rate', run ? ' primary' : ''), ai = paper ? '' : tab('id="aibtn"', 'Practise with AI', 'ai');
-  if (!run) return `<div class="row sbtns"><button class="btn primary tabbtn" id="tgo" ${wait ? 'disabled title="Tap a colour first"' : ''}>${PLAYSVG}Start${current.nolimit ? '' : `, ${current.mins || 45} min`}</button>${fin}${ai}${extra || ''}</div>`;
+function sessButtons(paper, wait, extra){   // wait: greyed out until a new topic has its first colour
+  const t = TAB(), run = timerOpen() || onBreak(), off = wait ? 'disabled title="Tap a colour first"' : '';
+  const tab = (id, label, k, cls) => `<button class="btn tabbtn${cls || ''}${t===k ? ' on' : ''}" ${id} aria-expanded="${t===k}" ${off}>${label}</button>`;
+  popPanel = t==='ai' && !paper ? `<div class="spanel">${aiHTML()}</div>` : '';   // opens below the card; rating is a step of the card itself
+  const fin = paper ? `<button class="btn${run ? ' primary' : ''} tabbtn" id="paperdone">Save session</button>` : `<button class="btn${run ? ' primary' : ''} tabbtn" id="finish" ${off}>Finish and rate</button>`, ai = paper ? '' : tab('id="aibtn"', 'Practise with AI', 'ai');
+  // the clock is there before the start too, so the footer is the same in both steps
+  if (!run) return `<div class="row sbtns run pre">${timerHTML()}<div class="rbtns">${ai}${extra || ''}${fin}<button class="btn primary tabbtn" id="tgo" ${off}>${PLAYSVG}Start</button></div></div>`;
   return `${brk.over ? '<p class="small brkover">Break over. Press Resume when you’re ready.</p>' : ''}${timer.running || onBreak() ? '' : restNote()}<div class="row sbtns run${paper ? ' one' : ''}">${timerHTML()}<div class="rbtns">${onBreak() ? '<button class="btn tabbtn" id="tbrend">End break</button>'
     : `<button class="btn tabbtn" id="tpause">${timer.running ? 'Pause' : 'Resume'}</button>${timer.running || planPeek || S.settings.planRun ? '' : '<button class="btn tabbtn" id="planpeek">Back to plan</button>'}${timer.used >= 600 ? '<button class="btn tabbtn" id="tbreak">5-minute break</button>' : ''}`}${ai}${extra || ''}${fin}</div></div>`;
 }
@@ -5317,7 +5384,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-31 13:44';
+const APP_VER = '2026-12-31 14:44';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -5698,7 +5765,7 @@ function tipNow(){   // {key, el, text, next: button label and what it does, fix
 }
 function placeTip(){
   document.querySelectorAll('.gring').forEach(e => e.classList.remove('gring'));
-  const t = tipNow(), el = t && t.el; let tip = $('#gtip');
+  const t = tipNow(), el = t && !cardEnd && t.el; let tip = $('#gtip');   // while the card is moving there is nothing to point at yet
   if (!el){ if (tip) tip.remove(); return; }
   if (t.key !== '1b') el.classList.add('gring');
   if (!tip){ document.body.insertAdjacentHTML('beforeend', '<div id="gtip" class="gtip" role="dialog" aria-live="polite" aria-label="Tip"></div>'); tip = $('#gtip'); }
@@ -5715,7 +5782,7 @@ function placeTip(){
   tip.style.top = Math.max(8, top) + 'px';
   if (gtipSeen !== t.key){ gtipSeen = t.key;   // bring the marked part and its tip into view once per tip
     const off = ['.demobar', 'header.top'].reduce((a, q) => { const e = document.querySelector(q); return a + (e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.offsetHeight : 0); }, 0);   // what stays stuck at the top
-    const need = Math.min(top, r.top + sy) - off - 16, end = Math.max(top + th, r.bottom + sy) + 16 - window.innerHeight + (parseFloat(getComputedStyle(document.body).getPropertyValue('--navh')) || 0);
+    const need = Math.min(top, r.top + sy) - off - 16, end = Math.max(top + th, r.bottom + sy) + 16 - window.innerHeight + (() => { const n = document.getElementById('mainnav'); return n && getComputedStyle(n).position==='fixed' ? n.offsetHeight : 0; })();   // the menu at the bottom of a phone
     window.scrollTo({top: Math.max(0, end > 0 ? need : 0), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
 }
 window.addEventListener('scroll', () => { if (gtip != null && $('#gtip') && $('#gtip').style.position==='fixed') placeTip(); }, {passive:true});
