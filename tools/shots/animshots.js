@@ -44,10 +44,10 @@ const SC={
   await r.end()},
  // the answer comes up, then every bar grows
  async stats(mode,k){const h=k==='h',p=await pg(mode,h?940:390,3000,'#stats');await p.waitForFunction(()=>/Yes/.test(document.querySelector('#track').textContent));await p.evaluate(()=>{const m=document.querySelector('#mpanel');if(m)m.remove()});await p.waitForTimeout(200);const r=new Rec(p,k+'-stats',mode);await r.box(h?'#track':'#view .homecol','#view .homecol');
-  const st=await p.addStyleTag({content:'#track .tkh,#track .tkbar i,#track .tkv,#track .tkgap,#track .tks,#view .homecol .stack i,#view .homecol .pp{visibility:hidden!important}'});await r.snap();
-  if(h){const s2=await p.addStyleTag({content:'#track .tkh,#track .tkbar i,#track .tkv,#track .tkgap,#track .tks{visibility:visible!important}'});await r.step({wait:350,fx:'wipe',d:900,boxes:[['#track .tkbar i',1]]});
+  const st=await p.addStyleTag({content:'#track .tkh,#track .tkbar,#track .tkv,#track .tklab,#track .tks,#view .homecol .stack i,#view .homecol .pp{visibility:hidden!important}'});await r.snap();
+  if(h){const s2=await p.addStyleTag({content:'#track .tkh,#track .tkbar,#track .tkv,#track .tklab,#track .tks{visibility:visible!important}'});await r.step({wait:350,fx:'wipe',d:900,boxes:[['#track .tkbar',12]]});
    // the same picture again: only the words are still missing on screen
-   await r.step({wait:-350,fx:'rise',d:420,stagger:110,boxes:[['#track .tkh',1],['#track .tkv',1],['#track .tkgap',1],['#track .tks',1]]})}
+   await r.step({wait:-350,fx:'rise',d:420,stagger:110,boxes:[['#track .tkh',1],['#track .tkv',1],['#track .tklab',1],['#track .tks',1]]})}
   await st.evaluate(e=>e.remove());const rows=await p.evaluate(c=>[...document.querySelectorAll('#view .homecol .sp')].map(x=>['.stack','.pp'].map(q=>{const r=x.querySelector(q).getBoundingClientRect();return [r.left+scrollX-c.x-1,r.top+scrollY-c.y-1,r.width+2,r.height+2]})),r.clip);
   await r.step({wait:h?-250:350,fx:'wipe',d:800,stagger:110,fixed:rows.map(x=>x[0]),with:rows.map(x=>x[1])});await r.end()},
  // grey squares turn into the colours of how well you know each point

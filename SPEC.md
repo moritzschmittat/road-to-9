@@ -501,13 +501,14 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
-### 3aw. "Am I on track?" only looks ahead (31 Dec 2026)
-- **Decided by Moritz** after seeing the past in the card (done, still ahead, gone by) for an hour: "here, we are only looking forward". Hours done or skipped are not shown or mentioned in this card.
-- **Card:** grey "Still to do", blue "Still planned, from today to your last exam". Both count from now, so the names say so: the tile "Since you started" has another figure on purpose, done against everything planned from the first day.
-- **The difference is labelled too** (Moritz: "like a diagram"): the shorter bar is filled up with an outlined part, and a bracket under it says "32h spare", "23h left over" or "94h short". Equal bars: nothing.
-- **Nearly:** two notes, never "the hours add up". Under 5 hours left over: "Just short. You need all the time that's still ahead, and N topics don't get their turn before the exams." Otherwise: "Some of your time comes too late. N hours are left over at the end, but N topics have their exams before then."
-- **Last day:** `planEnd()` for both: the last exam of the subjects the student takes, planned time up to the day before. The tile used to run to the latest date in `settings.exams`, which could belong to a subject not taken.
-- **Today in the tiles:** studying longer than planned, or on a day off, adds to the planned time of the week, month and all time at once (before: from the next day).
+### 3aw. "Am I on track?": done + still needed, done + still planned (31 Dec 2026)
+- **Rule (Moritz):** "take the time that's still planned vs the time that's still needed. Then add done to both, regardless of whether more or less than planned was studied in the past." Planned time that was skipped is never shown or mentioned here. (Two versions before this the same evening: with "gone by, not used", and without the past at all.)
+- **Card:** "You need" = done + still needed. "You've planned" = done + still planned. Like a diagram: every section has a bracket and its name; the shorter bar is filled up with an outlined one: spare, left over or short. Hours are rounded first and then added, so each row adds up on screen.
+- **Still needed, corrected:** ends of days too short for the next session (under 30 minutes, 15 to 25 hours in a typical plan) counted as planned but not as needed. So both bars could be equal while topics didn't fit, and "spare" was too high (Sam: 32, really 17). Now needed = planned time - free time + topics that didn't fit; free = extra past papers (`fill`) and days with nothing left to do (`playOut()`).
+- **Nearly:** topics left out, and short by no more than 5% of the planned time. With hours left over: "Some of your time comes too late. N hours are left over at the end, but N topics have their exams before then." Equal: "Just short." Never "the hours add up".
+- **The tile "Since you started"** has another total on purpose: done against everything planned from the first day, like today, week and month.
+- **Last day:** `planEnd()` for both: the last exam of the subjects the student takes, planned time up to the day before.
+- **Today in the tiles:** studying longer than planned, or on a day off, adds to the planned time of the week, month and all time at once.
 - **Test:** `trk.js`.
 
 ### 3av. Checked in Safari's engine (31 Dec 2026)
