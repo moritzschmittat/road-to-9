@@ -501,6 +501,10 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ag. Terms of 31 Dec 2026: predictions are estimates
+- Terms section 3 names "Am I on track?" and the prediction: estimates, can be wrong, not predicted grades, no liability as far as the law allows. The chart's "?" says so too.
+- TERMS_V in app.html is the version everyone has agreed to. A new value asks each student once at the next visit (renderTermsGate says what is new); an open session keeps running underneath. Test: r9test/tg.js.
+
 ### 3af. Website width, several topics, focus ring (31 Dec 2026)
 - Every website page has the homepage's margins (--pad in site.css); from 1100 px the text grows with the width.
 - A several-topics session: one section fills the card, two share it, three or more make three columns.

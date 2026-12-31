@@ -326,3 +326,4 @@ table.sr-only{display:block;left:0;contain:strict}
   body:not(.home) h3{font-size:clamp(20px,1.45vw,27px)}
   body:not(.home) .split{gap:clamp(64px,6vw,120px)}
 }
+html{scroll-padding-top:100px}   /* a link to a part of a page stops below the header */

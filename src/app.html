@@ -2621,7 +2621,7 @@ function timelineSeries(metric){
 }
 function timelineHTML(){
   return `<section class="panel" id="tlpanel"><div class="row tl-head">
-      <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point.</p><p><b>Revision done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Results</b> are your mock, practice paper and exam marks as a percentage, with the grade beside them. Well below the confidence line, your ratings may be a little generous.</p><p><b>Prediction</b> plays your plan through to your last exam: once at the pace of your last 4 weeks, once with all the time you’ve planned. The target is 100% of the revision done.</p><p>Tap a name to show or hide it.</p>')}</h2></div>
+      <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point.</p><p><b>Revision done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Results</b> are your mock, practice paper and exam marks as a percentage, with the grade beside them. Well below the confidence line, your ratings may be a little generous.</p><p><b>Prediction</b> plays your plan through to your last exam: once at the pace of your last 4 weeks, once with all the time you’ve planned. The target is 100% of the revision done. This isn’t a grade prediction, and it can be wrong.</p><p>Tap a name to show or hide it.</p>')}</h2></div>
       <div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div>
       <div class="row tl-ctrl"><div class="tl-toggles" role="group" aria-label="Lines">${TL_LINES.map(([v,l,c]) => `<button class="tl-tog" data-tlm="${v}" aria-pressed="${tlShow[v]}" style="--c:${c}"><i></i>${l}</button>`).join('')}${Object.keys(S.res||{}).length ? `<button class="tl-tog rdot" data-tlm="res" aria-pressed="${tlShow.res}" style="--c:${TL_RES}"><i></i>Results</button>` : ''}<button class="tl-tog rpred" data-tlpred="1" aria-pressed="${tlPredOn()}" style="--c:var(--ink)"><i></i>Prediction</button></div><select id="tlsubj" aria-label="Subject"><option value="all">Everything</option>${CURRICULUM.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
     <div class="tl-chart" id="tlchart"></div></section>`;
@@ -5340,7 +5340,7 @@ function startApp(user){
 }
 /* ---------- onboarding: welcome → subjects → rate every topic → study time ---------- */
 // Terms of use version. Change it when terms.html changes in a way that matters: everyone is asked to agree again.
-const TERMS_V = '2026-11-13.2';
+const TERMS_V = '2026-12-31';   // a new value asks everyone to agree once more; say what changed in renderTermsGate
 const termsOK = () => !!(S.settings.terms && S.settings.terms.v === TERMS_V);
 function acceptTerms(){ S.settings.terms = {v: TERMS_V, at: new Date().toISOString()}; }
 const TERMS_TICK = `<label class="obterms"><input type="checkbox" id="obterms"> <span>I’m 13 or over, I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of use</a> and have read the <a href="/privacy.html" target="_blank" rel="noopener">Privacy note</a>. If I’m under 18, a parent or carer knows I’m using Road to 9.</span></label>`;
@@ -5521,6 +5521,7 @@ function renderTermsGate(){
   document.body.classList.add('onboarding');
   $('#view').innerHTML = `<div class="ob"><h1>${S.settings.terms ? 'We’ve updated our terms' : 'One quick thing'}</h1>
     <p class="lead">Please agree to the Terms of use before you carry on. ${S.settings.terms ? 'Your planner is exactly as you left it.' : 'Your planner is ready and waiting for you.'}</p>
+    ${S.settings.terms ? '<p>What’s new: the prediction and “Am I on track?” are estimates. They can be wrong, and they aren’t predicted grades. <a href="/terms.html#predictions" target="_blank" rel="noopener">Read the new part</a></p>' : ''}
     ${TERMS_TICK}<div class="obnav"><span></span><button class="btn primary" id="obnext">Continue</button></div><div id="obmsg" class="small" role="status"></div></div>`;
   $('#obnext').onclick = () => { if (!$('#obterms').checked){ $('#obmsg').textContent = 'Please tick the box to confirm you’re 13 or over and agree to the Terms of use.'; return; } acceptTerms(); save(); render(); };
 }
