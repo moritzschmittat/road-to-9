@@ -501,6 +501,11 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ad. Homepage: whole pictures and usage figures (31 Dec 2026, replaces the cut-off pictures of 3ac)
+- Students tried to scroll inside the cut pictures. Every picture on the website now shows a whole box of the app; nothing runs off an edge. A screen is at least as tall as the window and grows if the picture needs it.
+- Pictures made for the homepage: img/h-* (wide screens) and img/m-* (phones, taken at phone width so the text stays readable); sizes in tools/homepics.json, read by pic() in build_site.py.
+- The usage figures are back as the second screen (launch_card(), launch.js, public table site_stats, same privacy floors). If the database doesn't answer, only the words show.
+
 ### 3ac. Homepage (30 Dec 2026, option 1 "Cut off")
 - One thought per screen, very large type, almost no text, pictures running off the edge like the link preview (img/og.png). Styles only for it: home.css. No student numbers.
 - Each screen has a picture; the topic columns are img/topics (siteshots2.js topics), the last screen shows the app on a phone.

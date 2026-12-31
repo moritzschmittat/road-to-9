@@ -183,11 +183,32 @@ FAQ = [
 ]
 
 
-def pic(name, w, h, alt, lazy=True, margin=32):
-    """A screenshot without its outer margin (16 px at 2x), for the homepage."""
-    k, z = w - 2 * margin, h - 2 * margin
-    imgs = ''.join(f'<img class="for-{m}" src="/img/{name}-{m}.webp" width="{w}" height="{h}"{" loading=lazy" if lazy or m == "day" else " fetchpriority=high"} alt="{alt}">' for m in ('night', 'day'))
-    return f'<div class="pic" style="aspect-ratio:{k}/{z};--w:{w / k * 100:.3f}%;--o:{-margin / k * 100:.3f}%">{imgs}</div>'
+def pic(name, alt, m=None, lazy=True, cls=''):
+    """A whole box of the app, never cut (students tried to scroll cut ones, 31 Dec 2026). h-<name> for wide screens, m-<name> for
+    phones, where a picture made for a laptop is too small to read. Sizes come from tools/homepics.json."""
+    size = json.loads((root / 'tools' / 'homepics.json').read_text())
+    w, h = size['h-' + name]; mw, mh = size['m-' + name] if m else (w, h)
+    def one(mode):
+        src = f'<source media="(max-width:640px)" srcset="/img/m-{name}-{mode}.webp" width="{2 * mw}" height="{2 * mh}">' if m else ''
+        load = 'loading="lazy"' if lazy or mode == 'day' else 'fetchpriority="high"'
+        return f'<picture>{src}<img class="for-{mode}" src="/img/h-{name}-{mode}.webp" width="{2 * w}" height="{2 * h}" {load} alt="{alt}"></picture>'
+    return f'<div class="pic{" " + cls if cls else ""}" style="--w:{w};--h:{h};--mw:{mw};--mh:{mh}">{one("night")}{one("day")}</div>'
+
+
+def launch_card():
+    """How many use it. launch.js fills it in the browser from the public table site_stats (migration 016), written each night with
+    the privacy floors applied: hours rounded down to tens until 10 students are studying, the 7-day figure only once 5+ studied
+    that week, the chart's hours only from days with 10+ studying."""
+    cfg = json.loads((root / 'config.json').read_text())
+    stat = lambda k, label, hide=False: f'<div data-k="{k}"{" hidden" if hide else ""}><dd>&nbsp;</dd><dt>{label}</dt></div>'
+    return f'''<div class="launchcard pic" id="launch" data-url="{cfg['supabase_url']}" data-key="{cfg['supabase_key']}">
+    <dl class="lstats" hidden>{stat('active', 'students studying')}{stat('hours', 'hours studied together')}{stat('subjects', 'subjects')}{stat('week_hours', 'hours in the last 7 days', True)}</dl>
+    <figure class="lgrowth" hidden>
+      <figcaption><span><span class="lcap">Students studying since 1 December</span> <span class="muted">· <span class="lsub">a session in the last 14 days</span></span></span>
+        <span class="ltabs" hidden><button type="button" data-tab="active" aria-pressed="true">Studying</button><button type="button" data-tab="hours" aria-pressed="false">Hours</button></span></figcaption>
+      <div class="lchart"><div class="ltip" hidden></div></div>
+      <table class="sr-only"><caption>Students studying per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
+    </figure></div>'''
 
 
 def curve():
@@ -206,26 +227,29 @@ def curve():
 
 
 def home():
-    """One thought per screen (Moritz, 30 Dec 2026): very few words, very large, pictures running off the edge. Details live on
-    How it works, Features and Questions."""
+    """One thought per screen (Moritz, 30 Dec 2026): very few words, very large. Every picture whole, and the usage figures under the
+    first screen (31 Dec 2026). Details live on How it works, Features and Questions."""
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Road to 9', 'url': SITE + '/'}
-    say = lambda a, b, tag='h2': f'<{tag}>{a}<br><span class="hl">{b}</span></{tag}>'
+    say = lambda a, b, tag='h2': f'<{tag}>{a} <br><span class="hl">{b}</span></{tag}>'
     body = f'''
 <section class="scr side hero1 g0"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner <span style="display:block">By invitation only</span></p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
-  {pic('session', 1980, 1330, "A Road to 9 revision session: the topic, its spec points and the timer", lazy=False)}</section>
+  {pic('session', "A Road to 9 revision session: the topic, its spec points and the timer", m=True, lazy=False)}</section>
+<section class="scr side use g2"><div class="say">{say('Just opened.', 'Already in&nbsp;use.')}<p>Invited students started in November&nbsp;2026.</p></div>
+  {launch_card()}</section>
 <section class="scr below g1"><div class="say">{say('Open it.', 'Your week is planned.')}</div>
-  {pic('week', 1960, 1240, "The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom")}</section>
-<section class="scr side tall g2"><div class="say">{say('How well do you', 'know it?')}<p>One tap per topic. <br>The weakest come first.</p></div>
-  {pic('step-rate', 816, 1218, "Rating a topic in Road to 9 in five colours, from very weak to very strong")}</section>
+  {pic('week', "The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom", m=True)}</section>
+<section class="scr side g2"><div class="say">{say('How well do you', 'know it?')}<p>One tap per topic. <br>The weakest come first.</p></div>
+  {pic('rate', "Finish and rate in Road to 9: each spec point gets one of five colours, from very weak to very strong", m=True)}</section>
 <section class="scr line g1"><div class="say">{say('It comes back just before', 'you’d forget it.')}</div>{curve()}</section>
 <section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
-  {pic('stats', 2000, 1260, "Stats in Road to 9: Am I on track, with the answer yes, and confidence for each subject")}</section>
-<section class="scr below off g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
-  {pic('topics', 2560, 1624, "Biology in Road to 9: every topic of the course in columns, each spec point in the colour of how well the student knows it", margin=0)}</section>
-<section class="scr side calm g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students <br>taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
-  {pic('privacy', 2160, 1250, "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on")}</section>
-<section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. <br>Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
-  {pic('phone', 780, 1328, "Road to 9 on a phone, with today’s topic", margin=0)}</section>
+  {pic('stats', "Stats in Road to 9: Am I on track, with the answer yes, and confidence for each subject", m=True)}</section>
+<section class="scr below g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
+  <div class="trio">{pic('topics-bio', "A section of Biology in Road to 9: each spec point in the colour of how well the student knows it")}{pic('topics-maths', "A section of Maths in Road to 9")}{pic('topics-fre', "A section of French in Road to 9")}</div></section>
+<section class="scr side g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
+  {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on", m=True)}</section>
+<section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+  {pic('phone', "Road to 9 on a phone, with a topic and its timer", cls='handset')}</section>
+<script src="/launch.js" defer></script>
 '''
     return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
                 'Road to 9 plans your GCSE revision: what to revise each day, weakest topics first, with short refreshers before you forget. Free for GCSE 2027.',
@@ -269,7 +293,7 @@ def features():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('multi', 1800, 1802, "Choosing topics for a session on several topics in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
+  {shot('multi', 1800, 2854, "Choosing topics for a session on several topics in Road to 9: Chemistry topics listed by section with tick boxes and how confident the student feels, and a button to start with 10 topics")}
   <div>
     <h2>Several topics, one session</h2>
     <p>For the test you set yourself, a mixed worksheet, or the night you want to go over a whole chapter.</p>
@@ -491,7 +515,7 @@ def parents():
 
   <h2>See it for yourself</h2>
   <p>Take a <a href="/demo/">test drive</a>: follow Sam, a made-up student, from the first step, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>
-  ''' + shot('phone', 780, 1328, "Road to 9 on a phone: the Study page with today's topic and its spec points").replace('class="shot"', 'class="shot phone"') + '''
+  ''' + shot('h-phone', 780, 1560, "Road to 9 on a phone: the Study page with a topic, its spec point and the timer").replace('class="shot"', 'class="shot phone"') + '''
 
   <h2>Who we are</h2>
   <p>Road to 9 started as a dad building a revision plan for his son's GCSEs. It worked well enough that his son's friends wanted it too. It is run by Schmittat Ltd (company no. 09452378), registered with the Information Commissioner's Office. It is free for students taking GCSEs in 2027. Questions or worries: <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>
