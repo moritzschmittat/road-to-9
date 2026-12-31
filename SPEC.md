@@ -501,6 +501,13 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3al. Exam options: History and Religious Studies (31 Dec 2026)
+- **What:** every option of AQA GCSE Religious Studies A 8062 (7 religions, Themes A to H), AQA GCSE History 8145 (16 options) and Edexcel GCSE History 1HI0 (17 options). Eduqas Religious Studies Route B has no choices. Sources: `tools/subjects/s_rs8062.py`, `s_hist8145.py`, `s_hist1hi0.py`, all through `optlib.py`, which refuses to drop a topic that already existed.
+- **Picker:** the same box as the books (3ak). A group says how many to pick (`n`). Religions: two, a third pushes the oldest out, and Christianity and Catholic Christianity exclude each other. Themes: four, more is fine (some schools teach five); St Mark's Gospel is Themes G and H together and counts as two (`k:2`). `what:'options'` on the subject changes the wording. Where a group takes more than one, the box stays open until Done.
+- **Existing planners:** `optv` per subject (English 1, RS 2, AQA History 3, Edexcel History 4) against `settings.booksV`. What was in the app before (`had`) is picked, unless every topic of it was switched off; then the Study page asks, also on a first visit.
+- **Every year:** AQA changes the historic environment site of each British depth study. The four 2027 sites are topics called "Historic environment 2027: …"; Elizabethan England's is in the original topics.
+- **Open:** a teacher should check the new topics.
+
 ### 3ak. English Literature books, Edexcel 4ET1 (31 Dec 2026)
 - **What:** all 18 set texts of the specification (Issue 3, August 2025): 7 modern prose, 5 modern drama, 6 literary heritage. The student picks one per group. Topics come from `tools/subjects/s_lit4et1.py`, in our own words, no quotations. The three original books (Things Fall Apart, An Inspector Calls, Macbeth) keep their ids because students have rated them.
 - **How:** `opts` groups with `books:1`; the pick is in `settings.opts.englit`. A book that isn't picked isn't part of the subject (`pickBooks()` filters `sb.cards`; `sb.all` and `CARD` keep everything), so plan, stats and projection never see it, and ratings survive a change of book.
