@@ -61,6 +61,6 @@ Built 31 Dec 2026, see SPEC.md 3aa. Before it: branch `backup-before-audit-2026-
 - [x] Wording where there was none: beside Save, after saving, after a break.
 - [x] Visual consistency: button heights 3 (30, 36, 46), corners 4, shadows 3 kinds, named colours, forced CSS rules from 44 to about 30, one strong button per card.
 - [ ] Watch two or three students use the app for ten minutes without help.
-- [ ] Test with a real screen reader and a real iPhone.
+- [ ] Test with a real screen reader and a real iPhone. (All tests pass in WebKit, Safari's engine, since 31 Dec 2026.)
 - [ ] After 14 Jan 2027: delete table snapshot.progress_20261230 and the backup branch.
 - [x] Progress over time: dotted prediction line, version B (Moritz, 31 Dec). Base: share of planned time actually done in the last 4 weeks, played through to the last exam.

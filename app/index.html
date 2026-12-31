@@ -1545,6 +1545,7 @@ html.cardmove{overflow-x:clip}
 :root .session.cmove{position:relative;overflow:clip;display:flex;flex-direction:column;justify-self:start;align-self:start;min-width:0;max-width:none}:root .session.cmove > *{flex:none}
 :root .session.cmove > :is(.sbtns,.pfoot):last-child{position:absolute!important;left:0;right:0;margin:0!important}
 :root .cmove .allsq{overflow-y:clip}:root .cmove .rategrid :is(.points > li.rated > .pr,.allsq > .pr){width:var(--lvend,100%)}
+:root .main.side > .todayl.cplan{position:relative}
 .cghost{position:absolute!important;display:block!important;margin:0!important;pointer-events:none;z-index:1}.cghost > *{width:100%!important;height:100%!important;box-sizing:border-box;margin:0!important}
 </style>
 </head>
@@ -3683,8 +3684,10 @@ function cardMove(f){
   go(el, [{width:f.card.w + 'px', height:f.card.h + 'px', transform:`translate(${f.card.x - r.left}px,${f.card.y - r.top}px)`}, {width:r.width + 'px', height:r.height + 'px', transform:'none'}]);
   if (foot) go(foot, [{bottom:f.up + 'px'}, {bottom:up + 'px'}]);
   // the plan: pushed out to the right, or let back in; where it stands below the card (a phone) it steps down and fades
-  if (f.plan && !plan) wide ? ghost(f.plan, 'main side', [{transform:'none', opacity:1}, {opacity:1, offset:.45}, {transform:`translateX(${dx}px)`, opacity:0}]) : ghost(f.plan, 'main side', [{transform:'none', opacity:1}, {transform:'translateY(28px)', opacity:0}], {duration:240});
-  if (plan && !f.plan) go(plan, wide && dx < 0 ? [{transform:`translateX(${-dx}px)`, opacity:0}, {opacity:1, offset:.55}, {transform:'none', opacity:1}] : [{transform:'translateY(28px)', opacity:0}, {transform:'none', opacity:1}]);
+  // sideways with left, not transform: Safari runs a transform ahead of the card's width, and the gap between the two wobbles
+  if (f.plan && !plan) wide ? ghost(f.plan, 'main side', [{left:f.plan.x + scrollX + 'px', opacity:1}, {opacity:1, offset:.45}, {left:f.plan.x + scrollX + dx + 'px', opacity:0}]) : ghost(f.plan, 'main side', [{transform:'none', opacity:1}, {transform:'translateY(28px)', opacity:0}], {duration:240});
+  if (plan && !f.plan && wide && dx < 0) plan.classList.add('cplan');
+  if (plan && !f.plan) go(plan, wide && dx < 0 ? [{left:-dx + 'px', opacity:0}, {opacity:1, offset:.55}, {left:'0px', opacity:1}] : [{transform:'translateY(28px)', opacity:0}, {transform:'none', opacity:1}]);
   if (f.goal && !goal) ghost(f.goal, '', [{opacity:1}, {opacity:0}], {duration:180}); if (goal && !f.goal) go(goal, [{opacity:0}, {opacity:1}]);
   const show = (e, wait) => go(e, [{opacity:0}, {opacity:1}], {duration:CARDMS * .6, delay:wait || 0, easing:'ease-out'});
   if (to==='rate' || f.step==='rate'){ const y = el.querySelector('.why'); show(el.querySelector('.step')); if (y) f.note ? [...y.children].forEach(e => show(e)) : show(y); if (foot) [...foot.children].forEach(e => show(e)); }   // the note's box stays, its words change
@@ -3697,7 +3700,7 @@ function cardMove(f){
   } else if (to==='rate') [...el.children].forEach(e => { if (!e.matches('.nextup,.head,.why,.pfoot')) show(e, 80); });
   else if (f.step==='rate' && same && f.lv && wide) all('.points').forEach(e => go(e, [{paddingRight:f.lv + 12 + 'px'}, {paddingRight:'0px'}]));   // the text takes its room back
   else if (!same) [...el.children].forEach(e => { if (!e.matches('.nextup,.sbtns')) show(e); });   // another topic
-  const end = cardEnd = () => { if (cardEnd !== end) return; cardEnd = null; clearTimeout(t); list.forEach(a => a.cancel()); ghosts.forEach(g => g.remove()); el.classList.remove('cmove'); el.style.removeProperty('--lvend'); document.documentElement.classList.remove('cardmove'); if (typeof gtip !== 'undefined' && gtip != null) placeTip(); };
+  const end = cardEnd = () => { if (cardEnd !== end) return; cardEnd = null; clearTimeout(t); list.forEach(a => a.cancel()); ghosts.forEach(g => g.remove()); el.classList.remove('cmove'); if (plan) plan.classList.remove('cplan'); el.style.removeProperty('--lvend'); document.documentElement.classList.remove('cardmove'); if (typeof gtip !== 'undefined' && gtip != null) placeTip(); };
   const t = setTimeout(end, CARDMS + 40);
 }
 
@@ -5432,7 +5435,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-31 16:01';
+const APP_VER = '2026-12-31 16:47';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

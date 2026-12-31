@@ -501,6 +501,12 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3av. Checked in Safari's engine (31 Dec 2026)
+- **What:** every test also run in WebKit 26.6 (Playwright), the engine behind Safari. One fault: the gap between the card and the plan wobbled by up to 15 px while they moved. Safari runs a `transform` apart from the page's layout, so it got ahead of the card's width.
+- **Now:** the plan moves sideways with `left` (`.cplan` while it comes back in), so both parts belong to the same frame. Anything that has to stay beside the card while it changes width must move this way.
+- **Not covered:** a real iPhone or Mac (touch, the address bar coming and going, saved to the home screen).
+- **Test:** `wk.sh` (all tests in WebKit), `wk.sh step`.
+
 ### 3au. "Am I on track?" with two whole bars (31 Dec 2026)
 - **Why:** "this isn't easy to understand". The one bar meant different things in each case. Moritz chose version A: two whole bars, the difference only as a note.
 - **Card:** the answer (Yes, your plan has enough time / Yes, just about / Nearly: N topics don't fit yet / Not for everything yet / Too early to say); grey bar "You need", blue bar "You've planned", the longer one full width; then "N hours spare" or "N hours short" with what would close the gap and the button Change study times. Small print below: study leave, a guess for unrated topics, choices still to make. "Studied so far" is gone from here.
