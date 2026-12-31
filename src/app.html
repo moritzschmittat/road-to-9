@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .netpill.off{background:var(--bad)}
 .netpill.saving{background:var(--warn);color:var(--cell-ink)}
 .netpill.demo{background:var(--blue-btn)}
-.demobar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:var(--s-close) var(--s-edge);align-items:center;justify-content:center;padding:10px 16px;background:var(--blue-btn);color:#fff;font-size:var(--t-small);text-align:center}
+.demobar{position:static;z-index:50;display:flex;flex-wrap:wrap;gap:var(--s-close) var(--s-edge);align-items:center;justify-content:center;padding:10px 16px;background:var(--blue-btn);color:#fff;font-size:var(--t-small);text-align:center}
 .demobar .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
 .demobar .btn.primary,:root[data-theme] .demobar .btn.primary{background:var(--lime);color:var(--night);border-color:var(--lime)!important}
 .demobar .btn{white-space:nowrap}
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 body.demo #deldetails{display:none}
 .demobar a.btn{text-decoration:none}
 .demobar .dshort{display:none}@media (max-width:560px){.demobar .dlong{display:none}.demobar .dshort{display:inline}}
-@media (max-width:640px){.demobar{position:static;font-size:var(--t-small);padding:8px 12px;gap:var(--s-close) var(--s-row)}.demobtns{flex-wrap:wrap;justify-content:center;gap:var(--s-close)}.demobar .btn.small{padding:6px 10px;font-size:var(--t-small)}}
+@media (max-width:640px){.demobar{font-size:var(--t-small);padding:8px 12px;gap:var(--s-close) var(--s-row)}.demobtns{flex-wrap:wrap;justify-content:center;gap:var(--s-close)}.demobar .btn.small{padding:6px 10px;font-size:var(--t-small)}}
 .netpill.saving i{background:var(--cell-ink);box-shadow:none;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.netpill.saving i{animation:none}}
@@ -945,7 +945,7 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 /* messages about what the student just did: in the header, between the logo and the menu (Moritz, 31 Dec 2026). Where that is too narrow they take the
    logo's place for a moment, on a phone the whole header (the menu is at the bottom there). One at a time, two lines. */
 .top > .row{justify-self:stretch;align-self:stretch;flex-wrap:nowrap;min-width:0;position:relative}.popspot{flex:1;align-self:stretch;min-width:0;position:relative}
-.popnotes{position:absolute;inset:0 0 0 14px;display:flex;align-items:center}
+.popnotes{position:absolute;inset:0 0 0 14px;display:flex;align-items:center;pointer-events:none}.popnote:not(.out){pointer-events:auto}   /* the empty layer lies over the logo and, on tablets, the menu: only a message takes taps */
 .popnote{display:flex;align-items:center;gap:11px;min-width:0;max-width:100%;cursor:pointer;font-size:var(--t-small);line-height:1.35;color:var(--ink);animation:popin .3s ease;transition:opacity .35s ease,transform .35s ease}
 .popnote.out{opacity:0;transform:translateX(-8px)}
 .popnote .pi{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--box);color:var(--ink)}.popnote .pi.ok{background:var(--good);color:#fff}.popnote .pi svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -3567,7 +3567,7 @@ function dayDoneHTML(info, back){   // back: opened from the plan while somethin
   return `<section class="session ddone"><h2 class="nextup">${over ? 'Done for today' : 'Today so far'}</h2>
     <div class="ddtop">${over ? '<span class="ddtick" aria-hidden="true">✓</span>' : ''}<div><h3 class="topic">${fmtMin(doneOn(t))} today</h3><p>${what}${goal ? `, and your goal of ${fmtMin(info.target)} is done.` : over || !info.target ? '.' : ` so far. Your goal is ${fmtMin(info.target)}.`}</p></div></div>
     ${up.length ? `<div><b>What moved up</b><ul class="ddup">${up.slice(0, 6).map(x => `<li><span class="ddn">${icon(CARD[x.id].sid,18)}<b>${esc(CARD[x.id].n)}</b></span><span class="ddl"><i class="rag ${lvClass(x.a)}"></i><span aria-hidden="true">→</span><i class="rag ${lvClass(x.b)}"></i><span class="small muted">${LVNAME[x.a]} to ${LVNAME[x.b]}</span></span></li>`).join('')}</ul>${up.length > 6 ? `<p class="small muted">and ${up.length - 6} more</p>` : ''}</div>` : ''}
-    ${over ? `<div class="ddnext"><div><b>${mins ? `Tomorrow, ${fmtMin(mins)}` : 'Tomorrow is free'}</b><p class="small muted">${next.length ? `Starts with ${nm(next[0])}${next[1] ? `, then ${nm(next[1])}` : ''}${more > 0 ? ` and ${more} more` : ''}.` : 'Nothing is planned. Enjoy it.'}</p></div>${next.length ? '<a class="btn" href="#calendar" style="text-decoration:none">Look at tomorrow</a>' : ''}</div>` : ''}${back ? backFoot() : ''}</section>`;
+    ${over ? `<div class="ddnext"><div><b>${mins ? `Tomorrow, ${fmtMin(mins)}` : 'Tomorrow is free'}</b><p class="small muted">${next.length ? `Starts with ${nm(next[0])}${next[1] ? `, then ${nm(next[1])}` : ''}${more > 0 ? ` and ${more} more` : ''}.` : 'Nothing is planned. Enjoy it.'}</p></div>${next.length ? '<a class="btn" href="#calendar" data-gotomorrow="1" style="text-decoration:none">Look at tomorrow</a>' : ''}</div>` : ''}${back ? backFoot() : ''}</section>`;
 }
 /* Back after five days or more: nothing to catch up on, and a small first step */
 const awayDays = () => { const l = S.log.map(x => x.d).sort().pop(); return l ? diff(l, todayStr()) : 0; };
@@ -5069,7 +5069,7 @@ function weekHTML(){
     const bi = baseDayInfo(d), hk = holKind(bi, d);
     let note = info.label; if (hk || bi.target > 0) note = note.startsWith(bi.label) ? note.slice(bi.label.length).replace(/^[ ·]+/, '') : note;
     note = note.charAt(0).toUpperCase() + note.slice(1);
-    return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}">
+    return `<div class="wk-day ${d===today?'is-today':''} ${info.target===0?'is-off':''}" data-day="${d}">
       <div class="wk-h"><span class="wk-date"><span class="wk-dn">${esc(parse(d).toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}))}</span> <span class="wk-dd">${esc(fmtShort(d))}</span>${hk ? `<span class="wk-hol" data-tip="${esc(bi.label)}">${holIcon(hk, bi.label)}</span>` : ''}</span>
         <div class="wk-meta">${note ? `<div class="wk-l">${esc(note)}</div>` : ''}${info.target || dm ? '' : '<div class="wk-time">No study time</div>'}${papersOn(d).map(x => `<div class="wk-ex ${x.k}">${x.k==='exam' ? 'Exam' : 'Mock'} · ${esc(SUBJ[x.sid].name)} ${esc(x.n.split(':')[0])}</div>`).join('')}</div></div>
       <ul>${done.flatMap(splitDone).map(x => item(x.n, x.r, false, false, x.i)).join('')}${plan.flatMap(n => split(n, null)).map(x => item(x.n, null, true, x.now)).join('')}${missed}${!done.length && !plan.length && !missed ? `<li class="wk-free">${info.target===0 ? 'Free' : d < today ? '' : 'Nothing due'}</li>` : ''}</ul>${sum || d >= today ? `<div class="wk-foot">${sum ? `<b class="wk-sum" title="All of this day’s sessions together">${fmtMin(sum)}</b>` : ''}${d >= today ? (info.override
@@ -5852,7 +5852,18 @@ function placeTip(){
 window.addEventListener('scroll', () => { if (gtip != null && $('#gtip') && $('#gtip').style.position==='fixed') placeTip(); }, {passive:true});
 window.addEventListener('resize', () => { if (gtip != null) placeTip(); });
 if (DEMO) new MutationObserver(() => { if (gtip != null) placeTip(); }).observe(document.getElementById('view'), {childList: true, subtree: true});
-window.addEventListener('hashchange', () => { if (USER) render(); });
+/* A link to another page starts it at the top: the browser would keep how far the last page was scrolled. Back returns to where that page was left
+   (kept here, because Safari shifts it while the page is drawn; an entry seen before has a mark in history.state).
+   "Look at tomorrow" opens the week with today in it, and on phones (days one under the other) starts at tomorrow */
+let linkAt = 0, goDay = null; const leftAt = {}, seenMark = () => { try { history.replaceState({r9:1}, ''); } catch(e){} }; seenMark();
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.id==='skiplink' || a.hash===location.hash) return;
+  linkAt = Date.now(); leftAt[location.hash] = window.scrollY; goDay = null; if (a.dataset.gotomorrow){ weekOffset = 0; goDay = addDays(todayStr(), 1); } });
+window.addEventListener('hashchange', () => { const back = !!(history.state && history.state.r9); seenMark(); if (!USER) return; render();
+  const link = Date.now() - linkAt < 1000, day = goDay; linkAt = 0; goDay = null;
+  if (back){ if (leftAt[location.hash] != null) window.scrollTo(0, leftAt[location.hash]); return; }
+  if (!link || /^#topics$/.test(location.hash)) return;
+  const el = day && wkPhone() && document.querySelector(`#view .wk-day[data-day="${day}"]`), h = document.querySelector('header');
+  window.scrollTo(0, el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - (h ? h.offsetHeight : 0) - 12) : 0); });
 (async function boot(){
   if (DEMO){ sb = demoClient(); startApp(DEMO_USER); return; }
   if (!window.supabase || SB_URL.startsWith('%%')){ renderLogin('⚠ The site isn’t connected to its database yet.'); return; }

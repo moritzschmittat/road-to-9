@@ -501,6 +501,13 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3ax. A new page starts at the top (31 Dec 2026)
+- **Fault (Moritz, phone):** "Look at tomorrow" landed about three days on. Pages are switched by the address's #, and the browser kept how far the last page was scrolled (Safari even moved it further). It was the same for every link and the bottom menu.
+- **Now:** a link to another page starts it at the top; back returns to where that page was left. "Look at tomorrow" always opens the week with today in it, and on phones starts at tomorrow, right under the header (`data-gotomorrow`, `.wk-day[data-day]`).
+- **Test drive:** the blue bar scrolls away at every width. On tablets and laptops it stayed and covered the menu.
+- **Header on tablets:** the layer for messages (`.popnotes`) covered the menu from 761 to 900 px and the logo up to 1330 px even when empty, so nothing there could be tapped. Now only a message itself takes taps.
+- **Test:** `nv.js` (also taps everything in the header at 12 widths).
+
 ### 3aw. "Am I on track?": done + still needed, done + still planned (31 Dec 2026)
 - **Rule (Moritz):** "take the time that's still planned vs the time that's still needed. Then add done to both, regardless of whether more or less than planned was studied in the past." Planned time that was skipped is never shown or mentioned here. (Two versions before this the same evening: with "gone by, not used", and without the past at all.)
 - **Card:** "You need" = done + still needed. "You've planned" = done + still planned. Like a diagram: every section has a bracket and its name; the shorter bar is filled up with an outlined one: spare, left over or short. Hours are rounded first and then added, so each row adds up on screen.
