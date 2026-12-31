@@ -501,6 +501,14 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3aw. "Am I on track?" shows the same total as the tile (31 Dec 2026, version A)
+- **Why:** the tile "Since you started" said 389h 36m and this card 328h. Moritz: every period compares what's done with everything planned for it, and all time must be one figure.
+- **Total:** `allTime()`, used by both: from the first day to the day before the last exam (`planEnd()`, the last exam of the subjects the student takes). The tile used to run to the latest date in `settings.exams`, which could belong to a subject not taken.
+- **Bar "You've planned":** done + still ahead + gone by, not used. They always add up to the total. "Gone by" stands last, so done and still ahead can be compared with "You need", which now starts with what's done as well.
+- **The answer is unchanged:** still ahead against still to do. If the total looks long enough but too much of it has gone by, the note says "N hours short, because Xh of what you planned has gone by".
+- **Today:** studying longer than planned, or on a day off, adds to the planned time at once (before: from the next day).
+- **Test:** `trk.js`.
+
 ### 3av. Checked in Safari's engine (31 Dec 2026)
 - **What:** every test also run in WebKit 26.6 (Playwright), the engine behind Safari. One fault: the gap between the card and the plan wobbled by up to 15 px while they moved. Safari runs a `transform` apart from the page's layout, so it got ahead of the card's width.
 - **Now:** the plan moves sideways with `left` (`.cplan` while it comes back in), so both parts belong to the same frame. Anything that has to stay beside the card while it changes width must move this way.
