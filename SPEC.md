@@ -501,6 +501,11 @@ Four distances, as variables: `--s-close` 8 px (a label and its field), `--s-row
 a card, and between cards), `--s-sec` 28 px (between sections inside a card). In use everywhere in the app: 20 between cards and from a card's title to its content, 28 between sections, 12 between rows, 8 inside a pair. 1 to 5 px only inside one item.
 Order there: ratings, journal, to-do, minutes.
 
+### 3at. Summary in the plan (31 Dec 2026)
+- **Row:** the last one in the plan, below the scrolling list so it is always in view, as soon as one session is done today; with today's minutes. Highlighted while the summary shows.
+- **What it opens:** `dayDoneHTML()`, the page that shows by itself when the day's goal is reached. Before the goal it is called "Today so far": minutes, topics, the goal, what moved up, without tomorrow. It opens over an open or running session (`seenAt = SUM`), with the same way back as a finished session (`backFoot()`).
+- **Test:** `sum.js`.
+
 ### 3as. Messages and friends in the header; Personalisation (31 Dec 2026, version A "quiet")
 - **Messages (`popNote(title, text, icon, undo)`)** are only about what the student just did: saved, set aside, out of today's plan, not taught, not on the course, subject removed. Two lines of plain text between the logo and the menu: what it is about, and what happened (up to about 30 letters beside Undo). One at a time, 7 s, 10 s with Undo, a tap closes it, the pointer on it holds it.
 - **Width:** from 1331 px beside the logo; 901 to 1330 px in the logo's place; 641 to 900 px and on phones across the header (on a phone the menu is at the bottom).

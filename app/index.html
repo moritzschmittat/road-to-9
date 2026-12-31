@@ -1091,6 +1091,8 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .td{position:relative}.tdback{font-size:var(--t-small);font-weight:700;color:var(--accent);margin-top:3px;line-height:1.4}span.tdback{display:flex;align-items:center;gap:var(--s-close)}.tdback .rag{flex:none}.tdback summary{cursor:pointer}
 .tdback ul{list-style:none;margin:var(--s-close) 0 2px;padding:0;display:grid;gap:var(--s-close);color:var(--ink);font-size:var(--t-small)}.tdback li{display:flex;align-items:center;gap:var(--s-close);line-height:1.3}.tdback li b{flex:1;min-width:0;font-weight:700}.tdback li span{white-space:nowrap;font-weight:400}
 .tdact .btn.small{padding:3px 10px;font-size:var(--t-small);border-radius:var(--r-s)!important}.tdact .btn.on{border-color:var(--accent)}.tdadd{gap:var(--s-close)}.tdadd .btn{padding:10px 13px;font-size:var(--t-text)}
+.tdsum{cursor:pointer}.tdsum .tdmark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.tdsum.seen .tdmark{border-color:var(--accent)!important;color:var(--accent)}.tdl + .tdsum{margin-top:0}@media (hover:hover){.tdsum:not(.seen):hover{border-color:var(--item)!important}}.tdsum:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 @container (max-width:760px){.moretab{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
 @container (max-width:380px){.moretab{grid-template-columns:1fr}}
 /* ===== Four layers, everywhere (Moritz, 29 Dec 2026). Always in this order:
@@ -1381,7 +1383,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* why this topic is next */
 .why{display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 14px;border-radius:var(--r-item);background:var(--box);font-size:var(--t-text);line-height:1.45}.why svg{flex:none;color:var(--accent);margin-top:3px}
 /* Study wider, Plan narrower; the list of the plan scrolls, so both footers stay in view */
-@media (min-width:1000px){:root .main.side{grid-template-columns:minmax(0,2fr) minmax(340px,1fr)}:root .main.side .tdl{max-height:max(260px,min(600px,calc(100vh - 372px)))}body:has(.demobar) .main.side .tdl{max-height:max(230px,min(600px,calc(100vh - 430px)))}}
+@media (min-width:1000px){:root .main.side{grid-template-columns:minmax(0,2fr) minmax(340px,1fr)}:root .main.side .tdl{max-height:max(260px,min(600px,calc(100vh - 372px)))}body:has(.demobar) .main.side .tdl{max-height:max(230px,min(600px,calc(100vh - 430px)))}
+ :root .main.side .todayl:has(.tdsum) .tdl{max-height:max(220px,min(550px,calc(100vh - 430px)))}body:has(.demobar) .main.side .todayl:has(.tdsum) .tdl{max-height:max(190px,min(550px,calc(100vh - 488px)))}}
 :root .tdadd{gap:var(--s-close)}
 .session > .sbtns{position:sticky;bottom:var(--navh,0px);z-index:3}@media (min-width:641px){:root .spanel > .pfoot,:root .spanel .mtfoot,:root .popwrap .spanel .pfoot{position:sticky;bottom:0;z-index:3}}
 :root .session .sbtns .btn.tabbtn{padding:10px 14px}:root .session .sbtns .btn.primary{display:inline-flex;align-items:center;gap:9px;padding:10px 20px}
@@ -2380,7 +2383,7 @@ function todayListHTML(){
   // topic on the left; subject, and the minutes under it, on the right. Tapping a row shows that topic in Study, started or not.
   const row = (cls, mark, k, n, attr, act, more) => `<li class="tdw"><div class="td ${cls}"${attr || ''}>${mark[2] || `<span class="tdmark"${mark[1] ? ` aria-label="${mark[1]}"` : ' aria-hidden="true"'}>${mark[0]}</span>`}<div><span class="tdl1"><span class="tdt">${topics(n)}</span><span class="tdr"><span class="tds">${sub(n)}</span><span class="tdk">${act || ''}${k}</span></span></span>${more || ''}</div></div></li>`;
   const rowMins = n => (/\d+ min\b/.exec(sessLabel(n).k) || [''])[0];
-  const others = queued.concat(rest), seq = others.slice(), vd = doneSeen();
+  const others = queued.concat(rest), seq = others.slice(), vd = doneSeen(), sum = !vd && (sumOpen() || (dayDone && !current));
   if (current) seq.splice(Math.min(current.slot || 0, seq.length), 0, current);
   const one = current && current.type!=='paper' && !current.multi && current.cards.length===1;
   const acts = current && !off && (one || current.type==='paper') ? `<span class="tdact"><button type="button" class="btn small ghost${TAB()==='mute' ? ' on' : ''}" id="mutebtn" aria-expanded="${TAB()==='mute'}">Not now</button></span>`
@@ -2389,11 +2392,12 @@ function todayListHTML(){
   const rows = done.map(l => { const n = {type:l.t, cards:l.c, sid:l.s, multi:l.multi};
       const seen = l===vd;
       return row((isJust(l) ? 'done just' : 'done') + (seen ? ' seen' : ''), ['✓', 'Done'], l.mins ? Math.round(l.mins) + ' min' : '', n, `${l.at ? ` data-done="${esc(l.at)}" role="button" tabindex="0" title="See how it went"` : ''}${seen ? ' aria-current="true"' : ''}`, ''); })
-    .concat(seq.map((n, i) => n===current && vd ? row('next', ['', '', goBtn()], rowMins(n), n, ' data-doneback="1" role="button" tabindex="0"')
+    .concat(seq.map((n, i) => n===current && (vd || sum) ? row('next', ['', '', goBtn()], rowMins(n), n, ' data-doneback="1" role="button" tabindex="0"')
       : n===current ? row('now', ['', '', goBtn()], rowMins(n), n, ' aria-current="true"', acts)
       : row('next', [n.held ? '❚❚' : '', n.held ? 'Paused' : ''], `${n.held ? `${clockText(n.held.used)} of ` : ''}${rowMins(n)}`, n, ` data-sel="${i}" role="button" tabindex="0"`)));
   return `<section class="panel todayl"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>${dayDone ? 'What you did' : 'Plan'}</h2></div>
     ${rows.length ? `<ul class="tdl">${rows.join('')}</ul>` : ''}
+    ${done.length ? `<div class="td tdsum${sum ? ' seen' : ''}" data-summary="1" role="button" tabindex="0"${sum ? ' aria-current="true"' : ''}><span class="tdmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.500 6.500H20M9.500 12H20M9.500 17.500H20M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></svg></span><div><span class="tdl1"><span class="tdt">Summary</span><span class="tdr"><span class="tdk">${fmtMin(doneOn(today))}</span></span></span></div></div>` : ''}
     <div class="row tdadd"><button type="button" class="btn${addOpen ? ' on' : ''}" id="addmore" aria-expanded="${addOpen}">${addOpen ? 'Close' : 'Add topic'}</button>${current && current.multi ? '' : `<button type="button" class="btn${mt ? ' on' : ''}" id="mtopen" aria-expanded="${!!mt}">${mt ? 'Close' : 'Add several'}</button>`}${current && !current.multi ? `<button type="button" class="btn${off ? ' on' : ''}" id="skipday">${off ? 'Undo' : doneOn(today) ? 'Enough for today' : 'Can’t study today'}</button>` : ''}</div>
 </section>`;
 }
@@ -2416,17 +2420,23 @@ const doneSeen = () => { const l = seenAt && S.log.find(x => x.at===seenAt && x.
 function seeDone(at){
   seenAt = at===seenAt ? null : at; addOpen = false; mt = null; if (TAB()==='mute') current.tab = null;
   const y = window.scrollY; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0);
-  const el = document.querySelector(seenAt ? '#view [aria-current="true"][data-done]' : `#view [data-done="${at}"]`); if (el) el.focus({preventScroll:true});
+  const el = document.querySelector(seenAt ? '#view [aria-current="true"][data-done]' : `#view [data-done="${at}"]`); if (el) refocus(el);
 }
+/* Summary: the last row of the plan, below the list so it never scrolls away, as soon as something is done today (Moritz, 31 Dec 2026). When the day's goal is
+   reached the summary shows by itself; this brings it back after looking at a topic or adding one. Before that it says how today is going. */
+const SUM = 'summary', sumOpen = () => seenAt===SUM && S.log.some(l => l.d===todayStr());
+function seeSum(){ seenAt = (dayDone && !current) || seenAt===SUM ? null : SUM; addOpen = false; mt = null; if (TAB()==='mute') current.tab = null;
+  const y = window.scrollY; render(); window.scrollTo(0, matchMedia('(min-width:1000px)').matches ? y : 0); const el = document.querySelector('#view [data-summary]'); if (el) refocus(el); }
 document.addEventListener('click', e => { const t = e.target; if (!t.closest) return; const b = t.closest('#view [data-doneback]'), d = t.closest('#view [data-done]');
-  if (t.closest('.tdmark.go')) return planStart();
+  if (t.closest('.tdmark.go')) return planStart(); if (t.closest('#view [data-summary]')) return seeSum();
   if (b) seeDone(seenAt); else if (d && !t.closest('details,a,button')) seeDone(d.dataset.done); });
-document.addEventListener('keydown', e => { if (e.key!=='Enter' && e.key!==' ') return; const d = e.target.matches && e.target.matches('#view .td[data-done],#view .td[data-doneback]') && e.target; if (!d) return;
-  e.preventDefault(); seeDone(d.dataset.done || seenAt); });
+document.addEventListener('keydown', e => { if (e.key!=='Enter' && e.key!==' ') return; const d = e.target.matches && e.target.matches('#view .td[data-done],#view .td[data-doneback],#view .td[data-summary]') && e.target; if (!d) return;
+  e.preventDefault(); if (d.dataset.summary) return seeSum(); seeDone(d.dataset.done || seenAt); });
 window.addEventListener('hashchange', () => { seenAt = null; if (route()!=='plan' && matchMedia('(max-width:760px)').matches) setSec = null; });
 // a topic's spec points before and after one session: after is what the next session found, or what they are now
 function ptsAround(l, id){ const later = S.log.slice(S.log.indexOf(l) + 1).find(x => (x.c||[]).includes(id) && x.prevPts), of = o => CARD[id].p.map((_, i) => o[pk(id, i)] ?? null);
   return {b: l.prevPts ? of(l.prevPts) : null, a: of(later ? later.prevPts : S.pts)}; }
+const backFoot = () => current && (timerOpen() || onBreak()) ? `<div class="row sbtns run one">${timerHTML()}<div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Back to ${esc(current.type==='paper' ? 'the past paper' : current.multi ? 'your session' : CARD[current.cards[0]].n)}</button></div></div>` : '<div class="row sbtns run pre"><div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Close</button></div></div>';
 function doneHTML(l){
   const ids = (l.c||[]).filter(id => CARD[id]), one = ids.length===1, c = CARD[ids[0]], sb = SUBJ[l.t==='paper' ? l.s : c.sid];
   const at = l.at && !l.logged ? new Date(l.at).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) : '';
@@ -2443,7 +2453,7 @@ function doneHTML(l){
   else body = `<ul class="dtops">${ids.map(id => `<li><b>${code(id)}${esc(CARD[id].n)}</b>${ch(id)}<span class="muted">${back(id)}</span></li>`).join('')}</ul>`;
   const note = l.at && S.notes[l.at];
   return `<section class="session dview">${stepBar('Finished session', sb.id)}${cardHead(l.t==='paper' ? 'Past paper' : one ? esc(c.n) : nTopics(ids.length), esc(when))}${body}${note ? `<div class="jlast"><div class="jbox jread"><span class="eyebrow">Journal</span><p>${esc(note)}</p></div></div>` : ''}
-    ${current && (timerOpen() || onBreak()) ? `<div class="row sbtns run one">${timerHTML()}<div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Back to ${esc(current.type==='paper' ? 'the past paper' : current.multi ? 'your session' : CARD[current.cards[0]].n)}</button></div></div>` : '<div class="row sbtns run pre"><div class="rbtns"><button type="button" class="btn tabbtn" data-doneback="1">Close</button></div></div>'}</section>`;
+    ${backFoot()}</section>`;
 }
 // Mute and Can't study today: opened from the plan
 function planPanelHTML(){
@@ -3529,15 +3539,16 @@ function firstVisitHTML(info){
     <div class="row"><span class="small muted">You can change your subjects and times in Settings.</span><button type="button" class="btn" id="fvplan" style="margin-left:auto">Show my plan for today</button></div></section></div>`;
 }
 /* The day's goal is reached: how long, what moved up, what's next */
-function dayDoneHTML(info){
+function dayDoneHTML(info, back){   // back: opened from the plan while something else is open or the day isn't finished
   const t = todayStr(), logs = S.log.filter(l => l.d===t).sort((a, b) => (a.at||'') < (b.at||'') ? -1 : 1), ids = [...new Set(logs.flatMap(l => l.c || []))].filter(id => CARD[id]), papers = logs.filter(l => l.t==='paper').length;
   const up = ids.map(id => { const ls = logs.filter(l => (l.c||[]).includes(id)), a = jBefore(ls[0], id), z = ls[ls.length-1], b = (z.r||[])[z.c.indexOf(id)]; return {id, a: snap(a), b: snap(b)}; }).filter(x => x.a!=null && x.b!=null && x.b < x.a);
-  const tm = addDays(t, 1), next = forecast(tm)[tm] || [], mins = next.reduce((a, n) => a + (n.mins || 45), 0), nm = n => n.type==='paper' ? `a ${esc(SUBJ[n.sid].name)} past paper` : esc(CARD[n.cards[0]].n), more = next.length - 2;
+  const goal = info.target > 0 && planDoneOn(t) >= info.target, over = goal || info.stoppedEarly || info.skippedDay;
+  const tm = addDays(t, 1), next = over ? forecast(tm)[tm] || [] : [], mins = next.reduce((a, n) => a + (n.mins || 45), 0), nm = n => n.type==='paper' ? `a ${esc(SUBJ[n.sid].name)} past paper` : esc(CARD[n.cards[0]].n), more = next.length - 2;
   const what = [ids.length ? nTopics(ids.length) : '', papers ? papers + (papers > 1 ? ' past papers' : ' past paper') : ''].filter(Boolean).join(' and ');
-  return `<section class="session ddone"><h2 class="nextup">Done for today</h2>
-    <div class="ddtop"><span class="ddtick" aria-hidden="true">✓</span><div><h3 class="topic">${fmtMin(doneOn(t))} today</h3><p>${what}, and your goal of ${fmtMin(info.target)} is done.</p></div></div>
+  return `<section class="session ddone"><h2 class="nextup">${over ? 'Done for today' : 'Today so far'}</h2>
+    <div class="ddtop">${over ? '<span class="ddtick" aria-hidden="true">✓</span>' : ''}<div><h3 class="topic">${fmtMin(doneOn(t))} today</h3><p>${what}${goal ? `, and your goal of ${fmtMin(info.target)} is done.` : over || !info.target ? '.' : ` so far. Your goal is ${fmtMin(info.target)}.`}</p></div></div>
     ${up.length ? `<div><b>What moved up</b><ul class="ddup">${up.slice(0, 6).map(x => `<li><span class="ddn">${icon(CARD[x.id].sid,18)}<b>${esc(CARD[x.id].n)}</b></span><span class="ddl"><i class="rag ${lvClass(x.a)}"></i><span aria-hidden="true">→</span><i class="rag ${lvClass(x.b)}"></i><span class="small muted">${LVNAME[x.a]} to ${LVNAME[x.b]}</span></span></li>`).join('')}</ul>${up.length > 6 ? `<p class="small muted">and ${up.length - 6} more</p>` : ''}</div>` : ''}
-    <div class="ddnext"><div><b>${mins ? `Tomorrow, ${fmtMin(mins)}` : 'Tomorrow is free'}</b><p class="small muted">${next.length ? `Starts with ${nm(next[0])}${next[1] ? `, then ${nm(next[1])}` : ''}${more > 0 ? ` and ${more} more` : ''}.` : 'Nothing is planned. Enjoy it.'}</p></div>${next.length ? '<a class="btn" href="#calendar" style="text-decoration:none">Look at tomorrow</a>' : ''}</div></section>`;
+    ${over ? `<div class="ddnext"><div><b>${mins ? `Tomorrow, ${fmtMin(mins)}` : 'Tomorrow is free'}</b><p class="small muted">${next.length ? `Starts with ${nm(next[0])}${next[1] ? `, then ${nm(next[1])}` : ''}${more > 0 ? ` and ${more} more` : ''}.` : 'Nothing is planned. Enjoy it.'}</p></div>${next.length ? '<a class="btn" href="#calendar" style="text-decoration:none">Look at tomorrow</a>' : ''}</div>` : ''}${back ? backFoot() : ''}</section>`;
 }
 /* Back after five days or more: nothing to catch up on, and a small first step */
 const awayDays = () => { const l = S.log.map(x => x.d).sort().pop(); return l ? diff(l, todayStr()) : 0; };
@@ -3617,6 +3628,7 @@ function renderNext(){
   }
   if (vd){ html = html.slice(0, h0) + doneHTML(vd); if (TAB()!=='timer') popPanel = ''; }   // a finished session is being looked at
   else if (dayDone && !current) html += dayDoneHTML(info);
+  else if (sumOpen()){ html = html.slice(0, h0) + dayDoneHTML(info, true); if (TAB()!=='timer') popPanel = ''; }
   if (firstVisit()){ planToday(info); todayListHTML(); $('#view').innerHTML = html.slice(0, h0).replace('<div class="main side">', '') + firstVisitHTML(info) + bookAskHTML() + '</div>'; bindNext(); return; }
   if (mt) mt.cur = current;   // the plan may just have opened its first session
   planToday(info);
@@ -4079,7 +4091,7 @@ const inSession = () => !!(current && TAB()!=='skip' && (timerOpen() || onBreak(
 /* The plan is hidden only while the student studies and rates: from Start until the session is saved. After that the next topic stands beside the plan again,
    also one that was started and paused earlier (planPeek). A paused session has "Back to plan", so a wrong start is never a trap.
    With "Keep my plan in view" in Settings (S.settings.planRun) the plan never leaves, not for the rating either, and nothing moves. */
-const focusOn = () => inSession() && !S.settings.planRun && (TAB()==='rate' || !planPeek) && !calView && !doneSeen();
+const focusOn = () => inSession() && !S.settings.planRun && (TAB()==='rate' || !planPeek) && !calView && !doneSeen() && !sumOpen();
 const timerOpen = () => timer.running || timer.used > 0;
 // current.tab: what is open. Practise with AI, Not now and Can't study today open a panel below; rate turns the card itself into the rating.
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
@@ -5426,7 +5438,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-31 15:20';
+const APP_VER = '2026-12-31 15:50';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
