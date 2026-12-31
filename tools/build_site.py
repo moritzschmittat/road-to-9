@@ -240,22 +240,22 @@ def home():
     site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Road to 9', 'url': SITE + '/'}
     say = lambda a, b, tag='h2': f'<{tag}>{a} <br><span class="hl">{b}</span></{tag}>'
     body = f'''
-<section class="scr side hero1 g0"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner <span style="display:block">By invitation only</span></p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+<section class="scr side hero1"><div class="say">{say('We do the planning.', 'You do the learning.', 'h1')}<p>The GCSE revision planner <span style="display:block">By invitation only</span></p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
   {pic('session', "A Road to 9 revision session: the topic, its spec points and the timer", m=True, lazy=False)}</section>
-<section class="scr side use g2"><div class="say">{say('Just opened.', 'Already in&nbsp;use.')}<p>Invited students started in November&nbsp;2026.</p></div>
+<section class="scr side use"><div class="say">{say('Just opened.', 'Already in&nbsp;use.')}<p>Invited students started in November&nbsp;2026.</p></div>
   {launch_card()}</section>
-<section class="scr below g1"><div class="say">{say('Open it.', 'Your week is planned.')}</div>
+<section class="scr below"><div class="say">{say('Open it.', 'Your week is planned.')}</div>
   {pic('week', "The next four days in Road to 9: each day lists its sessions, with the time they add up to at the bottom", m=True)}</section>
-<section class="scr side g2"><div class="say">{say('How well do you', 'know it?')}<p>One tap per topic. <br>The weakest come first.</p></div>
+<section class="scr side"><div class="say">{say('How well do you', 'know it?')}<p>One tap per topic. <br>The weakest come first.</p></div>
   {pic('rate', "Finish and rate in Road to 9: each spec point gets one of five colours, from very weak to very strong", m=True)}</section>
-<section class="scr line g1"><div class="say">{say('It comes back just before', 'you’d forget it.')}</div>{curve()}</section>
-<section class="scr side g3"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
+<section class="scr line"><div class="say">{say('It comes back just before', 'you’d forget it.')}</div>{curve()}</section>
+<section class="scr side"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
   {pic('stats', "Stats in Road to 9: Am I on track, with the answer yes, and confidence for each subject", m=True)}</section>
-<section class="scr below g2"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
+<section class="scr below"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
   <div class="trio">{pic('topics-bio', "A section of Biology in Road to 9: each spec point in the colour of how well the student knows it")}{pic('topics-maths', "A section of Maths in Road to 9", delay=350)}{pic('topics-fre', "A section of French in Road to 9", delay=700)}</div></section>
-<section class="scr side g3"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
+<section class="scr side"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
   {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on", m=True)}</section>
-<section class="scr side last g0"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
+<section class="scr side last"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
   {pic('phone', "Road to 9 on a phone, with a topic and its timer", cls='handset')}</section>
 <script src="{ver("launch.js")}" defer></script><script src="{ver("anim.js")}" defer></script>
 '''

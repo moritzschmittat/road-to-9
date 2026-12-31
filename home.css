@@ -1,5 +1,5 @@
 /* Homepage: one thought per screen. Loaded after site.css, only on /. */
-.home{--pad:clamp(24px,6.7vw,150px);line-height:1.5;background:var(--bg)!important;overflow-x:hidden}
+.home{--pad:clamp(24px,6.7vw,150px);line-height:1.5;overflow-x:hidden}
 :root[data-mode="day"] .home{--accent:#1c5c9c;--accent-ink:#fff}
 .home main{overflow:hidden}
 .home .top{position:absolute;left:0;right:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -20,13 +20,6 @@
 .scr .go{margin-top:clamp(26px,4.4vh,44px);padding:clamp(16px,1.3vw,22px) clamp(28px,2.2vw,40px);font-size:clamp(17px,1.3vw,22px);border-radius:16px}
 .scr .more{display:inline-block;margin-top:clamp(26px,5vh,52px);color:var(--ink);font-weight:700;font-size:clamp(19px,1.5vw,26px);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px}
 .scr .more:hover{color:var(--accent)}
-
-/* glow, never the same twice in a row */
-.home{--g1:rgba(38,58,14,.75);--g2:rgba(14,42,78,.85)}:root[data-mode="day"] .home{--g1:rgba(182,247,56,.24);--g2:rgba(120,170,225,.26)}
-.g0{background:radial-gradient(62vw 62vh at 92% 0,var(--g1),transparent 70%),radial-gradient(62vw 70vh at 0 100%,var(--g2),transparent 70%)}
-.g1{background:radial-gradient(70vw 58vh at 50% 108%,var(--g2),transparent 70%)}
-.g2{background:radial-gradient(62vw 66vh at 100% 60%,var(--g2),transparent 70%)}
-.g3{background:radial-gradient(70vw 62vh at 85% 20%,var(--g1),transparent 70%)}
 
 /* pictures: always whole. --w and --h are the box's own size in the app, so its text is never blown up beyond a third */
 .pic{position:relative;box-sizing:border-box;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);background:var(--surface);

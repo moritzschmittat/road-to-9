@@ -5,8 +5,12 @@
   --accent:#b6f738;--accent-ink:#050c14;--link:#1f45d6;color-scheme:light}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:18px/1.6 Manrope,system-ui,sans-serif;background:var(--bg)}
-:root:not([data-mode="day"]) body{background:radial-gradient(1100px 560px at 50% -12%,rgba(182,247,56,.09),transparent 62%),radial-gradient(900px 700px at 0% 100%,rgba(31,90,150,.20),transparent 60%),var(--bg);background-attachment:fixed}
+body{margin:0;color:var(--ink);font:18px/1.6 Manrope,system-ui,sans-serif}
+/* One background for every page (Moritz, 31 Dec 2026): it stands still and only the content moves over it. A fixed layer of its own,
+   because iPhones ignore background-attachment:fixed; lvh so it doesn't jump when the address bar slides away */
+:root{--glow1:rgba(38,58,14,.75);--glow2:rgba(14,42,78,.85)}:root[data-mode="day"]{--glow1:rgba(182,247,56,.24);--glow2:rgba(120,170,225,.26)}
+body::before{content:"";position:fixed;z-index:-1;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;
+  background:radial-gradient(62% 62% at 92% 0,var(--glow1),transparent 70%),radial-gradient(62% 70% at 0 100%,var(--glow2),transparent 70%)}
 a{color:var(--link)}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15}
@@ -22,7 +26,7 @@ h3{font-size:20px;margin:0 0 6px}
 :root[data-mode="day"] .hl{color:var(--blue)}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 60%,transparent);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px Manrope,system-ui,sans-serif;letter-spacing:-.02em}
 .brand b{color:var(--accent)}
