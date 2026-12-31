@@ -63,4 +63,4 @@ Built 31 Dec 2026, see SPEC.md 3aa. Before it: branch `backup-before-audit-2026-
 - [ ] Watch two or three students use the app for ten minutes without help.
 - [ ] Test with a real screen reader and a real iPhone.
 - [ ] After 14 Jan 2027: delete table snapshot.progress_20261230 and the backup branch.
-- [ ] Progress over time: dotted prediction line (Moritz, 31 Dec). Mockups A, B, C on the canvas, page "Progress: prediction"; waiting for his pick. Base: share of planned time actually done in the last 4 weeks, played through to the last exam.
+- [x] Progress over time: dotted prediction line, version B (Moritz, 31 Dec). Base: share of planned time actually done in the last 4 weeks, played through to the last exam.

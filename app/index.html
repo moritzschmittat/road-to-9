@@ -1514,6 +1514,9 @@ nav a svg{display:none}
  :root .hdrmode button{min-width:34px;min-height:32px}
 }
 /* ----- small repairs ----- */
+.tl-tog.rpred i{width:20px;height:4px;border-radius:0;background:radial-gradient(circle at 2px 2px,var(--c) 1.9px,transparent 2.1px) 0 0/8px 4px repeat-x}
+#tlpanel{grid-template-columns:minmax(0,1fr)}@media (max-width:350px){:root .tl-head .seg button{padding-left:3px;padding-right:3px;min-width:0;flex:1 1 auto;font-size:var(--t-tiny)}}
+.tl-say{display:grid;gap:2px;padding:12px 16px;margin-bottom:12px;border-radius:var(--r-box);background:var(--box)}.tl-say b{font-size:var(--t-head);line-height:1.3}
 /* set-up, from the second subject: progress without a box, the five colours on one line */
 :root .oball.slim{background:none;border:0;padding:0}
 .obkey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:var(--t-small)}.obkey > span{display:inline-flex;gap:7px;align-items:center}.obkey .linkbtn{margin:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:26px}
@@ -2561,10 +2564,10 @@ function bindJournal(){
 
 /* ---------- progress timeline ---------- */
 let tlSubj = 'all', tlRange = 'month', tlShow = {conf:true, work:true};
-try { tlSubj = localStorage.getItem('gcse-tl-subj') || 'all'; tlRange = localStorage.getItem('gcse-tl-range') || 'month'; const sh = JSON.parse(localStorage.getItem('gcse-tl-show') || 'null'); if (sh && (sh.conf || sh.work || sh.res)) tlShow = {conf:!!sh.conf, work:!!sh.work, res: sh.res !== false}; } catch(e){}
+try { tlSubj = localStorage.getItem('gcse-tl-subj') || 'all'; tlRange = localStorage.getItem('gcse-tl-range') || 'month'; const sh = JSON.parse(localStorage.getItem('gcse-tl-show') || 'null'); if (sh && (sh.conf || sh.work || sh.res)) tlShow = {conf:!!sh.conf, work:!!sh.work, res: sh.res !== false, pred: sh.pred !== false}; } catch(e){}
 const TL_LINES = [['conf','Confidence','var(--accent)'],['work','Revision done','#5aa9ff']];
 const TL_RES = '#ff9f43';   // results: a dot at the percentage, the grade beside it
-if (tlShow.res == null) tlShow.res = true;
+if (tlShow.res == null) tlShow.res = true; if (tlShow.pred == null) tlShow.pred = true;
 const tlResults = () => Object.entries(S.res||{}).map(([id, r]) => Object.assign({id}, r)).filter(r => SUBJ[r.sid] && (tlSubj==='all' ? CURRICULUM.some(x => x.id===r.sid) : r.sid===tlSubj));
 const tlEnd = () => { const t = todayStr(); if (tlRange!=='exam') return t; const e = tlSubj==='all' ? CURRICULUM.map(x => examLast(x.id)).sort().pop() : examLast(tlSubj); return e && e > t ? e : t; };   // "To exams": up to the last exam
 // every mock and exam paper of the subjects shown, for a thin line each on the progress chart
@@ -2573,6 +2576,29 @@ const tlPapers = () => { const out = []; (tlSubj==='all' ? CURRICULUM : [SUBJ[tl
   const mp = S.settings.mocks || {}; if (mp.from && !out.some(o => o.k==='mock')) out.push({d:mp.from, k:'mock', sid:null, n:'Mock exams'});
   return out; };
 const tlMock = () => { const m = tlSubj==='all' ? CURRICULUM.map(x => mockFirst(x.id)).filter(Boolean).sort()[0] : mockFirst(tlSubj); return m; };
+/* Prediction (Moritz, 31 Dec 2026, version B): two dotted lines from today to the last exam. Blue: Revision done at the pace of the last 4 weeks (the share
+   of the planned time that was really studied). Grey: with all the planned time. Only in "To exams", where the days ahead are. Confidence gets no line:
+   nobody can know how a student will rate a topic in May. */
+function paceShare(){
+  const t = todayStr(), s = S.settings, back = addDays(t, -28), from = s.startedOn > back ? s.startedOn : back; let plan = 0, done = 0, days = 0;
+  for (let d = from; d < t; d = addDays(d, 1)){ plan += baseDayInfo(d).target; const x = doneOn(d); done += x; if (x > 0) days++; }
+  return {days, span: diff(from, t), share: plan ? Math.min(1.5, Math.round(100*done/plan)/100) : 0};
+}
+const tlPredOn = () => tlRange==='exam' && tlShow.pred && tlShow.work;
+let predT = null;
+function tlPred(){   // null: nothing to say. {say, sub}: only the sentence. With blue (and grey): the lines, as [day, %]
+  const t = todayStr(), end = tlEnd(), now = tlNow('work'); if (end <= t || now==null) return null;
+  const p = paceShare(), last = CURRICULUM.map(x => examLast(x.id)).sort().pop();
+  if (p.span < 14) return {say:'Your prediction starts after two weeks of study', sub:`The dotted line needs a little history first. Yours starts on ${fmtDay(addDays(S.settings.startedOn, 14))}.`};
+  if (p.days < 3) return {say:'No prediction yet', sub:'It’s based on your last 4 weeks. Study on 3 days and the dotted line is back.'};
+  const near = p.share >= .98, a = played(last, 0, p.share), b = near ? a : played(last, 0, 1);
+  if (!a || !b){ clearTimeout(predT); predT = setTimeout(() => { if (!document.getElementById('tlchart') || !tlPredOn()) return; if (!played(last, 0, 1)) played(last, 0, 1, true); else played(last, 0, p.share, true); drawTimeline(); }, 80); return {say:'Working it out…', sub:'\u00a0'}; }
+  const line = r => { const q = r.at[tlSubj].filter(([d, v]) => d < end && v != null); return q.length ? [[t, now], ...q.filter(([d]) => d > t), [end, q[q.length-1][1]]] : null; }, blue = line(a), grey = near ? null : line(b);
+  if (!blue) return null;
+  const A = blue[blue.length-1][1], B = grey ? grey[grey.length-1][1] : A, who = tlSubj==='all' ? '' : SUBJ[tlSubj].name + ': ', sh = Math.round(100*p.share), when = p.span < 28 ? 'So far' : 'In the last 4 weeks';
+  return {blue, grey: B > A ? grey : null, say: near || B <= A ? `${who}${who ? 'at' : 'At'} your pace ${A}% by your last exam` : `${who}${who ? 'at' : 'At'} your pace ${A}%, with all your planned time ${B}%`,
+    sub: near ? `${when} you studied ${sh > 102 ? 'more than you planned' : sh >= 100 ? 'all the time you planned' : 'nearly all the time you planned'}. The dotted line carries on like that.` : `${when} you did ${sh}% of the time you planned.${B > A ? ' The grey line shows what happens if you do all of it.' : ''}`};
+}
 const tlKey = metric => metric==='work' ? 'w_' + tlSubj : tlSubj;
 const tlNow = metric => { const cards = tlSubj==='all' ? CURRICULUM.flatMap(x => x.cards) : SUBJ[tlSubj].cards; return metric==='work' ? workOf(cards, true).pct : progressOf(cards); };
 function timelineSeries(metric){
@@ -2593,9 +2619,9 @@ function timelineSeries(metric){
 }
 function timelineHTML(){
   return `<section class="panel" id="tlpanel"><div class="row tl-head">
-      <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point.</p><p><b>Revision done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Results</b> are your mock, practice paper and exam marks as a percentage, with the grade beside them. Well below the confidence line, your ratings may be a little generous.</p><p>Tap a name to show or hide it.</p>')}</h2></div>
+      <div><h2>Progress over time${tipHTML('What do the lines show?', '<p><b>Confidence</b> averages your ratings over every spec point.</p><p><b>Revision done</b> is the revision time already behind you compared with the time still to go, for the topics you’ve rated.</p><p><b>Results</b> are your mock, practice paper and exam marks as a percentage, with the grade beside them. Well below the confidence line, your ratings may be a little generous.</p><p><b>Prediction</b> plays your plan through to your last exam: once at the pace of your last 4 weeks, once with all the time you’ve planned. The target is 100% of the revision done.</p><p>Tap a name to show or hide it.</p>')}</h2></div>
       <div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['all','Since start'],['exam','To exams']].map(([v,l]) => `<button data-tlr="${v}" aria-pressed="${tlRange===v}">${l}</button>`).join('')}</div>
-      <div class="row tl-ctrl"><div class="tl-toggles" role="group" aria-label="Lines">${TL_LINES.map(([v,l,c]) => `<button class="tl-tog" data-tlm="${v}" aria-pressed="${tlShow[v]}" style="--c:${c}"><i></i>${l}</button>`).join('')}${Object.keys(S.res||{}).length ? `<button class="tl-tog rdot" data-tlm="res" aria-pressed="${tlShow.res}" style="--c:${TL_RES}"><i></i>Results</button>` : ''}</div><select id="tlsubj" aria-label="Subject"><option value="all">Everything</option>${CURRICULUM.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
+      <div class="row tl-ctrl"><div class="tl-toggles" role="group" aria-label="Lines">${TL_LINES.map(([v,l,c]) => `<button class="tl-tog" data-tlm="${v}" aria-pressed="${tlShow[v]}" style="--c:${c}"><i></i>${l}</button>`).join('')}${Object.keys(S.res||{}).length ? `<button class="tl-tog rdot" data-tlm="res" aria-pressed="${tlShow.res}" style="--c:${TL_RES}"><i></i>Results</button>` : ''}<button class="tl-tog rpred" data-tlpred="1" aria-pressed="${tlPredOn()}" style="--c:var(--ink)"><i></i>Prediction</button></div><select id="tlsubj" aria-label="Subject"><option value="all">Everything</option>${CURRICULUM.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div></div>
     <div class="tl-chart" id="tlchart"></div></section>`;
 }
 // Time studied in the range and subject(s) picked for the chart: the minutes actually spent (the count-up timer)
@@ -2603,7 +2629,8 @@ function drawTimeline(){
   const host = document.getElementById('tlchart'); if (!host) return;
   const sel = document.getElementById('tlsubj'); if (sel) sel.value = tlSubj;
   const series = TL_LINES.map(([k,l,c]) => ({k, l, c, pts: timelineSeries(k)}));
-  const pts = series[0].pts; const W = Math.max(280, host.clientWidth), H = 220, m = {l:40, r:46, t:12, b:26};
+  const pts = series[0].pts, pr = tlPredOn() ? tlPred() : null, lines2 = !!(pr && pr.blue); const W = Math.max(240, host.clientWidth), H = lines2 ? 256 : 220, m = {l:40, r:46, t:lines2 ? 32 : 12, b:26};
+  document.querySelectorAll('[data-tlpred]').forEach(b => b.setAttribute('aria-pressed', tlPredOn()));
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const x = i => m.l + (pts.length===1 ? iw/2 : iw * i/(pts.length-1)); const y = v => m.t + ih * (1 - v/100);
   const grid = [0,25,50,75,100].map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}%</text>`).join('');
@@ -2618,7 +2645,7 @@ function drawTimeline(){
   const days = [...new Set(papers.map(o => o.k + '|' + o.d))].map(kd => { const [k, d] = kd.split('|'); return {k, i: idx[d]}; });
   const pline = (o) => `<line x1="${x(o.i)}" x2="${x(o.i)}" y1="${m.t + 18}" y2="${H-m.b}" class="tl-${o.k}" stroke-width="1"${o.k==='mock' ? ' stroke-dasharray="3 3"' : ''}/>`;
   const firstOf = k => days.filter(o => o.k===k).sort((a,b) => a.i - b.i)[0];
-  const tag = (o, label) => { if (!o) return ''; const xi = x(o.i); const anc = xi > W - 60 ? 'end' : xi < m.l + 30 ? 'start' : 'middle';
+  const tag = (o, label) => { if (!o) return ''; const xi = x(o.i); if (lines2 && o.k==='exam') return `<text x="${xi - 6}" y="${H - m.b - 7}" text-anchor="end" font-size="12" font-weight="700" class="tl-${o.k}-t">${label}</text>`; const anc = xi > W - 60 ? 'end' : xi < m.l + 30 ? 'start' : 'middle';
     return `<text x="${xi}" y="${m.t + 11}" text-anchor="${anc}" font-size="12" font-weight="700" class="tl-${o.k}-t">${label}</text>`; };
   const fm = firstOf('mock'), fe = firstOf('exam'), farFromToday = o => !toEx || !o || Math.abs(x(o.i) - x(ti)) > 46;
   const marks = days.map(pline).join('') + (farFromToday(fm) ? tag(fm, 'Mocks') : '') + (farFromToday(fe) ? tag(fe, 'Exams') : '') + (toEx ? mk(ti, 'Today', true) : '');
@@ -2632,13 +2659,21 @@ function drawTimeline(){
     const area = `${line} L${x(last.i).toFixed(1)},${y(0)} L${x(vals[0].i).toFixed(1)},${y(0)} Z`;
     return `<path d="${area}" fill="${sr.c}" fill-opacity=".08"/><path d="${line}" fill="none" stroke="${sr.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x(last.i)}" cy="${y(last.v)}" r="5" fill="${sr.c}" stroke="var(--surface)" stroke-width="2"/>
-    <text x="${x(last.i)+9}" y="${(ly ?? y(last.v))+4}" font-size="14" font-weight="700" fill="${sr.c}">${last.v}%</text>`; }).join('');
+    ${lines2 ? '' : `<text x="${x(last.i)+9}" y="${(ly ?? y(last.v))+4}" font-size="14" font-weight="700" fill="${sr.c}">${last.v}%</text>`}`; }).join('');
+  // the two dotted lines, the gap between them, and the target on the day of the last exam
+  let ahead = ''; const at = (L, d) => { let k = L.findIndex(q => q[0] >= d); if (k < 1) return k===0 ? L[0][1] : null; const [d0, v0] = L[k-1], [d1, v1] = L[k]; return Math.round(v0 + (v1 - v0)*diff(d0, d)/Math.max(1, diff(d0, d1))); };
+  if (lines2){ const P = L => L.map(([d, v], k) => `${k ? 'L' : 'M'}${x(idx[d]).toFixed(1)},${y(v).toFixed(1)}`).join(' '), e = x(lastI), A = pr.blue[pr.blue.length-1][1], B = pr.grey ? pr.grey[pr.grey.length-1][1] : null, c = TL_LINES[1][2];
+    ahead = `${pr.grey ? `<path d="${P(pr.grey)} ${P([...pr.blue].reverse()).replace('M', 'L')} Z" fill="${c}" fill-opacity=".1"/><path d="${P(pr.grey)}" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 6"/>` : ''}
+      <path d="${P(pr.blue)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+      ${B != null && B < 97 ? `<circle cx="${e}" cy="${y(B)}" r="4" fill="var(--muted)"/>${B - A >= 7 ? `<text x="${e+9}" y="${y(B)+4}" font-size="14" font-weight="700" fill="var(--muted)">${B}%</text>` : ''}` : ''}
+      <path d="M${e},${y(100)-6} l6,6 l-6,6 l-6,-6 z" fill="var(--ink)"/><text x="${Math.min(W-2, e+6)}" y="${m.t-14}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">Target 100%</text>
+      <circle cx="${e}" cy="${y(A)}" r="5" fill="var(--surface)" stroke="${c}" stroke-width="3"/><text x="${e+9}" y="${y(A) + (A >= 93 ? 11 : 5)}" font-size="14" font-weight="700" fill="${c}">${A}%</text>`; }
   const resIn = tlShow.res ? tlResults().filter(r => idx[r.d] != null) : [];
   const resDots = resIn.filter(r => resPct(r) != null).map(r => { const xi = x(idx[r.d]), yi = y(Math.min(100, resPct(r)));
     return `<g class="tlres"><circle cx="${xi}" cy="${yi}" r="6" fill="${TL_RES}" stroke="var(--surface)" stroke-width="2"/>${r.g ? `<text x="${xi}" y="${yi - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="${TL_RES}" paint-order="stroke" stroke="var(--surface)" stroke-width="4">${esc(r.g)}</text>` : ''}</g>`; }).join('');
-  host.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress over time">
+  host.innerHTML = `${pr ? `<div class="tl-say" role="status"><b>${esc(pr.say)}</b><span class="small muted">${esc(pr.sub)}</span></div>` : ''}<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Progress over time">
     ${grid}${lab}${tlab}${marks}
-    ${ends.length ? lines : `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--muted)">${shown.length ? 'Your lines start as soon as you rate something.' : 'Tap Confidence or Revision done to show a line.'}</text>`}
+    ${ahead}${ends.length ? lines : `<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--muted)">${shown.length ? 'Your lines start as soon as you rate something.' : 'Tap Confidence or Revision done to show a line.'}</text>`}
     ${resDots}
     <line id="tlx" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>
     ${shown.map(sr => `<circle class="tlpt" data-k="${sr.k}" r="5" fill="${sr.c}" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>`).join('')}
@@ -2654,8 +2689,8 @@ function drawTimeline(){
     tip.hidden = false;
     const onDay = papers.filter(o => o.d===p.d).map(o => `<br>${o.k==='mock' ? 'Mock' : 'Exam'}: ${esc(o.sid ? SUBJ[o.sid].name + ' ' + o.n.split(':')[0] : o.n)}`).join('')
       + resIn.filter(r => r.d===p.d).map(r => `<br><span style="color:${TL_RES}">●</span> ${esc(SUBJ[r.sid].name)}${r.p ? ' ' + esc(pname(r.p)) : ''}: ${resPct(r) != null ? resPct(r) + '%' : ''}${r.g ? (resPct(r) != null ? ', ' : '') + 'grade ' + esc(r.g) : ''}`).join('');
-    tip.innerHTML = `<b>${esc(fmtDay(p.d))}</b>` + (p.future ? (onDay || '<br>Still to come') : shown.map(sr => { const v = sr.pts[i].v; return `<br><span style="color:${sr.c}">●</span> ${sr.l}: ${v==null ? '–' : v + '%'}`; }).join('') + onDay);
-    tip.style.left = Math.min(x(i) + 10, W - 170) + 'px'; tip.style.top = Math.max(0, (topV!=null ? y(topV) - 64 : 20)) + 'px'; };
+    tip.innerHTML = `<b>${esc(fmtDay(p.d))}</b>` + (p.future ? (lines2 ? `<br><span style="color:${TL_LINES[1][2]}">●</span> At your pace: ${at(pr.blue, p.d)}%${pr.grey ? `<br><span style="opacity:.7">●</span> All your planned time: ${at(pr.grey, p.d)}%` : ''}${onDay}` : onDay || '<br>Still to come') : shown.map(sr => { const v = sr.pts[i].v; return `<br><span style="color:${sr.c}">●</span> ${sr.l}: ${v==null ? '–' : v + '%'}`; }).join('') + onDay);
+    tip.style.left = Math.max(0, Math.min(x(i) + 10, W - tip.offsetWidth - 2)) + 'px'; if (p.future && lines2) topV = pr.grey ? at(pr.grey, p.d) : at(pr.blue, p.d); tip.style.top = host.querySelector('svg').getBoundingClientRect().top - host.getBoundingClientRect().top + Math.max(0, topV!=null ? y(topV) - 64 : 20) + 'px'; };
   hit.addEventListener('mousemove', move); hit.addEventListener('touchstart', move, {passive:true}); hit.addEventListener('touchmove', move, {passive:true});
   hit.addEventListener('mouseleave', () => { tip.hidden = true; vx.setAttribute('visibility','hidden'); dots.forEach(dt => dt.setAttribute('visibility','hidden')); });
 }
@@ -2664,6 +2699,10 @@ function bindTimeline(){
   sel.onchange = () => { tlSubj = sel.value; try { localStorage.setItem('gcse-tl-subj', tlSubj); } catch(e){} drawTimeline(); };
   document.querySelectorAll('[data-tlm]').forEach(b => b.onclick = () => { tlShow = Object.assign({}, tlShow, {[b.dataset.tlm]: !tlShow[b.dataset.tlm]}); try { localStorage.setItem('gcse-tl-show', JSON.stringify(tlShow)); } catch(e){}
     b.setAttribute('aria-pressed', tlShow[b.dataset.tlm]); drawTimeline(); });
+  // Prediction needs the days ahead and the Revision done line, so switching it on brings both along
+  document.querySelectorAll('[data-tlpred]').forEach(b => b.onclick = () => { const on = !tlPredOn(); tlShow = Object.assign({}, tlShow, {pred: on}, on ? {work: true} : {}); if (on) tlRange = 'exam';
+    try { localStorage.setItem('gcse-tl-show', JSON.stringify(tlShow)); localStorage.setItem('gcse-tl-range', tlRange); } catch(e){}
+    document.querySelectorAll('[data-tlr]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tlr===tlRange)); document.querySelectorAll('[data-tlm="work"]').forEach(x => x.setAttribute('aria-pressed', tlShow.work)); drawTimeline(); });
   document.querySelectorAll('[data-tlr]').forEach(b => b.onclick = () => { tlRange = b.dataset.tlr; try { localStorage.setItem('gcse-tl-range', tlRange); } catch(e){}
     document.querySelectorAll('[data-tlr]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tlr===tlRange)); drawTimeline(); });
   drawTimeline();
@@ -2771,15 +2810,23 @@ let trackMemo = {k:'', v:null}, trackT = null;
 const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, S.log.length]);
   let h = 0; for (let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };
 const trackCards = () => liveSubjects(todayStr()).flatMap(x => x.cards).filter(c => !['off', 'later'].includes(cs(c.id).st));
-function playOut(end, more){   // more: extra minutes on every study day
-  const keep = S;
+/* more: extra minutes on every study day. mult: the share of the planned time that really gets done; small shares are saved up into proper sessions,
+   the way skipped days work. Also notes Revision done once a week and before each subject's last exam, for the prediction in Progress over time. */
+function playOut(end, more, mult){
+  const keep = S, today = todayStr();
   try {
-    if (more){ S = clone(keep); const up = v => v > 0 ? v + more : v; Object.keys(S.settings.week).forEach(d => { S.settings.week[d] = up(S.settings.week[d]); }); (S.settings.periods || []).forEach(p => { p.target = up(p.target); }); if (S.settings.mocks) S.settings.mocks.target = up(S.settings.mocks.target); }
-    const seen = new Set(); let papers = 0;
-    Object.values(forecast(addDays(end, -1))).flat().forEach(n => { if (n.type==='paper') papers += n.mins || 45; else n.cards.forEach(id => seen.add(id)); });
-    return {papers, left: trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id)).length};
+    if (more || mult !== 1){ S = clone(keep); const o = S.settings.overrides = Object.assign({}, S.settings.overrides || {}); let bank = 0;
+      for (let d = addDays(today, 1); d < end; d = addDays(d, 1)){ const t = dayInfo(d).target; if (!(t > 0)) continue;
+        if (more){ o[d] = t + more; continue; } bank += t*mult; const g = bank >= Math.min(45, t) ? Math.round(Math.min(bank, t*Math.max(1, mult))) : 0; bank -= g; o[d] = g; } }
+    const seen = new Set(), at = {all:[]}, last = {}; let papers = 0, n = 0; CURRICULUM.forEach(x => { at[x.id] = []; const e = examLast(x.id); if (e) last[addDays(e, -1)] = 1; });
+    Object.values(forecast(addDays(end, -1), null, d => { n++; if (n%7 && !last[d] && d !== addDays(end, -1)) return;
+      at.all.push([d, workOf(CURRICULUM.flatMap(x => x.cards), true).pct]); CURRICULUM.forEach(x => at[x.id].push([d, workOf(x.cards, true).pct])); }))
+      .flat().forEach(x => { if (x.type==='paper') papers += x.mins || 45; else x.cards.forEach(id => seen.add(id)); });
+    return {papers, at, left: trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id)).length};
   } finally { S = keep; }
 }
+const planMemo = {k:'', m:{}};   // play-throughs already worked out, until ratings or times change
+function played(end, more, mult, run){ const k = trackKey(); if (planMemo.k!==k){ planMemo.k = k; planMemo.m = {}; } const id = end + '|' + more + '|' + mult; if (!planMemo.m[id] && run) planMemo.m[id] = playOut(end, more, mult); return planMemo.m[id]; }
 function trackHTML(){
   if (!liveSubjects(todayStr()).length) return '';
   const p = pace(), cards = trackCards(), un = cards.filter(c => cs(c.id).st==='unrated').length;
@@ -2808,8 +2855,8 @@ function trackWork(k){   // one play-through at a time, so the page stays usable
   if (!document.getElementById('track') || trackKey()!==k) return;
   const show = v => { trackMemo = {k, v}; const el = document.getElementById('track'); if (el) el.outerHTML = trackHTML(); clearTimeout(trackT); }, end = pace().end;
   let v = trackMemo.k===k ? trackMemo.v : null;
-  if (!v){ v = playOut(end, 0); if (!v.left) v.more = 0; show(v); if (!v.left) return; }
-  const next = (m, best) => { if (!document.getElementById('track') || trackKey()!==k) return; const ok = !playOut(end, m).left;   // 60, then 30, then 15 or 45
+  if (!v){ v = {...played(end, 0, 1, true)}; if (!v.left) v.more = 0; show(v); if (!v.left) return; }
+  const next = (m, best) => { if (!document.getElementById('track') || trackKey()!==k) return; const ok = !played(end, m, 1, true).left;   // 60, then 30, then 15 or 45
     if (ok) best = m; const n = m===60 ? (ok ? 30 : 0) : m===30 ? (ok ? 15 : 45) : 0;
     if (n) trackT = setTimeout(() => next(n, best), 60); else show({...v, more: best}); };
   trackT = setTimeout(() => next(60, 0), 60);
@@ -4779,7 +4826,7 @@ function renderTopics(sid){
 
 { let n = 0; window.addEventListener('resize', () => { const r = USER || DEMO ? route() : ''; if (!r.startsWith('topics-')) return; const c = bcols(); if (n && c !== n) renderTopics(r.slice(7)); n = c; }); }
 /* week forecast: replay the scheduler on a copy of your progress, assuming learn sessions come out amber and reviews green */
-function forecast(untilDay, from){
+function forecast(untilDay, from, each){   // each(d): called after every day, while S is the planner as it would be then
   const real = from || todayStr(); const out = {};
   const keepS = S, keepSkip = skipped, keepSkipDay = skipDay;
   S = JSON.parse(JSON.stringify(keepS)); skipped = new Set();
@@ -4797,6 +4844,7 @@ function forecast(untilDay, from){
         n.cards.forEach(id => rateCard(id, r, n.type, d));
         S.log.push({d, t:n.type, s:CARD[n.cards[0]].sid, c:n.cards, r:n.cards.map(()=>r), relearn:wasRel, mins:n.mins, cm:n.cm});
       }
+      if (each) each(d);
     }
   } finally { FORCE_DAY = null; S = keepS; skipped = keepSkip; skipDay = keepSkipDay; }
   return out;
@@ -5247,7 +5295,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-31 01:10';
+const APP_VER = '2026-12-31 01:23';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {

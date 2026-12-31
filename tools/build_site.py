@@ -297,7 +297,7 @@ def features():
 </div></section>
 
 <section><div class="wrap split">
-  {shot('progress', 1200, 948, "Progress over time in Road to 9: confidence and revision done as lines over the last month, and two practice paper results as dots labelled with their grades")}
+  {shot('progress', 1200, 1282, "Progress over time in Road to 9: confidence and revision done so far, two practice paper results, and two dotted lines on to the exams: one at the student’s own pace, one with all the planned time")}
   <div>
     <h2>See how far you’ve come</h2>
     <ul class="ticks">
@@ -305,7 +305,7 @@ def features():
       <li>Confidence: how strong your own ratings are, subject by subject.</li>
       <li>A target grade for each subject: the ones furthest below target get more time.</li>
       <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>
-      <li>Your mocks and exams on the timeline, so you can see the time you have left.</li>
+      <li>A dotted line shows where your pace takes you by the last exam, next to where your plan would.</li>
       <li>A calendar of every day, and each topic’s history with your journal notes.</li>
     </ul>
   </div>
