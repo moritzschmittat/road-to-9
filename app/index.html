@@ -1426,9 +1426,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .session > .sbtns{position:sticky;bottom:var(--navh,0px);z-index:3}@media (min-width:641px){:root .spanel > .pfoot,:root .spanel .mtfoot,:root .popwrap .spanel .pfoot{position:sticky;bottom:0;z-index:3}}
 :root .session .sbtns .btn.tabbtn{padding:10px 14px}:root .session .sbtns .btn.primary{display:inline-flex;align-items:center;gap:9px;padding:10px 20px}
 /* a session is running: only the topic, with clock and buttons in the card's footer */
-.main.focus{display:grid;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box;gap:var(--s-edge);max-width:980px;margin:0 auto;min-width:0}.main.focus > .popwrap{margin:0}.main.rating > .session{display:none}
+.main.focus{display:grid;grid-template-columns:minmax(0,1fr);width:100%;box-sizing:border-box;gap:var(--s-edge);margin:0;min-width:0}.main.focus > .popwrap{margin:0}.main.rating > .session{display:none}
 .session > .nextup > h2{font:inherit;font-weight:700;letter-spacing:inherit;margin:0}.session > .nextup > .btn{margin-left:auto}
-.main.focus .session{--px:28px}@media (max-width:640px){.main.focus .session{--px:16px}}
 .main.focus .session .points.few li{font-size:var(--t-head);line-height:1.4}.main.focus .session .points.few{gap:14px}.main.focus .session .points.few .code{font-size:var(--t-text)}.main.focus .session .points.few .rag{margin-top:8px}
 @media (max-width:640px){.main.focus .session .points.few li{font-size:18px}.main.focus .session .points.few .rag{margin-top:6px}}
 .sbtns.run{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-row) var(--s-edge)}
@@ -1522,6 +1521,9 @@ nav a svg{display:none}
  :root .hdrmode button{min-width:34px;min-height:32px}
 }
 /* ----- small repairs ----- */
+/* set-up, from the second subject: progress without a box, the five colours on one line */
+:root .oball.slim{background:none;border:0;padding:0}
+.obkey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:var(--t-small)}.obkey > span{display:inline-flex;gap:7px;align-items:center}.obkey .linkbtn{margin:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:26px}
 /* three heights for buttons: 30 in a plan row, 36 small, 46 normal */
 :root{--bh-xs:30px;--bh-s:36px;--bh:46px}
 :root .btn:not(.small){min-height:var(--bh);padding-block:9px}:root .btn.small{min-height:var(--bh-s);padding-block:4px}:root .tdact .btn.small{min-height:var(--bh-xs);padding-block:2px}
@@ -1535,7 +1537,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center}
  :root .setgrid .setmenu{background:var(--surface);border-radius:var(--r);gap:0;padding:4px 16px}:root .setgrid .setmenu button{border-radius:0}:root .setgrid .setmenu button + button{border-top:1px solid var(--line)}
  .pctpair{width:100%;justify-content:space-between}:root .grid7{padding:12px 10px}:root .grid7 .minf{padding:10px 2px;gap:3px}}
 @media (min-width:641px) and (max-width:760px){:root .setgrid .setmenu{background:var(--surface);gap:0;padding:4px 16px}:root .setgrid .setmenu button{border-radius:0}:root .setgrid .setmenu button + button{border-top:1px solid var(--line)}}
-.setsec .papgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr))}
+.setsec .papgrid{grid-template-columns:minmax(0,1fr)}.setsec .tgt select{width:auto;min-width:96px;padding-right:34px}
 :root .gmembers li{justify-content:flex-start}
 /* Settings, Groups: the h2 of a panel keeps its place when a paragraph follows */
 #scaleset p{margin:0}
@@ -1545,7 +1547,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center}
 .wk-ov .ovs{display:none}@container wkday (max-width:235px){.wk-ov .ovl{display:none}.wk-ov .ovs{display:inline}}
 html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70px 0 calc(var(--navh) + 84px)}}.skiplink{position:fixed;left:12px;top:-80px;z-index:200;padding:11px 18px;border-radius:var(--btn-r);background:var(--surface);color:var(--accent);font-weight:700}.skiplink:focus{top:12px;outline:3px solid var(--accent);outline-offset:3px}
 #main:focus{outline:none}#pgh1[hidden]{display:none}
-.foot{align-items:baseline}.foot a{display:inline-block;padding:4px 0}@media (min-width:641px){.setsec .paprow{grid-template-columns:minmax(0,1fr) 142px 142px 24px}}:root .tip > summary{width:26px;height:26px;line-height:24px}:root .hdrmode button{min-width:30px;min-height:28px}
+.foot{align-items:baseline}.foot a{display:inline-block;padding:4px 0}@media (min-width:901px){.setsec .paprow{grid-template-columns:minmax(0,1fr) 142px 142px 24px}}@media (min-width:521px) and (max-width:900px){.setsec .paprow{grid-template-columns:142px 142px minmax(24px,1fr);align-items:end}.setsec .paprow > button{justify-self:start}.setsec .paprow .pn{grid-column:1/-1;width:100%}.setsec .paprow + .paprow{margin-top:10px}.setsec .paphead{display:none}.setsec .paprow .pd span{display:block;font-size:var(--t-small);color:var(--muted);margin:0 0 3px 2px}}:root .tip > summary{width:26px;height:26px;line-height:24px}:root .hdrmode button{min-width:30px;min-height:28px}
 /* 15A, on trial */
 #track .tkh{display:flex;align-items:center;gap:14px;margin:0}#track .tkh b{font-size:var(--t-title);line-height:1.2}#track .ddtick{width:40px;height:40px;font-size:20px}#track .ddtick.no{background:var(--amber)}
 .tkbar{height:14px;border-radius:999px;background:var(--sunk);overflow:hidden}.tkbar i{display:block;height:100%;background:var(--accent);border-radius:999px}#track p{margin:0}#track .fvfacts b{font-size:var(--t-title);line-height:1.2}
@@ -3500,7 +3502,6 @@ function renderNext(){
   planToday(info);
   const list = todayListHTML(), focus = focusOn();   // the list is always worked out: its rows are what the plan can open
   if (focus) html = html.replace('<div class="main side">', `<div class="main focus${TAB()==='rate' && popPanel ? ' rating' : ''}">`);
-  if (inSession() && !vd) html = html.replace(STUDY_H, `<div class="nextup"><h2>Study</h2><button type="button" class="btn small ghost" id="planpeek" aria-expanded="${planPeek}">${planPeek ? 'Hide plan' : 'Show plan'}</button></div>`);
   if (isBack()) html = html.replace('<div class="cols">', backHTML() + '<div class="cols hasback">');
   if (!focus && !calView && !dayDone) html = html.replace(/<div class="cols( hasback)?">/, m => goalHTML(info) + m);
   html += (focus ? '' : list) + (popPanel && !mt ? `<div class="popwrap fs">${popPanel}</div>` : '') + planPanelHTML() + '</div></div>' + (calView ? weekHTML() : '') + (S.settings.routine ? checkinHTML() : '');
@@ -3894,7 +3895,8 @@ const STUDY_H = '<h2 class="nextup">Study</h2>';
 /* From Start until it's saved or closed, a session has the page to itself: the plan is out of the way. "Show plan" brings it back. */
 let planPeek = false;
 const inSession = () => !!(current && TAB()!=='skip' && (timerOpen() || onBreak() || TAB()==='rate'));
-const focusOn = () => inSession() && !planPeek && !calView && !doneSeen();
+/* Alone on the page while it runs, unless Settings keeps the plan beside it (S.settings.planRun). A paused one has "Back to plan", so a wrong start is never a trap. Rating is always alone. */
+const focusOn = () => inSession() && (TAB()==='rate' || !(planPeek || S.settings.planRun)) && !calView && !doneSeen();
 const timerOpen = () => timer.running || timer.used > 0;
 // The buttons under the topic work like tabs: each opens its own panel below, one at a time (current.tab).
 // The timer keeps running while another panel is open. "Can't study today" greys the session out and becomes Undo.
@@ -3913,7 +3915,7 @@ function sessButtons(cards, paper, howto, ratePanel, wait, extra){   // wait: gr
   const fin = paper ? `<button class="btn${run ? ' primary' : ''} tabbtn" id="paperdone">Save session</button>` : tab('id="finish"', 'Finish and rate', 'rate', run ? ' primary' : ''), ai = paper ? '' : tab('id="aibtn"', 'Practise with AI', 'ai');
   if (!run) return `<div class="row sbtns"><button class="btn primary tabbtn" id="tgo" ${wait ? 'disabled title="Tap a colour first"' : ''}>${PLAYSVG}Start${current.nolimit ? '' : `, ${current.mins || 45} min`}</button>${fin}${ai}${extra || ''}</div>`;
   return `${brk.over ? '<p class="small brkover">Break over. Press Resume when you’re ready.</p>' : ''}${timer.running || onBreak() ? '' : restNote()}<div class="row sbtns run${paper ? ' one' : ''}">${timerHTML()}<div class="rbtns">${onBreak() ? '<button class="btn tabbtn" id="tbrend">End break</button>'
-    : `<button class="btn tabbtn" id="tpause">${timer.running ? 'Pause' : 'Resume'}</button>${timer.used >= 600 ? '<button class="btn tabbtn" id="tbreak">5-minute break</button>' : ''}`}${ai}${extra || ''}${fin}</div></div>`;
+    : `<button class="btn tabbtn" id="tpause">${timer.running ? 'Pause' : 'Resume'}</button>${timer.running || planPeek || S.settings.planRun ? '' : '<button class="btn tabbtn" id="planpeek">Back to plan</button>'}${timer.used >= 600 ? '<button class="btn tabbtn" id="tbreak">5-minute break</button>' : ''}`}${ai}${extra || ''}${fin}</div></div>`;
 }
 
 function allRated(cards){ return cards.every(c => c.p.every((_,i) => current.pr[pk(c.id,i)]!=null)); }
@@ -4389,7 +4391,7 @@ function bindNext(){
     if (g.classList.contains('flcol')){ c.p.forEach((_, i) => S.pts[pk(c.id, i)] = v); current.fl = true; setRating(c.id, v); } })));   // first look: that's the rating, the buttons come alive
   on('save', () => { if (allRated(current.cards.map(id => CARD[id]))) return doSave();   // too early: the points still to rate light up
     current.miss = true; const y = window.scrollY; render(); window.scrollTo(0, y); const el = document.querySelector('#view .points .miss'); if (el){ const r = el.getBoundingClientRect(); if (r.top < 110 || r.bottom > innerHeight - 90) el.scrollIntoView({block:'center', behavior:'smooth'}); const b = el.querySelector('button'); if (b) b.focus({preventScroll:true}); } });
-  on('planpeek', () => { const y = window.scrollY; planPeek = !planPeek; addOpen = false; if (TAB()==='mute') current.tab = 'timer'; render(); window.scrollTo(0, y); const b = document.getElementById('planpeek'); if (b) b.focus({preventScroll:true}); });
+  on('planpeek', () => { planPeek = true; addOpen = false; render(); window.scrollTo(0, 0); const b = document.getElementById('tpause'); if (b) b.focus({preventScroll:true}); });
   document.querySelectorAll('#view [data-flskip]').forEach(b => b.onclick = () => { const id = current.cards[0], v = b.dataset.flskip, card = S.cards[id] ? clone(S.cards[id]) : null, rh = S.rh[id] ? clone(S.rh[id]) : null, back = muteUndo(id);
     current = null; frozen = null; setRating(id, v); window.scrollTo({top:0, behavior:'smooth'});
     popNote(`<b>${esc(CARD[id].n)}</b> is out of your plan: ${v==='later' ? 'not taught yet' : 'not on your course'}.`, () => { if (card) S.cards[id] = card; else delete S.cards[id]; if (rh) S.rh[id] = rh; else delete S.rh[id]; back(); }); });
@@ -4443,7 +4445,7 @@ let wake=null;
 function toggleTimer(){
   if (timer.running){ stopTimer(); try{ wake && wake.release(); }catch(e){} render(); return; }
   brk.over = false; if (brk.end){ clearInterval(brk.h); brk.end = 0; }
-  timer.running = true; timer.base = timer.used; timer.t0 = Date.now(); timer.rang = timer.used >= timer.total; timer.h = setInterval(tick, 1000);
+  planPeek = false; timer.running = true; timer.base = timer.used; timer.t0 = Date.now(); timer.rang = timer.used >= timer.total; timer.h = setInterval(tick, 1000);
   try { navigator.wakeLock && navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{}); } catch(e){}
   primeAudio(); render();
 }
@@ -4488,6 +4490,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   if (b.dataset.setscale==='dl') S.settings.scale = 'dl'; else delete S.settings.scale;
   save(true); applyTheme(S.settings.theme); document.getElementById('scaleset').outerHTML = scaleSetHTML(); document.querySelector('#scaleset [aria-checked="true"]').focus({preventScroll:true}); });
 document.addEventListener('keydown', e => { const t = e.target.matches && e.target.matches('#view [data-setscale]') && e.target; if (!t || !/^Arrow/.test(e.key)) return; e.preventDefault(); document.querySelector('#scaleset [aria-checked="false"]').click(); });
+document.addEventListener('change', e => { if (e.target.id!=='planrun') return; if (e.target.checked) S.settings.planRun = true; else delete S.settings.planRun; save(true); });
 function confSetHTML(){
   const m = confMode();
   return `<section class="panel" id="confset"><h2>How confidence is counted</h2><p class="small muted" style="margin:0">This changes how your ratings add up to a percentage: even (linear), strict (exponential) or your own curve. It only affects how your progress is shown to you. Your data and your plan stay the same, and you can switch anytime.</p>
@@ -4935,7 +4938,9 @@ function renderPlan(){
       <div class="periods">${s.periods.map((p,i) => `<div class="prow"><input id="pn${i}" value="${esc(p.name)}" aria-label="Name"><input id="pf${i}" type="date" value="${p.from}" aria-label="From"><input id="pt${i}" type="date" value="${p.to}" aria-label="To"><label class="minf"><input id="pg${i}" type="number" min="0" max="600" step="15" value="${p.target}" aria-label="Minutes per day"><i>min</i></label><button class="x" data-del="${i}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
       <div class="row pfoot"><button class="btn small" id="addp">Add a holiday</button></div></section>
     <section class="panel"><h2>Minutes per day during mock exam week</h2><div class="prow"><input value="Mock exams" disabled aria-label="Name"><input id="mf" type="date" value="${s.mocks.from}" aria-label="From"><input id="mt" type="date" value="${s.mocks.to}" aria-label="To"><label class="minf"><input id="mn" type="number" min="0" max="600" step="15" value="${s.mocks.target}" aria-label="Minutes per day"><i>min</i></label><span></span></div>
-      </section>`)}
+      </section>
+    <section class="panel" id="sessset"><h2>During a session</h2>
+      <label class="gswitch"><input type="checkbox" id="planrun" ${s.planRun ? 'checked' : ''}><span><b>Keep my plan in view</b><br><span class="small muted">Off, only the topic is on the screen while the timer runs. Pause to get back to your plan.</span></span></label></section>`)}
     ${sec('exams', `    <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams, mocks and target grades</h2><span class="small muted">Leave a date empty until you know it</span></div>
       <div class="row icsrow"><button class="btn small" data-ics="exams">Add exam dates to my calendar</button><span class="small muted">A calendar file with every mock and exam below, and results day. Your phone or computer asks where to add them.</span></div>
       
@@ -4991,7 +4996,7 @@ function renderPlan(){
   const autosave = full => { clearTimeout(saveT); if (!document.body.contains(nameEl)) return;   // Settings is no longer on screen
     collect(); const y = window.scrollY; save(!full); if (full) window.scrollTo(0, y); setSync('Settings saved');
     const m = $('#savedmsg'); if (m) m.textContent = '✓ Saved'; };
-  const skipAuto = el => !el.closest || el.closest('#confset, #scaleset, #deldetails, .missbox, #invpanel, #backup, #feelbox, #remind') || el.matches('[data-theme-set]');
+  const skipAuto = el => !el.closest || el.closest('#confset, #scaleset, #sessset, #deldetails, .missbox, #invpanel, #backup, #feelbox, #remind') || el.matches('[data-theme-set]');
   // #view stays in place between pages, so swap the listeners rather than add more each time Settings opens
   const view = $('#view');
   if (planListeners) planListeners.forEach(([t, f]) => view.removeEventListener(t, f));
@@ -5238,7 +5243,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2026-12-31 00:32';
+const APP_VER = '2026-12-31 01:04';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -5307,6 +5312,8 @@ function renderAdminHome(){
     <p class="small muted" style="margin-top:20px"><button class="linkbtn" id="adplanner">Set up a planner for this account anyway</button></p></div>`;
   $('#adplanner').onclick = () => { window.__adminPlanner = true; render(); };
 }
+/* Rating at sign-up: the first subject explains everything; from the second one the page starts with the topics and the explanation is one tap away (Moritz, 31 Dec 2026). */
+let obWhat = null;   // the subject whose explanation is open
 function renderOnboarding(){
   document.body.classList.add('onboarding');
   const ob = S.settings.ob, s = S.settings, step = ob.step;
@@ -5334,12 +5341,13 @@ function renderOnboarding(){
       ${(() => { const T = subs.reduce((a, x) => a + x.cards.length, 0), A = subs.reduce((a, x) => a + x.cards.filter(c => chunkChoice(c.id)!=null).length, 0);
         const pct = T ? Math.round(100*A/T) : 0, leftM = Math.ceil((T - A) * RATE_SECS / 60), doneS = subs.filter(x => x.cards.every(c => chunkChoice(c.id)!=null)).length;
         return `${ob.done && SUBJ[ob.done] && ob.done !== sb.id ? `<div class="obdone" role="status">✓ ${esc(SUBJ[ob.done].name)} done. Nice work! ${doneS} of ${subs.length} subjects rated.</div>` : ''}
-        <div class="oball"><div class="obprog"><div class="bar"><i style="width:${pct}%"></i></div><span class="small"><b>${pct}%</b> of all your topics${A < T ? ` · about ${fmtMin(Math.max(1, leftM))} left` : ''}</span></div>
-          <div class="small muted">Everything saves as you go, so you can stop and come back any time.</div></div>`; })()}
-      <p class="lead">How well do you know each topic right now? One tap per topic. You rate the spec points one by one later, after your first session on each topic. Not sure? Leave it: it comes up later in your plan as a first look.</p>
+        <div class="oball${i ? ' slim' : ''}"><div class="obprog"><div class="bar"><i style="width:${pct}%"></i></div><span class="small"><b>${pct}%</b> of all your topics${A < T ? ` · about ${fmtMin(Math.max(1, leftM))} left` : ''}</span></div>
+          ${i ? '' : '<div class="small muted">Everything saves as you go, so you can stop and come back any time.</div>'}</div>`; })()}
+      ${i ? `<div class="obkey">${[...OB_LEVELS].reverse().map(([v, n]) => `<span><i class="rag ${lvClass(v)}"></i>${n}</span>`).join('')}<button type="button" class="linkbtn" id="obwhat" aria-expanded="${obWhat===sb.id}">${obWhat===sb.id ? 'Close' : 'What do they mean?'}</button></div>` : ''}
+      ${i && obWhat!==sb.id ? '' : `<p class="lead">How well do you know each topic right now? One tap per topic. You rate the spec points one by one later, after your first session on each topic. Not sure? Leave it: it comes up later in your plan as a first look.</p>
       <div class="oblegend">${[...OB_LEVELS].reverse().map(([v, n, d]) => `<div><i class="rag ${lvClass(v)}"></i><b>${n}</b><span>${d}</span></div>`).join('')}
-        <div><i class="rag lv-x"></i><b>Not taught yet</b><span>We haven’t covered it at school</span></div></div>
-      <div class="obprog"><div class="bar"><i style="width:${Math.round(100*rated/sb.cards.length)}%"></i></div><span class="small muted">${esc(sb.name)}: ${rated} of ${sb.cards.length} topics rated</span></div>
+        <div><i class="rag lv-x"></i><b>Not taught yet</b><span>We haven’t covered it at school</span></div></div>`}
+      ${i ? '' : `<div class="obprog"><div class="bar"><i style="width:${Math.round(100*rated/sb.cards.length)}%"></i></div><span class="small muted">${esc(sb.name)}: ${rated} of ${sb.cards.length} topics rated</span></div>`}
       ${optsHTML(sb)}
       ${secs.map(g => `<section class="obsec"><div class="obsech"><h2>${esc(g.name)}</h2>${(() => { const key = g.cards.map(c => c.id).join(',');
           const btn = (v, label) => { const u = obSecUndo[key + '|' + v], undo = u && u.ids.some(id => chunkChoice(id)===v);
@@ -5375,6 +5383,7 @@ function renderOnboarding(){
   }
   $('#view').innerHTML = `<div class="ob">${steps}${body}</div>`;
   const go = (step, i, done) => { obSet({step, i: i||0, done: done || null}); window.scrollTo({top:0}); };
+  const what = $('#obwhat'); if (what) what.onclick = () => { const y = window.scrollY, id = CURRICULUM[Math.min(ob.i||0, CURRICULUM.length-1)].id; obWhat = obWhat===id ? null : id; render(); window.scrollTo(0, y); const b = $('#obwhat'); if (b) b.focus({preventScroll:true}); };
   const back = $('#obback'); if (back) back.onclick = () => {
     if (step==='rate' && (ob.i||0) > 0) return go('rate', ob.i - 1);
     go(OB_STEPS[Math.max(0, idx-1)][0], step==='time' ? CURRICULUM.length-1 : 0); };

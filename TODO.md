@@ -55,7 +55,7 @@ Built 31 Dec 2026, see SPEC.md 3aa. Before it: branch `backup-before-audit-2026-
 - [x] 1 Start with its length, blue, at the bottom of the card and always in view · 2 timer in the card, Study wider than Plan · 3 plan hidden during a session, Show plan
 - [x] 4 first visit · 5 dark-to-light colours in Settings · 6 goal line · 7 why this topic · 8 what is missing next to Save · 9 end of the day · 10 back after a break
 - [x] 11 darker month · 13 Settings in six sections · 14 Groups first · 16 subject page closed by default · 17 phone menu at the bottom · 18 keyboard and screen reader
-- [ ] 12 Rating pages after the first subject: Moritz wants to see the short one beside the first one (canvas, page "Audit 9 to 12"), then build it.
+- [x] 12 From the second subject the rating page starts with the topics; "What do they mean?" opens the explanation (31 Dec).
 - [ ] 15 "Am I on track?" is only behind roadto9.com/app/?try=track#stats until Moritz has tried it. Then: show it to everyone, or take it out.
 - [x] Wording: Mute → Not now, Whole project → Since you started, Learning done → Revision done, Set all → Rate all points, Add multi-topic → Add several, Start → Start, 45 min, Skip day → Can't study this day.
 - [x] Wording where there was none: beside Save, after saving, after a break.
