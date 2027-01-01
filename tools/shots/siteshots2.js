@@ -7,7 +7,7 @@ const SUBJS='bio chem cs englang englit fm fre geog ger grk hist lat maths pe ph
    p.on('pageerror',e=>console.log('ERR',e.message));
    await p.goto('http://localhost:8770/'); await p.evaluate(m=>localStorage.setItem('r9-theme',m),mode);
    await p.goto('http://localhost:8770/app/?demo'+hash); await p.waitForTimeout(1300);
-   await p.evaluate(()=>{ const d=document.querySelector('.demobar'); if (d) d.style.display='none'; S.settings.hide = {timerIntro:true}; window.scrollTo(0,0); });
+   await p.evaluate(()=>{ const d=document.querySelector('.demobar'); if (d) d.style.display='none'; S.settings.hide = {timerIntro:true}; S.settings.noDim = true; window.scrollTo(0,0); });
    await p.evaluate(()=>document.fonts.ready); await p.addStyleTag({content:'.pfoot,.sbtns,.aifoot,.spanel > *{position:static!important}'}); return {ctx,p}; }
  async function shotEl(p, name, mode, sel, pad=0, opts={}){ await p.evaluate(()=>{ const d=document.querySelector('.demobar'); if (d) d.style.display='none'; });
    const box = await p.evaluate(([sel,o])=>{ const els=[...document.querySelectorAll(sel)]; const e=o.nth!=null?els[o.nth]:els[0]; if(!e) return null; const r=e.getBoundingClientRect(); const top=(o.fromSel? document.querySelector(o.fromSel).getBoundingClientRect().top : r.top); return {x:r.left+scrollX, y:top+scrollY, w:o.w||r.width, h:o.h||((o.toSel?document.querySelector(o.toSel).getBoundingClientRect().bottom:r.bottom)-top)}; }, [sel,opts]);
