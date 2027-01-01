@@ -31,10 +31,8 @@ function mailer() {
 }
 // Sends the email, then a separate copy to hello@ so Moritz can see what went out, to whom and when (a Gmail filter files it).
 // deno-lint-ignore no-explicit-any
-async function sendWithCopy(mail: any, m: { from: string; to: string; subject: string; text: string; html?: string }, svc: any, userId: string) {
+async function sendWithCopy(mail: any, m: { from: string; to: string; subject: string; text: string; html?: string }) {
   await mail.sendMail(m);
-  // the student's email history on the admin page: that it went out, when, its subject and text
-  try { const { error } = await svc.from("mail_log").insert({ user_id: userId, dir: "out", kind: "auto", subject: m.subject, text: m.text }); if (error) throw error; } catch (e) { console.error("mail log failed", e); }
   const at = new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" });
   try {
     await mail.sendMail({ from: '"Road to 9 sent mail" <hello@roadto9.com>', to: "hello@roadto9.com", subject: `[Sent copy] ${m.subject}`,
@@ -69,7 +67,7 @@ async function firstNudge(svc: any, users: any[], progress: any[]) {
         text: `Hi${name ? " " + name : ""},\n\nYou've set up Road to 9 and your plan is ready.\n\n` +
           `Open it and press Start: your first session is one topic, about 20 to 45 minutes. After that the plan works out what comes next.\n\n` +
           `Open my plan: ${APP}\n\nThis is the only email like this we'll send.\n` +
-          `If it landed in junk, mark it as not junk, so your sign-in links reach you too.\n\nRoad to 9\nhello@roadto9.com`,
+          `If it landed in junk, mark it as not junk, so your sign-in links reach you too.\n\nTeam Road to 9\nhello@roadto9.com`,
         html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:8px;color:#13202b;line-height:1.5">
   <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:24px;margin:0 0 14px">Road to 9</h2>
   <p>Hi${name ? " " + esc(name) : ""},</p>
@@ -77,9 +75,10 @@ async function firstNudge(svc: any, users: any[], progress: any[]) {
   <p>Open it and press Start: your first session is one topic, about 20 to 45 minutes. After that the plan works out what comes next.</p>
   <p style="margin:22px 0"><a href="${APP}" style="display:inline-block;background:#1f45d6;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold">Open my plan</a></p>
   <p style="font-size:13px;color:#566775">This is the only email like this we'll send. If it landed in junk, mark it as not junk, so your sign-in links reach you too.</p>
+  <p style="margin-top:18px">Team Road to 9</p>
   <p style="font-size:12px;color:#566775;margin-top:22px">Road to 9 is run by Schmittat Ltd. Questions: hello@roadto9.com</p>
 </div>`,
-      }, svc, u.id);
+      });
       await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), first_nudge_at: new Date().toISOString() } });
       sent++;
     } catch (e) { console.error("nudge: email failed", e); }
@@ -106,11 +105,12 @@ export function setupMail(name: string, begun: boolean) {
   const p3 = "If something didn't work or didn't make sense, reply to this email and tell us.";
   const p4 = "We won't remind you about this again.", b = begun ? "Carry on with setup" : "Set up my plan";
   return { subject: "Finish setting up Road to 9",
-    text: `Hi${name ? " " + name : ""},\n\n${p1}\n\n${p2}\n\n${b}: ${APP}\n\n${p3}\n\n${p4}\n\nRoad to 9\nhello@roadto9.com`,
+    text: `Hi${name ? " " + name : ""},\n\n${p1}\n\n${p2}\n\n${b}: ${APP}\n\n${p3}\n\n${p4}\n\nTeam Road to 9\nhello@roadto9.com`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:8px;color:#13202b;line-height:1.5">
   <p>Hi${name ? " " + esc(name) : ""},</p><p>${p1}</p><p>${p2}</p>
   <p style="margin:22px 0"><a href="${APP}" style="display:inline-block;background:#1f45d6;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold">${b}</a></p>
   <p>${p3}</p><p>${p4}</p>
+  <p style="margin-top:18px">Team Road to 9</p>
   <p style="font-size:12px;color:#566775;margin-top:22px">Road to 9 is run by Schmittat Ltd. Questions: hello@roadto9.com</p>
 </div>` };
 }
@@ -126,7 +126,7 @@ async function setupNudge(svc: any, users: any[], progress: any[]) {
     try {
       const { error } = await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), setup_nudge_at: new Date().toISOString() } });
       if (error) throw error;
-      await sendWithCopy(mail, { from: '"Road to 9" <hello@roadto9.com>', to: u.email, ...setupMail(name, begun) }, svc, u.id);
+      await sendWithCopy(mail, { from: '"Road to 9" <hello@roadto9.com>', to: u.email, ...setupMail(name, begun) });
       sent++;
     } catch (e) { console.error("setup email: failed", e); }
   }
@@ -167,8 +167,8 @@ async function tidy(svc: any, users: any[], progress: any[]) {
         subject: "Your Road to 9 account will be deleted on " + on,
         text: `Hello,\n\nYou haven't used Road to 9 for almost a year, so we'll delete your account and your planner on ${on}.\n\n` +
           `Want to keep it? Just sign in at ${APP} before then.\nWant a copy first? Sign in, then Settings → Download my data.\n\n` +
-          `If you do nothing, everything is deleted for good.\n\nRoad to 9\nhello@roadto9.com`,
-      }, svc, u.id);
+          `If you do nothing, everything is deleted for good.\n\nTeam Road to 9\nhello@roadto9.com`,
+      });
       await svc.auth.admin.updateUserById(u.id, { app_metadata: { ...(u.app_metadata ?? {}), inactive_warned_at: new Date().toISOString() } });
     } catch (e) { console.error("tidy: warning email failed", e); }
   }

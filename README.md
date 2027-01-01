@@ -18,12 +18,11 @@ the one-off setup.
 | `data/curriculum.json` | Spec points for each subject, grouped into topics. No personal data. |
 | `config.json` | Public Supabase settings (project URL + publishable key). |
 | `img/`, `img/a/` | Website pictures and homepage animations, recorded from the real app with `tools/shots/` (see SPEC.md). |
-| `admin.html` | Admin page: numbers, active and passive students, their emails, invites, messages, errors. |
+| `admin.html` | Admin page: numbers, tickets, active and passive students, invites, errors. |
 | `supabase/0…sql` | The database, in order. Each change is a new file. |
-| `supabase/functions/` | Server functions: `admin` (admin page), `backup` (nightly backup and the automatic emails), `invite` (invite links), `maillog` (emails to and from hello@), `message` (messages from the app), `remind` (the daily reminder). |
+| `supabase/functions/` | Server functions: `admin` (admin page), `backup` (nightly backup and the automatic emails), `invite` (invite links), `message` (tickets from the app), `remind` (the daily reminder). |
 | `supabase/email/` | The sign-in and invite emails, pasted into Supabase. |
 | `backup/apps-script.gs` | Google script: nightly encrypted backup into Drive, kept 30 days. Open one with `tools/backup_decrypt.py`; rebuild from one with RESTORE.md. |
-| `backup/emails-script.gs` | Google script of its own: reads hello@roadto9.com mail in Gmail every hour for the admin page. |
 
 ## Making a change
 

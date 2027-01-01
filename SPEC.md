@@ -82,10 +82,10 @@ The guiding rule: **as safe and honest as we possibly can.**
 - "Delete my account" first emails a confirmation link (the server refuses unless the student signed in
   with an emailed link in the last 15 minutes), then deletes the account and every piece of data.
 - Moritz's own account is in no figure on the admin page and has no card (1 Jan 2027): `stats_exclude` counts for the students (`excluded` in `list`) and the study time (migration 018).
-- Emails per student (built 1 Jan 2027): a button on each card opens their emails, oldest first: date, sent or received, subject and text, quoted parts folded (`quoted`); messages from the app too.
-  Table `mail_log` (migrations 019 and 020, deleted with the account). Never the text of a sign-in link or an invite (the database refuses it). Filled by a trigger on auth.users (invites, sign-in links; it never stops a sign-in), by `sendWithCopy`
-  in the backup function (automatic emails) and by `maillog`, which a Google script of its own (backup/emails-script.gs, read-only Gmail) calls every hour for hello@roadto9.com.
-  The script proves who it is with Google's identity token (`mail_sync.aud`), no key. Tests: `adm.js`, `fn.js`.
+- **Emails to students (Moritz, 1 Jan 2027):** at most 2 or 3 onboarding emails per student (today two: "Finish setting up" and "Your first session is ready", once each), then only replies
+  to a ticket or an email. Sign-in links, invites and the warning before an unused account is deleted stay. Every email is signed "Team Road to 9". No archive of emails.
+- **Tickets** on the admin page: what students send with "Report a problem" (bottom of the app, `bindProblem`) or the missing-subject box. Table `messages`, function `message`; open or done.
+  Reply opens Gmail with address, subject, greeting and signature filled in; send it from hello@roadto9.com. Students' cards have no "Write an email". Tests: `adm.js`, `prob.js`.
 - Study totals (today, last 7 days, ever; all students together, never per student) via `study_totals()`,
   shown on the admin page; may be used in marketing.
 - Export and import buttons stay, so users always have their own copy.
@@ -179,7 +179,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 - "Missing a subject or exam board?" box in onboarding (subjects step) and Settings → Your subjects.
 - Server function `message` (signed-in students only, 5 a day) saves to the `messages` table and, if the
   secret SMTP_PASS is set, emails hello@roadto9.com via SiteGround with the student's address as reply-to.
-- The admin page lists messages with a Done / Reopen button.
+- The admin page lists them as tickets with Reply, Done and Reopen.
 
 ## 3h. Soft-launch totals on the homepage (built 16 Dec 2026)
 

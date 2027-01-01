@@ -44,13 +44,12 @@ input[type=email]{flex:1 1 220px;min-width:0;padding:12px 14px;border:1.5px soli
 .menu p{margin:0;padding:7px 10px 9px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.menu :is(a,button){display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px;border-radius:8px}.menu :is(a,button):hover{background:var(--sunk)}.menu .rm{color:var(--red)}
 .more{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin-bottom:10px}.more > .row{justify-content:space-between;flex-wrap:nowrap}.more h2{font-size:16px;display:inline}.more .why{margin:0 0 0 8px}.more .ghost{flex:none}
 .item{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);margin-top:0}.in{margin-top:12px}.item .who{font-weight:700;overflow-wrap:anywhere}.item .meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+a.ghost{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}.tk{white-space:pre-line}.tkb{flex-wrap:nowrap;flex:none}.sec.more{margin-bottom:26px}
 #codesOut{width:100%;margin-top:10px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--quiet);border:1.5px solid var(--item);border-radius:11px;padding:10px 12px}
-dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}#mailsBox{width:min(720px,calc(100vw - 28px))}#mailsBox[open]{display:flex;flex-direction:column;max-height:min(860px,calc(100dvh - 32px))}.mlh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mlh > div{min-width:0;overflow-wrap:anywhere}#mlList{overflow-y:auto;margin-top:12px;min-height:60px}
-.ml{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 2px;border-top:1px solid var(--line)}.ml .why{margin:0;text-align:center;justify-self:stretch;align-self:start}.ml .in1{background:var(--good-soft);color:var(--good)}.ml .who{font-weight:700;overflow-wrap:anywhere}.ml .tx{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunk);border-radius:10px;padding:10px 13px;margin-top:8px}.ml .tx.in1{background:var(--good-soft);color:var(--ink)}.ml .tx.q{background:none;border-left:3px solid var(--line);border-radius:0;color:var(--muted);font-size:14px}.ml summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:600;padding:8px 2px 2px;width:max-content}.ml .meta{font-size:14px;color:var(--muted)}
-.wrote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}.wrote .ghost{margin:0!important}dialog p{margin:8px 0 16px}dialog .row{margin-top:14px}
+dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}dialog p{margin:8px 0 16px}dialog .row{margin-top:14px}
 @media (max-width:1000px){.g,.g.quiet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){.nums{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.ml{grid-template-columns:1fr;gap:6px}.ml > .why{justify-self:start}main{padding:16px 12px 32px}.g,.g.quiet{grid-template-columns:1fr}.nums div{padding:11px 12px;font-size:14px}.nums b{font-size:22px}}
+@media (max-width:560px){.item:has(.tkb){flex-direction:column;gap:9px}main{padding:16px 12px 32px}.g,.g.quiet{grid-template-columns:1fr}.nums div{padding:11px 12px;font-size:14px}.nums b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -82,24 +81,21 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
   <section id="panel" hidden>
     <div class="nums" id="nums"></div>
     <div id="listMsg" role="status" style="margin:-10px 0 16px"></div>
+    <section class="sec more" aria-labelledby="hT"><div class="row"><div><h2 id="hT">Tickets</h2><span id="msgN"></span></div><button class="ghost" id="tkDone" aria-expanded="false" aria-controls="tkOld" hidden></button></div><div id="msgs"></div><div id="tkOld" hidden></div></section>
     <section class="sec" aria-labelledby="hA"><div class="sh"><h2 id="hA">Active</h2><p>Opened Road to 9 in the last 7 days</p></div><div class="g" id="active"></div></section>
     <section class="sec" aria-labelledby="hP"><div class="sh"><h2 id="hP">Passive</h2><p>Not opened for 7 days or more, or not started</p></div><div class="g quiet" id="passive"></div></section>
 
-    <div class="more"><div class="row"><div><h2>Messages</h2><span id="msgN"></span></div><button class="ghost" data-fold="msgs" aria-expanded="false" hidden>Show</button></div><div class="in" id="msgs" hidden></div></div>
     <div class="more"><div class="row"><div><h2>Errors</h2><span id="errN"></span></div><button class="ghost" data-fold="errbox" aria-expanded="false" hidden>Show</button></div>
       <div class="in" id="errbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="muted small" style="flex:1 1 260px">What broke in a student's browser. Never who it was.</span><button class="ghost" id="errclear">Clear all</button></div><div id="errs"></div></div></div>
     <div class="more"><div class="row"><div><h2>Invite links</h2> <span class="muted small">One-use links to hand out yourself. Whoever opens one types their own email.</span></div><button class="ghost" id="codesBtn">Make 50</button></div>
       <div id="codesMsg" role="status"></div><textarea id="codesOut" readonly rows="8" hidden aria-label="Invite links"></textarea><button class="ghost" id="codesCopy" hidden style="margin-top:10px">Copy all</button></div>
-    <p class="muted small" style="margin:16px 2px 0">Account details, and the emails between each student and you. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
+    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
   </section>
 </main>
 
 <dialog id="inviteBox" aria-labelledby="ivT"><h2 id="ivT">Invite a student</h2><p class="muted small">They get an email with a sign-in link.</p>
   <form id="inviteForm"><input type="email" id="inviteEmail" required autocomplete="off" placeholder="student@example.com" aria-label="Student's email address" style="width:100%"><div id="inviteMsg" role="status"></div>
   <div class="row"><button class="btn" type="submit" id="inviteBtn">Send invite</button><button class="ghost" type="button" data-close>Close</button></div></form></dialog>
-<dialog id="mailsBox" aria-labelledby="mlT"><div class="mlh"><div><h2 id="mlT"></h2><span class="muted small" id="mlE"></span></div><button class="ghost" type="button" data-close>Close</button></div>
-  <div id="mlList" tabindex="0" role="region" aria-labelledby="mlT"></div>
-  <p class="muted small" style="margin:12px 0 0">Sign-in links and invites only show that they were sent; before 1 January 2027, only the latest. <a id="mlAll" target="_blank" rel="noopener">Search in Gmail</a></p></dialog>
 <dialog id="removeBox" aria-labelledby="rmT"><h2 id="rmT"></h2><p>This deletes their account and all their planner data straight away. It can't be undone.</p><div id="removeMsg" role="alert"></div>
   <div class="row"><button class="btn red" id="removeYes">Yes, remove</button><button class="ghost" type="button" data-close autofocus>Cancel</button></div></dialog>
 
@@ -169,14 +165,20 @@ async function loadErrs(){
     <div class="meta">${x.n}× · last ${when(x.last)}${x.e.src ? ' · ' + esc(x.e.src) + (x.e.line ? ':' + x.e.line : '') : ''} · ${esc([...x.ua].join(', '))}${x.e.ver ? ' · version ' + esc(x.e.ver) : ''}</div></div></div>`).join('');
 }
 $('errclear').onclick = async () => { const r = await call('clearerrors'); if (!r.error) loadErrs(); };
+// tickets: what students report or ask for in the app. Open ones are listed, done ones are behind a button. A reply is written in Gmail, signed.
+const gmailReply = (m, name) => 'https://mail.google.com/mail/?' + new URLSearchParams({authuser: MYMAIL, view: 'cm', fs: '1', to: m.email, su: `Your Road to 9 ticket #${m.id}`,
+  body: `Hi${name ? ' ' + name : ''},\n\n\n\nTeam Road to 9\n\n\nYou wrote:\n${m.body.split('\n').map(l => '> ' + l).join('\n')}`});
 async function loadMsgs(){
   const r = await call('messages'); if (r.error) return;
-  const open = r.messages.filter(m => !m.done_at).length;
-  fold('msgs', r.messages.length); $('msgN').innerHTML = open ? count(open, ' open') : ` <span class="muted small">${r.messages.length ? 'all done' : 'none'}</span>`;
-  $('msgs').innerHTML = r.messages.map(m => `<div class="item"><div><div class="who">${esc(m.body)}</div>
-    <div class="meta"><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Road to 9')}">${esc(m.email)}</a> · ${when(m.created_at)}${m.done_at ? ' · done' : ''}</div></div>
-    <div><button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`).join('');
+  const open = r.messages.filter(m => !m.done_at), old = r.messages.filter(m => m.done_at);
+  const row = m => { const u = USERS.find(x => x.email === m.email), name = (u && u.name) || '';
+    return `<div class="item"><div><div class="who tk">${esc(m.body)}</div><div class="meta">#${m.id} · ${m.topic === 'subject' ? 'Missing subject' : 'Problem'} · ${name ? esc(name) + ', ' : ''}${esc(m.email)} · ${when(m.created_at)}</div></div>
+    <div class="row tkb">${m.done_at ? '' : `<a class="ghost" href="${esc(gmailReply(m, name))}" target="_blank" rel="noopener">Reply</a>`}<button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`; };
+  $('msgN').innerHTML = open.length ? count(open.length, ' open') : ' <span class="muted small">none open</span>';
+  $('msgs').innerHTML = open.map(row).join(''); $('msgs').className = open.length ? 'in' : ''; $('tkOld').innerHTML = old.map(row).join('');
+  const b = $('tkDone'); b.hidden = !old.length; if (!old.length) $('tkOld').hidden = true; b.textContent = $('tkOld').hidden ? `Show ${old.length} done` : 'Hide done'; b.setAttribute('aria-expanded', !$('tkOld').hidden); b.dataset.n = old.length;
 }
+$('tkDone').onclick = () => { const x = $('tkOld'), b = $('tkDone'); x.hidden = !x.hidden; b.textContent = x.hidden ? `Show ${b.dataset.n} done` : 'Hide done'; b.setAttribute('aria-expanded', !x.hidden); };
 function drawNums(){
   const st = students(), act = st.filter(isActive).length, t = TOTALS;
   $('nums').innerHTML = [['Online now', st.filter(isOnline).length], ['Active', act], ['Passive', st.length - act], ['Studied today, all', t ? hrs(t.today_min) : '–'], ['Last 7 days, all', t ? hrs(t.week_min) : '–'], ['Studied ever, all', t ? hrs(t.ever_min) : '–']]
@@ -191,9 +193,8 @@ function card(u){
   return `<article class="c"><div class="n">${esc(u.name || (u.email || '').split('@')[0])}</div><div class="e" title="${esc(u.email)}">${esc(u.email)}</div>
     ${act ? `<div class="s ${on ? 'on' : ''}">${on ? 'Online now' : opened(u.seen_at)}</div><div class="m">${invited}</div>${tag ? `<div class="why w">${tag}</div>` : ''}`
       : `<div class="why ${tag ? 'w' : ''}">${tag || (seen ? opened(seen) : 'Never opened')}</div>${u.joined ? '' : `<button class="ghost" data-resend="${u.id}">Send again</button>`}`}
-    ${u.mails ? `<div class="m wrote"><button class="ghost" data-mails="${u.id}" aria-haspopup="dialog">Emails <b>${u.mails}</b></button>${u.wrote_at ? `<span>Wrote ${dateOf(u.wrote_at)}</span>` : ''}</div>` : ''}
     <button class="dots" data-menu="${u.id}" aria-expanded="${open}" aria-label="More for ${esc(u.name || u.email)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-    ${open ? `<div class="menu">${info ? `<p>${info}</p>` : ''}<a href="mailto:${esc(u.email)}?subject=${encodeURIComponent('Road to 9')}">Write an email</a><button class="rm" data-remove="${u.id}">Remove</button></div>` : ''}</article>`;
+    ${open ? `<div class="menu">${info ? `<p>${info}</p>` : ''}<button class="rm" data-remove="${u.id}">Remove</button></div>` : ''}</article>`;
 }
 function draw(){
   drawNums();
@@ -211,7 +212,6 @@ document.addEventListener('click', async e => {
   if (!t) return;
   if (t.dataset.menu) return menu(menuId === t.dataset.menu ? null : t.dataset.menu);
   if (t.dataset.fold){ const x = $(t.dataset.fold); x.hidden = !x.hidden; t.setAttribute('aria-expanded', !x.hidden); t.textContent = x.hidden ? 'Show' : 'Hide'; return; }
-  if (t.dataset.mails) return openMails(t.dataset.mails);
   if (t.dataset.close !== undefined) return t.closest('dialog').close();
   if (t.dataset.done){ await call('done', {id: t.dataset.done, undo: !!t.dataset.undo}); return loadMsgs(); }
   if (t.dataset.resend){
@@ -229,26 +229,6 @@ $('removeYes').onclick = async () => {
   if (r.error) return msg('removeMsg', r.error);
   $('removeBox').close(); await load(); msg('listMsg', `${u?.email || 'Student'} removed.`, true);
 };
-// one student's emails, oldest first like a conversation: what went out (by us or automatically) and what came in, with the text
-const MAILKIND = {invite:'Invite', signin:'Sign-in link', auto:'Automatic', mail:'', app:'Message from the app'};
-const clock = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year: Date.now() - d < 300 * 864e5 ? undefined : 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}); };
-const gmail = q => `https://mail.google.com/mail/?authuser=${encodeURIComponent(MYMAIL)}#${q}`;
-// the new part of an email, and the older emails quoted under it
-function quoted(t){
-  const at = [/^On [^\n]{5,200}(\n[^\n]{0,120})? wrote:\s*$/m, /^Am [^\n]{5,200}(\n[^\n]{0,120})? schrieb[^\n]*:\s*$/m, /^_{10,}\s*$/m, /^-{2,} ?Original Message ?-{2,}/mi, /^\*?From:\*? [^\n]+\n\*?(Sent|Date):/m, /^>/m].map(x => t.search(x)).filter(i => i > 0);
-  const i = at.length ? Math.min(...at) : -1; return i > 0 && t.slice(0, i).trim() ? [t.slice(0, i).trim(), t.slice(i).replace(/^_{10,}\s*/, '').trim()] : [t.trim(), ''];
-}
-async function openMails(id){
-  const u = USERS.find(x => x.id === id), box = $('mailsBox'); if (!u) return;
-  $('mlT').textContent = `Emails with ${u.name || (u.email || '').split('@')[0]}`; $('mlE').textContent = u.email;
-  $('mlAll').href = gmail('search/' + encodeURIComponent(`hello@roadto9.com "${u.email}"`)); $('mlList').innerHTML = '<p class="muted">Loading…</p>'; box.dataset.id = id; if (!box.open) box.showModal();
-  const r = await call('mails', {id}); if (box.dataset.id !== id || !box.open) return;
-  if (r.error){ msg('mlList', r.error); return; }
-  const text = m => { if (!m.text) return m.kind === 'mail' ? '<div class="meta">The text isn’t here yet.</div>' : ''; const [a, q] = m.kind === 'mail' ? quoted(m.text) : [m.text, '']; return `<div class="tx ${m.dir === 'in' ? 'in1' : ''}">${esc(a)}</div>${q ? `<details><summary>Quoted text</summary><div class="tx q">${esc(q)}</div></details>` : ''}`; };
-  $('mlList').innerHTML = r.mails.map(m => { const inn = m.dir === 'in', k = MAILKIND[m.kind] || '', own = m.kind === 'invite' || m.kind === 'signin';
-    return `<div class="ml"><span class="why ${inn ? 'in1' : ''}">${inn ? 'Received' : 'Sent'}</span><div><div class="who">${esc(own || m.kind === 'app' ? k : m.subject || '(no subject)')}</div><div class="meta">${clock(m.at)}${k && !own && m.kind !== 'app' ? ' · ' + k : ''}${m.thread ? ` · <a href="${esc(gmail('all/' + encodeURIComponent(m.thread)))}" target="_blank" rel="noopener">Open in Gmail</a>` : ''}</div>${text(m)}</div></div>`; }).join('') || '<p class="muted">No emails yet.</p>';
-  $('mlList').scrollTop = $('mlList').scrollHeight;   // the newest is at the bottom
-}
 $('inviteOpen').onclick = () => { msg('inviteMsg', ''); $('inviteBox').showModal(); $('inviteEmail').focus(); };
 
 $('codesBtn').addEventListener('click', async () => {

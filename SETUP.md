@@ -54,12 +54,3 @@ About 30 minutes in total. Do them in this order.
 
 On roadto9.com/admin.html: **Invite a student** → their email. They get a link, click it, and they're in.
 Every student also has three invite links of their own to pass on, and "Invite links" makes 50 to hand out.
-
-## 5. The email history on the admin page (1 Jan 2027)
-
-Automatic emails, invites and sign-in links are listed by themselves. Emails you write and receive come from Gmail, through a Google script of its own:
-
-1. script.google.com → New project, called "Road to 9 emails". Code: `backup/emails-script.gs`. Project Settings → show `appsscript.json`, and put
-   `backup/emails-script.json` in it.
-2. Choose **start**, press **Run** and allow access. It can read Gmail; it can't send or delete.
-3. The log ends with `{"ok":true,…}`. From then on it runs every hour. The server remembers this one script; for a new one, clear `aud` in the table `mail_sync` first.

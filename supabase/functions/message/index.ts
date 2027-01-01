@@ -1,6 +1,6 @@
-// Road to 9 · messages from students to Road to 9 (Supabase Edge Function "message").
-// Saves the message for the admin page and, if SMTP_PASS is set, emails it to hello@roadto9.com
-// through SiteGround. Students can send 5 messages a day at most.
+// Road to 9 · tickets: problems and requests from students (Supabase Edge Function "message").
+// Saves it as a ticket for the admin page and, if SMTP_PASS is set, emails it to hello@roadto9.com
+// through SiteGround. Students can send 5 a day at most.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import nodemailer from "npm:nodemailer@6.9.14";
 
@@ -39,9 +39,9 @@ Deno.serve(async (req) => {
 
   const since = new Date(Date.now() - 864e5).toISOString();
   const { count } = await svc.from("messages").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("created_at", since);
-  if ((count ?? 0) >= 5) return reply({ error: "You've sent 5 messages today. Try again tomorrow." }, 429);
+  if ((count ?? 0) >= 5) return reply({ error: "You've sent 5 today. Try again tomorrow." }, 429);
 
-  const { error } = await svc.from("messages").insert({ user_id: user.id, email: user.email, topic, body: text });
+  const { data: made, error } = await svc.from("messages").insert({ user_id: user.id, email: user.email, topic, body: text }).select("id").single();
   if (error) return reply({ error: "Couldn't send. Try again later." }, 500);
 
   const pass = Deno.env.get("SMTP_PASS");
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
       const mail = nodemailer.createTransport({ host: Deno.env.get("SMTP_HOST") ?? "gukm1088.siteground.biz", port: 465, secure: true, auth: { user: TO, pass } });
       await mail.sendMail({
         from: `"Road to 9" <${TO}>`, to: TO, replyTo: user.email ?? undefined,
-        subject: topic === "subject" ? "Road to 9: missing subject request" : "Road to 9: message from a student",
+        subject: `Road to 9 ticket #${made.id}: ${topic === "subject" ? "missing subject or exam board" : "problem"}`,
         text: `From: ${user.email}\n\n${text}\n\n(Also listed on roadto9.com/admin.html)`,
       });
     } catch (e) { console.error("mail failed", e); } // the message is saved either way
