@@ -11,109 +11,58 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIn
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#eef2f5;--surface:#fff;--sunk:#e4e9ee;--ink:#13202b;--muted:#566775;--line:#d3dbe2;--accent:#1f45d6;--accent-ink:#fff;
-  --red:#c73636;--red-soft:#fbe5e5;--green:#23925a;--green-soft:#ddf3e6;--amber:#9a6200;--amber-soft:#fdf0d6;--r:14px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1218;--surface:#141c24;--sunk:#1b252f;--ink:#e6edf3;--muted:#93a4b3;--line:#26333f;
-  --accent:#b6f738;--accent-ink:#06111d;--red:#ef6a6a;--red-soft:#3a1d20;--green:#49c27b;--green-soft:#163222;--amber:#f0b23c;--amber-soft:#3a2c12;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1218;--surface:#141c24;--sunk:#1b252f;--ink:#e6edf3;--muted:#93a4b3;--line:#26333f;
-  --accent:#b6f738;--accent-ink:#06111d;--red:#ef6a6a;--red-soft:#3a1d20;--green:#49c27b;--green-soft:#163222;--amber:#f0b23c;--amber-soft:#3a2c12;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:28px 16px 64px}
-h1{font-family:Manrope,system-ui,sans-serif;font-size:34px;line-height:1.1;margin:0}
-h1 span{color:var(--accent)}
-h2{font-family:Manrope,system-ui,sans-serif;font-size:22px;margin:0 0 10px}
-a{color:var(--accent)}
-button,input{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:root{--bg:#050c14;--surface:#0e1b2a;--quiet:#0a1520;--sunk:#1a2938;--ink:#eaf0f6;--muted:#9cadbf;--line:#22344a;--item:#41566c;--accent:#b6f738;--accent-ink:#050c14;--brand9:#b6f738;
+  --red:#ef6a6a;--red-soft:#3a1d20;--good:#7fdc6a;--good-soft:#16301c;--warn:#f0b23c;--warn-soft:#3a2c12;color-scheme:dark}
+:root[data-mode="day"]{--bg:#dfe5ee;--surface:#fff;--quiet:#f1f4f9;--sunk:#e4eaf3;--ink:#17202a;--muted:#4f5f70;--line:#cfd8e2;--item:#a9b6c4;--accent:#2743d2;--accent-ink:#fff;--brand9:#2743d2;
+  --red:#c73636;--red-soft:#fbe5e5;--good:#1f7f45;--good-soft:#dcf1e3;--warn:#8a5a00;--warn-soft:#fbeed0;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 48px}
+a{color:var(--accent)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1{font-size:20px;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:10px}h1 b{color:var(--brand9)}h1 .mark{width:30px;height:30px;flex:none}
+h2{font-size:19px;letter-spacing:-.01em;margin:0}h2 small{font-weight:600;color:var(--muted);font-size:15px;margin-left:6px}
+.muted{color:var(--muted)}.small{font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.muted{color:var(--muted)} .small{font-size:13px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:16px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-input[type=email]{flex:1 1 240px;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:linear-gradient(180deg,#123d6b,#0b2c4f);color:#fff}
-.btn:disabled{opacity:.5;cursor:default}
-.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:600;font-size:13px}
-.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
-label.check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px}
-label.check input{width:18px;height:18px;margin-top:2px;flex:none}
-.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}
-.msg.ok{background:var(--green-soft)} .msg.err{background:var(--red-soft)}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 16px;min-width:120px}
-.stat b{display:block;font-size:24px;font-family:Manrope,system-ui,sans-serif}
-.list{margin-top:6px}
-.user{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
-.user:first-child{border-top:0}
-.who{font-weight:700;overflow-wrap:anywhere}
-.meta{font-size:13px;color:var(--muted)}
-.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:1px}
-.tag.joined{background:var(--green-soft);color:var(--green)}
-.tag.pending{background:var(--amber-soft);color:var(--amber)}
-.tag.you{background:var(--sunk);color:var(--muted)}
-.acts{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
-.confirm{grid-column:1/-1;background:var(--red-soft);border-radius:10px;padding:12px;font-size:14px}
-.confirm .row{margin-top:8px}
-@media (max-width:560px){.user{grid-template-columns:1fr}.acts{justify-content:flex-start}}
-[hidden]{display:none!important}
-
-:root{--bg:#f3f6f9;--surface:#fff;--ink:#0a1a2b;--muted:#5a6b7c;--line:#dfe6ed;--accent:#0f3561;--lime:#b6f738}
-@media (prefers-color-scheme:dark){:root{--bg:#050c14;--surface:#0c1724;--ink:#eaf0f6;--muted:#97a8ba;--line:#1c2d40;--accent:#b6f738}}
-h1,h2{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
-h1 span{color:var(--accent)}
-.card{border-radius:18px;box-shadow:0 1px 2px rgba(10,26,43,.04),0 10px 30px -12px rgba(10,26,43,.12)}
-.brandlink{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em}
-.brandlink span{color:var(--ink)}.brandlink b{color:var(--accent)}
-.brandlink .mark{width:28px;height:28px}
-
-:root{--bg:#050c14;--surface:rgba(14,27,42,.78);--ink:#eaf0f6;--muted:#9cadbf;--line:rgba(255,255,255,.09);--accent:#b6f738;--accent-ink:#050c14;--sunk:rgba(255,255,255,.06);
-  --red:#ef6a6a;--red-soft:#3a1d20;--green:#7fdc6a;--green-soft:#16301c;--amber:#f0b23c;--amber-soft:#3a2c12;color-scheme:dark}
-html{background:#050c14}
-body{background:radial-gradient(1100px 560px at 50% -12%,rgba(182,247,56,.10),transparent 62%),radial-gradient(900px 700px at 0% 100%,rgba(31,90,150,.22),transparent 60%),#050c14;background-attachment:fixed;min-height:100vh}
-.card,.stat{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
-.brandlink span{color:var(--ink)}.brandlink b,h1 span{color:var(--accent)}
-.brandlink .mark{filter:drop-shadow(0 0 10px rgba(182,247,56,.35))}
-input[type=email]{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.13)!important;color:var(--ink)}
-#codesOut{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:12px;color:var(--ink);padding:10px 12px;box-sizing:border-box}
-.btn{background:var(--accent)!important;color:#050c14!important}
-.btn[style*="--red"]{background:var(--red)!important;color:#fff!important}
-.ghost{color:var(--ink);border-color:rgba(255,255,255,.16)}
-.tag.you{background:rgba(255,255,255,.08)}
-main{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent);margin-right:6px;vertical-align:1px}
-.online{color:var(--green);font-weight:700}
-.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:4px 11px;border-radius:999px}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-
-/* Day: the light look, same switch and setting as the planner (stored on this device) */
-:root[data-mode="day"]{--bg:#eef2f5;--surface:#fff;--sunk:#e4e9ee;--ink:#13202b;--muted:#566775;--line:#d3dbe2;--accent:#1f45d6;--accent-ink:#fff;
-  --red:#c73636;--red-soft:#fbe5e5;--green:#23925a;--green-soft:#ddf3e6;--amber:#9a6200;--amber-soft:#fdf0d6;color-scheme:light}
-:root[data-mode="day"], :root[data-mode="day"] body{background:#eef2f5}
-:root[data-mode="day"] .card,:root[data-mode="day"] .stat{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 2px rgba(10,26,43,.04),0 10px 30px -12px rgba(10,26,43,.12)}
-:root[data-mode="day"] .brandlink .mark{filter:none}
-:root[data-mode="day"] h1,:root[data-mode="day"] h2,:root[data-mode="day"] .brandlink,:root[data-mode="day"] .stat b{font-family:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:600;letter-spacing:-.01em}
-:root[data-mode="day"] input[type=email],:root[data-mode="day"] #codesOut{background:#fff!important;border-color:var(--line)!important}
-:root[data-mode="day"] .btn{background:var(--accent)!important;color:#fff!important}
-:root[data-mode="day"] .ghost{border-color:var(--line)}
-:root[data-mode="day"] .tag.you{background:var(--sunk)}
+.btn{border:0;border-radius:11px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:11px 17px}.btn:disabled,.ghost:disabled{opacity:.5;cursor:default}.btn.red{background:var(--red);color:#fff}:root:not([data-mode="day"]) .btn.red{color:#050c14}
+.ghost{border:1.5px solid var(--item);background:var(--surface);border-radius:10px;font-weight:600;font-size:14px;padding:8px 13px;min-height:38px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:999px;padding:3px}.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+input[type=email]{flex:1 1 220px;min-width:0;padding:12px 14px;border:1.5px solid var(--item);border-radius:11px;background:var(--surface)}
+.msg{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:14px}.msg.ok{background:var(--good-soft)}.msg.err{background:var(--red-soft)}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:24px;overflow:hidden}
+.nums div{padding:14px 18px;color:var(--muted);font-size:14px;box-shadow:-1px -1px 0 var(--line)}.nums b{display:block;font-size:25px;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+.sec{margin-bottom:26px}.sh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:11px;flex-wrap:wrap}.sh p{margin:0;color:var(--muted);font-size:14px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.g.quiet{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;display:grid;gap:3px;align-content:start;position:relative;min-width:0}.quiet .c{background:var(--quiet)}
+.c .n{font-weight:700;font-size:17px;padding-right:36px;overflow-wrap:anywhere}.quiet .n{font-size:16px}.c .e{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c .m{color:var(--muted);font-size:14px}
+.s{font-weight:700;font-size:14px;margin-top:7px}.s.on{color:var(--good)}.s.on::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:7px}
+.why{display:inline-block;justify-self:start;margin-top:7px;background:var(--sunk);border-radius:7px;padding:3px 9px;font-weight:700;font-size:14px}.why.w{background:var(--warn-soft);color:var(--warn)}.c .ghost{justify-self:start;margin-top:9px}
+.dots{position:absolute;right:4px;top:4px;width:42px;height:42px;border:0;background:none;border-radius:10px;color:var(--muted);display:grid;place-items:center}.dots:hover,.dots[aria-expanded="true"]{background:var(--sunk);color:var(--ink)}.dots svg{width:20px;height:20px;fill:currentColor}
+.menu{position:absolute;right:8px;top:46px;z-index:5;min-width:220px;max-width:calc(100% - 16px);background:var(--surface);border:1.5px solid var(--item);border-radius:12px;padding:6px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
+.menu p{margin:0;padding:7px 10px 9px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.menu :is(a,button){display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px;border-radius:8px}.menu :is(a,button):hover{background:var(--sunk)}.menu .rm{color:var(--red)}
+.more{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin-bottom:10px}.more > .row{justify-content:space-between;flex-wrap:nowrap}.more h2{font-size:16px;display:inline}.more .why{margin:0 0 0 8px}.more .ghost{flex:none}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);margin-top:0}.in{margin-top:12px}.item .who{font-weight:700;overflow-wrap:anywhere}.item .meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+#codesOut{width:100%;margin-top:10px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--quiet);border:1.5px solid var(--item);border-radius:11px;padding:10px 12px}
+dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}dialog p{margin:8px 0 16px}dialog .row{margin-top:14px}
+@media (max-width:1000px){.g,.g.quiet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.nums{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){main{padding:16px 12px 32px}.g,.g.quiet{grid-template-columns:1fr}.nums div{padding:11px 12px;font-size:14px}.nums b{font-size:22px}}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <h1 class="brandlink" style="font-size:24px"><svg class="mark" viewBox="50 -55 730 730" aria-hidden="true"><g stroke-linejoin="round" stroke-width="14"><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="#1f5a96" stroke="#1f5a96" transform="rotate(180 413 305)"/><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="#a8ea2c" stroke="#a8ea2c"/></g></svg><span>Road to <b>9</b> · admin</span></h1>
-    <div class="row small"><div class="seg" role="group" aria-label="Appearance"><button type="button" data-mode-set="night">Night</button><button type="button" data-mode-set="day">Day</button></div><span id="whoami" class="muted"></span><button class="ghost" id="signout" hidden>Sign out</button></div>
+    <h1><svg class="mark" viewBox="50 -55 730 730" aria-hidden="true"><g stroke-linejoin="round" stroke-width="14"><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="#1f5a96" stroke="#1f5a96" transform="rotate(180 413 305)"/><path d="M333,270 L410,163 L655,163 Q765,163 765,255 Q765,285 742,313 L527,525 Q497,555 460,555 L232,555 L310,470 L460,470 L640,270 Z" fill="#a8ea2c" stroke="#a8ea2c"/></g></svg><span>Road to <b>9</b> · Admin</span></h1>
+    <div class="row"><div class="seg" role="group" aria-label="Appearance"><button type="button" data-mode-set="day">Day</button><button type="button" data-mode-set="night">Night</button></div><button class="ghost" id="signout" hidden>Sign out</button><button class="ghost" id="refresh" hidden>Refresh</button><button class="btn" id="inviteOpen" hidden>Invite a student</button></div>
   </div>
 
   <!-- signed out -->
   <section id="login" hidden>
-    <div class="card">
+    <div class="box">
       <h2>Sign in</h2>
-      <p class="muted small" style="margin-top:0">Admin access only. You'll get a sign-in link by email.</p>
+      <p class="muted small" style="margin:4px 0 14px">Admin access only. You'll get a sign-in link by email.</p>
       <form id="loginForm" class="row">
         <input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
         <button class="btn" type="submit">Email me a link</button>
@@ -124,55 +73,30 @@ main{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-st
 
   <!-- signed in but not an admin -->
   <section id="denied" hidden>
-    <div class="card"><h2>Not allowed</h2><p class="muted">This account isn't an admin. <a href="/app/">Back to Road to 9</a></p></div>
+    <div class="box"><h2>Not allowed</h2><p class="muted">This account isn't an admin. <a href="/app/">Back to Road to 9</a></p></div>
   </section>
 
-  <!-- admin -->
+  <!-- admin: numbers, active students, passive students, then the rest (version A, 1 Jan 2027) -->
   <section id="panel" hidden>
-    <div class="card">
-      <h2>Invite a student</h2>
-      <form id="inviteForm">
-        <div class="row">
-          <input type="email" id="inviteEmail" required autocomplete="off" placeholder="student@example.com" aria-label="Student's email address">
-          <button class="btn" type="submit" id="inviteBtn">Send invite</button>
-        </div>
-      </form>
-      <div id="inviteMsg"></div>
-    </div>
+    <div class="nums" id="nums"></div>
+    <div id="listMsg" role="status" style="margin:-10px 0 16px"></div>
+    <section class="sec" aria-labelledby="hA"><div class="sh"><h2 id="hA">Active</h2><p>Opened Road to 9 in the last 7 days</p></div><div class="g" id="active"></div></section>
+    <section class="sec" aria-labelledby="hP"><div class="sh"><h2 id="hP">Passive</h2><p>Not opened for 7 days or more, or not started</p></div><div class="g quiet" id="passive"></div></section>
 
-    <div class="card">
-      <h2>Invite links</h2>
-      <p class="muted small" style="margin:4px 0 12px">One-use links to hand out yourself. Whoever opens one types their own email and gets a sign-in link.</p>
-      <div class="row"><button class="btn" id="codesBtn">Make 50 invite links</button><button class="ghost" id="codesCopy" hidden>Copy all</button></div>
-      <div id="codesMsg"></div>
-      <textarea id="codesOut" readonly rows="8" hidden style="width:100%;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:12px" aria-label="Invite links"></textarea>
-    </div>
-
-    <div class="stats" id="stats"></div>
-    <h2 style="margin:22px 0 0;font-size:18px">Study time, all students together</h2>
-    <p class="muted small" style="margin:4px 0 0">Totals only. Never shown per student.</p>
-    <div class="stats" id="totals"></div>
-
-    <div class="card" id="msgcard" hidden>
-      <h2 style="margin:0 0 6px">Messages</h2>
-      <p class="muted small" style="margin:0 0 6px">Missing subjects and other requests from students. Reply from your email to their address.</p>
-      <div id="msgs"></div>
-    </div>
-
-    <div class="card" id="errcard" hidden>
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Errors</h2><button class="ghost" id="errclear">Clear all</button></div>
-      <p class="muted small" style="margin:4px 0 6px">Things that broke in a student's browser. Only the error, where in the code, the browser and the app version. Never who it was.</p>
-      <div id="errs"></div>
-    </div>
-
-    <div class="card">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Students</h2><button class="ghost" id="refresh">Refresh</button></div>
-      <p class="muted small">Account details only. Ratings, sessions, journals and to-dos stay private to each student.</p>
-      <div id="listMsg"></div>
-      <div class="list" id="list"></div>
-    </div>
+    <div class="more"><div class="row"><div><h2>Messages</h2><span id="msgN"></span></div><button class="ghost" data-fold="msgs" aria-expanded="false" hidden>Show</button></div><div class="in" id="msgs" hidden></div></div>
+    <div class="more"><div class="row"><div><h2>Errors</h2><span id="errN"></span></div><button class="ghost" data-fold="errbox" aria-expanded="false" hidden>Show</button></div>
+      <div class="in" id="errbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="muted small" style="flex:1 1 260px">What broke in a student's browser. Never who it was.</span><button class="ghost" id="errclear">Clear all</button></div><div id="errs"></div></div></div>
+    <div class="more"><div class="row"><div><h2>Invite links</h2> <span class="muted small">One-use links to hand out yourself. Whoever opens one types their own email.</span></div><button class="ghost" id="codesBtn">Make 50</button></div>
+      <div id="codesMsg" role="status"></div><textarea id="codesOut" readonly rows="8" hidden aria-label="Invite links"></textarea><button class="ghost" id="codesCopy" hidden style="margin-top:10px">Copy all</button></div>
+    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for everyone. <span id="whoami"></span></p>
   </section>
 </main>
+
+<dialog id="inviteBox" aria-labelledby="ivT"><h2 id="ivT">Invite a student</h2><p class="muted small">They get an email with a sign-in link.</p>
+  <form id="inviteForm"><input type="email" id="inviteEmail" required autocomplete="off" placeholder="student@example.com" aria-label="Student's email address" style="width:100%"><div id="inviteMsg" role="status"></div>
+  <div class="row"><button class="btn" type="submit" id="inviteBtn">Send invite</button><button class="ghost" type="button" data-close>Close</button></div></form></dialog>
+<dialog id="removeBox" aria-labelledby="rmT"><h2 id="rmT"></h2><p>This deletes their account and all their planner data straight away. It can't be undone.</p><div id="removeMsg" role="alert"></div>
+  <div class="row"><button class="btn red" id="removeYes">Yes, remove</button><button class="ghost" type="button" data-close autofocus>Cancel</button></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -185,12 +109,16 @@ setMode(MODE);
 document.querySelectorAll('[data-mode-set]').forEach(b => b.onclick = () => { setMode(b.dataset.modeSet); try { localStorage.setItem('r9-theme', b.dataset.modeSet); } catch(e){} });
 const ONLINE_MS = 3 * 60000;   // seen in the last 3 minutes = online
 const isOnline = u => u.seen_at && Date.now() - new Date(u.seen_at) < ONLINE_MS;
-function seenText(iso){ if (!iso) return null; const m = Math.round((Date.now() - new Date(iso)) / 60000);
-  return m < 60 ? `seen ${Math.max(m, 1)} min ago` : m < 24 * 60 ? `seen ${Math.round(m / 60)} h ago` : `seen ${when(iso)}`; }
+// whole days between then and now on the calendar: 0 = today
+const daysAgo = iso => { const a = new Date(iso), b = new Date(); a.setHours(12, 0, 0, 0); b.setHours(12, 0, 0, 0); return Math.round((b - a) / 864e5); };
+const dateOf = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year: Date.now() - d < 300 * 864e5 ? undefined : 'numeric'}); };
+function opened(iso){ const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)), d = daysAgo(iso);
+  return m < 60 ? `Opened ${m} min ago` : d <= 0 ? `Opened ${Math.round(m / 60)} h ago` : d === 1 ? 'Opened yesterday' : d < 14 ? `Opened ${d} days ago` : `Last opened ${dateOf(iso)}`; }
+const isActive = u => !!u.seen_at && daysAgo(u.seen_at) < 7;   // today and the 6 days before
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb, USERS = [], ME = null, confirmId = null;
+let sb, USERS = [], TOTALS = null, ME = null, removeId = null, menuId = null;
 
-function show(which){ for (const id of ['login','denied','panel']) $(id).hidden = id !== which; }
+function show(which){ for (const id of ['login','denied','panel']) $(id).hidden = id !== which; $('refresh').hidden = $('inviteOpen').hidden = which !== 'panel'; }
 function msg(el, text, ok){ $(el).innerHTML = text ? `<div class="msg ${ok ? 'ok' : 'err'}">${esc(text)}</div>` : ''; }
 function hrs(m){ m = +m || 0; return m < 60 ? m + ' min' : (m/60 >= 100 ? Math.round(m/60).toLocaleString('en-GB') : (Math.round(m/6)/10)) + ' h'; }
 function when(iso){
@@ -211,7 +139,6 @@ async function call(action, extra){
 }
 
 async function load(){
-  msg('listMsg', '');
   const r = await call('list');
   if (r.error){
     if (r.status === 403){ show('denied'); return; }
@@ -220,71 +147,81 @@ async function load(){
   }
   ME = r.me; USERS = r.users; show('panel'); draw();
   loadMsgs(); loadErrs();
-  const t = await call('totals');
-  if (!t.error) $('totals').innerHTML = [['Studied today', t.today_min], ['Last 7 days', t.week_min], ['Ever', t.ever_min]]
-    .map(([k, m]) => `<div class="stat"><b>${hrs(m)}</b><span class="small muted">${k}</span></div>`).join('') + `<div class="stat"><b>${t.students}</b><span class="small muted">Students who've studied</span></div>`;
+  const t = await call('totals'); if (!t.error){ TOTALS = t; drawNums(); }
 }
+// a fold that has nothing in it has no button
+function fold(id, n){ const b = document.querySelector(`[data-fold="${id}"]`); b.hidden = !n; if (!n){ $(id).hidden = true; b.setAttribute('aria-expanded', false); b.textContent = 'Show'; } }
+const count = (n, w) => n ? `<span class="why w">${n}${w}</span>` : ' <span class="muted small">none</span>';
 
 async function loadErrs(){
   const r = await call('errors'); if (r.error) return;
-  $('errcard').hidden = !r.errors.length;
+  fold('errbox', r.errors.length); $('errN').innerHTML = count(r.errors.length, '');
   // same error grouped: how often, last time, which browsers
   const g = new Map();
   r.errors.forEach(e => { const k = e.msg + '|' + (e.src || '') + ':' + (e.line || ''); const x = g.get(k) || {e, n: 0, ua: new Set(), last: e.at}; x.n++; if (e.ua) x.ua.add(e.ua); if (e.at > x.last) x.last = e.at; g.set(k, x); });
-  $('errs').innerHTML = [...g.values()].sort((a, b) => b.last.localeCompare(a.last)).map(x => `<div class="user"><div><div class="who" style="font-family:ui-monospace,monospace;font-size:13px">${esc(x.e.msg)}</div>
+  $('errs').innerHTML = [...g.values()].sort((a, b) => b.last.localeCompare(a.last)).map(x => `<div class="item"><div><div class="who" style="font-family:ui-monospace,monospace;font-size:13px">${esc(x.e.msg)}</div>
     <div class="meta">${x.n}× · last ${when(x.last)}${x.e.src ? ' · ' + esc(x.e.src) + (x.e.line ? ':' + x.e.line : '') : ''} · ${esc([...x.ua].join(', '))}${x.e.ver ? ' · version ' + esc(x.e.ver) : ''}</div></div></div>`).join('');
-  document.querySelector('#errcard h2').textContent = `Errors (${r.errors.length})`;
 }
 $('errclear').onclick = async () => { const r = await call('clearerrors'); if (!r.error) loadErrs(); };
 async function loadMsgs(){
   const r = await call('messages'); if (r.error) return;
   const open = r.messages.filter(m => !m.done_at).length;
-  $('msgcard').hidden = !r.messages.length;
-  $('msgs').innerHTML = r.messages.map(m => `<div class="user"><div><div class="who">${esc(m.body)}</div>
+  fold('msgs', r.messages.length); $('msgN').innerHTML = open ? count(open, ' open') : ` <span class="muted small">${r.messages.length ? 'all done' : 'none'}</span>`;
+  $('msgs').innerHTML = r.messages.map(m => `<div class="item"><div><div class="who">${esc(m.body)}</div>
     <div class="meta"><a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Road to 9')}">${esc(m.email)}</a> · ${when(m.created_at)}${m.done_at ? ' · done' : ''}</div></div>
-    <div class="acts"><button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`).join('');
-  document.querySelector('#msgcard h2').textContent = open ? `Messages (${open} open)` : 'Messages';
+    <div><button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`).join('');
+}
+function drawNums(){
+  const st = USERS.filter(u => !u.admin), act = st.filter(isActive).length, t = TOTALS;
+  $('nums').innerHTML = [['Online now', st.filter(isOnline).length], ['Active', act], ['Passive', st.length - act], ['Studied today, all', t ? hrs(t.today_min) : '–'], ['Last 7 days, all', t ? hrs(t.week_min) : '–'], ['Studied ever, all', t ? hrs(t.ever_min) : '–']]
+    .map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
+}
+function card(u){
+  const by = USERS.find(x => x.email && x.email === u.invited_by), from = u.invited_by ? (by && by.name) || u.invited_by : 'you', act = isActive(u), on = isOnline(u);
+  const invited = `Invited ${dateOf(u.invited_at)} by ${esc(from)}`, seen = u.seen_at || u.last_sign_in_at;
+  const tag = !u.joined ? 'Invite not opened' : !u.onboarded ? 'Setup not finished' : '';
+  const info = [act ? '' : invited, u.invites_sent ? `${u.invites_sent} invite link${u.invites_sent === 1 ? '' : 's'} used` : '', u.last_sign_in_at ? `Last sign-in ${dateOf(u.last_sign_in_at)}` : ''].filter(Boolean).join('<br>');
+  const open = menuId === u.id;
+  return `<article class="c"><div class="n">${esc(u.name || (u.email || '').split('@')[0])}</div><div class="e" title="${esc(u.email)}">${esc(u.email)}</div>
+    ${act ? `<div class="s ${on ? 'on' : ''}">${on ? 'Online now' : opened(u.seen_at)}</div><div class="m">${invited}</div>${tag ? `<div class="why w">${tag}</div>` : ''}`
+      : `<div class="why ${tag ? 'w' : ''}">${tag || (seen ? opened(seen) : 'Never opened')}</div>${u.joined ? '' : `<button class="ghost" data-resend="${u.id}">Send again</button>`}`}
+    <button class="dots" data-menu="${u.id}" aria-expanded="${open}" aria-label="More for ${esc(u.name || u.email)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    ${open ? `<div class="menu">${info ? `<p>${info}</p>` : ''}<a href="mailto:${esc(u.email)}?subject=${encodeURIComponent('Road to 9')}">Write an email</a><button class="rm" data-remove="${u.id}">Remove</button></div>` : ''}</article>`;
 }
 function draw(){
-  const students = USERS.filter(u => !u.admin);
-  const joined = students.filter(u => u.joined).length;
-  const set = students.filter(u => u.onboarded).length;
-  const week = students.filter(u => u.last_saved_at && Date.now() - new Date(u.last_saved_at) < 7 * 864e5).length;
-  const online = students.filter(isOnline).length;
-  $('stats').innerHTML = [['Online now', online], ['Invited', students.length], ['Joined', joined], ['Finished setup', set], ['Active this week', week]]
-    .map(([k, v]) => `<div class="stat"><b>${v}</b><span class="small muted">${k}</span></div>`).join('');
-  const sorted = [...USERS].sort((a, b) => (isOnline(b) - isOnline(a)) || (b.invited_at || '').localeCompare(a.invited_at || ''));
-  $('list').innerHTML = sorted.length ? sorted.map(u => {
-    const tag = u.id === ME ? '<span class="tag you">you · admin</span>'
-      : u.joined ? '<span class="tag joined">joined</span>' : '<span class="tag pending">invite sent</span>';
-    const meta = u.admin ? `admin · last sign-in ${when(u.last_sign_in_at)}` : [
-      isOnline(u) ? '<span class="online"><i class="dot"></i>online now</span>' : u.joined ? seenText(u.seen_at) : null,
-      `invited ${when(u.invited_at)}${u.invited_by ? ' by ' + esc(u.invited_by) : ' by you'}`,
-      u.invites_sent ? `${u.invites_sent} invite link${u.invites_sent === 1 ? '' : 's'} used` : null,
-      u.joined ? `last sign-in ${when(u.last_sign_in_at)}` : null,
-      u.joined ? (u.onboarded ? `last active ${when(u.last_saved_at)}` : 'setup not finished') : null,
-    ].filter(Boolean).join(' · ');
-    const acts = u.id === ME ? '' : `${u.joined ? '' : `<button class="ghost" data-resend="${u.id}">Resend invite</button>`}<button class="ghost danger" data-remove="${u.id}">Remove</button>`;
-    const conf = confirmId === u.id ? `<div class="confirm"><b>Remove ${esc(u.email)}?</b> This deletes their account and all their planner data straight away. It can't be undone.
-      <div class="row"><button class="btn" style="background:var(--red);color:#fff" data-yes="${u.id}">Yes, remove</button><button class="ghost" data-no="1">Cancel</button></div></div>` : '';
-    return `<div class="user"><div><div class="who">${u.name ? esc(u.name) + ' · ' : ''}${esc(u.email)}${tag}</div><div class="meta">${meta}</div></div><div class="acts">${acts}</div>${conf}</div>`;
-  }).join('') : '<p class="muted">No one yet.</p>';
+  drawNums();
+  const st = USERS.filter(u => !u.admin), late = (a, b) => (b.seen_at || b.last_sign_in_at || '').localeCompare(a.seen_at || a.last_sign_in_at || ''), rank = u => !u.joined ? 2 : !u.onboarded ? 1 : 0;
+  const A = st.filter(isActive).sort((a, b) => (isOnline(b) - isOnline(a)) || late(a, b)), P = st.filter(u => !isActive(u)).sort((a, b) => rank(a) - rank(b) || late(a, b));
+  $('hA').innerHTML = `Active<small>${A.length}</small>`; $('hP').innerHTML = `Passive<small>${P.length}</small>`;
+  $('active').innerHTML = A.map(card).join('') || '<p class="muted" style="margin:0">No one in the last 7 days.</p>';
+  $('passive').innerHTML = P.map(card).join('') || '<p class="muted" style="margin:0">No one.</p>';
 }
+function menu(id){ const was = menuId; menuId = id; draw(); const b = document.querySelector(`[data-menu="${id || was}"]`); if (b) b.focus({preventScroll:true}); }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('button'); if (!t) return;
+  const t = e.target.closest('button');
+  if (menuId && !e.target.closest('.menu') && !(t && t.dataset.menu)){ document.querySelectorAll('.menu').forEach(x => x.remove()); document.querySelectorAll('[data-menu][aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', false)); menuId = null; }
+  if (!t) return;
+  if (t.dataset.menu) return menu(menuId === t.dataset.menu ? null : t.dataset.menu);
+  if (t.dataset.fold){ const x = $(t.dataset.fold); x.hidden = !x.hidden; t.setAttribute('aria-expanded', !x.hidden); t.textContent = x.hidden ? 'Show' : 'Hide'; return; }
+  if (t.dataset.close !== undefined) return t.closest('dialog').close();
   if (t.dataset.done){ await call('done', {id: t.dataset.done, undo: !!t.dataset.undo}); return loadMsgs(); }
   if (t.dataset.resend){
     t.disabled = true; const r = await call('resend', {id: t.dataset.resend}); t.disabled = false;
     msg('listMsg', r.error || 'Invite sent again.', !r.error);
-  } else if (t.dataset.remove){ confirmId = t.dataset.remove; draw(); }
-  else if (t.dataset.no){ confirmId = null; draw(); }
-  else if (t.dataset.yes){
-    t.disabled = true; const u = USERS.find(x => x.id === t.dataset.yes);
-    const r = await call('remove', {id: t.dataset.yes}); confirmId = null;
-    if (r.error) { msg('listMsg', r.error); draw(); } else { await load(); msg('listMsg', `${u?.email || 'Student'} removed.`, true); }
+  } else if (t.dataset.remove){
+    removeId = t.dataset.remove; menuId = null; draw(); const u = USERS.find(x => x.id === removeId);
+    $('rmT').textContent = `Remove ${u.name ? u.name + ', ' : ''}${u.email}?`; msg('removeMsg', ''); $('removeBox').showModal();
   }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuId) menu(null); });
+$('removeYes').onclick = async () => {
+  const b = $('removeYes'), u = USERS.find(x => x.id === removeId); b.disabled = true;
+  const r = await call('remove', {id: removeId}); b.disabled = false;
+  if (r.error) return msg('removeMsg', r.error);
+  $('removeBox').close(); await load(); msg('listMsg', `${u?.email || 'Student'} removed.`, true);
+};
+$('inviteOpen').onclick = () => { msg('inviteMsg', ''); $('inviteBox').showModal(); $('inviteEmail').focus(); };
 
 $('codesBtn').addEventListener('click', async () => {
   $('codesBtn').disabled = true; msg('codesMsg', 'Making 50 links…', true);
@@ -318,9 +255,9 @@ $('loginForm').addEventListener('submit', async e => {
   msg('loginMsg', error ? 'That email can\'t sign in here.' : 'Check your inbox for the sign-in link.', !error);
 });
 $('signout').onclick = async () => { await sb.auth.signOut(); location.reload(); };
-$('refresh').onclick = load;
+$('refresh').onclick = () => { msg('listMsg', ''); load(); };
 // keep "online now" fresh while the page is open
-setInterval(() => { if (document.visibilityState === 'visible' && !$('panel').hidden && confirmId === null) load(); }, 60000);
+setInterval(() => { if (document.visibilityState === 'visible' && !$('panel').hidden && menuId === null && !document.querySelector('dialog[open]')) load(); }, 60000);
 
 (async () => {
   const cfg = await fetch('config.json', {cache: 'no-store'}).then(r => r.json());
@@ -328,7 +265,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && !$('panel').hi
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('token_hash')){
     show('login');
-    $('login').querySelector('.card').innerHTML = '<h2>Sign in</h2><p class="muted small">One more tap.</p><button class="btn" id="goon">Continue to admin</button><div id="gomsg"></div>';
+    $('login').querySelector('.box').innerHTML = '<h2>Sign in</h2><p class="muted small">One more tap.</p><button class="btn" id="goon">Continue to admin</button><div id="gomsg"></div>';
     $('goon').onclick = async () => {
       const {error} = await sb.auth.verifyOtp({token_hash: hp.get('token_hash'), type: hp.get('type') || 'magiclink'});
       if (error) return msg('gomsg', 'This link has already been used or has run out. Ask for a new one.');
@@ -339,7 +276,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && !$('panel').hi
   const {data: {session}} = await sb.auth.getSession();
   if (location.hash.includes('access_token')) history.replaceState(null, '', location.pathname);
   if (!session){ show('login'); return; }
-  $('whoami').textContent = session.user.email; $('signout').hidden = false;
+  $('whoami').textContent = 'Signed in as ' + session.user.email + '.'; $('signout').hidden = false;
   load();
 })();
 </script>

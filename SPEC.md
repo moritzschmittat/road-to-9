@@ -131,6 +131,11 @@ Then straight to Today with the first session ready.
 
 ## 3d. Admin page (built)
 
+**Layout since 1 Jan 2027 (version A):** one row of numbers, then cards for **Active** students (opened Road to 9 today or in the 6 days before, from
+`presence`), then quieter cards for **Passive** ones with the reason (last opened, setup not finished, invite not opened). Write an email and Remove are in
+the "..." menu of a card; Remove asks first. Messages, errors and invite links are folded below. Same server function and the same data as before.
+The homepage's "students studying" is another figure: a finished session in the last 14 days. Test: `adm.js` (made-up server).
+
 `admin.html` at roadto9.com/admin.html. The admin signs in with an email link like a student. All admin
 actions go through the Supabase Edge Function `admin` (`supabase/functions/admin`), which holds the
 master key on Supabase's side and only acts for emails listed in the function secret `ADMIN_EMAILS`.
