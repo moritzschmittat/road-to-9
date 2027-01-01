@@ -1123,7 +1123,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .minf input:not([type=checkbox]):not([type=radio]):not([type=range]){border:0;background:transparent;border-radius:0}
 :root .btn:not(.primary),:root .cardrow .ctrl button,:root .bch-f .ctrl button,:root .more > summary,:root .chf button,:root .mtpills button,:root .feelpick button,:root .obtx,:root .obchips .chip,:root .wk-ov,:root .wk-go,:root .hbtn{
   background:var(--surface);border:1px solid var(--item);color:var(--ink);box-shadow:none}
-@media (hover:hover){:root .btn:not(.primary):not(:disabled):hover,:root .wk-ov:hover,:root .wk-go:hover,:root .mtopt:hover,:root .td[data-sel]:not(.now):hover,:root .spadd:hover{border-color:var(--ink);color:var(--ink)}:root .wk-go:hover{background:var(--surface)}}
+@media (hover:hover){:root .btn:not(.primary):not(:disabled):hover,:root .wk-ov:hover,:root .wk-go:hover,:root .mtopt:hover,:root .td[data-sel]:not(.now):hover,:root .spadd:hover{border-color:var(--ink);color:var(--ink)}:root button.spb:hover{border-color:var(--ink)}:root .wk-go:hover{background:var(--surface)}}
 :root .btn.danger{color:var(--red)}:root .btn.tabbtn:disabled{opacity:.4}
 :root details.howto .q,:root .tip summary{border:1px solid var(--item)}
 :root .demobar .btn.ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
@@ -1148,7 +1148,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 .spb{position:relative;display:inline-flex;align-items:center;min-height:var(--bh);padding:0 15px;border:1px solid var(--item);border-radius:var(--btn-r);background:var(--surface);font-weight:700;font-size:var(--t-text);cursor:pointer}
 .spb input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.spb:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}.spb:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .spone .spb{border:0;background:none;box-shadow:none;padding:0;cursor:default;color:var(--muted)}.spone .spb:has(input:checked){background:none;box-shadow:none}.spone .spb input{display:none}
-.spask{font-weight:700;color:var(--accent);font-size:var(--t-small)}.sprm{border:0;background:none;color:var(--muted);font-weight:400;font-size:var(--t-small);text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:var(--bh)}.sprm:hover{color:var(--ink)}
+.spask{flex:1 0 100%;box-sizing:border-box;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s-close) var(--s-edge);align-items:center;padding:9px 16px;margin-bottom:var(--s-close);border-radius:var(--r-box);background:var(--box);scroll-margin:90px 0 calc(var(--navh,0px) + 90px)}.spask p{margin:0}.spask small{grid-column:1 / -1;color:var(--muted);line-height:1.45}button.spb{color:var(--ink)}.spadd[aria-expanded="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}.sprm{border:0;background:none;color:var(--muted);font-weight:400;font-size:var(--t-small);text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:var(--bh)}.sprm:hover{color:var(--ink)}
 .sprow > small{grid-column:2 / -1;color:var(--muted);line-height:1.45;padding-bottom:4px}
 .spempty{margin:var(--s-row) 0 0;font-weight:700}.spaddh{margin:var(--s-edge) 0 0;font-size:var(--t-head)}.spaddp{margin:3px 0 var(--s-row)}
 .spgrps{display:grid;gap:var(--s-close)}.spgrp{display:grid;grid-template-columns:130px minmax(0,1fr);gap:var(--s-edge);align-items:center}.spgrp > b{color:var(--muted);font-size:var(--t-small)}.spgrp > div{display:flex;flex-wrap:wrap;gap:var(--s-close)}
@@ -1156,7 +1156,8 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 .spb{white-space:nowrap}
 @media (min-width:561px) and (max-width:1050px){:root .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :root .missbox{margin-top:var(--s-edge)}
-@media (max-width:1000px){.sprow{grid-template-columns:minmax(0,1fr) auto;padding:6px 14px 14px;gap:4px var(--s-row)}.sprow .spbs{grid-column:1 / -1;grid-row:2}.sprow .sprm{grid-column:2;grid-row:1}.spone.sprow{padding-bottom:8px}.sprow > small{grid-column:1 / -1}.spgrp{grid-template-columns:1fr;gap:var(--s-close)}.spgrps{gap:var(--s-row)}}
+@media (min-width:1001px){.spgrp:has(.spask:not([hidden])){align-items:start}.spgrp:has(.spask:not([hidden])) > b{line-height:var(--bh)}}
+@media (max-width:1000px){.sprow{grid-template-columns:minmax(0,1fr) auto;padding:6px 14px 14px;gap:4px var(--s-row)}.sprow .spbs{grid-column:1 / -1;grid-row:2}.sprow .sprm{grid-column:2;grid-row:1}.spone.sprow{padding-bottom:8px}.sprow > small{grid-column:1 / -1}.spask{grid-template-columns:minmax(0,1fr) auto;padding:6px 14px 14px;gap:4px var(--s-row)}.spask .spbs{grid-column:1 / -1;grid-row:2}.spgrp{grid-template-columns:1fr;gap:var(--s-close)}.spgrps{gap:var(--s-row)}}
 /* ===== One font, five sizes, one job each (Moritz, 29 Dec 2026). Use these variables, no other sizes.
    title: the one main thing on a screen (topic, clock, big numbers)  ·  head: every card's heading, calendar days  ·  text: everything you read or tap
    small: what explains something else (times, sections, spec numbers, help)  ·  tiny: month calendar, chart labels, counters. Never smaller.
@@ -3762,7 +3763,7 @@ const PAST_PAPERS = {
 };
 /* Subject picker: the subjects you take are rows with their exam boards, all the others are buttons below, by group.
    The ticks are still checkboxes (data-subj / data-obsubj), so Settings and setup read them as before. A subject with more than one
-   board that was just added waits in spOpen until a board is picked: nothing is saved for it until then. */
+   board asks which one right under the button that was tapped (spOpen, one at a time) and only moves up once it's picked: nothing is saved before that. */
 const SP_GROUPS = [['Sciences', ['Biology','Chemistry','Physics','Computer Science']], ['Maths', ['Maths','Further Maths','Additional Maths']], ['English', ['English Language','English Literature']],
   ['Humanities', ['History','Geography','Religious Studies']], ['Languages', ['French','Spanish','German','Latin','Classical Greek']], ['Creative and PE', ['Design and Technology','Music','Physical Education']]];
 const spOpen = new Set();
@@ -3770,27 +3771,32 @@ function subjPickHTML(attr, chosen, extra){
   const names = [...new Set(ALL_SUBJECTS.map(x => x.name))], of = n => ALL_SUBJECTS.filter(x => x.name===n);
   const grouped = SP_GROUPS.map(([g, l]) => [g, l.filter(n => names.includes(n))]), rest = names.filter(n => !SP_GROUPS.some(g => g[1].includes(n)));
   if (rest.length) grouped.push(['Other', rest]);
-  const row = n => { const bs = of(n), on = bs.some(x => chosen.includes(x.id)), one = bs.length===1; if (on) spOpen.delete(n);
-    return `<div class="sprow ${one ? 'spone' : 'sgroup'}" data-spn="${esc(n)}" role="group" aria-label="${esc(n)}${one ? '' : ': exam board'}" ${on || spOpen.has(n) ? '' : 'hidden'}><span class="spn">${icon(bs[0].id,20)}${esc(n)}</span>
-      <div class="spbs">${bs.map(x => `<label class="spb"><input type="checkbox" data-${attr}="${x.id}" ${chosen.includes(x.id) ? 'checked' : ''}>${esc(x.board)}</label>`).join('')}${one ? '' : `<span class="spask" ${on ? 'hidden' : ''}>Pick your exam board</span>`}</div>
+  const row = n => { const bs = of(n), on = bs.some(x => chosen.includes(x.id)), one = bs.length===1; if (on || one) spOpen.delete(n);
+    return `<div class="sprow ${one ? 'spone' : 'sgroup'}" data-spn="${esc(n)}" role="group" aria-label="${esc(n)}${one ? '' : ': exam board'}" ${on ? '' : 'hidden'}><span class="spn">${icon(bs[0].id,20)}${esc(n)}</span>
+      <div class="spbs">${bs.map(x => `<label class="spb"><input type="checkbox" data-${attr}="${x.id}" ${chosen.includes(x.id) ? 'checked' : ''}>${esc(x.board)}</label>`).join('')}</div>
       <button type="button" class="sprm" data-sprm="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button>
-      ${bs.map(x => x.note || extra ? `<small data-spnote="${x.id}" ${x.note ? 'data-n="1"' : ''} ${chosen.includes(x.id) || (!on && x.note) ? '' : 'hidden'}>${!one && x.note ? `<b>${esc(x.board)}:</b> ` : ''}${x.note ? esc(x.note) + (extra ? '<br>' : '') : ''}${extra ? extra(x) : ''}</small>` : '').join('')}</div>`; };
+      ${bs.map(x => x.note || extra ? `<small data-spnote="${x.id}" ${x.note ? 'data-n="1"' : ''} ${chosen.includes(x.id) ? '' : 'hidden'}>${!one && x.note ? `<b>${esc(x.board)}:</b> ` : ''}${x.note ? esc(x.note) + (extra ? '<br>' : '') : ''}${extra ? extra(x) : ''}</small>` : '').join('')}</div>`; };
+  const ask = n => of(n).length < 2 ? '' : `<div class="spask" data-spask="${esc(n)}" role="group" aria-label="${esc(n)}: which exam board?" hidden><p><b>${esc(n)}:</b> which exam board?</p>
+      <div class="spbs">${of(n).map(x => `<button type="button" class="spb" data-sppick="${x.id}">${esc(x.board)}</button>`).join('')}</div><button type="button" class="sprm" data-spcancel="1">Cancel</button>
+      ${of(n).filter(x => x.note).map(x => `<small><b>${esc(x.board)}:</b> ${esc(x.note)}</small>`).join('')}</div>`;
   return `<div class="subjpick" data-attr="${attr}"><p class="spempty" hidden>None yet. Tap your subjects below.</p><div class="sprows">${names.map(row).join('')}</div>
-    <h3 class="spaddh">Add a subject</h3><p class="small muted spaddp">Tap one and it moves up to your list.</p>
-    <div class="spgrps">${grouped.map(([g, l]) => `<div class="spgrp"><b>${esc(g)}</b><div>${l.map(n => `<button type="button" class="spadd" data-spadd="${esc(n)}">${icon(of(n)[0].id,17)}${esc(n)}</button>`).join('')}</div></div>`).join('')}</div></div>`;
+    <h3 class="spaddh">Add a subject</h3><p class="small muted spaddp">Tap one to add it to your list. If it has more than one exam board, you pick yours first.</p>
+    <div class="spgrps">${grouped.map(([g, l]) => `<div class="spgrp"><b>${esc(g)}</b><div>${l.map(n => `<button type="button" class="spadd" data-spadd="${esc(n)}">${icon(of(n)[0].id,17)}${esc(n)}</button>`).join('')}${l.map(ask).join('')}</div></div>`).join('')}</div></div>`;
 }
 function spSync(){ document.querySelectorAll('.subjpick').forEach(p => { let any = false;   // show what matches the ticks
-  p.querySelectorAll('.sprow').forEach(r => { const n = r.dataset.spn, on = !!r.querySelector('input:checked'), show = on || spOpen.has(n); any = any || show; r.hidden = !show;
-    const ask = r.querySelector('.spask'); if (ask) ask.hidden = on;
-    r.querySelectorAll('[data-spnote]').forEach(x => { x.hidden = on ? !r.querySelector(`input[data-${p.dataset.attr}="${x.dataset.spnote}"]`).checked : !x.dataset.n; });
-    p.querySelector(`[data-spadd="${CSS.escape(n)}"]`).hidden = show; });
+  p.querySelectorAll('.sprow').forEach(r => { const n = r.dataset.spn, on = !!r.querySelector('input:checked'), open = !on && spOpen.has(n); any = any || on; r.hidden = !on;
+    r.querySelectorAll('[data-spnote]').forEach(x => { x.hidden = !r.querySelector(`input[data-${p.dataset.attr}="${x.dataset.spnote}"]`).checked; });
+    const add = p.querySelector(`[data-spadd="${CSS.escape(n)}"]`), ask = p.querySelector(`[data-spask="${CSS.escape(n)}"]`); add.hidden = on; if (ask){ ask.hidden = !open; add.setAttribute('aria-expanded', open); } });
   p.querySelector('.spempty').hidden = any; p.querySelectorAll('.spgrp').forEach(g => g.hidden = ![...g.querySelectorAll('.spadd')].some(x => !x.hidden)); }); }
-const spWaiting = () => [...document.querySelectorAll('.subjpick .sprow:not([hidden])')].filter(r => !r.querySelector('input:checked')).map(r => r.dataset.spn);
-document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-spadd],[data-sprm]'); if (!t) return;
-  const n = t.dataset.spadd || t.dataset.sprm, pick = t.closest('.subjpick'), row = pick.querySelector(`.sprow[data-spn="${CSS.escape(n)}"]`), ins = [...row.querySelectorAll('input')], fire = x => x.dispatchEvent(new Event('change', {bubbles:true}));
+const spWaiting = () => [...document.querySelectorAll('.subjpick .spask:not([hidden])')].map(r => r.dataset.spask);
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-spadd],[data-sprm],[data-sppick],[data-spcancel]'); if (!t) return;
+  const box = t.closest('[data-spask]'), n = t.dataset.spadd || t.dataset.sprm || box.dataset.spask, pick = t.closest('.subjpick'), row = pick.querySelector(`.sprow[data-spn="${CSS.escape(n)}"]`), ins = [...row.querySelectorAll('input')], fire = x => x.dispatchEvent(new Event('change', {bubbles:true}));
   const settings = pick.dataset.attr==='subj', find = q => document.querySelector(`.subjpick ${q}`);
-  if (t.dataset.spadd){ if (ins.length===1){ ins[0].checked = true; fire(ins[0]); } else { spOpen.add(n); spSync(); }
-    const r = find(`.sprow[data-spn="${CSS.escape(n)}"]`); if (r){ r.querySelector(ins.length===1 ? '.sprm' : 'input').focus({preventScroll:true}); const b = r.getBoundingClientRect(); if (b.top < 90 || b.bottom > innerHeight) r.scrollIntoView({block:'center', behavior:'smooth'}); } return; }
+  if (t.dataset.spcancel || (t.dataset.spadd && ins.length > 1)){ const open = !t.dataset.spcancel && !spOpen.has(n); spOpen.clear(); if (open) spOpen.add(n); spSync();
+    const ask = pick.querySelector(`[data-spask="${CSS.escape(n)}"]`); if (!open) refocus(pick.querySelector(`[data-spadd="${CSS.escape(n)}"]`)); else { if (byKey) ask.querySelector('[data-sppick]').focus({preventScroll:true}); ask.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+    const m = document.getElementById('obmsg'); if (m) m.textContent = ''; return; }
+  if (t.dataset.spadd || t.dataset.sppick){ const x = t.dataset.spadd ? ins[0] : ins.find(i => i.dataset[pick.dataset.attr]===t.dataset.sppick); x.checked = true; fire(x);
+    const r = find(`.sprow[data-spn="${CSS.escape(n)}"]`); if (r){ refocus(r.querySelector(ins.length===1 ? '.sprm' : 'input:checked')); const b = r.getBoundingClientRect(); if (b.top < 90 || b.bottom > innerHeight) r.scrollIntoView({block:'center', behavior:'smooth'}); } return; }
   spOpen.delete(n); const was = ins.find(x => x.checked);
   if (!was){ spSync(); return; }
   const id = was.dataset[pick.dataset.attr]; was.checked = false; fire(was); spSync();
@@ -5636,7 +5642,7 @@ function renderOnboarding(){
       acceptTerms(); s.name = nm; return go('subjects'); }
     if (step==='subjects'){
       const pick = [...document.querySelectorAll('[data-obsubj]')].filter(x => x.checked).map(x => x.dataset.obsubj);
-      const wait = spWaiting(); if (wait.length){ $('#obmsg').textContent = `Pick your exam board for ${wait.join(' and ')}, or remove it.`; return; }
+      const wait = spWaiting(); if (wait.length){ $('#obmsg').textContent = `Pick your exam board for ${wait.join(' and ')}, or tap Cancel next to it.`; document.querySelector('.spask:not([hidden])').scrollIntoView({block:'center', behavior:'smooth'}); return; }
       if (!pick.length){ $('#obmsg').textContent = 'Add at least one subject.'; return; }
       s.subjects = pick; return go('rate', 0);
     }

@@ -484,7 +484,8 @@ Four layers, always in this order. New parts of the app use these variables and 
 - No dashed lines. Red to green only for confidence (Stats month: goal met / missed).
 - Calendar: sessions are items in the day's box, with a confidence square at the top right instead of a stripe on the left.
 - Settings and setup, subjects: the ones taken are rows with their exam boards, the others buttons below in groups (SP_GROUPS). Still checkboxes underneath
-  (data-subj, data-obsubj). A subject with several boards is not saved until one is picked (spOpen). Remove keeps ratings and notes, with Undo in Settings.
+  (data-subj, data-obsubj). A subject with several boards asks which one right under the button that was tapped, one subject at a time, and only
+  moves up once it's picked (spOpen, `.spask`, 1 Jan 2027); Cancel or a second tap closes the question. Remove keeps ratings and notes, with Undo in Settings.
 - First look: the question is the heading, colours at full strength, The colour is the rating: no Start studying button, the normal buttons are there but greyed out until a colour is tapped. It can be changed until the session starts. Not taught yet and Not on my course are in the Mute panel, for every topic, with Undo.
 - Add topic: Muted and Not rated are off until "Show muted" / "Show unrated" (right of the subjects, with their counts) is tapped; if nothing is rated yet, Not rated shows anyway. Subject counts leave hidden topics out.
   Columns are boxes like calendar days (--box, 12 px inside, colour as the header; items 10/12 px) (30 Dec 2026).
