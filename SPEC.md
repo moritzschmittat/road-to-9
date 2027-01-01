@@ -535,6 +535,9 @@ Order there: ratings, journal, to-do, minutes.
 - **Header on tablets:** the layer for messages (`.popnotes`) covered the menu from 761 to 900 px and the logo up to 1330 px even when empty, so nothing there could be tapped. Now only a message itself takes taps.
 - **Test:** `nv.js` (also taps everything in the header at 12 widths).
 
+### 3ay. "Am I on track?" simpler (1 Jan 2027)
+- Moritz: no small print under "You need" and "You've planned", no brackets; hours and names inside the bars, below and centred where they don't fit (`trackFit()`, after drawing and on resize); the two lines of text are bullet points (one point = plain text), without "Until then your weakest topics come first"; Change study times at the bottom right. Test: `trk.js`.
+
 ### 3aw. "Am I on track?": done + still needed, done + still planned (31 Dec 2026)
 - **Rule (Moritz):** "take the time that's still planned vs the time that's still needed. Then add done to both, regardless of whether more or less than planned was studied in the past." Planned time that was skipped is never shown or mentioned here. (Two versions before this the same evening: with "gone by, not used", and without the past at all.)
 - **Card:** "You need" = done + still needed. "You've planned" = done + still planned. Like a diagram: every section has a bracket and its name; the shorter bar is filled up with an outlined one: spare, left over or short. Hours are rounded first and then added, so each row adds up on screen.

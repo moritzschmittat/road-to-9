@@ -1518,13 +1518,12 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 /* 15A, on trial */
 #track{gap:18px}#track > .btn{justify-self:start}#track p{margin:0;max-width:none}
 #track .tkh{display:flex;align-items:center;gap:14px}#track .tkh b{font-size:var(--t-title);line-height:1.2;text-wrap:balance}#track .ddtick{width:40px;height:40px;font-size:20px;flex:none}#track .tks{color:var(--ink)}
-.tkr{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px 18px;align-items:center}.tkr small{display:block;font-size:var(--t-small);color:var(--muted);font-weight:400}.tkv{font-size:var(--t-head);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.tkbar{height:22px;display:flex}.tkbar i{display:block;height:100%;flex:1 1 0;min-width:8px;box-sizing:border-box;border-radius:7px;background:var(--c) padding-box;position:relative}.tkbar i + i{border-left:3px solid transparent}
-#track .tkbar .d{--c:var(--accent)}#track .tkbar .a{--c:color-mix(in srgb,var(--accent) 38%,var(--surface))}#track .tkbar.need .a{--c:color-mix(in srgb,var(--ink) 62%,var(--surface))}#track .tkbar .g{--c:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--item)}
-.tkbar i::after{content:'';position:absolute;left:0;right:0;top:calc(100% + 4px);height:6px;box-sizing:border-box;border:1.5px solid var(--muted);border-top:0;border-radius:0 0 4px 4px}
-.tkr > b{grid-column:1}.tklab{grid-column:2;display:grid;gap:0 10px;margin-top:-9px;font-size:var(--t-small);color:var(--muted);white-space:nowrap}.tklab b{color:var(--ink)}.tklab span{text-align:center}.tklab .d{text-align:left}.tklab .g{text-align:right}
-@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:4px 12px}.tkr > .tkbar,.tkr > .tklab{grid-column:1/-1}.tkr > .tklab{margin-top:8px}
-  .tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > .tklab.need{grid-row:3}.tkr > :is(b,.tkv).plan{grid-row:4;margin-top:12px}.tkr > .tkbar.plan{grid-row:5}.tkr > .tklab.plan{grid-row:6}}
+.tkr{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:16px 18px;align-items:center}.tkr > b{grid-column:1}.tkv{font-size:var(--t-head);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.tkbar{height:34px;display:flex}.tkbar i{display:flex;align-items:center;justify-content:center;height:100%;flex:1 1 0;min-width:8px;box-sizing:border-box;border-radius:8px;background:var(--c) padding-box;position:relative;font-style:normal;font-size:var(--t-small);white-space:nowrap;color:var(--ink)}.tkbar i + i{border-left:3px solid transparent}
+#track .tkbar .d{--c:var(--accent);color:var(--accent-ink)}#track .tkbar .a{--c:color-mix(in srgb,var(--accent) 38%,var(--surface))}#track .tkbar.need .a{--c:color-mix(in srgb,var(--ink) 62%,var(--surface));color:var(--surface)}#track .tkbar .g{--c:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--item)}
+.tkbar i.out span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(calc(-50% + var(--dx,0px)));color:var(--muted)}.tkbar i.out span b{color:var(--ink)}.tkr > .low{margin-bottom:24px}
+#track .tkfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-row) var(--s-edge)}#track .tkfoot .btn{flex:none}#track .tks{margin:0;min-width:0}#track ul.tks{padding-left:20px;display:grid;gap:6px}
+@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px}.tkr > .tkbar{grid-column:1/-1}.tkr > :is(b,.tkv),.tkr > :is(b,.tkv).low{margin:0}.tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > :is(b,.tkv).plan{grid-row:3;margin-top:12px}.tkr > .tkbar.plan{grid-row:4}#track .tkfoot{flex-direction:column;align-items:stretch}#track .tkfoot .btn{align-self:flex-end}}
 /* ---------- one card for every step of a session (31 Dec 2026) ----------
    Bar: step left, subject right. Then headline, section, note, content, footer. The points have one size, one place and one line each in all steps;
    rating only adds a column of colours on the right (--lvw), or a row of them underneath on a narrow card. */
@@ -2857,7 +2856,7 @@ function tile(title, sub, st){
 }
 /* "Am I on track?" (Moritz, 31 Dec 2026; it took the place of Revision done). The planner plays the plan through to the last exam (forecast()),
    past papers included, so the answer is what would really happen: does every topic get revised in time? Two bars, done + still needed and
-   done + still planned, every section named, the difference on the shorter one. Skipped time isn't in it. Both come from the same play-through: what you need is what it used (free time it
+   done + still planned, every section named inside it (below it when it's too narrow, trackFit()), the difference on the shorter one. Skipped time isn't in it. Both come from the same play-through: what you need is what it used (free time it
    filled with extra past papers doesn't count) plus the topics that didn't fit. If it isn't enough, it says how much more time would fit the
    rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. Playing through
    takes a moment, so it runs after the page is drawn and is remembered until something changes. */
@@ -2898,26 +2897,39 @@ function trackHTML(){
   const cap = Math.round(p.cap/60), need = v ? v.left ? v.need : Math.min(v.need, cap) : 0, gap = Math.abs(cap - need), hrs = `${gap} hour${gap===1 ? '' : 's'}`, near = v && v.left && need <= cap*1.05;
   // what's ahead, plus what's done in both bars; planned time that was skipped is left out (Moritz, 31 Dec 2026)
   const done = Math.round(allTime().done/60), max = Math.max(cap, need, 1) + done, word = !v || !gap ? '' : need > cap ? 'short' : near ? 'left over' : 'spare';
-  const bar = (name, sub, n, cls, what) => { const g = word && n < max - done ? max - done - n : 0, parts = [[done, 'd', 'done'], [n, 'a', what], [g, 'g', word]].filter(x => x[0] > 0), w = x => (100*x/max).toFixed(2);
-    return `<b class="${cls}">${name}<small>${sub}</small></b><div class="tkbar ${cls}" aria-hidden="true">${parts.map(x => `<i class="${x[1]}" style="flex-grow:${w(x[0])}"></i>`).join('')}</div><span class="tkv ${cls}">${n || done ? done + n + 'h' : '–'}</span>
-      <div class="tklab ${cls}" style="grid-template-columns:${parts.map(x => `minmax(max-content,${w(x[0])}fr)`).join(' ')}">${parts.map(x => `<span class="${x[1]}"><b>${x[0]}h</b> ${x[2]}</span>`).join('')}</div>`; };
-  let head = '<b class="muted">Working it out…</b>', say = '&nbsp;';
+  const bar = (name, n, cls, what) => { const g = word && n < max - done ? max - done - n : 0, parts = [[done, 'd', 'done'], [n, 'a', what], [g, 'g', word]].filter(x => x[0] > 0);
+    return `<b class="${cls}">${name}</b><div class="tkbar ${cls}">${parts.map(x => `<i class="${x[1]}" style="flex-grow:${(100*x[0]/max).toFixed(2)}"><span><b>${x[0]}h</b> ${x[2]}</span></i> `).join('')}</div><span class="tkv ${cls}">${n || done ? done + n + 'h' : '–'}</span>`; };
+  let head = '<b class="muted">Working it out…</b>', say = ['&nbsp;'];
   if (v && !v.left){
     head = `<span class="ddtick" aria-hidden="true">✓</span><b>${gap < 5 ? 'Yes, just about' : 'Yes, your plan has enough time'}</b>`;
-    say = gap < 5 ? '<b>Hardly any time spare.</b> If you skip a day, add the time to another one.' : `<b>${hrs} spare</b>, for days when life gets in the way${gap > cap/4 ? ' and for extra past papers' : ''}.`;
+    say = [gap < 5 ? '<b>Hardly any time spare.</b> If you skip a day, add the time to another one.' : `<b>${hrs} spare</b>, for days when life gets in the way${gap > cap/4 ? ' and for extra past papers' : ''}.`];
   } else if (v){   // near: enough hours in total, but some exams come before their topics do
     head = `<b>${near ? `Nearly: ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet` : 'Not for everything yet'}</b>`;
-    say = `${near && need <= cap ? !gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.` : `<b>${hrs} short.</b>`} ${v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.'} Until then your weakest topics come first, so what’s left out is what you already know best.`;
+    const more = v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.';
+    say = near && need <= cap ? [!gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.`, more] : [`<b>${hrs} short.</b> ${more}`];
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
     ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
+  const pts = [...say, ...foot].filter(Boolean);
   return `${top}<p class="tkh" role="status">${head}</p>
-    <div class="tkr">${v ? bar('You need', 'revision, refreshers, past papers', need, 'need', 'still needed') : ''}${bar('You’ve planned', `until your last exam, ${esc(parse(p.end).toLocaleDateString('en-GB', {day:'numeric', month:'long', timeZone:'UTC'}))}`, cap, 'plan', 'still planned')}</div>
-    <p class="tks">${say}</p>${foot.length ? `<p class="small muted">${foot.join(' ')}</p>` : ''}${v && v.left ? '<button type="button" class="btn" data-setto="times">Change study times</button>' : ''}</section>`;
+    <div class="tkr">${v ? bar('You need', need, 'need', 'still needed') : ''}${bar('You’ve planned', cap, 'plan', 'still planned')}</div>
+    <div class="tkfoot">${pts.length > 1 ? `<ul class="tks">${pts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="tks">${pts[0]}</p>`}${v && v.left ? '<button type="button" class="btn" data-setto="times">Change study times</button>' : ''}</div></section>`;
 }
+/* Names and hours sit inside the sections of the bars. One that's too narrow gets its name below, centred, without touching the next name or leaving the card. */
+function trackFit(){
+  const T = document.querySelector('#track .tkr'); if (!T) return; const B = T.getBoundingClientRect();
+  T.querySelectorAll('.tkbar').forEach(bar => { const out = [], row = [bar.previousElementSibling, bar, bar.nextElementSibling];
+    bar.querySelectorAll('i').forEach(i => i.classList.remove('out'));
+    bar.querySelectorAll('i').forEach(i => { const t = i.firstElementChild, w = t.offsetWidth, W = i.clientWidth; if (w + 14 > W) out.push({i, t, w, c: i.getBoundingClientRect().left + i.clientLeft + W/2 - w/2}); });
+    let e = B.left - 12; out.forEach(o => { o.x = Math.max(o.c, e + 12); e = o.x + o.w; });
+    e = B.right + 12; out.slice().reverse().forEach(o => { o.x = Math.min(o.x, e - 12 - o.w); e = o.x; });
+    out.forEach(o => { o.i.classList.add('out'); o.t.style.setProperty('--dx', (o.x - o.c).toFixed(1) + 'px'); });
+    row.forEach(x => x && x.classList.toggle('low', out.length > 0)); });
+}
+window.addEventListener('resize', trackFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(trackFit);
 function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
   if (!document.getElementById('track') || trackKey()!==k) return;
-  const show = v => { trackMemo = {k, v}; const el = document.getElementById('track'); if (el) el.outerHTML = trackHTML(); clearTimeout(trackT); }, end = pace().end;
+  const show = v => { trackMemo = {k, v}; const el = document.getElementById('track'); if (el) el.outerHTML = trackHTML(); trackFit(); clearTimeout(trackT); }, end = pace().end;
   let v = trackMemo.k===k ? trackMemo.v : null;
   if (!v){ v = {...played(end, 0, 1, true)}; if (!v.left) v.more = 0; show(v); if (!v.left) return; }
   const next = (m, best) => { if (!document.getElementById('track') || trackKey()!==k) return; const ok = !played(end, m, 1, true).left;   // 60, then 30, then 15 or 45
@@ -3289,6 +3301,7 @@ function renderHome(){
   ${resultsHTML()}
   ${timelineHTML()}
   ${S.settings.routine ? routineHTML() : ''}`;
+  trackFit();
   bindHabits(); bindTimeline(); bindMonth(); bindResults();
 }
 
