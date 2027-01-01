@@ -450,6 +450,10 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
   Start is the only strong button and names the length. While a session runs the row holds the clock, bar, Pause, break, AI and Finish and rate (`sessButtons`, `timerHTML`);
   on phones the second row of buttons appears at the end of the card. Past papers use the same card: Start, then Save session.
 - A running, paused or being-rated session is alone on the page (`focusOn`). Paused, it has "Back to plan" (`planPeek`, off again on Resume). Settings › Study times › During a session keeps the plan in view (`S.settings.planRun`); rating is always alone. Study is full width in every state (31 Dec). Looking at a finished session keeps the clock and "Back to ...".
+- Lights down (1 Jan 2027, his idea, version B of two): while the timer runs, and through the rating, everything around `.main` is dark (`dimOn`, `dimSet`, `#dimmer`, body classes
+  `dim`, `dimz`, `dimlit`). Light again on Pause, a break, Save and any other page; also while the mouse or the keyboard is at the menu or the footer, and after a tap next to the
+  session until the next tap in it. The plan stays lit with "Keep my plan in view". Not during the first tips, and not when a topic is rated without a timer. The header and the phone's
+  menu darken themselves, so a long card scrolls under them. On by default; Settings › During a session switches it off (`S.settings.noDim`). Test: `dim.js`.
 - Above both cards: Today, minutes done of the goal, topics left (`goalHTML`). Study to Plan is 2 to 1.
 - Rating: "Rate all points" with the five names; points below in the same columns; `.savemsg` says what is missing, Save with something missing marks those rows
   (`data-notyet`). Stays in view, on phones without Close without saving, which comes after the last point. Escape closes it.
