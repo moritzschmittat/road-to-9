@@ -88,7 +88,7 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
       <div class="in" id="errbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="muted small" style="flex:1 1 260px">What broke in a student's browser. Never who it was.</span><button class="ghost" id="errclear">Clear all</button></div><div id="errs"></div></div></div>
     <div class="more"><div class="row"><div><h2>Invite links</h2> <span class="muted small">One-use links to hand out yourself. Whoever opens one types their own email.</span></div><button class="ghost" id="codesBtn">Make 50</button></div>
       <div id="codesMsg" role="status"></div><textarea id="codesOut" readonly rows="8" hidden aria-label="Invite links"></textarea><button class="ghost" id="codesCopy" hidden style="margin-top:10px">Copy all</button></div>
-    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for everyone. <span id="whoami"></span></p>
+    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
   </section>
 </main>
 
@@ -114,6 +114,7 @@ const daysAgo = iso => { const a = new Date(iso), b = new Date(); a.setHours(12,
 const dateOf = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year: Date.now() - d < 300 * 864e5 ? undefined : 'numeric'}); };
 function opened(iso){ const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)), d = daysAgo(iso);
   return m < 60 ? `Opened ${m} min ago` : d <= 0 ? `Opened ${Math.round(m / 60)} h ago` : d === 1 ? 'Opened yesterday' : d < 14 ? `Opened ${d} days ago` : `Last opened ${dateOf(iso)}`; }
+const students = () => USERS.filter(u => !u.admin && !u.excluded);   // never the admin's own account (stats_exclude): not counted, no card
 const isActive = u => !!u.seen_at && daysAgo(u.seen_at) < 7;   // today and the 6 days before
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sb, USERS = [], TOTALS = null, ME = null, removeId = null, menuId = null;
@@ -172,7 +173,7 @@ async function loadMsgs(){
     <div><button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`).join('');
 }
 function drawNums(){
-  const st = USERS.filter(u => !u.admin), act = st.filter(isActive).length, t = TOTALS;
+  const st = students(), act = st.filter(isActive).length, t = TOTALS;
   $('nums').innerHTML = [['Online now', st.filter(isOnline).length], ['Active', act], ['Passive', st.length - act], ['Studied today, all', t ? hrs(t.today_min) : '–'], ['Last 7 days, all', t ? hrs(t.week_min) : '–'], ['Studied ever, all', t ? hrs(t.ever_min) : '–']]
     .map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
 }
@@ -190,7 +191,7 @@ function card(u){
 }
 function draw(){
   drawNums();
-  const st = USERS.filter(u => !u.admin), late = (a, b) => (b.seen_at || b.last_sign_in_at || '').localeCompare(a.seen_at || a.last_sign_in_at || ''), rank = u => !u.joined ? 2 : !u.onboarded ? 1 : 0;
+  const st = students(), late = (a, b) => (b.seen_at || b.last_sign_in_at || '').localeCompare(a.seen_at || a.last_sign_in_at || ''), rank = u => !u.joined ? 2 : !u.onboarded ? 1 : 0;
   const A = st.filter(isActive).sort((a, b) => (isOnline(b) - isOnline(a)) || late(a, b)), P = st.filter(u => !isActive(u)).sort((a, b) => rank(a) - rank(b) || late(a, b));
   $('hA').innerHTML = `Active<small>${A.length}</small>`; $('hP').innerHTML = `Passive<small>${P.length}</small>`;
   $('active').innerHTML = A.map(card).join('') || '<p class="muted" style="margin:0">No one in the last 7 days.</p>';

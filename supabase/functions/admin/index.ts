@@ -73,6 +73,10 @@ Deno.serve(async (req) => {
       const invitedBy = new Map((inv ?? []).filter((i) => i.invitee).map((i) => [i.invitee, emailOf.get(i.inviter) ?? "a removed student"]));
       const sentBy = new Map<string, number>();
       for (const i of inv ?? []) if (i.used_at) sentBy.set(i.inviter, (sentBy.get(i.inviter) ?? 0) + 1);
+      // Accounts left out of every figure (the admin's own planner and test accounts): the page shows them nowhere.
+      const { data: ex, error: exErr } = await svc.from("stats_exclude").select("user_id");
+      if (exErr) return reply({ error: exErr.message }, 500);
+      const left = new Set((ex ?? []).map((x) => x.user_id));
       return reply({
         me: user.id,
         users: users.map((u) => {
@@ -89,6 +93,7 @@ Deno.serve(async (req) => {
             last_saved_at: r?.updated_at ?? null,
             seen_at: seen.get(u.id) ?? null,
             admin: admins.includes((u.email ?? "").toLowerCase()),
+            excluded: left.has(u.id),
             invited_by: invitedBy.get(u.id) ?? null,
             invites_sent: sentBy.get(u.id) ?? 0,
           };
@@ -97,7 +102,7 @@ Deno.serve(async (req) => {
     }
 
     case "totals": {
-      // Study time for everyone together. Totals only, never per student.
+      // Study time for everyone together, without the accounts in stats_exclude. Totals only, never per student.
       const { data, error } = await svc.rpc("study_totals");
       if (error) return reply({ error: error.message }, 500);
       return reply((data ?? [])[0] ?? { today_min: 0, week_min: 0, ever_min: 0, students: 0 });

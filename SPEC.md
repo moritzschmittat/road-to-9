@@ -81,6 +81,7 @@ The guiding rule: **as safe and honest as we possibly can.**
   does not look at individual accounts."*
 - "Delete my account" first emails a confirmation link (the server refuses unless the student signed in
   with an emailed link in the last 15 minutes), then deletes the account and every piece of data.
+- Moritz's own account is in no figure on the admin page and has no card (1 Jan 2027): `stats_exclude` counts for the students (`excluded` in `list`) and the study time (migration 018).
 - Study totals (today, last 7 days, ever; all students together, never per student) via `study_totals()`,
   shown on the admin page; may be used in marketing.
 - Export and import buttons stay, so users always have their own copy.
