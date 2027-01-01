@@ -84,7 +84,7 @@ The guiding rule: **as safe and honest as we possibly can.**
 - Moritz's own account is in no figure on the admin page and has no card (1 Jan 2027): `stats_exclude` counts for the students (`excluded` in `list`) and the study time (migration 018).
 - **Emails to students (Moritz, 1 Jan 2027):** at most 2 or 3 onboarding emails per student (today two: "Finish setting up" and "Your first session is ready", once each), then only replies
   to a ticket or an email. Sign-in links, invites and the warning before an unused account is deleted stay. Every email is signed "Team Road to 9". No archive of emails.
-- The intro card on Groups (only shown without a group) closes for good with × (`settings.hide.groups`); what is and isn't shared stays explained under "Change what I share". Test: `gint.js`.
+- The intro card on Groups (only shown without a group) closes for good with × (`settings.hide.groups`); what is and isn't shared stays explained behind the question mark at "What my groups see". Test: `gint.js`.
 - **Tickets** on the admin page: what students send with "Report a problem" (bottom of the app, `bindProblem`) or the missing-subject box. Table `messages`, function `message`; open or done.
   Reply opens Gmail with address, subject, greeting and signature filled in; send it from hello@roadto9.com. Students' cards have no "Write an email". Tests: `adm.js`, `prob.js`.
 - Study totals (today, last 7 days, ever; all students together, never per student) via `study_totals()`,
@@ -332,7 +332,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 ## 3n. Friends' names instead of Help; Add more (22 Dec 2026)
 
 - The Help button and its box are gone. Friends in the student's groups who share a topic as very strong (opt-in
-  "Offer help") show as "Good at this: names" at the top right of the session, under the subject (up to 3 names, then
+  "Can help with") show as "Good at this: names" at the top right of the session, under the subject (up to 3 names, then
   +n; per topic in a multi-topic refresher). Filled in place once groups load (matesHTML / fillMates), no re-render.
 - "Add more" at the bottom of Today opens the same picker as Study something else. The picked topic is queued after
   the open session (extraQ) and today's time grows by its length (setTodayMins keeps the session and the queue);
@@ -388,10 +388,10 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   join with a code, and leave with one click. Last one out deletes the group (database trigger), so
   there are no orphaned groups. Limits: 10 groups per student, 40 students per group.
 - Members see each other's first name. Everything else is **off** by default:
-  - **Show when I'm studying**: from Start until Finish and rate, members see subject and topic.
+  - **Studying now**: from Start until Finish and rate, members see subject and topic.
     Stored as `shares.studying` with an `until` time (session length + 30 min), so a closed tab
     expires on its own. No live push: the Groups page refreshes every minute.
-  - **Offer help**, ticked per subject: shares the topics rated **very strong** (dark green) in those
+  - **Can help with**, picked per subject (only subjects with a very strong topic are listed, plus any that are on): shares the topics rated **very strong** (dark green) in those
     subjects only.
 - **Need help?** box on a session: group mates who marked the topic very strong and offer help with
   that subject. Matching is by topic id, so it works between students on the same specification.
@@ -399,7 +399,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   topics, journals, to-dos, emails or contact details.
 - Tables `groups`, `group_members`, `shares` with row-level security (`supabase/007_groups.sql`);
   joining and making go through `create_group` / `join_group` functions.
-- **Show my subjects** (off by default, 4 Dec 2026): `shares.subjects`, subject ids only (`012_shared_subjects.sql`).
+- **My subjects** (off by default, 4 Dec 2026): `shares.subjects`, subject ids only (`012_shared_subjects.sql`).
   Each group card counts down to the next exam papers that everyone showing their subjects takes (same specification).
 - **Join in** (4 Dec 2026): next to a friend who shows they're studying, if you take that subject. Starts the same topic
   (same specification), your own next topic in that subject (another board) or a past paper, timer running. Nothing is sent to the friend.
@@ -467,7 +467,7 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
   Back after 5 days or more (`backHTML`): plan starts from today, 10 minutes or a normal day. Days without study are grey "No study", never red.
 - Rating colours: red to green, or dark to light (`S.settings.scale = 'dl'`). Only --lv…, --li…, --lvmix… change. Status colours (--good --bad --warn --note) are separate.
 - Settings: six sections (`SETSECS`), all in the page because collect() reads every field; phones get a menu page and a way back.
-- Groups: groups first, "What I share" folded with a one-line summary. Subject page: sections stacked in columns, topics closed, Open all.
+- Groups: groups first, then "What my groups see" (`seeHTML`): one line per thing with its real content and a Show box, "Not shown" when off; what is never shared is behind the question mark. Moritz chose it from two mockups, 1 Jan 2027. Test: `see.js`. Subject page: sections stacked in columns, topics closed, Open all.
 - Phones: one-row header, main menu fixed at the bottom (--navh). The menu stays when a text field has the focus: hiding it moved the page and the first tap on Save missed.
 - Stats: "Am I on track?" (`trackHTML`, live for everyone since 31 Dec) replaced the Revision done card and its Time split pie. It plays the plan through to the last exam (`playOut`, from forecast(), past papers included): every topic revised in time = Yes, with spare hours = plan - still to do; otherwise how many topics fit and how many more minutes a day would fit the rest (15 to 60, else no number). More than half unrated = Too early to say. Runs after drawing, remembered in `trackMemo` until ratings or times change. Why not the rough sum of pace(): it ignored past papers (Sam: 90 spare hours instead of 28) and told students with nine subjects they were 90 hours short.
 - Progress over time, Prediction (`tlPred`, `paceShare`, 31 Dec): only in "To exams"; switching it on goes there. Blue dotted = Revision done if the student keeps studying the same share of the planned time as in the last 4 weeks (weekly settings count, so "can't study" days lower the share); grey dotted = all the planned time; target 100% on the last exam. Both come from `playOut` (shared with "Am I on track?", kept in `planMemo`). Needs 14 days since the start and 3 study days in the last 4 weeks. No line for confidence and no grades: there is nothing to base them on.
