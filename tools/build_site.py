@@ -187,7 +187,7 @@ FAQ = [
     ('Does Road to 9 use AI?', 'No AI runs inside Road to 9, and it sends nothing to any AI company. Your plan is worked out from your own ratings with fixed rules. If you want to practise with an AI you already use, Practise with AI gives you a ready-made prompt to copy. It has your topics and how confident you feel, never your name. AI can make mistakes, and AI tools have their own age rules, so check theirs first.'),
     ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
     ('Can my parents see my plan?', 'No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.'),
-    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices), topics you can help with and which subjects you take.'),
+    ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices) and topics you can help with.'),
     ('Something isn’t working. What do I do?', 'Tap “Report a problem” at the bottom of the app and tell us what happened. It goes straight to us, and we reply by email.'),
     ('What happens to my data?', 'We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
     ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.'),
@@ -263,7 +263,7 @@ def home():
 <section class="scr below"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
   <div class="trio">{pic('topics-bio', "A section of Biology in Road to 9: each spec point in the colour of how well the student knows it")}{pic('topics-maths', "A section of Maths in Road to 9", delay=350)}{pic('topics-fre', "A section of French in Road to 9", delay=700)}</div></section>
 <section class="scr side"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
-  {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on", m=True)}</section>
+  {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and what you can help with are all off until you switch them on", m=True)}</section>
 <section class="scr side last"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
   {pic('phone', "Road to 9 on a phone: a topic and its running timer, everything around it dark", cls='handset')}</section>
 <script src="{ver("launch.js")}" defer></script><script src="{ver("anim.js")}" defer></script>
@@ -533,11 +533,11 @@ def parents():
   <p>Road to 9 is for students aged 13 and over. When they join, students under 18 confirm that a parent or carer knows they are using it. There is no parent view: the plan belongs to the student, which helps them be honest about what they don't know yet.</p>
 
   <h2>Study groups</h2>
-  <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show that they are studying right now (the subject and topic, never for how long), how they are feeling today, picked from six fixed choices such as tired or motivated, which topics they could help with, and which subjects they take, so the group can count down to the exams they share. A friend who sees someone studying a subject they take can press Join in to start the same topic on their own screen. While the app is open, a short note pops up when a friend starts studying or picks a new feeling. All of this is off until they switch it on, and there is still no messaging or free text. Target grades and results are never shared.</p>
+  <p>Students can make a small study group with friends using a code they share in person. Inside a group they can choose to show that they are studying right now (the subject and topic, never for how long), how they are feeling today, picked from six fixed choices such as tired or motivated, and which topics they could help with. A friend who sees someone studying a subject they take can press Join in to start the same topic on their own screen. While the app is open, the header shows which friends are studying right now. All of this is off until they switch it on, and there is still no messaging or free text. Target grades and results are never shared.</p>
 
-  ''' + shot('groupstatus', 1520, 1398, "A study group in Road to 9: Ana is studying Biology and feeling motivated, with a Join in button, Maya is tired, Leo shares nothing right now, and a countdown to the exams they all take").replace('class="shot"', 'class="shot narrow"') + '''
+  ''' + shot('groupstatus', 1520, 1034, "A study group in Road to 9: Ana is studying Biology and feeling motivated, with a Join in button, Maya is tired, and Leo shares nothing right now").replace('class="shot"', 'class="shot narrow"') + '''
 
-  ''' + shot('privacy', 2160, 1044, "Road to 9's Groups page: showing when you're studying, how you're feeling, your subjects and offering help are all switched off until you turn them on") + '''
+  ''' + shot('privacy', 2160, 930, "Road to 9's Groups page: showing when you're studying, how you're feeling and what you can help with are all switched off until you turn them on") + '''
 
   <h2>See it for yourself</h2>
   <p>Take a <a href="/demo/">test drive</a>: open the planner of Sam, a made-up student, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>

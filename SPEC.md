@@ -399,8 +399,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   topics, journals, to-dos, emails or contact details.
 - Tables `groups`, `group_members`, `shares` with row-level security (`supabase/007_groups.sql`);
   joining and making go through `create_group` / `join_group` functions.
-- **My subjects** (off by default, 4 Dec 2026): `shares.subjects`, subject ids only (`012_shared_subjects.sql`).
-  Each group card counts down to the next exam papers that everyone showing their subjects takes (same specification).
+- **Shared exams** ("My subjects", 4 Dec 2026) was taken out on 1 Jan 2027: Moritz doesn't need it. `shares.subjects` is always null now; the column stays for planners still open on an older version.
 - **Join in** (4 Dec 2026): next to a friend who shows they're studying, if you take that subject. Starts the same topic
   (same specification), your own next topic in that subject (another board) or a past paper, timer running. Nothing is sent to the friend.
 

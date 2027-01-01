@@ -717,9 +717,7 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .prepl label{display:flex;gap:var(--s-row);align-items:flex-start;cursor:pointer;padding:4px 0}.prepl input{width:18px;height:18px;flex:none;margin-top:2px}
 .prepl input:checked + span{text-decoration:line-through;color:var(--muted)}
 .gjoin{margin-left:6px;padding:3px 10px;font-size:var(--t-small);white-space:nowrap;flex:none}
-.gexams{margin:4px 0 var(--s-row);display:grid;gap:var(--s-close)}.gexams ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.gexams li{display:flex;align-items:center;gap:var(--s-close);font-size:var(--t-small)}.gexd{margin-left:auto;font-weight:700;color:var(--accent)}
-.gexhint{margin:0 0 var(--s-row)}
+
 .ressub h3{display:flex;align-items:center;gap:var(--s-close);font-size:var(--t-text);margin:var(--s-close) 0 4px;font-family:var(--f-body);font-weight:700;letter-spacing:0}.ressub ul{list-style:none;margin:0;padding:0}
 .resrow{padding:10px 0;border-top:1px solid var(--line)}.resh{display:flex;align-items:center;gap:var(--s-close) var(--s-row);flex-wrap:wrap}
 .resh .chip{font-size:var(--t-small);font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk)}.resh .chip.exam{background:var(--accent);color:var(--accent-ink)}
@@ -1274,12 +1272,12 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root :is(.panel,.spanel) > :is(h2,.row,.sphead,.mnav,.mttop):first-child + *{margin-top:0}
 :root .panel > :last-child:not(.pfoot,.tdadd,.mtbar,:only-child){margin-bottom:0}
 :root .panel > p{margin-top:0;margin-bottom:0}
-:root .panel > :is(.gswitch + .eyebrow,.ressub + .ressub,.missbox,.papgrid,.gexhint,.sprog){margin-top:calc(var(--s-sec) - var(--s-row))}:root .panel > :is(.gmembers,.gexhint){margin-bottom:0}:root .panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
+:root .panel > :is(.gswitch + .eyebrow,.ressub + .ressub,.missbox,.papgrid,.sprog){margin-top:calc(var(--s-sec) - var(--s-row))}:root .panel > .gmembers{margin-bottom:0}:root .panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
 :root :is(.panel > .pfoot,.spanel > .pfoot,.spanel > .aip > .pfoot,.spanel > .timer > .row,.todayl > .tdadd,.panel > .mtbar){margin-top:calc(var(--s-edge) - var(--s-row))}:root .session > .row:last-child{margin-top:0}
 @media (min-width:1000px){:root .main.side :is(.session > .row:last-child,.todayl > .tdadd){margin-top:auto}}
 :root .session > .todoshow{margin:calc(var(--s-sec) - var(--s-edge)) 0 0}
 :root .homegrid2{margin-top:var(--s-edge)}
-:root .panel > p{margin-top:0!important;margin-bottom:0}:root .panel.panel > .gexhint{margin-top:calc(var(--s-sec) - var(--s-row))!important}
+:root .panel > p{margin-top:0!important;margin-bottom:0}
 :root .panel > .wk{margin-top:0}:root .panel > .legend{margin-top:0}:root .panel > .mgrid{margin-bottom:0}
 :root .panel > .sp.all{margin-bottom:0}:root .ressub h3{margin-top:0}:root .panel > .icsrow{margin-bottom:0;margin-top:0}
 :root .panel > .gswitch + .eyebrow{margin-bottom:0}:root .panel.panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
@@ -1757,6 +1755,7 @@ function normalise(x){
     else if (c && !c.lr && c.st==='review') cards[id] = {st:'new', lvl:c.lvl, n:c.n||0};
     else cards[id] = c; });
   s.cards = cards;
+  delete s.settings.shareSubjects;   // the shared exam countdown in groups went on 1 Jan 2027
   const seen = +xs.booksV || 0; ALL_SUBJECTS.forEach(sb => { if (!sb.all || (sb.optv||1) <= seen) return; s.settings.booksV = Math.max(s.settings.booksV||0, sb.optv||1); if (!s.settings.subjects.includes(sb.id)) return;
     const o = s.settings.opts = Object.assign({}, s.settings.opts), m = o[sb.id] = Object.assign({}, o[sb.id]);
     sb.opts.forEach(g => { if (!g.books || (m[g.g]||[]).length >= g.n) return;   // fewer picks than needed: the box of before the picker left the whole group in the plan then, so it stays until the student has chosen
@@ -2216,7 +2215,6 @@ async function connect(){
 }
 
 
-
 /* ---------- evening routine ---------- */
 const HABITS = [['duo','Did you do 15 minutes of Duolingo?'],['read','Did you read in bed?'],['bed','Were you in bed by 10:30?']];
 // The three original questions are only placeholders now: each student writes their own (Settings).
@@ -2260,7 +2258,6 @@ function bindHabits(){
   document.querySelectorAll('#view [data-cyc]').forEach(b => b.onclick = () => {
     const v = (S.habits[b.dataset.cyc]||{})[b.dataset.k]; setHabit(b.dataset.cyc, b.dataset.k, v==null ? 1 : v===1 ? 0 : null); });
 }
-
 
 /* ---------- export (download a copy of your data) ---------- */
 function exportText(){ return JSON.stringify(Object.assign({app:'road-to-9', exportedAt:new Date().toISOString()}, S)); }
@@ -2340,7 +2337,6 @@ function bindBackup(){
     $('#expcopy').onclick = async () => { try { await navigator.clipboard.writeText(txt); m.textContent = '✓ Copied.'; } catch(e){ $('#exptxt').select(); m.textContent = 'Press Ctrl+C (or Cmd+C) to copy the selected text.'; } };
   };
 }
-
 
 /* today's sessions: the one in front of you plus what the scheduler expects for the rest of today, in any order you like */
 let todayRest = [];
@@ -2563,7 +2559,6 @@ function planToday(info){
   todayPlanned = planDoneOn(today) + (current ? (current.mins || 45) : 0) + q + todayRest.reduce((a, n) => a + (n.mins || 45), 0);
 }
 
-
 /* ---------- journal: the sessions of one week, by day, with the note written at the end ---------- */
 let journalWeek = 0, journalEdit = null;
 const jBefore = (l, id) => { const c = CARD[id]; if (!c) return null;
@@ -2760,7 +2755,6 @@ function bindTimeline(){
 window.addEventListener('resize', () => { if (route()==='home') drawTimeline(); });
 // crossing the phone width changes how many days the week shows, so draw it again from today
 if (window.matchMedia) matchMedia('(max-width:699px)').addEventListener('change', () => { weekOffset = 0; if (route()==='home' && document.querySelector('#view .wk')) { const y = window.scrollY; render(); window.scrollTo(0, y); } });
-
 
 /* ---------- subject icons (simple line drawings) ---------- */
 const ICON_PATHS = {
@@ -3049,20 +3043,19 @@ document.addEventListener('click', e => { const b = e.target.closest('#feelbox [
   if (!timerOpen()) current = null;   // "Need a break" makes today lighter, so plan today again
   const box = $('#feelbox'); if (box) box.outerHTML = feelHTML(); save(true); pushShare(true); });
 function feelHTML(){
-  const v = feelToday(), n = [!S.settings.shareFeeling ? 'Only you see this.' : v ? 'Your groups see this until midnight.' : '', v ? 'Tap it again to clear it.' : '', v==='break' ? 'Today’s plan is lighter: half the usual time.' : ''].filter(Boolean).join(' ');
+  const v = feelToday(), n = [!S.settings.shareFeeling ? 'Only you see this.' : v ? 'Your groups see this until midnight.' : 'What you pick shows until midnight.', v ? 'Tap it again to clear it.' : '', v==='break' ? 'Today’s plan is lighter: half the usual time.' : ''].filter(Boolean).join(' ');
   return `<div id="feelbox"><div class="feelpick" role="group" aria-label="How are you feeling today?">${FEELS.map(([k,e,l]) => `<button type="button" data-feel="${k}" aria-pressed="${v===k}"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}</div>${n ? `<p class="small muted">${n}</p>` : ''}</div>`;
 }
 /* Groups: "What my groups see", one line for each thing, with what friends really see in it. Off = the line says "Not shown". */
 function seeHTML(strong){
-  const s = S.settings, me = USER.id, help = s.helpSubj || {}, join = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length-1] : l[0] || '';
+  const s = S.settings, me = USER.id, help = s.helpSubj || {};
   const row = (k, v, id, on, what) => `<div class="seerow"><b class="k">${k}</b><div class="v">${v}</div>${id ? `<label><input type="checkbox" id="${id}" ${on ? 'checked' : ''} aria-label="Show my groups ${what}">Show</label>` : id===null ? '<span class="small muted ok">Always shown</span>' : ''}</div>`;
   const off = t => `<span class="muted">Not shown.${t ? ' ' + t : ''}</span>`, st = studyingSince && activeStudy({studying: studyingSince});
-  const subj = [...new Set((s.subjects || []).map(id => SUBJ[id] && SUBJ[id].name).filter(Boolean))], can = CURRICULUM.filter(x => strong[x.id] || help[x.id]);   // one that's on always shows, so it can be switched off
+  const can = CURRICULUM.filter(x => strong[x.id] || help[x.id]);   // one that's on always shows, so it can be switched off
   return `<section class="panel" id="gshare"><div class="sphead"><h2>What my groups see${tipHTML('What is never shared?', '<p>Everything except your name is off until you switch it on.</p><p>Road to 9 never shares your ratings, study time, journal, email or contact details, and has no messaging.</p>')}</h2></div><div class="seelist">
     ${row('Name', esc(shareName(me)), null)}
     ${row('Feeling today', feelHTML(), 'gshowfeel', s.shareFeeling, 'how I’m feeling')}
     ${row('Studying now', s.shareStudying ? st ? studyingText(st).replace(/^Studying /, '') : '<span class="muted">Nothing right now. Once you press Start, they see the subject and topic.</span>' : off('Switch it on so friends can join in.'), 'gshowstudy', s.shareStudying, 'when I’m studying')}
-    ${row('My subjects', s.shareSubjects ? esc(join(subj)) + ', with exam boards' : off('Switch it on to count down to the exams you share.'), 'gshowsubj', s.shareSubjects, 'my subjects')}
     ${row('Can help with', can.length ? `<div class="feelpick" role="group" aria-label="Subjects I can help with">${can.map(x => `<button type="button" data-ghelp="${x.id}" aria-pressed="${!!help[x.id]}">${icon(x.id,16)}${esc(x.name)} <span class="n">${strong[x.id]} topic${strong[x.id]===1 ? '' : 's'}</span></button>`).join('')}</div><p class="small muted">Pick a subject, and friends studying one of your very strong topics see that you’re good at it.</p>` : '<span class="muted">Nothing yet. A subject appears here once you’ve rated one of its topics very strong.</span>')}
   </div></section>`;
 }
@@ -3101,8 +3094,7 @@ function strongShared(){
 function myShare(){
   const studying = S.settings.shareStudying && studyingSince ? studyingSince : null;
   const f = S.settings.shareFeeling ? feelToday() : null;
-  const subjects = S.settings.shareSubjects ? (S.settings.subjects||[]).filter(id => /^[a-z0-9]{2,16}$/.test(id)).slice(0, 30) : null;
-  return {user_id: USER.id, name: (S.settings.name||'').trim().slice(0,30) || null, studying, strong: strongShared(), feeling: f, feeling_day: f ? todayStr() : null, subjects: subjects && subjects.length ? subjects : null, updated_at: new Date().toISOString()};
+  return {user_id: USER.id, name: (S.settings.name||'').trim().slice(0,30) || null, studying, strong: strongShared(), feeling: f, feeling_day: f ? todayStr() : null, subjects: null, updated_at: new Date().toISOString()};
 }
 // write this student's share row when it changes (only while they are in a group)
 function pushShare(now){
@@ -3172,20 +3164,6 @@ function joinIn(u){
   toggleTimer(); window.scrollTo({top:0});
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-join]'); if (b) joinIn(b.dataset.join); });
-/* Shared exam countdown: the papers that everyone in a group who shows their subjects takes (at least two of you, you included). */
-function sharedExamsHTML(g){
-  const me = USER.id, today = todayStr();
-  const subjOf = u => u===me ? (S.settings.shareSubjects ? S.settings.subjects : null) : (G.shares[u] && G.shares[u].subjects) || null;
-  const showing = g.members.filter(u => subjOf(u) && subjOf(u).length);
-  if (!S.settings.shareSubjects) return showing.length ? '<p class="small muted gexhint">Under “What my groups see”, switch on “My subjects” to count down to the exams you share with this group.</p>' : '';
-  if (showing.length < 2) return '<p class="small muted gexhint">Once someone else here shows their subjects, the exams you share count down here.</p>';
-  const common = S.settings.subjects.filter(id => SUBJ[id] && showing.every(u => subjOf(u).includes(id)));
-  const list = common.flatMap(id => ((S.settings.papers||{})[id]||[]).filter(q => q.exam && q.exam >= today).map(q => ({id, q}))).sort((a,b) => a.q.exam < b.q.exam ? -1 : 1).slice(0, 4);
-  const who = showing.length === g.members.length ? '' : `<p class="small muted" style="margin:0">Counting the ${showing.length} of you who show your subjects.</p>`;
-  return `<div class="gexams"><div class="eyebrow">Exams you all take</div>${who}${list.length ? `<ul>${list.map(({id, q}) => { const dd = diff(today, q.exam);
-      return `<li>${icon(id,15)}<span><b>${esc(SUBJ[id].name)} ${esc(pname(q.n))}</b> <span class="muted">${esc(fmtShort(q.exam))}</span></span><span class="gexd">${dd===0 ? 'today' : dd===1 ? 'tomorrow' : dd + ' days'}</span></li>`; }).join('')}</ul>`
-    : `<p class="small muted" style="margin:0">${common.length ? 'No exams left that you all take.' : 'No exam that you all take (same subject and exam board).'}</p>`}</div>`;
-}
 let gpoll = null;
 /* While the app is open: check the groups once a minute and show in the header which friends are studying (Moritz, 31 Dec 2026: no pop-ups about friends).
    Only friends in a shared group, only what they chose to share, only while the app is on screen. Nothing is kept. */
@@ -3239,7 +3217,6 @@ function renderGroups(){
         <div class="row"><span class="small muted">${g.members.length} member${g.members.length>1?'s':''}</span><span class="gcode" title="Group code">${esc(g.code)}</span><button class="btn small ghost" data-gcopy="${esc(g.code)}">Copy code</button></div></div>
       <ul class="gmembers">${ms.map(u => { const st = activeStudy(G.shares[u]), f = shareFeel(u); const join = st && u!==me && mySubjFor(st.sid) && !(current && current.joined===shareName(u) && timerOpen());
         return `<li class="${st ? 'on' : ''}"><span class="gname">${esc(shareName(u))}${u===me ? ' <span class="muted">(you)</span>' : ''}</span>${f ? `<span class="gfeel" title="Feeling today">${FEEL[f].e} ${esc(FEEL[f].l)}</span>` : ''}${st ? `<span class="gstudy"><i></i>${studyingText(st)}</span>` : ''}${join ? `<button class="btn small primary gjoin" data-join="${esc(u)}" title="Start ${st.cid && mySubjFor(st.sid).id===st.sid ? 'the same topic' : 'your next ' + esc(mySubjFor(st.sid).name) + ' topic'} now">Join in</button>` : ''}${u===me ? '<button type="button" class="btn small ghost" data-gshare="1">What they see</button>' : ''}</li>`; }).join('')}</ul>
-      ${sharedExamsHTML(g)}
       <div class="row pfoot" style="justify-content:flex-end;align-items:center"><button class="btn small ghost" data-gleave="${g.id}">Leave group</button></div></section>`;
   };
   $('#view').innerHTML = `
@@ -3263,7 +3240,7 @@ function renderGroups(){
     after(sb.from('group_members').delete().eq('group_id', g.id).eq('user_id', me), () => g.members.length > 1 ? `You left ${g.name}. To join again, use the code ${g.code}.` : `You left ${g.name}. You were the last member, so the group is gone.`); });
   document.querySelectorAll('[data-gcopy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.gcopy); b.textContent = 'Copied'; } catch(e){ b.textContent = b.dataset.gcopy; } });
   const again = id => { save(true); pushShare(true); const y = window.scrollY; render(); window.scrollTo(0, y); const b = document.getElementById(id); if (b) b.focus({preventScroll:true}); };
-  for (const [id, key] of [['gshowstudy','shareStudying'], ['gshowsubj','shareSubjects'], ['gshowfeel','shareFeeling']]) $('#'+id).onchange = e => { S.settings[key] = e.target.checked; again(id); };
+  for (const [id, key] of [['gshowstudy','shareStudying'], ['gshowfeel','shareFeeling']]) $('#'+id).onchange = e => { S.settings[key] = e.target.checked; again(id); };
   document.querySelectorAll('[data-ghelp]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed', on); S.settings.helpSubj = Object.assign({}, S.settings.helpSubj, {[b.dataset.ghelp]: on}); save(true); pushShare(true); });
   document.querySelectorAll('#view [data-gshare]').forEach(b => b.onclick = () => { $('#gshare').scrollIntoView({block:'start', behavior:'smooth'}); $('#gshowfeel').focus({preventScroll:true}); });
   loadInvites();   // Invite friends: hidden once every link is used, unless more can be made
@@ -5512,7 +5489,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2027-01-01 21:02';
+const APP_VER = '2027-01-01 21:22';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -5772,8 +5749,8 @@ function demoClient(){
     groups: [{id:'demo-g1', name:'Biology buddies', code:'DEMO-ONLY', created_by:'demo-ana', created_at: ago(12)}],
     group_members: ['demo-sam','demo-ana','demo-leo','demo-maya'].map(u => ({group_id:'demo-g1', user_id:u, joined_at: ago(10)})),
     shares: [
-      {user_id:'demo-ana', name:'Ana', subjects:['bio','chem','maths','fre','geog'], strong: pickIds('bio', 6, 2), studying: bio ? {sid:'bio', cid: bio.cards[7].id, until: new Date(t0 + 35*6e4).toISOString()} : null, feeling:'motivated', feeling_day: todayStr()},
-      {user_id:'demo-leo', name:'Leo', subjects:['bio','chem','maths','hist'], strong: pickIds('chem', 5, 0), studying: null, feeling:null, feeling_day:null},
+      {user_id:'demo-ana', name:'Ana', strong: pickIds('bio', 6, 2), studying: bio ? {sid:'bio', cid: bio.cards[7].id, until: new Date(t0 + 35*6e4).toISOString()} : null, feeling:'motivated', feeling_day: todayStr()},
+      {user_id:'demo-leo', name:'Leo', strong: pickIds('chem', 5, 0), studying: null, feeling:null, feeling_day:null},
       {user_id:'demo-maya', name:'Maya', strong: [], studying: null, feeling:'tired', feeling_day: todayStr()}],
   };
   // the made-up friends do something now and then, so the circles in the header can be seen changing in the test drive
