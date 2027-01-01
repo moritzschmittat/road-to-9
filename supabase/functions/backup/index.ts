@@ -20,7 +20,7 @@ const NUDGE_WITHIN = 30;   // ...and not later than this: one "your first sessio
 const MAX_NUDGE = 30;      // safety: at most this many a night
 const NUDGE_FROM = "2026-12-20";   // only setups finished from this day on (the email started on 22 Dec 2026)
 
-const SETUP_EMAIL = false;  // the "Finish setting up" email: off until Moritz has approved the text (1 Jan 2027)
+const SETUP_EMAIL = true;  // the "Finish setting up" email; text approved by Moritz on 1 Jan 2027. false switches it off
 
 // Email goes out through Resend when RESEND_KEY is set (better delivery to school Outlook), else SiteGround as before.
 function mailer() {

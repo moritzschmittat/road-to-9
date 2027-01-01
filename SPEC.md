@@ -217,7 +217,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   words, newest first; no small fixes, nothing about security. **Add a line whenever something worth mentioning goes live**, and use the names the app uses today.
 - **"Finish setting up Road to 9"** (`setupDue()`, `setupMail()`, `setupNudge()` in the backup function): one email, 2 days after the student last used Road to 9
   and within 30 days of joining, if setup isn't finished. Mark: `app_metadata.setup_nudge_at`, set before sending. Two texts: subjects picked already, or not.
-  **Switched off (`SETUP_EMAIL`) and not deployed** until Moritz has approved the text. When it goes on: add it to the privacy page (list of emails, and the copy we keep).
+  Text approved by Moritz and switched on (`SETUP_EMAIL`) on 1 Jan 2027; first night 2 Jan. Listed on the privacy page, with the copy we keep.
 - No other "keep going" emails: the privacy page lists every email we send, and most students are under 18. The one-off email of 28 December is removed from the code.
 - **Homepage figures:** a tab left open overnight loads the page again once there are newer figures. The chart says "updated every night".
 

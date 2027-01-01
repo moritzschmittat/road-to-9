@@ -37,7 +37,7 @@
 - [x] Sign-in and invite emails through Resend since 21 Dec 2026 (Ireland region, DKIM/SPF on roadto9.com, checked: DKIM and SPF pass). Reason: school Outlook put SiteGround mail in junk.
 - [x] Edge function secret RESEND_KEY set 22 Dec 2026 (Resend key "Road to 9 server", Sending access): the nightly emails (first-session email, inactivity warning) go through Resend. SiteGround (SMTP_PASS) is the fallback; the copy of student messages to hello@ still uses it.
 - [x] Students who set up before 20 Dec and never studied got the one-off email on 28 Dec 2026.
-- [ ] "Finish setting up" email: Moritz approves the text, then privacy page, SETUP_EMAIL = true, deploy the backup function (1 Jan 2027).
+- [x] "Finish setting up" email: approved and switched on, privacy page updated (1 Jan 2027).
 - [ ] Offer the daily reminder once, after a student's first finished session (nobody has switched it on by 1 Jan 2027).
 - [ ] Ask the school IT to allow roadto9.com (Moritz); students can also mark it Not junk / Safe sender.
 - [ ] Moritz: switch on "Leaked password protection" in Supabase Authentication settings (clears the last security warning; the app uses email codes, not passwords).
