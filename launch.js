@@ -5,9 +5,17 @@
   var card = document.getElementById('launch');
   if (!card || !window.fetch) return;
   var url = card.dataset.url, key = card.dataset.key;
-  var load = fetch(url + '/rest/v1/site_stats?select=day,active,subjects,hours,hours_exact,week_hours&day=gte.2026-12-01&order=day.asc',
+  var get = function () { return fetch(url + '/rest/v1/site_stats?select=day,active,subjects,hours,hours_exact,week_hours&day=gte.2026-12-01&order=day.asc',
       {headers: {apikey: key}})
-    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  var load = get();
+  // a tab left open overnight: when it's looked at again after midnight and there are newer figures, load the page again
+  var day = function () { return new Date().toISOString().slice(0, 10); }, seen = day(), asking = false;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || day() === seen || asking) return; asking = true;
+    Promise.all([load, get()]).then(function (r) { asking = false; var a = r[0], b = r[1]; if (!b || !b.length) return;
+      if (!a || !a.length || b[b.length - 1].day > a[a.length - 1].day) location.reload(); });
+  });
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var fmt = function (iso) { var p = iso.split('-'); return +p[2] + ' ' + MON[+p[1] - 1]; };
   var NS = 'http://www.w3.org/2000/svg';
@@ -56,7 +64,7 @@
     // hours per day only from days with 10+ students studying (exact figures)
     var hrows = rows.filter(function (r) { return r.hours != null; });
     var VIEWS = {
-      active: {rows: rows, k: 'active', name: 'Studying', cls: 's2', cap: 'Students studying since 1 December', sub: 'a session in the last 14 days'},
+      active: {rows: rows, k: 'active', name: 'Studying', cls: 's2', cap: 'Students studying since 1 December', sub: 'a session in the last 14 days, updated every night'},
       hours: {rows: hrows, k: 'hours', name: 'Hours', cls: 's1', cap: 'Hours studied together', sub: 'shown once 10 or more students are studying'}
     };
     var hasHours = hrows.length >= 2;

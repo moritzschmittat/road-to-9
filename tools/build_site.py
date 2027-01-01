@@ -129,7 +129,7 @@ def page(path, title, desc, body, *, active=None, jsonld=None, forward=False, in
 </main>
 <footer><div class="wrap">
   <span class="grow">© Schmittat Ltd · company no. 09452378</span>
-  <a href="/how.html">How it works</a><a href="/features.html">Features</a><a href="/questions.html">Questions</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a>
+  <a href="/how.html">How it works</a><a href="/features.html">Features</a><a href="/questions.html">Questions</a><a href="/subjects/">Subjects</a><a href="/parents.html">For parents</a><a href="/demo/">Test drive</a><a href="/whats-new.html">What’s new</a>
   <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hello@roadto9.com">hello@roadto9.com</a>
 </div></footer>
 {SIGNED}{MODE}{HOME_JS if home else ''}
@@ -220,7 +220,7 @@ def launch_card():
     return f'''<div class="launchcard pic" id="launch" data-url="{cfg['supabase_url']}" data-key="{cfg['supabase_key']}">
     <dl class="lstats" hidden>{stat('active', 'students studying')}{stat('hours', 'hours studied together')}{stat('subjects', 'subjects')}{stat('week_hours', 'hours in the last 7 days', True)}</dl>
     <figure class="lgrowth" hidden>
-      <figcaption><span><span class="lcap">Students studying since 1 December</span> <span class="muted">· <span class="lsub">a session in the last 14 days</span></span></span>
+      <figcaption><span><span class="lcap">Students studying since 1 December</span> <span class="muted">· <span class="lsub">a session in the last 14 days, updated every night</span></span></span>
         <span class="ltabs" hidden><button type="button" data-tab="active" aria-pressed="true">Studying</button><button type="button" data-tab="hours" aria-pressed="false">Hours</button></span></figcaption>
       <div class="lchart"><div class="ltip" hidden></div></div>
       <table class="sr-only"><caption>Students studying per day since 1 December</caption><thead><tr><th scope="col">Day</th><th scope="col">Studying</th></tr></thead><tbody></tbody></table>
@@ -550,6 +550,7 @@ def parents():
 
 
 HAND = [('how', 'How Road to 9 works · GCSE revision planning', 'How Road to 9 plans GCSE revision: rate every spec point, revise each topic once, then short refreshers at growing gaps before you forget. The science behind it.', '/how.html'),
+        ('whats-new', 'What’s new · Road to 9 GCSE revision planner', 'What has changed in Road to 9, the GCSE revision planner: new features and improvements for students, newest first.', None),
         ('terms', 'Terms of use · Road to 9', 'The terms of use for Road to 9, the GCSE revision planner run by Schmittat Ltd.', None),
         ('privacy', 'Privacy · Road to 9', 'What Road to 9 keeps about students, why, who can see it and how to delete it. Written for teenagers.', None)]
 

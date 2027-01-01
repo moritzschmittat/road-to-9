@@ -36,7 +36,9 @@
 - [ ] Full restore test into a temporary Supabase project (last done 15 Nov 2026; migrations 012 to 016 untested from zero). Needs Moritz's OK for the project (pennies).
 - [x] Sign-in and invite emails through Resend since 21 Dec 2026 (Ireland region, DKIM/SPF on roadto9.com, checked: DKIM and SPF pass). Reason: school Outlook put SiteGround mail in junk.
 - [x] Edge function secret RESEND_KEY set 22 Dec 2026 (Resend key "Road to 9 server", Sending access): the nightly emails (first-session email, inactivity warning) go through Resend. SiteGround (SMTP_PASS) is the fallback; the copy of student messages to hello@ still uses it.
-- [ ] Decide: send the first-session email once to the 4 students who set up before 20 Dec and never studied? (lower NUDGE_FROM)
+- [x] Students who set up before 20 Dec and never studied got the one-off email on 28 Dec 2026.
+- [ ] "Finish setting up" email: Moritz approves the text, then privacy page, SETUP_EMAIL = true, deploy the backup function (1 Jan 2027).
+- [ ] Offer the daily reminder once, after a student's first finished session (nobody has switched it on by 1 Jan 2027).
 - [ ] Ask the school IT to allow roadto9.com (Moritz); students can also mark it Not junk / Safe sender.
 - [ ] Moritz: switch on "Leaked password protection" in Supabase Authentication settings (clears the last security warning; the app uses email codes, not passwords).
 - [ ] Teacher check of the new subject summaries (Moritz arranging): the 10 from November, Spanish 8692, D&T 8552, and Music 1MU0 (added 15 Dec 2026 for Freddie, set works checked against Pearson spec Issue 4).

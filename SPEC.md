@@ -211,6 +211,16 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   Live since 23 Dec 2026 (REMIND_READY).
 - Automatic emails (not sign-in links) are also copied to hello@ as "[Sent copy] ..." (sendWithCopy in the backup function).
 
+## 3z1. What's new, and the email for unfinished setups (1 Jan 2027)
+
+- **What's new** (`src/pages/whats-new.html`, /whats-new.html): linked at the bottom of every website page and of the app. Only what students notice, in plain
+  words, newest first; no small fixes, nothing about security. **Add a line whenever something worth mentioning goes live**, and use the names the app uses today.
+- **"Finish setting up Road to 9"** (`setupDue()`, `setupMail()`, `setupNudge()` in the backup function): one email, 2 days after the student last used Road to 9
+  and within 30 days of joining, if setup isn't finished. Mark: `app_metadata.setup_nudge_at`, set before sending. Two texts: subjects picked already, or not.
+  **Switched off (`SETUP_EMAIL`) and not deployed** until Moritz has approved the text. When it goes on: add it to the privacy page (list of emails, and the copy we keep).
+- No other "keep going" emails: the privacy page lists every email we send, and most students are under 18. The one-off email of 28 December is removed from the code.
+- **Homepage figures:** a tab left open overnight loads the page again once there are newer figures. The chart says "updated every night".
+
 ## 3r. One-off reminder, 28 Dec 2026
 
 - lateNudge in the backup function: students who set up before 20 Dec 2026 and haven't studied get one personal email,
