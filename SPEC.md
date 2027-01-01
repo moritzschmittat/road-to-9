@@ -82,8 +82,8 @@ The guiding rule: **as safe and honest as we possibly can.**
 - "Delete my account" first emails a confirmation link (the server refuses unless the student signed in
   with an emailed link in the last 15 minutes), then deletes the account and every piece of data.
 - Moritz's own account is in no figure on the admin page and has no card (1 Jan 2027): `stats_exclude` counts for the students (`excluded` in `list`) and the study time (migration 018).
-- Emails per student (built 1 Jan 2027): a button on each card opens their history: date, sent or received, subject; messages from the app with their text. Table `mail_log`
-  (migration 019, deleted with the account), never the text of an email. Filled by a trigger on auth.users (invites, sign-in links; it never stops a sign-in), by `sendWithCopy`
+- Emails per student (built 1 Jan 2027): a button on each card opens their emails, oldest first: date, sent or received, subject and text, quoted parts folded (`quoted`); messages from the app too.
+  Table `mail_log` (migrations 019 and 020, deleted with the account). Never the text of a sign-in link or an invite (the database refuses it). Filled by a trigger on auth.users (invites, sign-in links; it never stops a sign-in), by `sendWithCopy`
   in the backup function (automatic emails) and by `maillog`, which a Google script of its own (backup/emails-script.gs, read-only Gmail) calls every hour for hello@roadto9.com.
   The script proves who it is with Google's identity token (`mail_sync.aud`), no key. Tests: `adm.js`, `fn.js`.
 - Study totals (today, last 7 days, ever; all students together, never per student) via `study_totals()`,

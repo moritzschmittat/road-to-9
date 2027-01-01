@@ -1,6 +1,6 @@
 // Road to 9 · email history (Supabase Edge Function "maillog").
 // A Google Apps Script in Moritz's account (backup/emails-script.gs) hands in the emails to and from hello@roadto9.com every hour:
-// date, direction, addresses and subject, never the text. Only emails with a student who has an account are kept.
+// date, direction, addresses, subject and text. Only emails with a student who has an account are kept.
 // Who is calling: Google's signed identity token of the admin's own account, from one script only (mail_sync.aud). No shared key.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
@@ -12,7 +12,7 @@ const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { sta
 const US = "hello@roadto9.com";
 const MAX = 500;
 
-type Item = { id?: unknown; thread?: unknown; at?: unknown; from?: unknown; to?: unknown; subject?: unknown };
+type Item = { id?: unknown; thread?: unknown; at?: unknown; from?: unknown; to?: unknown; subject?: unknown; text?: unknown };
 // One row per student an email went to or came from
 export function rowsFor(items: Item[], userOf: Map<string, string>) {
   const addr = (v: unknown) => String(v ?? "").toLowerCase().match(/[^\s<>",;:]+@[^\s<>",;:]+/g) ?? [];
@@ -21,8 +21,9 @@ export function rowsFor(items: Item[], userOf: Map<string, string>) {
     const id = String(i.id ?? ""), at = Number(i.at), from = addr(i.from), to = addr(i.to), subject = String(i.subject ?? "").replace(/\s+/g, " ").trim().slice(0, 300);
     if (!/^[\w-]{6,40}$/.test(id) || !Number.isFinite(at) || at <= 0 || subject.startsWith("[Sent copy]")) continue;   // those are logged when they're sent
     const thread = /^[\w-]{6,40}$/.test(String(i.thread ?? "")) ? String(i.thread) : null;
+    const text = String(i.text ?? "").replace(/\r\n?/g, "\n").replace(/\u0000/g, "").trim().slice(0, 20000) || null;
     const out = from.includes(US), who = new Set((out ? to : to.includes(US) ? from : []).map((a) => userOf.get(a)).filter(Boolean) as string[]);
-    for (const user_id of who) rows.push({ user_id, at: new Date(at).toISOString(), dir: out ? "out" : "in", kind: "mail", subject: subject || null, ref: who.size > 1 ? `${id}:${user_id}` : id, thread });
+    for (const user_id of who) rows.push({ user_id, at: new Date(at).toISOString(), dir: out ? "out" : "in", kind: "mail", subject: subject || null, ref: who.size > 1 ? `${id}:${user_id}` : id, thread, text });
   }
   return rows;
 }
@@ -55,7 +56,7 @@ Deno.serve(async (req) => {
   }
   const rows = rowsFor(items, userOf);
   if (rows.length) {
-    const { error } = await svc.from("mail_log").upsert(rows, { onConflict: "ref", ignoreDuplicates: true });
+    const { error } = await svc.from("mail_log").upsert(rows, { onConflict: "ref" });
     if (error) return json({ error: error.message }, 500);
   }
   await svc.from("mail_sync").update({ aud: g.aud, last_run: new Date().toISOString() }).eq("one", true);

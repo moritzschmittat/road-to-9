@@ -1,7 +1,7 @@
 // Road to 9 · admin function (Supabase Edge Function "admin").
 // Runs on Supabase's servers, never in a browser: it holds the master key and checks that the
 // caller is signed in as one of the admin emails (secret ADMIN_EMAILS, comma separated) before
-// doing anything. It returns account details and the dates and subjects of emails only, never anyone's ratings, sessions or notes.
+// doing anything. It returns account details and the emails between a student and us, never anyone's ratings, sessions or notes.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const ORIGINS = ["https://roadto9.com", "https://www.roadto9.com"];
@@ -114,15 +114,15 @@ Deno.serve(async (req) => {
     }
 
     case "mails": {
-      // One student's email history: date, direction and subject, plus what they sent us through the box in the app. Newest first.
+      // One student's emails: date, direction, subject and text (never of a sign-in link), plus what they sent us through the box in the app. Oldest first.
       const id = String(body.id ?? "");
       if (!/^[0-9a-f-]{36}$/i.test(id)) return reply({ error: "No such user." }, 404);
-      const { data: log, error } = await svc.from("mail_log").select("at, dir, kind, subject, thread").eq("user_id", id).order("at", { ascending: false }).limit(500);
+      const { data: log, error } = await svc.from("mail_log").select("at, dir, kind, subject, thread, text").eq("user_id", id).order("at", { ascending: false }).limit(500);
       if (error) return reply({ error: error.message }, 500);
       const { data: own, error: e2 } = await svc.from("messages").select("created_at, body").eq("user_id", id).limit(200);
       if (e2) return reply({ error: e2.message }, 500);
-      const all = [...(log ?? []), ...(own ?? []).map((m) => ({ at: m.created_at, dir: "in", kind: "app", subject: m.body, thread: null }))];
-      return reply({ mails: all.sort((a, b) => Date.parse(b.at) - Date.parse(a.at)) });
+      const all = [...(log ?? []), ...(own ?? []).map((m) => ({ at: m.created_at, dir: "in", kind: "app", subject: null, thread: null, text: m.body }))];
+      return reply({ mails: all.sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) });
     }
 
     case "messages": {

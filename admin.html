@@ -45,12 +45,12 @@ input[type=email]{flex:1 1 220px;min-width:0;padding:12px 14px;border:1.5px soli
 .more{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin-bottom:10px}.more > .row{justify-content:space-between;flex-wrap:nowrap}.more h2{font-size:16px;display:inline}.more .why{margin:0 0 0 8px}.more .ghost{flex:none}
 .item{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);margin-top:0}.in{margin-top:12px}.item .who{font-weight:700;overflow-wrap:anywhere}.item .meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 #codesOut{width:100%;margin-top:10px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--quiet);border:1.5px solid var(--item);border-radius:11px;padding:10px 12px}
-dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}#mailsBox{width:min(620px,calc(100vw - 28px))}#mailsBox[open]{display:flex;flex-direction:column;max-height:min(760px,calc(100dvh - 32px))}.mlh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mlh > div{min-width:0;overflow-wrap:anywhere}#mlList{overflow-y:auto;margin-top:12px;min-height:60px}
-.ml{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 2px;border-top:1px solid var(--line)}.ml .why{margin:0;text-align:center;justify-self:stretch;align-self:start}.ml .in1{background:var(--good-soft);color:var(--good)}.ml .who{font-weight:700;overflow-wrap:anywhere;white-space:pre-line}.ml .meta{font-size:14px;color:var(--muted)}
+dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}#mailsBox{width:min(720px,calc(100vw - 28px))}#mailsBox[open]{display:flex;flex-direction:column;max-height:min(860px,calc(100dvh - 32px))}.mlh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mlh > div{min-width:0;overflow-wrap:anywhere}#mlList{overflow-y:auto;margin-top:12px;min-height:60px}
+.ml{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 2px;border-top:1px solid var(--line)}.ml .why{margin:0;text-align:center;justify-self:stretch;align-self:start}.ml .in1{background:var(--good-soft);color:var(--good)}.ml .who{font-weight:700;overflow-wrap:anywhere}.ml .tx{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sunk);border-radius:10px;padding:10px 13px;margin-top:8px}.ml .tx.in1{background:var(--good-soft);color:var(--ink)}.ml .tx.q{background:none;border-left:3px solid var(--line);border-radius:0;color:var(--muted);font-size:14px}.ml summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:600;padding:8px 2px 2px;width:max-content}.ml .meta{font-size:14px;color:var(--muted)}
 .wrote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}.wrote .ghost{margin:0!important}dialog p{margin:8px 0 16px}dialog .row{margin-top:14px}
 @media (max-width:1000px){.g,.g.quiet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){.nums{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){main{padding:16px 12px 32px}.g,.g.quiet{grid-template-columns:1fr}.nums div{padding:11px 12px;font-size:14px}.nums b{font-size:22px}}
+@media (max-width:560px){.ml{grid-template-columns:1fr;gap:6px}.ml > .why{justify-self:start}main{padding:16px 12px 32px}.g,.g.quiet{grid-template-columns:1fr}.nums div{padding:11px 12px;font-size:14px}.nums b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -90,7 +90,7 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
       <div class="in" id="errbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="muted small" style="flex:1 1 260px">What broke in a student's browser. Never who it was.</span><button class="ghost" id="errclear">Clear all</button></div><div id="errs"></div></div></div>
     <div class="more"><div class="row"><div><h2>Invite links</h2> <span class="muted small">One-use links to hand out yourself. Whoever opens one types their own email.</span></div><button class="ghost" id="codesBtn">Make 50</button></div>
       <div id="codesMsg" role="status"></div><textarea id="codesOut" readonly rows="8" hidden aria-label="Invite links"></textarea><button class="ghost" id="codesCopy" hidden style="margin-top:10px">Copy all</button></div>
-    <p class="muted small" style="margin:16px 2px 0">Account details, and the dates and subjects of emails. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
+    <p class="muted small" style="margin:16px 2px 0">Account details, and the emails between each student and you. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
   </section>
 </main>
 
@@ -99,7 +99,7 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
   <div class="row"><button class="btn" type="submit" id="inviteBtn">Send invite</button><button class="ghost" type="button" data-close>Close</button></div></form></dialog>
 <dialog id="mailsBox" aria-labelledby="mlT"><div class="mlh"><div><h2 id="mlT"></h2><span class="muted small" id="mlE"></span></div><button class="ghost" type="button" data-close>Close</button></div>
   <div id="mlList" tabindex="0" role="region" aria-labelledby="mlT"></div>
-  <p class="muted small" style="margin:12px 0 0">Dates and subjects only. Every sign-in link is listed from 1 January 2027; before that, only the latest. <a id="mlAll" target="_blank" rel="noopener">Search in Gmail</a></p></dialog>
+  <p class="muted small" style="margin:12px 0 0">Sign-in links and invites only show that they were sent; before 1 January 2027, only the latest. <a id="mlAll" target="_blank" rel="noopener">Search in Gmail</a></p></dialog>
 <dialog id="removeBox" aria-labelledby="rmT"><h2 id="rmT"></h2><p>This deletes their account and all their planner data straight away. It can't be undone.</p><div id="removeMsg" role="alert"></div>
   <div class="row"><button class="btn red" id="removeYes">Yes, remove</button><button class="ghost" type="button" data-close autofocus>Cancel</button></div></dialog>
 
@@ -229,18 +229,25 @@ $('removeYes').onclick = async () => {
   if (r.error) return msg('removeMsg', r.error);
   $('removeBox').close(); await load(); msg('listMsg', `${u?.email || 'Student'} removed.`, true);
 };
-// one student's emails: what went out (by us or automatically) and what came in, newest first
+// one student's emails, oldest first like a conversation: what went out (by us or automatically) and what came in, with the text
 const MAILKIND = {invite:'Invite', signin:'Sign-in link', auto:'Automatic', mail:'', app:'Message from the app'};
 const clock = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year: Date.now() - d < 300 * 864e5 ? undefined : 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}); };
 const gmail = q => `https://mail.google.com/mail/?authuser=${encodeURIComponent(MYMAIL)}#${q}`;
+// the new part of an email, and the older emails quoted under it
+function quoted(t){
+  const at = [/^On [^\n]{5,200}(\n[^\n]{0,120})? wrote:\s*$/m, /^Am [^\n]{5,200}(\n[^\n]{0,120})? schrieb[^\n]*:\s*$/m, /^_{10,}\s*$/m, /^-{2,} ?Original Message ?-{2,}/mi, /^\*?From:\*? [^\n]+\n\*?(Sent|Date):/m, /^>/m].map(x => t.search(x)).filter(i => i > 0);
+  const i = at.length ? Math.min(...at) : -1; return i > 0 && t.slice(0, i).trim() ? [t.slice(0, i).trim(), t.slice(i).replace(/^_{10,}\s*/, '').trim()] : [t.trim(), ''];
+}
 async function openMails(id){
   const u = USERS.find(x => x.id === id), box = $('mailsBox'); if (!u) return;
   $('mlT').textContent = `Emails with ${u.name || (u.email || '').split('@')[0]}`; $('mlE').textContent = u.email;
   $('mlAll').href = gmail('search/' + encodeURIComponent(`hello@roadto9.com "${u.email}"`)); $('mlList').innerHTML = '<p class="muted">Loading…</p>'; box.dataset.id = id; if (!box.open) box.showModal();
   const r = await call('mails', {id}); if (box.dataset.id !== id || !box.open) return;
   if (r.error){ msg('mlList', r.error); return; }
+  const text = m => { if (!m.text) return m.kind === 'mail' ? '<div class="meta">The text isn’t here yet.</div>' : ''; const [a, q] = m.kind === 'mail' ? quoted(m.text) : [m.text, '']; return `<div class="tx ${m.dir === 'in' ? 'in1' : ''}">${esc(a)}</div>${q ? `<details><summary>Quoted text</summary><div class="tx q">${esc(q)}</div></details>` : ''}`; };
   $('mlList').innerHTML = r.mails.map(m => { const inn = m.dir === 'in', k = MAILKIND[m.kind] || '', own = m.kind === 'invite' || m.kind === 'signin';
-    return `<div class="ml"><span class="why ${inn ? 'in1' : ''}">${inn ? 'Received' : 'Sent'}</span><div><div class="who">${esc(own ? k : m.subject || '(no subject)')}</div><div class="meta">${clock(m.at)}${k && !own ? ' · ' + k : ''}${m.thread ? ` · <a href="${esc(gmail('all/' + encodeURIComponent(m.thread)))}" target="_blank" rel="noopener">Open in Gmail</a>` : ''}</div></div></div>`; }).join('') || '<p class="muted">No emails yet.</p>';
+    return `<div class="ml"><span class="why ${inn ? 'in1' : ''}">${inn ? 'Received' : 'Sent'}</span><div><div class="who">${esc(own || m.kind === 'app' ? k : m.subject || '(no subject)')}</div><div class="meta">${clock(m.at)}${k && !own && m.kind !== 'app' ? ' · ' + k : ''}${m.thread ? ` · <a href="${esc(gmail('all/' + encodeURIComponent(m.thread)))}" target="_blank" rel="noopener">Open in Gmail</a>` : ''}</div>${text(m)}</div></div>`; }).join('') || '<p class="muted">No emails yet.</p>';
+  $('mlList').scrollTop = $('mlList').scrollHeight;   // the newest is at the bottom
 }
 $('inviteOpen').onclick = () => { msg('inviteMsg', ''); $('inviteBox').showModal(); $('inviteEmail').focus(); };
 

@@ -33,8 +33,8 @@ function mailer() {
 // deno-lint-ignore no-explicit-any
 async function sendWithCopy(mail: any, m: { from: string; to: string; subject: string; text: string; html?: string }, svc: any, userId: string) {
   await mail.sendMail(m);
-  // the student's email history on the admin page: that it went out, when and its subject
-  try { const { error } = await svc.from("mail_log").insert({ user_id: userId, dir: "out", kind: "auto", subject: m.subject }); if (error) throw error; } catch (e) { console.error("mail log failed", e); }
+  // the student's email history on the admin page: that it went out, when, its subject and text
+  try { const { error } = await svc.from("mail_log").insert({ user_id: userId, dir: "out", kind: "auto", subject: m.subject, text: m.text }); if (error) throw error; } catch (e) { console.error("mail log failed", e); }
   const at = new Date().toLocaleString("en-GB", { timeZone: "Europe/London", dateStyle: "full", timeStyle: "short" });
   try {
     await mail.sendMail({ from: '"Road to 9 sent mail" <hello@roadto9.com>', to: "hello@roadto9.com", subject: `[Sent copy] ${m.subject}`,

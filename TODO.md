@@ -29,7 +29,7 @@
 - [x] Study groups and "Need help?" (14 Nov 2026).
 - [x] Ten more specifications added 3 Dec 2026 for a new student: AQA GCSE Biology 8461, Chemistry 8462, Physics 8463, French 8652; Edexcel GCSE Maths 1MA1, English Language 1EN0, English Literature 1ET0 (Macbeth, Boys Don't Cry, Jekyll and Hyde, Conflict), History 1HI0 (options 10, P4, B3, 31); Eduqas RS Route B (with Judaism); OCR FSMQ Additional Maths 6993. Own-words summaries, sources in tools/subjects/. Other English texts and History options still to add when asked. Subject picker now groups boards under each subject.
 - [x] RGS subjects added 15 Nov 2026: French, History, RS, Latin, Classical Greek. Latin/Greek: check which prose and verse options RGS takes.
-- [ ] DPIA addendum: email history on the admin page (mail_log: date, direction, subject; since 1 Jan 2027).
+- [ ] DPIA addendum: email history on the admin page (mail_log: date, direction, subject and text; since 1 Jan 2027).
 - [x] DPIA addendum (signed by Moritz 15 Nov 2026, "online now" kept for now) for study groups (names, studying status and very strong topics shared inside groups) and for "online now" on the admin page (presence table, last-seen time only, since 15 Nov 2026), error reports (client_errors, no user), mock marks and topics that cost marks (inside the planner).
 - [x] 4 Dec 2026: target grades, practice paper log, results on the progress chart, calendar files, results day, final run-in, day-before checklist, break timer, lighter day on "need a break", Join in and shared exam countdown in groups ("Show my subjects", migration 012 applied).
 - [ ] DPIA addendum for "Show my subjects" and Join in (shared inside groups only, off by default); target grades and practice papers stay inside the planner;
