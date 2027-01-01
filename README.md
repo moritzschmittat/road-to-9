@@ -10,17 +10,20 @@ the one-off setup.
 
 | Path | What it is |
 |---|---|
-| `src/app.html` | The app source (HTML, CSS, JavaScript in one file). Edit this. |
+| `src/app.html` | The app's source (HTML, CSS, JavaScript in one file). Edit this. |
+| `app/index.html` | The built app at roadto9.com/app/. Don't edit by hand. |
+| `src/pages/` | Text of How it works, What's new, Privacy and Terms. Edit these. What's new is also shown inside the app. |
+| `tools/build_site.py` | The other website pages: homepage, Features, Questions, For parents, and one page per subject. |
+| `tools/build.py` | Builds all of it: the app and every website page. |
 | `data/curriculum.json` | Spec points for each subject, grouped into topics. No personal data. |
-| `config.json` | Public Supabase settings (project URL + anon/publishable key). |
-| `tools/build.py` | Builds `index.html` from the three files above. |
-| `index.html` | The built page that GitHub Pages serves. Don't edit by hand. |
-| `privacy.html` | The privacy note. |
-| `terms.html` | Terms of use (no guarantee of results, free for GCSE 2027, invite only). |
-| `supabase/001_init.sql` | Database setup (table, security rules, delete-account function). |
-| `admin.html` | Admin page: invite, resend, remove students (account details only). |
-| `supabase/functions/backup/` + `backup/apps-script.gs` | Nightly encrypted backup into Google Drive (kept 30 days). Open one with `tools/backup_decrypt.py`; rebuild from one with `tools/restore.py` (see RESTORE.md). |
-| `supabase/functions/admin/` | Server function behind the admin page; holds the master key on Supabase's side. |
+| `config.json` | Public Supabase settings (project URL + publishable key). |
+| `img/`, `img/a/` | Website pictures and homepage animations, recorded from the real app with `tools/shots/` (see SPEC.md). |
+| `admin.html` | Admin page: numbers, active and passive students, their emails, invites, messages, errors. |
+| `supabase/0…sql` | The database, in order. Each change is a new file. |
+| `supabase/functions/` | Server functions: `admin` (admin page), `backup` (nightly backup and the automatic emails), `invite` (invite links), `maillog` (emails to and from hello@), `message` (messages from the app), `remind` (the daily reminder). |
+| `supabase/email/` | The sign-in and invite emails, pasted into Supabase. |
+| `backup/apps-script.gs` | Google script: nightly encrypted backup into Drive, kept 30 days. Open one with `tools/backup_decrypt.py`; rebuild from one with RESTORE.md. |
+| `backup/emails-script.gs` | Google script of its own: reads hello@roadto9.com mail in Gmail every hour for the admin page. |
 
 ## Making a change
 

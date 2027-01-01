@@ -61,7 +61,7 @@ const SC={
  // a day on the phone: calendar, study, start
  async phone(mode,k){if(k!=='h')return;const p=await pg(mode,390,780,'#calendar',true);const r=new Rec(p,'h-phone',mode);r.clip={x:0,y:0,width:390,height:780};await r.snap();const nav=await r.at('#mainnav a, #mainnav button',0);
   await r.step({wait:900,tap:nav,d:240,whole:true},async()=>{await p.evaluate(()=>{location.hash='study'});await p.waitForTimeout(500);await p.evaluate(learn('Level of organisation'));await p.waitForTimeout(150)});
-  const tap=await r.at('#tgo');await r.step({wait:900,tap,d:520,whole:true},async()=>{await running(p,0);await setT(p,0);await p.waitForTimeout(100)});   // the lights go down
+  const tap=await r.at('#tgo');await r.step({wait:900,tap,d:280,whole:true},async()=>{await running(p,0);await setT(p,0);await p.waitForTimeout(100)});   // the lights go down
   for(const s of SEC.slice(1))await r.step({wait:s<4?170:s>740?120:62,fx:'cut',d:0,boxes:['.sbtns .timer']},()=>setT(p,s));await r.end()}
 };
 for(const mode of ['night','day'])for(const s of Object.keys(SC)){if(only.length&&!only.includes(s))continue;for(const k of ['h','m'])await SC[s](mode,k)}

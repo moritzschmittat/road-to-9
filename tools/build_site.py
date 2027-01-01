@@ -181,14 +181,14 @@ FAQ = [
     ('Is Road to 9 free?', 'Yes. It is free for students taking their GCSEs in summer 2027.'),
     ('Can I try it first?', 'Yes. Take a test drive at roadto9.com/demo: the planner of Sam, a made-up student, opens straight away, and three short tips take you through one session. There is nothing to sign up for and nothing you do is saved.'),
     ('How do I join?', 'Road to 9 is invite only for now. Every student has three invite links to pass on, so ask a friend who uses it. Or email hello@roadto9.com and tell us which school year and exam boards you are in.'),
-    ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. The subjects page lists every board and course code. If yours is missing, tell us.'),
+    ('Which subjects and exam boards does it cover?', f'{len(SUBJ)} courses so far, across Edexcel (GCSE and International GCSE), AQA, OCR and Eduqas: sciences, maths, English, humanities, languages, PE, Latin and Classical Greek. If a subject comes with more than one board, you pick yours when you add it. The subjects page lists every board and course code. If yours is missing, tell us.'),
     ('Does it replace my notes, textbooks or lessons?', 'No. Road to 9 plans what to revise and when. You still revise from your own notes, textbooks, revision guides and past papers, or with a ready-made prompt for an AI you use.'),
     ('Does it work on my phone?', 'Yes. It runs in the browser on phones, tablets and laptops, so there is nothing to download from an app store. You can add it to your home screen like an app, it keeps working when you are offline, and your plan follows you between devices. If you like, it can send one reminder a day on study days; that is off until you switch it on.'),
     ('Does Road to 9 use AI?', 'No AI runs inside Road to 9, and it sends nothing to any AI company. Your plan is worked out from your own ratings with fixed rules. If you want to practise with an AI you already use, Practise with AI gives you a ready-made prompt to copy. It has your topics and how confident you feel, never your name. AI can make mistakes, and AI tools have their own age rules, so check theirs first.'),
     ('What if I miss a day?', 'Tap “Can’t study today” and the plan moves everything on. Nothing is lost, and there are no streaks to break. Changed your mind? Undo brings the day back.'),
     ('Can my parents see my plan?', 'No. There is no parent view and nobody else can read your planner. It is yours, which makes it easier to be honest about what you don’t know yet.'),
     ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices), topics you can help with and which subjects you take.'),
-    ('What happens to my data?', 'We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
+    ('What happens to my data?', 'We keep your email, an optional first name, your planner and any emails between you and us. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
     ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.'),
     ('Who makes Road to 9?', 'It started as a dad building a revision plan for his son\'s GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company.'),
 ]
@@ -264,7 +264,7 @@ def home():
 <section class="scr side"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
   {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and your subjects are all off until you switch them on", m=True)}</section>
 <section class="scr side last"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
-  {pic('phone', "Road to 9 on a phone, with a topic and its timer", cls='handset')}</section>
+  {pic('phone', "Road to 9 on a phone: a topic and its running timer, everything around it dark", cls='handset')}</section>
 <script src="{ver("launch.js")}" defer></script><script src="{ver("anim.js")}" defer></script>
 '''
     return page('/', 'Road to 9 · Free GCSE revision planner for 2027',
@@ -288,6 +288,7 @@ def features():
       <li>Want to get ahead? Tap any planned topic to see it and start it straight away, or add more to today.</li>
       <li>Tired of a topic? Tap Not now and leave it out for today, a few days or up to 2 weeks. It comes back by itself.</li>
       <li>Not been taught something yet? One tap keeps it out of the plan until you have.</li>
+      <li>Press Start and everything around your session goes dark, so there’s only the topic. Pause or save, and the light comes back.</li>
       <li>Need a break? Today gets lighter, and the timer has a 5-minute break built in.</li>
       <li>A journal and a to-do for each topic, waiting for you next time.</li>
     </ul>
@@ -523,7 +524,7 @@ def parents():
   <p>Many students already revise with tools like ChatGPT, Claude or Gemini. Practise with AI helps them do it well: it gives them a prompt to copy, made from their exam board's spec points, that asks the AI to explain a topic, quiz them or set exam-style questions one at a time and wait for their answer. The prompt has the topics and how confident the student feels, never their name. We tell students that AI can mark wrongly or make things up, and that AI tools have their own age rules, some of which need a parent's permission under 18. It is optional, and the plan works just as well without it.</p>
 
   <h2>What we keep</h2>
-  <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, target grades, and mock, practice paper and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
+  <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, target grades, and mock, practice paper and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, and the emails between a student and us, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
 
   ''' + shot('data', 1620, 410, "Road to 9's Settings: buttons to download a readable copy of everything Road to 9 keeps, or a data file") + '''
 
@@ -539,7 +540,7 @@ def parents():
 
   <h2>See it for yourself</h2>
   <p>Take a <a href="/demo/">test drive</a>: open the planner of Sam, a made-up student, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>
-  ''' + shot('h-phone', 780, 1560, "Road to 9 on a phone: the Study page with a topic, its spec point and the timer").replace('class="shot"', 'class="shot phone"') + '''
+  ''' + shot('h-phone', 780, 1560, "Road to 9 on a phone: a topic with its spec point and the running timer, everything around it dark").replace('class="shot"', 'class="shot phone"') + '''
 
   <h2>Who we are</h2>
   <p>Road to 9 started as a dad building a revision plan for his son's GCSEs. It worked well enough that his son's friends wanted it too. It is run by Schmittat Ltd (company no. 09452378), registered with the Information Commissioner's Office. It is free for students taking GCSEs in 2027. Questions or worries: <a href="mailto:hello@roadto9.com">hello@roadto9.com</a>.</p>

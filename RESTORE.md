@@ -2,10 +2,11 @@
 
 For when the Supabase project is broken, deleted or locked, or data was lost and has to come back.
 Roughly an hour. The website itself (GitHub Pages) is separate and is not affected; only the
-database, the logins and the four server functions live at Supabase.
+database, the logins and the six server functions live at Supabase.
 
 Tested on 15 November 2026: all 11 database files built a new database from empty, and a backup
 restored into it with every account, planner, invite, group and message matching the backup field by field.
+Files 012 to 020 came later and run on the live project, but a full rebuild hasn't been tried since.
 
 **You need:** a recent `.r9b` file from Drive ("Road to 9 backups"), `BACKUP_KEY` and `BACKUP_TOKEN`
 from your password manager, the hello@roadto9.com mailbox password, and Python 3 on your Mac.
@@ -14,7 +15,8 @@ from your password manager, the hello@roadto9.com mailbox password, and Python 3
 invite links (used and unused), study groups and who is in them, students' messages.
 **What doesn't, and doesn't need to:** passwords (there are none, everyone signs in by email link),
 who was online and the error log (both rebuild themselves), and what students share with their groups
-(rebuilt from their planner the next time they open Road to 9). Anything done after the backup was made is lost,
+(rebuilt from their planner the next time they open Road to 9). Two things come back only in part: reminders, which each student has to switch on again on
+their device, and the email history on the admin page (step 7.5). Anything done after the backup was made is lost,
 so take the newest file.
 
 ---
@@ -34,15 +36,17 @@ SMTP: Resend with sender hello@roadto9.com, see SETUP.md 3.5). Then paste the tw
 SQL Editor → New query. Paste and run each file in `supabase/`, **in order**, one at a time:
 `001_init.sql`, `002_…`, up to the highest number. Each should end with "Success".
 If one fails, stop and send me the error; don't skip it.
+In `017_reminders.sql`, change the project's address (`https://….supabase.co`) to the new one before you run it, or reminders call the old project.
 
 ## 4. Server functions and their secrets
 
-1. Edge Functions → deploy the four folders in `supabase/functions/`: **admin**, **backup**, **invite**,
-   **message**. For each one, turn **Verify JWT off** (each checks the caller itself).
+1. Edge Functions → deploy the six folders in `supabase/functions/`: **admin**, **backup**, **invite**, **maillog**,
+   **message**, **remind**. For each one, turn **Verify JWT off** (each checks the caller itself).
    Easiest: ask me to deploy them; I can do that with the Supabase connection.
 2. Edge Functions → Secrets → add, typed by you, never pasted into a chat:
    - `ADMIN_EMAILS`: your admin email(s), comma separated
-   - `SMTP_PASS`: the hello@roadto9.com mailbox password
+   - `RESEND_KEY`: a Resend key with Sending access to roadto9.com (the automatic emails go out with it; make a new one if it's lost)
+   - `SMTP_PASS`: the hello@roadto9.com mailbox password (the copy of students' messages, and the fallback for the automatic emails)
    - `BACKUP_TOKEN` and `BACKUP_KEY`: from your password manager (same as before, so old backups still open)
 
 ## 5. Point the website at the new project
@@ -52,6 +56,7 @@ Only if the project is new. Its URL and **publishable** key (never the secret ke
   and push. I can do this part.
 - `backup/apps-script.gs`, lines 8 and 9, then paste the changed lines into the Apps Script
   "Road to 9 backup" too, so the nightly backup reads from the new project.
+- `backup/emails-script.gs`, lines 5 and 6, the same way in the Apps Script "Road to 9 emails".
 
 ## 6. Put the data back
 
@@ -80,7 +85,9 @@ known to be wrong), add `--overwrite-planners`.
 2. Sign in with a student account (email link): planner, ratings and history as before.
 3. Next morning: a new `.r9b` in Drive, and `python3 backup_decrypt.py --check` says OK.
 4. The homepage totals leave out admin accounts listed in `stats_exclude`, which isn't in the backup. On a new
-   project, ask me to add your account again, or the homepage counts you as a student.
+   project, ask me to add your account again, or the homepage and the admin page count you as a student.
+5. In the Apps Script "Road to 9 emails", run **start** once: the emails you wrote and received are back on the admin page. Older automatic emails
+   and sign-in links aren't in the backup; their copies are in Gmail ("[Sent copy]").
 
 Students don't need to do anything except sign in again with their email if asked.
 Someone who was invited but never joined has to be invited again from the admin page (the old invitation email no longer works).
