@@ -534,6 +534,9 @@ Order there: ratings, journal, to-do, minutes.
 - **Header on tablets:** the layer for messages (`.popnotes`) covered the menu from 761 to 900 px and the logo up to 1330 px even when empty, so nothing there could be tapped. Now only a message itself takes taps.
 - **Test:** `nv.js` (also taps everything in the header at 12 widths).
 
+### 3az. Done for today lists everything (1 Jan 2027)
+- Moritz: every topic that moved up is listed, never "and N more"; the card grows with the list. "What you did" beside it shows everything too while the summary is open (no scrolling box). Test: `done.js`.
+
 ### 3ay. "Am I on track?" simpler (1 Jan 2027)
 - Moritz: no small print under "You need" and "You've planned", no brackets; hours and names inside the bars, below and centred where they don't fit (`trackFit()`, after drawing and on resize); the two lines of text are bullet points (one point = plain text), without "Until then your weakest topics come first"; Change study times at the bottom right. Test: `trk.js`.
 

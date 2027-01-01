@@ -1381,6 +1381,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* Study wider, Plan narrower; the list of the plan scrolls, so both footers stay in view */
 @media (min-width:1000px){:root .main.side{grid-template-columns:minmax(0,2fr) minmax(340px,1fr)}:root .main.side .tdl{max-height:max(260px,min(600px,calc(100vh - 372px)))}body:has(.demobar) .main.side .tdl{max-height:max(230px,min(600px,calc(100vh - 430px)))}
  :root .main.side .todayl:has(.tdsum) .tdl{max-height:max(220px,min(550px,calc(100vh - 430px)))}body:has(.demobar) .main.side .todayl:has(.tdsum) .tdl{max-height:max(190px,min(550px,calc(100vh - 488px)))}}
+@media (min-width:1000px){body .main.side.side.side:has(.ddone) .todayl .tdl{max-height:none}}   /* the day's summary is open: everything shows, the cards grow */
 :root .tdadd{gap:var(--s-close)}
 .session > .sbtns{position:sticky;bottom:var(--navh,0px);z-index:3}@media (min-width:641px){:root .spanel > .pfoot,:root .spanel .mtfoot,:root .popwrap .spanel .pfoot{position:sticky;bottom:0;z-index:3}}
 :root .session .sbtns .btn.tabbtn{padding:10px 14px}:root .session .sbtns .btn.primary{display:inline-flex;align-items:center;gap:9px;padding:10px 20px}
@@ -3581,7 +3582,7 @@ function dayDoneHTML(info, back){   // back: opened from the plan while somethin
   const what = [ids.length ? nTopics(ids.length) : '', papers ? papers + (papers > 1 ? ' past papers' : ' past paper') : ''].filter(Boolean).join(' and ');
   return `<section class="session ddone"><h2 class="nextup">${over ? 'Done for today' : 'Today so far'}</h2>
     <div class="ddtop">${over ? '<span class="ddtick" aria-hidden="true">✓</span>' : ''}<div><h3 class="topic">${fmtMin(doneOn(t))} today</h3><p>${what}${goal ? `, and your goal of ${fmtMin(info.target)} is done.` : over || !info.target ? '.' : ` so far. Your goal is ${fmtMin(info.target)}.`}</p></div></div>
-    ${up.length ? `<div><b>What moved up</b><ul class="ddup">${up.slice(0, 6).map(x => `<li><span class="ddn">${icon(CARD[x.id].sid,18)}<b>${esc(CARD[x.id].n)}</b></span><span class="ddl"><i class="rag ${lvClass(x.a)}"></i><span aria-hidden="true">→</span><i class="rag ${lvClass(x.b)}"></i><span class="small muted">${LVNAME[x.a]} to ${LVNAME[x.b]}</span></span></li>`).join('')}</ul>${up.length > 6 ? `<p class="small muted">and ${up.length - 6} more</p>` : ''}</div>` : ''}
+    ${up.length ? `<div><b>What moved up</b><ul class="ddup">${up.map(x => `<li><span class="ddn">${icon(CARD[x.id].sid,18)}<b>${esc(CARD[x.id].n)}</b></span><span class="ddl"><i class="rag ${lvClass(x.a)}"></i><span aria-hidden="true">→</span><i class="rag ${lvClass(x.b)}"></i><span class="small muted">${LVNAME[x.a]} to ${LVNAME[x.b]}</span></span></li>`).join('')}</ul></div>` : ''}
     ${over ? `<div class="ddnext"><div><b>${mins ? `Tomorrow, ${fmtMin(mins)}` : 'Tomorrow is free'}</b><p class="small muted">${next.length ? `Starts with ${nm(next[0])}${next[1] ? `, then ${nm(next[1])}` : ''}${more > 0 ? ` and ${more} more` : ''}.` : 'Nothing is planned. Enjoy it.'}</p></div>${next.length ? '<a class="btn" href="#calendar" data-gotomorrow="1" style="text-decoration:none">Look at tomorrow</a>' : ''}</div>` : ''}${back ? backFoot() : ''}</section>`;
 }
 /* Back after five days or more: nothing to catch up on, and a small first step */
@@ -5491,7 +5492,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2027-01-01 21:51';
+const APP_VER = '2027-01-01 22:07';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
