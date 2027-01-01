@@ -332,7 +332,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 ## 3n. Friends' names instead of Help; Add more (22 Dec 2026)
 
 - The Help button and its box are gone. Friends in the student's groups who share a topic as very strong (opt-in
-  "Can help with") show as "Good at this: names" at the top right of the session, under the subject (up to 3 names, then
+  "Subjects I can help with") show as "Good at this: names" at the top right of the session, under the subject (up to 3 names, then
   +n; per topic in a multi-topic refresher). Filled in place once groups load (matesHTML / fillMates), no re-render.
 - "Add more" at the bottom of Today opens the same picker as Study something else. The picked topic is queued after
   the open session (extraQ) and today's time grows by its length (setTodayMins keeps the session and the queue);
@@ -391,7 +391,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
   - **Studying now**: from Start until Finish and rate, members see subject and topic.
     Stored as `shares.studying` with an `until` time (session length + 30 min), so a closed tab
     expires on its own. No live push: the Groups page refreshes every minute.
-  - **Can help with**, picked per subject (only subjects with a very strong topic are listed, plus any that are on): shares the topics rated **very strong** (dark green) in those
+  - **Subjects I can help with**, picked per subject (only subjects with a very strong topic are listed, plus any that are on): shares the topics rated **very strong** (dark green) in those
     subjects only.
 - **Need help?** box on a session: group mates who marked the topic very strong and offer help with
   that subject. Matching is by topic id, so it works between students on the same specification.

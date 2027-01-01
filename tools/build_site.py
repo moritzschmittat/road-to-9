@@ -537,7 +537,7 @@ def parents():
 
   ''' + shot('groupstatus', 1520, 1034, "A study group in Road to 9: Ana is studying Biology and feeling motivated, with a Join in button, Maya is tired, and Leo shares nothing right now").replace('class="shot"', 'class="shot narrow"') + '''
 
-  ''' + shot('privacy', 2160, 930, "Road to 9's Groups page: showing when you're studying, how you're feeling and what you can help with are all switched off until you turn them on") + '''
+  ''' + shot('privacy', 2160, 922, "Road to 9's Groups page: showing when you're studying, how you're feeling and what you can help with are all switched off until you turn them on") + '''
 
   <h2>See it for yourself</h2>
   <p>Take a <a href="/demo/">test drive</a>: open the planner of Sam, a made-up student, right in your browser. Nothing to sign up for, and nothing you do is saved.</p>

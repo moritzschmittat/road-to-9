@@ -1454,8 +1454,9 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .gmembers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s-row);list-style:none;margin:0;padding:0}
 :root .gmembers li{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:14px 16px;border-radius:var(--r-box);background:var(--box);border:2px solid transparent;min-width:0;min-height:76px}:root .gmembers li.on{background:var(--accent-soft);border-color:var(--accent)}
 .gmembers .gname{font-size:var(--t-text);font-weight:700}.gmembers .gfeel,.gmembers .gstudy{font-size:var(--t-small);font-weight:400;margin:0;line-height:1.45}:root .gmembers .btn{margin:auto 0 0;min-height:34px;width:100%;box-sizing:border-box}
-#gshare{scroll-margin-top:100px}.seelist{display:grid}.seerow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px var(--s-edge);align-items:center;padding:13px 0;border-top:1px solid var(--line)}.seerow:first-child{border-top:0;padding-top:0}.seerow:last-child{padding-bottom:0}
+#gshare{scroll-margin-top:100px}.seelist{display:grid}.seerow .k small{display:block;text-wrap:balance;font-weight:400;font-size:var(--t-small);color:var(--muted);line-height:1.4}.seerow{display:grid;grid-template-columns:210px minmax(0,1fr) auto;gap:6px var(--s-edge);align-items:center;padding:13px 0;border-top:1px solid var(--line)}.seerow:first-child{border-top:0;padding-top:0}.seerow:last-child{padding-bottom:0}
 .seerow .v{min-width:0;overflow-wrap:anywhere}.seerow .v:last-child{grid-column:2/-1}.seerow .v p{margin:8px 0 0}.seerow label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;min-height:30px}.seerow label input{width:18px;height:18px;margin:0;flex:none}.feelpick .n{font-weight:400;color:var(--muted)}
+@media (min-width:1000px){.seerow{grid-template-columns:250px minmax(0,1fr) auto}}
 @media (max-width:700px){.seerow{grid-template-columns:minmax(0,1fr) auto}.seerow .k{grid-area:1/1}.seerow :is(label,.ok){grid-area:1/2}.seerow .v,.seerow .v:last-child{grid-column:1/-1}}
 @media (max-width:520px){:root .gmembers{grid-template-columns:minmax(0,1fr)}:root .gmembers li{min-height:0}}
 /* ----- a subject at a glance ----- */
@@ -3043,8 +3044,8 @@ document.addEventListener('click', e => { const b = e.target.closest('#feelbox [
   if (!timerOpen()) current = null;   // "Need a break" makes today lighter, so plan today again
   const box = $('#feelbox'); if (box) box.outerHTML = feelHTML(); save(true); pushShare(true); });
 function feelHTML(){
-  const v = feelToday(), n = [!S.settings.shareFeeling ? 'Only you see this.' : v ? 'Your groups see this until midnight.' : 'What you pick shows until midnight.', v ? 'Tap it again to clear it.' : '', v==='break' ? 'Today’s plan is lighter: half the usual time.' : ''].filter(Boolean).join(' ');
-  return `<div id="feelbox"><div class="feelpick" role="group" aria-label="How are you feeling today?">${FEELS.map(([k,e,l]) => `<button type="button" data-feel="${k}" aria-pressed="${v===k}"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}</div>${n ? `<p class="small muted">${n}</p>` : ''}</div>`;
+  const v = feelToday();
+  return `<div id="feelbox"><div class="feelpick" role="group" aria-label="How are you feeling today?">${FEELS.map(([k,e,l]) => `<button type="button" data-feel="${k}" aria-pressed="${v===k}"><span aria-hidden="true">${e}</span>${l}</button>`).join('')}</div></div>`;
 }
 /* Groups: "What my groups see", one line for each thing, with what friends really see in it. Off = the line says "Not shown". */
 function seeHTML(strong){
@@ -3052,11 +3053,11 @@ function seeHTML(strong){
   const row = (k, v, id, on, what) => `<div class="seerow"><b class="k">${k}</b><div class="v">${v}</div>${id ? `<label><input type="checkbox" id="${id}" ${on ? 'checked' : ''} aria-label="Show my groups ${what}">Show</label>` : id===null ? '<span class="small muted ok">Always shown</span>' : ''}</div>`;
   const off = t => `<span class="muted">Not shown.${t ? ' ' + t : ''}</span>`, st = studyingSince && activeStudy({studying: studyingSince});
   const can = CURRICULUM.filter(x => strong[x.id] || help[x.id]);   // one that's on always shows, so it can be switched off
-  return `<section class="panel" id="gshare"><div class="sphead"><h2>What my groups see${tipHTML('What is never shared?', '<p>Everything except your name is off until you switch it on.</p><p>Road to 9 never shares your ratings, study time, journal, email or contact details, and has no messaging.</p>')}</h2></div><div class="seelist">
+  return `<section class="panel" id="gshare"><div class="sphead"><h2>What my groups see${tipHTML('What is never shared?', '<p>Everything except your name is off until you switch it on. How you’re feeling clears at midnight.</p><p>Road to 9 never shares your ratings, study time, journal, email or contact details, and has no messaging.</p>')}</h2></div><div class="seelist">
     ${row('Name', esc(shareName(me)), null)}
     ${row('Feeling today', feelHTML(), 'gshowfeel', s.shareFeeling, 'how I’m feeling')}
-    ${row('Studying now', s.shareStudying ? st ? studyingText(st).replace(/^Studying /, '') : '<span class="muted">Nothing right now. Once you press Start, they see the subject and topic.</span>' : off('Switch it on so friends can join in.'), 'gshowstudy', s.shareStudying, 'when I’m studying')}
-    ${row('Can help with', can.length ? `<div class="feelpick" role="group" aria-label="Subjects I can help with">${can.map(x => `<button type="button" data-ghelp="${x.id}" aria-pressed="${!!help[x.id]}">${icon(x.id,16)}${esc(x.name)} <span class="n">${strong[x.id]} topic${strong[x.id]===1 ? '' : 's'}</span></button>`).join('')}</div><p class="small muted">Pick a subject, and friends studying one of your very strong topics see that you’re good at it.</p>` : '<span class="muted">Nothing yet. A subject appears here once you’ve rated one of its topics very strong.</span>')}
+    ${row('Studying now', s.shareStudying ? st ? studyingText(st).replace(/^Studying /, '') : '<span class="muted">Nothing right now. Your topic shows once you press Start.</span>' : off('Switch it on so friends can join in.'), 'gshowstudy', s.shareStudying, 'when I’m studying')}
+    ${row('Subjects I can help with <small>(only topics marked as very strong)</small>', can.length ? `<div class="feelpick" role="group" aria-label="Subjects I can help with">${can.map(x => `<button type="button" data-ghelp="${x.id}" aria-pressed="${!!help[x.id]}">${icon(x.id,16)}${esc(x.name)} <span class="n">${strong[x.id]} topic${strong[x.id]===1 ? '' : 's'}</span></button>`).join('')}</div>` : '<span class="muted">Nothing yet. A subject appears here once you’ve marked one of its topics as very strong.</span>')}
   </div></section>`;
 }
 /* ---------- groups: make or join with a code, leave with one click ----------
@@ -3087,9 +3088,10 @@ async function loadGroups(force){
 const groupMates = () => [...new Set(G.groups.flatMap(g => g.members))].filter(u => USER && u !== USER.id);
 const shareFeel = u => { const sh = USER && u===USER.id ? myShare() : G.shares[u]; return sh && sh.feeling && sh.feeling_day === todayStr() && FEEL[sh.feeling] ? sh.feeling : null; };
 const activeStudy = sh => sh && sh.studying && sh.studying.until && new Date(sh.studying.until) > new Date() ? sh.studying : null;
+const helpCards = x => x.cards.filter(c => { const st = cs(c.id); return !['off', 'later', 'unrated'].includes(st.st) && st.lvl===1; });   // very strong only
 function strongShared(){
   const help = S.settings.helpSubj || {};
-  return CURRICULUM.filter(x => help[x.id]).flatMap(x => x.cards).filter(c => { const st = cs(c.id); return st.st!=='off' && st.st!=='later' && st.st!=='unrated' && st.lvl===1; }).map(c => c.id);
+  return CURRICULUM.filter(x => help[x.id]).flatMap(helpCards).map(c => c.id);
 }
 function myShare(){
   const studying = S.settings.shareStudying && studyingSince ? studyingSince : null;
@@ -3210,7 +3212,7 @@ function renderGroups(){
     if (!G.err) loadGroups().then(() => { if (route()==='groups') render(); }); return; }
   startFriendWatch();
   const s = S.settings; const me = USER.id;
-  const strongBy = Object.fromEntries(CURRICULUM.map(x => [x.id, x.cards.filter(c => { const st = cs(c.id); return st.st!=='off' && st.st!=='later' && st.st!=='unrated' && st.lvl===1; }).length]));
+  const strongBy = Object.fromEntries(CURRICULUM.map(x => [x.id, helpCards(x).length]));
   const groupCard = g => {
     const ms = g.members.slice().sort((a,b) => (a===me) - (b===me) || shareName(a).localeCompare(shareName(b)));
     return `<section class="panel gcard"><div class="row" style="justify-content:space-between;align-items:center"><h2>${esc(g.name)}</h2>
@@ -5489,7 +5491,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2027-01-01 21:22';
+const APP_VER = '2027-01-01 21:51';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
