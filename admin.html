@@ -45,7 +45,9 @@ input[type=email]{flex:1 1 220px;min-width:0;padding:12px 14px;border:1.5px soli
 .more{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin-bottom:10px}.more > .row{justify-content:space-between;flex-wrap:nowrap}.more h2{font-size:16px;display:inline}.more .why{margin:0 0 0 8px}.more .ghost{flex:none}
 .item{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);margin-top:0}.in{margin-top:12px}.item .who{font-weight:700;overflow-wrap:anywhere}.item .meta{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 #codesOut{width:100%;margin-top:10px;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--quiet);border:1.5px solid var(--item);border-radius:11px;padding:10px 12px}
-dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}dialog p{margin:8px 0 16px}dialog .row{margin-top:14px}
+dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:22px}dialog::backdrop{background:rgba(5,12,20,.55)}#mailsBox{width:min(620px,calc(100vw - 28px))}#mailsBox[open]{display:flex;flex-direction:column;max-height:min(760px,calc(100dvh - 32px))}.mlh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mlh > div{min-width:0;overflow-wrap:anywhere}#mlList{overflow-y:auto;margin-top:12px;min-height:60px}
+.ml{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:11px 2px;border-top:1px solid var(--line)}.ml .why{margin:0;text-align:center;justify-self:stretch;align-self:start}.ml .in1{background:var(--good-soft);color:var(--good)}.ml .who{font-weight:700;overflow-wrap:anywhere;white-space:pre-line}.ml .meta{font-size:14px;color:var(--muted)}
+.wrote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}.wrote .ghost{margin:0!important}dialog p{margin:8px 0 16px}dialog .row{margin-top:14px}
 @media (max-width:1000px){.g,.g.quiet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:800px){.nums{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){main{padding:16px 12px 32px}.g,.g.quiet{grid-template-columns:1fr}.nums div{padding:11px 12px;font-size:14px}.nums b{font-size:22px}}
@@ -88,13 +90,16 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
       <div class="in" id="errbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="muted small" style="flex:1 1 260px">What broke in a student's browser. Never who it was.</span><button class="ghost" id="errclear">Clear all</button></div><div id="errs"></div></div></div>
     <div class="more"><div class="row"><div><h2>Invite links</h2> <span class="muted small">One-use links to hand out yourself. Whoever opens one types their own email.</span></div><button class="ghost" id="codesBtn">Make 50</button></div>
       <div id="codesMsg" role="status"></div><textarea id="codesOut" readonly rows="8" hidden aria-label="Invite links"></textarea><button class="ghost" id="codesCopy" hidden style="margin-top:10px">Copy all</button></div>
-    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
+    <p class="muted small" style="margin:16px 2px 0">Account details, and the dates and subjects of emails. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
   </section>
 </main>
 
 <dialog id="inviteBox" aria-labelledby="ivT"><h2 id="ivT">Invite a student</h2><p class="muted small">They get an email with a sign-in link.</p>
   <form id="inviteForm"><input type="email" id="inviteEmail" required autocomplete="off" placeholder="student@example.com" aria-label="Student's email address" style="width:100%"><div id="inviteMsg" role="status"></div>
   <div class="row"><button class="btn" type="submit" id="inviteBtn">Send invite</button><button class="ghost" type="button" data-close>Close</button></div></form></dialog>
+<dialog id="mailsBox" aria-labelledby="mlT"><div class="mlh"><div><h2 id="mlT"></h2><span class="muted small" id="mlE"></span></div><button class="ghost" type="button" data-close>Close</button></div>
+  <div id="mlList" tabindex="0" role="region" aria-labelledby="mlT"></div>
+  <p class="muted small" style="margin:12px 0 0">Dates and subjects only. Every sign-in link is listed from 1 January 2027; before that, only the latest. <a id="mlAll" target="_blank" rel="noopener">Search in Gmail</a></p></dialog>
 <dialog id="removeBox" aria-labelledby="rmT"><h2 id="rmT"></h2><p>This deletes their account and all their planner data straight away. It can't be undone.</p><div id="removeMsg" role="alert"></div>
   <div class="row"><button class="btn red" id="removeYes">Yes, remove</button><button class="ghost" type="button" data-close autofocus>Cancel</button></div></dialog>
 
@@ -117,7 +122,7 @@ function opened(iso){ const m = Math.max(1, Math.round((Date.now() - new Date(is
 const students = () => USERS.filter(u => !u.admin && !u.excluded);   // never the admin's own account (stats_exclude): not counted, no card
 const isActive = u => !!u.seen_at && daysAgo(u.seen_at) < 7;   // today and the 6 days before
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb, USERS = [], TOTALS = null, ME = null, removeId = null, menuId = null;
+let sb, USERS = [], TOTALS = null, ME = null, removeId = null, menuId = null, MYMAIL = '';
 
 function show(which){ for (const id of ['login','denied','panel']) $(id).hidden = id !== which; $('refresh').hidden = $('inviteOpen').hidden = which !== 'panel'; }
 function msg(el, text, ok){ $(el).innerHTML = text ? `<div class="msg ${ok ? 'ok' : 'err'}">${esc(text)}</div>` : ''; }
@@ -186,6 +191,7 @@ function card(u){
   return `<article class="c"><div class="n">${esc(u.name || (u.email || '').split('@')[0])}</div><div class="e" title="${esc(u.email)}">${esc(u.email)}</div>
     ${act ? `<div class="s ${on ? 'on' : ''}">${on ? 'Online now' : opened(u.seen_at)}</div><div class="m">${invited}</div>${tag ? `<div class="why w">${tag}</div>` : ''}`
       : `<div class="why ${tag ? 'w' : ''}">${tag || (seen ? opened(seen) : 'Never opened')}</div>${u.joined ? '' : `<button class="ghost" data-resend="${u.id}">Send again</button>`}`}
+    ${u.mails ? `<div class="m wrote"><button class="ghost" data-mails="${u.id}" aria-haspopup="dialog">Emails <b>${u.mails}</b></button>${u.wrote_at ? `<span>Wrote ${dateOf(u.wrote_at)}</span>` : ''}</div>` : ''}
     <button class="dots" data-menu="${u.id}" aria-expanded="${open}" aria-label="More for ${esc(u.name || u.email)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
     ${open ? `<div class="menu">${info ? `<p>${info}</p>` : ''}<a href="mailto:${esc(u.email)}?subject=${encodeURIComponent('Road to 9')}">Write an email</a><button class="rm" data-remove="${u.id}">Remove</button></div>` : ''}</article>`;
 }
@@ -205,6 +211,7 @@ document.addEventListener('click', async e => {
   if (!t) return;
   if (t.dataset.menu) return menu(menuId === t.dataset.menu ? null : t.dataset.menu);
   if (t.dataset.fold){ const x = $(t.dataset.fold); x.hidden = !x.hidden; t.setAttribute('aria-expanded', !x.hidden); t.textContent = x.hidden ? 'Show' : 'Hide'; return; }
+  if (t.dataset.mails) return openMails(t.dataset.mails);
   if (t.dataset.close !== undefined) return t.closest('dialog').close();
   if (t.dataset.done){ await call('done', {id: t.dataset.done, undo: !!t.dataset.undo}); return loadMsgs(); }
   if (t.dataset.resend){
@@ -222,6 +229,19 @@ $('removeYes').onclick = async () => {
   if (r.error) return msg('removeMsg', r.error);
   $('removeBox').close(); await load(); msg('listMsg', `${u?.email || 'Student'} removed.`, true);
 };
+// one student's emails: what went out (by us or automatically) and what came in, newest first
+const MAILKIND = {invite:'Invite', signin:'Sign-in link', auto:'Automatic', mail:'', app:'Message from the app'};
+const clock = iso => { const d = new Date(iso); return d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year: Date.now() - d < 300 * 864e5 ? undefined : 'numeric'}) + ', ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}); };
+const gmail = q => `https://mail.google.com/mail/?authuser=${encodeURIComponent(MYMAIL)}#${q}`;
+async function openMails(id){
+  const u = USERS.find(x => x.id === id), box = $('mailsBox'); if (!u) return;
+  $('mlT').textContent = `Emails with ${u.name || (u.email || '').split('@')[0]}`; $('mlE').textContent = u.email;
+  $('mlAll').href = gmail('search/' + encodeURIComponent(`hello@roadto9.com "${u.email}"`)); $('mlList').innerHTML = '<p class="muted">Loading…</p>'; box.dataset.id = id; if (!box.open) box.showModal();
+  const r = await call('mails', {id}); if (box.dataset.id !== id || !box.open) return;
+  if (r.error){ msg('mlList', r.error); return; }
+  $('mlList').innerHTML = r.mails.map(m => { const inn = m.dir === 'in', k = MAILKIND[m.kind] || '', own = m.kind === 'invite' || m.kind === 'signin';
+    return `<div class="ml"><span class="why ${inn ? 'in1' : ''}">${inn ? 'Received' : 'Sent'}</span><div><div class="who">${esc(own ? k : m.subject || '(no subject)')}</div><div class="meta">${clock(m.at)}${k && !own ? ' · ' + k : ''}${m.thread ? ` · <a href="${esc(gmail('all/' + encodeURIComponent(m.thread)))}" target="_blank" rel="noopener">Open in Gmail</a>` : ''}</div></div></div>`; }).join('') || '<p class="muted">No emails yet.</p>';
+}
 $('inviteOpen').onclick = () => { msg('inviteMsg', ''); $('inviteBox').showModal(); $('inviteEmail').focus(); };
 
 $('codesBtn').addEventListener('click', async () => {
@@ -277,7 +297,7 @@ setInterval(() => { if (document.visibilityState === 'visible' && !$('panel').hi
   const {data: {session}} = await sb.auth.getSession();
   if (location.hash.includes('access_token')) history.replaceState(null, '', location.pathname);
   if (!session){ show('login'); return; }
-  $('whoami').textContent = 'Signed in as ' + session.user.email + '.'; $('signout').hidden = false;
+  MYMAIL = session.user.email || ''; $('whoami').textContent = 'Signed in as ' + session.user.email + '.'; $('signout').hidden = false;
   load();
 })();
 </script>

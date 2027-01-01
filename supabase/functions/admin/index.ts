@@ -1,7 +1,7 @@
 // Road to 9 · admin function (Supabase Edge Function "admin").
 // Runs on Supabase's servers, never in a browser: it holds the master key and checks that the
 // caller is signed in as one of the admin emails (secret ADMIN_EMAILS, comma separated) before
-// doing anything. It returns account details only, never anyone's ratings, sessions or notes.
+// doing anything. It returns account details and the dates and subjects of emails only, never anyone's ratings, sessions or notes.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const ORIGINS = ["https://roadto9.com", "https://www.roadto9.com"];
@@ -77,6 +77,9 @@ Deno.serve(async (req) => {
       const { data: ex, error: exErr } = await svc.from("stats_exclude").select("user_id");
       if (exErr) return reply({ error: exErr.message }, 500);
       const left = new Set((ex ?? []).map((x) => x.user_id));
+      // How many emails and messages per student, and when they last wrote.
+      const { data: mc } = await svc.rpc("mail_counts");
+      const mails = new Map((mc ?? []).map((m: { user_id: string; n: number; last_in: string | null }) => [m.user_id, m]));
       return reply({
         me: user.id,
         users: users.map((u) => {
@@ -96,6 +99,8 @@ Deno.serve(async (req) => {
             excluded: left.has(u.id),
             invited_by: invitedBy.get(u.id) ?? null,
             invites_sent: sentBy.get(u.id) ?? 0,
+            mails: mails.get(u.id)?.n ?? 0,
+            wrote_at: mails.get(u.id)?.last_in ?? null,
           };
         }),
       });
@@ -106,6 +111,18 @@ Deno.serve(async (req) => {
       const { data, error } = await svc.rpc("study_totals");
       if (error) return reply({ error: error.message }, 500);
       return reply((data ?? [])[0] ?? { today_min: 0, week_min: 0, ever_min: 0, students: 0 });
+    }
+
+    case "mails": {
+      // One student's email history: date, direction and subject, plus what they sent us through the box in the app. Newest first.
+      const id = String(body.id ?? "");
+      if (!/^[0-9a-f-]{36}$/i.test(id)) return reply({ error: "No such user." }, 404);
+      const { data: log, error } = await svc.from("mail_log").select("at, dir, kind, subject, thread").eq("user_id", id).order("at", { ascending: false }).limit(500);
+      if (error) return reply({ error: error.message }, 500);
+      const { data: own, error: e2 } = await svc.from("messages").select("created_at, body").eq("user_id", id).limit(200);
+      if (e2) return reply({ error: e2.message }, 500);
+      const all = [...(log ?? []), ...(own ?? []).map((m) => ({ at: m.created_at, dir: "in", kind: "app", subject: m.body, thread: null }))];
+      return reply({ mails: all.sort((a, b) => Date.parse(b.at) - Date.parse(a.at)) });
     }
 
     case "messages": {
