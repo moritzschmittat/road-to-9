@@ -84,6 +84,7 @@ The guiding rule: **as safe and honest as we possibly can.**
 - Moritz's own account is in no figure on the admin page and has no card (1 Jan 2027): `stats_exclude` counts for the students (`excluded` in `list`) and the study time (migration 018).
 - **Emails to students (Moritz, 1 Jan 2027):** at most 2 or 3 onboarding emails per student (today two: "Finish setting up" and "Your first session is ready", once each), then only replies
   to a ticket or an email. Sign-in links, invites and the warning before an unused account is deleted stay. Every email is signed "Team Road to 9". No archive of emails.
+- The intro card on Groups (only shown without a group) closes for good with × (`settings.hide.groups`); what is and isn't shared stays explained under "Change what I share". Test: `gint.js`.
 - **Tickets** on the admin page: what students send with "Report a problem" (bottom of the app, `bindProblem`) or the missing-subject box. Table `messages`, function `message`; open or done.
   Reply opens Gmail with address, subject, greeting and signature filled in; send it from hello@roadto9.com. Students' cards have no "Write an email". Tests: `adm.js`, `prob.js`.
 - Study totals (today, last 7 days, ever; all students together, never per student) via `study_totals()`,
