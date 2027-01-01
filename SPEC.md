@@ -213,7 +213,8 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 
 ## 3z1. What's new, and the email for unfinished setups (1 Jan 2027)
 
-- **What's new** (`src/pages/whats-new.html`, /whats-new.html): linked at the bottom of every website page and of the app. Only what students notice, in plain
+- **What's new** (`src/pages/whats-new.html`): one text, two places. On the website at /whats-new.html; inside the app at #whats-new (`renderNew()`, put in by
+  `tools/build.py`), with Back to where the student was, also during setup. The link at the bottom of the app stays inside when signed in. Test: `wn.js`. Only what students notice, in plain
   words, newest first; no small fixes, nothing about security. **Add a line whenever something worth mentioning goes live**, and use the names the app uses today.
 - **"Finish setting up Road to 9"** (`setupDue()`, `setupMail()`, `setupNudge()` in the backup function): one email, 2 days after the student last used Road to 9
   and within 30 days of joining, if setup isn't finished. Mark: `app_metadata.setup_nudge_at`, set before sending. Two texts: subjects picked already, or not.

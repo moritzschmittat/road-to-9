@@ -38,6 +38,10 @@ out = app.replace('/*CURRICULUM*/[]', json.dumps(cur, ensure_ascii=False, separa
 if url and key:
     out = out.replace('%%SUPABASE_URL%%', url).replace('%%SUPABASE_KEY%%', key)
 assert '/*CURRICULUM*/' not in out
+# What's new: one text for the website and the app
+new = re.findall(r'<h2>(.*?)</h2>\s*<ul>(.*?)</ul>', (root / 'src' / 'pages' / 'whats-new.html').read_text(encoding='utf-8'), re.S)
+assert new and out.count('/*WHATSNEW*/[]') == 1
+out = out.replace('/*WHATSNEW*/[]', json.dumps([[h, re.sub(r'\s*\n\s*', '', l)] for h, l in new], ensure_ascii=False))
 import datetime
 out = out.replace('%%BUILD%%', datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M'))
 (root / 'app').mkdir(exist_ok=True)
