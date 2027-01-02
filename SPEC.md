@@ -480,6 +480,7 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
 - It changes the real plan, not only the card: a topic that already reaches the goal isn't revised, only refreshed (at most 2); one just revised and OK gets 3 refreshers (2 under OK). Weak topics are always revised. Their refreshers come back later, so weak topics go first.
 - Worked out in `aimed()`, inside `cs()`. Saved topics aren't touched when the goal changes, so going back to very strong gives the same plan as before; what was studied meanwhile is marked `was`, `lim`, `at`.
 - Under a lower goal that fits, the card says when the next higher goal would fit too. With a target of 8 or 9, OK says that Strong is the better goal.
+- "Hours still needed by subject" (`byHTML()`, same day): closed until tapped, remembered on the device (`r9-by`). One bar per subject, what fits and what doesn't, the one with most topics left out first. Time isn't planned per subject, so there is no "planned" per subject. The hours always add up to "still needed" (short ends of days are shared out).
 - Fixed with it: a topic whose refreshers were all done came back every day between a subject's first and last paper. It now stays done.
 
 ## 3ab. Subjects tab (2 Jan 2027)
