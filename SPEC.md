@@ -475,15 +475,22 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
 - Look: corners --r-xs 4, --r-s 8, --btn-r and --r-box 12, --r 16, 999px; shadows --shadow, --shadow-top, --glow; button heights --bh-xs 30, --bh-s 36, --bh 46. No colours outside the named ones.
 - Words: Not now · Set aside / Bring back · Add several · Several topics · Since you started · Revision done · Rate all points · Can't study today / this day · Past paper.
 
+## 3ac. The goal: very strong, strong or OK (2 Jan 2027)
+- Until now the plan always counted up to very strong in everything. In "Am I on track?", "Aim for" appears when the time doesn't fit, and stays while a lower goal is chosen. One goal for all subjects, `settings.aim` (1, 1.5, 2) and `settings.aimOn` (the day it was chosen). Default: very strong.
+- It changes the real plan, not only the card: a topic that already reaches the goal isn't revised, only refreshed (at most 2); one just revised and OK gets 3 refreshers (2 under OK). Weak topics are always revised. Their refreshers come back later, so weak topics go first.
+- Worked out in `aimed()`, inside `cs()`. Saved topics aren't touched when the goal changes, so going back to very strong gives the same plan as before; what was studied meanwhile is marked `was`, `lim`, `at`.
+- Under a lower goal that fits, the card says when the next higher goal would fit too. With a target of 8 or 9, OK says that Strong is the better goal.
+- Fixed with it: a topic whose refreshers were all done came back every day between a subject's first and last paper. It now stays done.
+
 ## 3ab. Subjects tab (2 Jan 2027)
 - Sixth tab, between Calendar and Stats. It is an extra: Stats and the page of a subject under it (all topics in columns, `#study-<sid>`, `renderBoard`) stay as they were, and every link that led there before still does (asked for by users, 2 Jan 2027).
 - Addresses: `#subjects` overview, `#subjects-<sid>` subject, `#subjects-<sid>/<topic>` topic. `#topics` leads to the overview, `#topics-<sid>` to the page under Stats.
 - Overview: one card per subject (confidence, the five colours, next topic, next exam, open to-dos), below it "To-do in all subjects".
-- Subject page: a link back to all subjects, then the subject's name, which is the switcher: a tap opens the list of subjects with their confidence (arrow keys, Escape, a tap elsewhere). No bar. Then the figures, the subject's results, a filter (All, Weak, To-do, Journal), the list on the left and the chosen topic on the right. Below 860 px the list and the topic are two steps with a link back.
+- Subject page: a link back to all subjects, with the exam board, Specification and Past papers in the top right corner (under the name on phones). The subject's name is the switcher: a tap opens the list of subjects with their confidence (arrow keys, Escape, a tap elsewhere). Then only the list on the left and the chosen topic on the right. No figures, results, filter or Open all: figures and results belong to Stats (Moritz, 2 Jan 2027). Below 860 px the list and the topic are two steps with a link back.
 - Topic: button to study it now, the row of past ratings ending in the next date, To-do, Journal, Spec points, Not taught yet / Not on my course.
 - Chosen options or books are a line under the subject's name with Change, no card. The box only shows while something is still to pick or being changed.
-- The sections of the list close with a tap on their heading (then they show their colour bar); Close all / Open all next to the filter. Kept on the device (`r9-shut`). Only under All; filtered lists are always open. A link to a topic opens its section.
-- Results (Stats and subject page, `resultsHTML(only)`): one grey box per subject with its target, newest first; grade large on the left (percent if there is no grade), marks and percent on the right, pencil to edit, then the note and "Lost marks on". Two columns from 1001 px. On a subject's page the card holds that subject only, has the line about the target in its header and can be closed (`r9-res`, kept on the device); with no results it is one line with "Add a result".
+- One section of the list is open at a time, on arrival the one with the chosen topic; closed ones show their colour bar. The tapped heading stays where it is on the screen. On trial since 2 Jan 2027.
+- Results (Stats, `resultsHTML()`): one grey box per subject with its target, newest first; grade large on the left (percent if there is no grade), marks and percent on the right, pencil to edit, then the note and "Lost marks on". Two columns from 1001 px.
 - To-dos are still one text per topic in `S.todo[id]`; each line is one to-do. Ticked ones stay crossed out until the page changes, then they are gone.
 - Website: the three topic films on the homepage and the picture on every subject page show the topic view (`animshots.js topics`, `siteshots2.js subjects/<sid>`).
 - Six tabs: from 641 to 1439 px the menu uses small text and sits closer, so the messages on the left and the friends on the right keep their place.

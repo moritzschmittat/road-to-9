@@ -697,15 +697,13 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 /* results: one grey box per subject. Grade on the left, marks on the right, note and lost topics below */
 .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.rcol{display:grid;gap:16px}.rbox{background:var(--box);border-radius:var(--r-box);padding:16px 18px;min-width:0}.rbox ul{list-style:none;margin:0;padding:0}
 .rhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:var(--t-small);color:var(--muted)}.rhd b{color:var(--ink)}:root .rhd h3{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--f-body);font-size:var(--t-text);font-weight:700;color:var(--ink)}:root .rhd h3 a{color:inherit;text-decoration:none}.rhd h3 a:hover{text-decoration:underline;text-underline-offset:3px}
-.rrow{display:grid;grid-template-columns:54px minmax(0,1fr) auto 34px;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:start;align-content:start}.rbox .rrow:last-child{padding-bottom:0}.resone .rbox .rrow:first-child{border-top:0;padding-top:0}
+.rrow{display:grid;grid-template-columns:54px minmax(0,1fr) auto 34px;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:start;align-content:start}.rbox .rrow:last-child{padding-bottom:0}
 .rgr{grid-row:1/3;grid-column:1;display:grid;justify-items:center;gap:4px;font-size:30px;font-weight:700;line-height:1}.rgr.sm{font-size:21px;padding-top:3px}.rgr small{font-size:var(--t-tiny);font-weight:400;color:var(--muted)}
 .rpn{grid-column:2;line-height:1.35;overflow-wrap:anywhere}.rmk,.rpc{grid-column:3;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rmk{line-height:1.35}.rmt{grid-column:2;grid-row:2}.rpc{grid-row:2}.rmt:not(:has(+ .rpc)){grid-column:2/4}.rmt,.rpc{color:var(--muted);font-size:var(--t-small);line-height:1.45}
 .red{all:unset;box-sizing:border-box;position:relative;grid-column:4;grid-row:1/3;width:34px;height:34px;margin-top:3px;display:grid;place-items:center;border-radius:10px;color:var(--muted);cursor:pointer}.red::after{content:"";position:absolute;inset:-5px}.red svg{width:17px;height:17px}.red:hover{background:var(--surface);color:var(--ink)}.red:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .rnt,.rlo{grid-column:2/-1;line-height:1.5;overflow-wrap:anywhere}.rrow .rnt{margin:8px 0 0;white-space:pre-wrap}.rrow .rlo{margin:6px 0 0;font-size:var(--t-small);color:var(--muted)}.rlo b{color:var(--ink)}
-.resone .sphead p{flex:1;min-width:0;margin:0;text-align:left}.resfold button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px}.resfold button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}.resfold button.quiet{outline:none}.resfold svg{color:var(--muted)}.resfold [aria-expanded="true"] svg{transform:rotate(180deg)}.resnone{margin:12px 0 0}.resnone .linkbtn{margin:0;position:relative;text-decoration:underline;text-underline-offset:3px}.resnone .linkbtn::after{content:"";position:absolute;inset:-12px -8px}
-@media (min-width:1001px){.rbox.two ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.resone .rbox.two .rrow:nth-child(2){border-top:0;padding-top:0}.resone .rbox.two .rrow:nth-last-child(2):nth-child(odd){padding-bottom:0}}
 @media (max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr)}.rcol{display:contents}}.rgrid.one{grid-template-columns:minmax(0,1fr)}
-@media (max-width:640px){.rbox{padding:14px}.rrow{grid-template-columns:46px minmax(0,1fr) auto 26px;gap:2px 10px}.rgr{font-size:26px}.rgr.sm{font-size:19px}.red{width:26px}.resone .sphead p{order:3;flex-basis:100%}.resone .sphead .btn{margin-left:auto}}
+@media (max-width:640px){.rbox{padding:14px}.rrow{grid-template-columns:46px minmax(0,1fr) auto 26px;gap:2px 10px}.rgr{font-size:26px}.rgr.sm{font-size:19px}.red{width:26px}}
 .resgrid{display:grid;grid-template-columns:1fr;gap:var(--s-row) var(--s-row);align-items:end}@media (min-width:640px){.resgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .resgrid label,.resgrid>div{display:grid;gap:4px;min-width:0}.resgrid select,.resgrid input{width:100%;box-sizing:border-box}.resform .seg{border-radius:var(--btn-r)}.resform .seg button{flex:1;padding:10px 12px;border-radius:var(--btn-r)}
 .resmarks{display:flex;align-items:center;gap:var(--s-close)}.resmarks input{width:4.6em;flex:none;text-align:center;padding-left:6px;padding-right:6px}.resmarks span{color:var(--muted);font-size:var(--t-small)}.resmarks b{font-variant-numeric:tabular-nums}
@@ -1479,15 +1477,15 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sjct{display:flex;align-items:center;gap:2px}.sjct > div{flex:1;min-width:0}.sjct h2{margin:0;font-size:var(--t-head);line-height:1.25}.sjct .pct{font-size:var(--t-title)}.sjcard .stack{margin:0}.sjcard dl{display:grid;gap:7px;margin:0;font-size:var(--t-small);line-height:1.5}.sjcard dl > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}.sjcard dt{color:var(--muted)}.sjcard dd{margin:0}
 .sjtodo{list-style:none;margin:0;padding:0}.sjtodo li{display:flex;justify-content:space-between;align-items:center;gap:6px 20px;border-top:1px solid var(--line)}.sjtodo li:first-child{border-top:0}.sjtodo label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}.sjtodo input{width:18px;height:18px;margin:2px 0 0;flex:none}.sjtodo .done span{text-decoration:line-through;color:var(--muted)}.sjtodo a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-small);text-align:right}.sjtodo a svg{flex:none}.panel > .sjtodo{margin:-10px 0!important}
 .sjpage{display:grid;grid-template-columns:minmax(0,1fr)}@media (hover:hover){}
-.sjhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px var(--s-sec)}.sjname{display:flex;flex:1 1 340px;align-items:center;gap:6px;min-width:0}.sjname h1{margin:0;font-size:var(--t-title);line-height:1.2;text-align:left}.sjname p{margin:3px 0 0}.sjname .itile{width:46px;height:46px}.sjpage .tline{margin:12px 0 0}.sjpage .optbox{margin:16px 0 0}.sjfil{width:fit-content}.sjfil button{white-space:nowrap;padding:7px 14px}
-.sjmd{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:var(--s-edge);align-items:start;margin-top:14px}.sjlist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.sjlist h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:12px 16px;background:var(--zone);font-size:var(--t-text);line-height:1.35}.sjlist h2 .pct{font-size:var(--t-text)}.sjlist a + h2,.sjlist h2 + h2{border-top:1px solid var(--line)}.sjlist h2.fold{display:block;padding:0}.sjlist h2.fold button{all:unset;box-sizing:border-box;width:100%;min-height:46px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:8px 12px;align-items:center;padding:12px 16px}.sjlist h2.fold button:hover{background:var(--box)}.sjlist h2.fold button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.sjlist h2.fold button.quiet{outline:none}.sjlist h2.fold svg{color:var(--muted)}.sjlist h2.fold [aria-expanded="true"] svg{transform:rotate(180deg)}.sjlist h2.fold .stack{height:8px;margin:0}.sjfrow{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-edge);margin:18px 0 0}:root #foldall{min-height:44px;margin:0;text-decoration:underline;text-underline-offset:3px}@media (max-width:640px){:root #foldall{margin:2px 0 -10px auto}}#foldall{min-height:44px;font-size:var(--t-small)}@media (max-width:640px){#foldall{margin-left:auto}}
+.sjhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px var(--s-sec)}.sjname{display:flex;flex:1 1 340px;align-items:center;gap:6px;min-width:0}.sjname h1{margin:0;font-size:var(--t-title);line-height:1.2;text-align:left}.sjname p{margin:3px 0 0}.sjname .itile{width:46px;height:46px}.sjpage .tline{margin:12px 0 0}.sjpage .optbox{margin:16px 0 0}
+.sjmd{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:var(--s-edge);align-items:start;margin-top:14px}.sjlist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.sjlist h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:12px 16px;background:var(--zone);font-size:var(--t-text);line-height:1.35}.sjlist h2 .pct{font-size:var(--t-text)}.sjlist a + h2,.sjlist h2 + h2{border-top:1px solid var(--line)}.sjlist h2.fold{display:block;padding:0}.sjlist h2.fold button{all:unset;box-sizing:border-box;width:100%;min-height:46px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:8px 12px;align-items:center;padding:12px 16px}.sjlist h2.fold button:hover{background:var(--box)}.sjlist h2.fold button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.sjlist h2.fold button.quiet{outline:none}.sjlist h2.fold svg{color:var(--muted)}.sjlist h2.fold [aria-expanded="true"] svg{transform:rotate(180deg)}.sjlist h2.fold .stack{height:8px;margin:0}
 .sjit{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);text-decoration:none;font-size:var(--t-small);line-height:1.35}:root a.sjit,:root a.sjcard{color:var(--ink)}:root .sjtodo a{color:var(--muted)}.sjit .rag{width:14px;height:14px;border-radius:4px;margin:0}.sjit .m{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-tiny);white-space:nowrap}.sjit .bx{width:12px;height:12px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:3px}.sjit.dim b{color:var(--muted);font-weight:400}.sjit[aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}.sjlist > .sjit:last-child{border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}.sjit:focus-visible{outline-offset:-3px}@media (hover:hover){.sjit:not([aria-current]):hover{background:var(--box)}}
 .sjdet{position:sticky;top:var(--sjtop,16px);max-height:calc(100vh - var(--sjtop,16px) - 16px);overflow:auto;margin:0!important}.sjdh{justify-content:space-between;align-items:center;flex-wrap:nowrap!important}.sjdh > div{min-width:0}.sjdh h2{margin:2px 0 0!important;font-size:22px!important;line-height:1.25}.sjdh .btn{flex:none}
 .sjtl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 0;overflow:hidden}.sjtl li{display:grid;justify-items:center;gap:3px;text-align:center;position:relative;font-size:var(--t-small);line-height:1.3;min-width:0}.sjtl li::before{content:"";position:absolute;top:10px;right:50%;width:100%;height:2px;background:var(--line)}.sjtl li:first-child::before{display:none}.sjtl .rag{width:22px;height:22px;border-radius:7px;margin:0 0 4px;position:relative;z-index:1}.sjtl small{color:var(--muted);font-size:var(--t-tiny)}.sjtl .nx .rag{background:var(--surface);box-shadow:inset 0 0 0 2px var(--item)}
-.sjtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sjbx{background:var(--box);border-radius:var(--r-box);padding:14px 18px 16px;display:grid;gap:10px;align-content:start;min-width:0}.sjbx h3{margin:0;font-size:var(--t-text);font-family:var(--f-body)}.sjbx p{margin:0}.sjbx .sjtodo label{padding:7px 0;font-size:var(--t-small)}.sjbx .sjtodo li:first-child label{padding-top:0}.sjadd{display:flex;gap:8px}.sjadd input{flex:1;min-width:0;font-size:var(--t-small)}.sjn{display:grid;gap:2px;font-size:var(--t-small);line-height:1.5}.sjn p{white-space:pre-wrap;overflow-wrap:anywhere}.sjn small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--t-tiny)}.sjn .rag{width:10px;height:10px;border-radius:3px;margin:0}.sjn + .sjn{border-top:1px solid var(--line);padding-top:10px}.sjback{margin:0 0 12px}.sjsw{position:relative;width:fit-content}:root .sjsw h1{margin:0}.sjsw h1 button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;color:var(--ink)}.sjsw h1 button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}.sjch{flex:none;width:34px;height:34px;box-sizing:border-box;display:grid;place-items:center;border-radius:10px;background:var(--surface);border:1px solid var(--item);color:var(--ink)}.sjsw button:hover .sjch{background:var(--box)}.sjsw [aria-expanded="true"] .sjch svg{transform:rotate(180deg)}
+.sjtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sjbx{background:var(--box);border-radius:var(--r-box);padding:14px 18px 16px;display:grid;gap:10px;align-content:start;min-width:0}.sjbx h3{margin:0;font-size:var(--t-text);font-family:var(--f-body)}.sjbx p{margin:0}.sjbx .sjtodo label{padding:7px 0;font-size:var(--t-small)}.sjbx .sjtodo li:first-child label{padding-top:0}.sjadd{display:flex;gap:8px}.sjadd input{flex:1;min-width:0;font-size:var(--t-small)}.sjn{display:grid;gap:2px;font-size:var(--t-small);line-height:1.5}.sjn p{white-space:pre-wrap;overflow-wrap:anywhere}.sjn small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--t-tiny)}.sjn .rag{width:10px;height:10px;border-radius:3px;margin:0}.sjn + .sjn{border-top:1px solid var(--line);padding-top:10px}.sjtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin:0 0 12px}.sjtop p{margin:0}.sjback{margin:0 0 12px}@media (max-width:640px){.sjtop{display:contents}.sjpage > *{order:3}.sjtop .sjback{order:0;margin:0 0 12px}.sjpage > .sjhead{order:1}.sjtop .sjmeta{order:2;margin:10px 0 0}}.sjsw{position:relative;width:fit-content}:root .sjsw h1{margin:0}.sjsw h1 button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;color:var(--ink)}.sjsw h1 button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}.sjch{flex:none;width:34px;height:34px;box-sizing:border-box;display:grid;place-items:center;border-radius:10px;background:var(--surface);border:1px solid var(--item);color:var(--ink)}.sjsw button:hover .sjch{background:var(--box)}.sjsw [aria-expanded="true"] .sjch svg{transform:rotate(180deg)}
 :root nav.sjmenu{all:unset;position:absolute;z-index:19;left:0;top:calc(100% + 10px);width:340px;box-sizing:border-box;max-height:min(70vh,600px);overflow-y:auto;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-top)}:root nav.sjmenu[hidden]{display:none}:root nav.sjmenu a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:var(--t-small);font-weight:600;line-height:1.3}:root nav.sjmenu a svg{display:block!important;width:18px;height:18px;color:var(--muted)}.sjmenu small{font-size:var(--t-small);font-weight:400;color:var(--muted)}:root nav.sjmenu a:hover{background:var(--box)}:root nav.sjmenu a[aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}:root nav.sjmenu a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}@media (max-width:640px){:root nav.sjmenu{left:-62px;width:calc(100vw - 32px)}}
 @media (max-width:1099px){.sjtwo{grid-template-columns:minmax(0,1fr)}.sjmd{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}}@media (max-width:859px){.sjmd{grid-template-columns:minmax(0,1fr)}.sjdet{position:static;max-height:none}}
-@media (max-width:640px){.sjcards{grid-template-columns:minmax(0,1fr)}.sjcards > .sjcard{padding:16px}.sjdh{flex-wrap:wrap!important}.sjdh .btn{width:100%}.sjfil{width:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}.sjfil button{flex:1;padding:8px 9px}.sjtl{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.sjtodo li:has(a){flex-wrap:wrap;padding-bottom:10px}.sjtodo li:has(a) label{flex-basis:100%;padding-bottom:0}.sjtodo a{margin-left:30px;text-align:left}.sjbx{padding:14px}}
+@media (max-width:640px){.sjcards{grid-template-columns:minmax(0,1fr)}.sjcards > .sjcard{padding:16px}.sjdh{flex-wrap:wrap!important}.sjdh .btn{width:100%}.sjtl{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.sjtodo li:has(a){flex-wrap:wrap;padding-bottom:10px}.sjtodo li:has(a) label{flex-basis:100%;padding-bottom:0}.sjtodo a{margin-left:30px;text-align:left}.sjbx{padding:14px}}
 /* ----- the phone: one slim row at the top, the pages at the bottom where the thumb is ----- */
 nav a svg{display:none}
 @media (max-width:640px){
@@ -1542,8 +1540,8 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 .tkbar{height:34px;display:flex}.tkbar i{display:flex;align-items:center;justify-content:center;height:100%;flex:1 1 0;min-width:8px;box-sizing:border-box;border-radius:8px;background:var(--c) padding-box;position:relative;font-style:normal;font-size:var(--t-small);white-space:nowrap;color:var(--ink)}.tkbar i + i{border-left:3px solid transparent}
 #track .tkbar .d{--c:var(--accent);color:var(--accent-ink)}#track .tkbar .a{--c:color-mix(in srgb,var(--accent) 38%,var(--surface))}#track .tkbar.need .a{--c:color-mix(in srgb,var(--ink) 62%,var(--surface));color:var(--surface)}#track .tkbar .g{--c:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--item)}
 .tkbar i.out span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(calc(-50% + var(--dx,0px)));color:var(--muted)}.tkbar i.out span b{color:var(--ink)}.tkr > .low{margin-bottom:24px}
-#track .tkfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-row) var(--s-edge)}#track .tkfoot .btn{flex:none}#track .tks{margin:0;min-width:0}#track ul.tks{padding-left:20px;display:grid;gap:6px}
-@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px}.tkr > .tkbar{grid-column:1/-1}.tkr > :is(b,.tkv),.tkr > :is(b,.tkv).low{margin:0}.tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > :is(b,.tkv).plan{grid-row:3;margin-top:12px}.tkr > .tkbar.plan{grid-row:4}#track .tkfoot{flex-direction:column;align-items:stretch}#track .tkfoot .btn{align-self:flex-end}}
+#track .tkfoot{display:block}.tkaim{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}#track .tkaim .seg{margin:0}.tkaim > span{flex:1;min-width:200px}.tkaim .btn{margin-left:auto}#track .tks{margin:0;min-width:0}#track ul.tks{padding-left:20px;display:grid;gap:6px}
+@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px}.tkr > .tkbar{grid-column:1/-1}.tkr > :is(b,.tkv),.tkr > :is(b,.tkv).low{margin:0}.tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > :is(b,.tkv).plan{grid-row:3;margin-top:12px}.tkr > .tkbar.plan{grid-row:4}.tkaim > span{flex-basis:100%}}
 /* ---------- one card for every step of a session (31 Dec 2026) ----------
    Bar: step left, subject right. Then headline, section, note, content, footer. The points have one size, one place and one line each in all steps;
    rating only adds a column of colours on the right (--lvw), or a row of them underneath on a narrow card. */
@@ -1828,7 +1826,28 @@ function baseState(c){
 /* "Not taught yet" is parked only until the cut-off (the day after the Easter holiday): after that anything
    still parked is planned as very weak, because it has to be learned before the exams either way. */
 function laterCut(){ const e = ((S && S.settings.periods) || []).find(p => /easter/i.test(p.name||'') && p.to); return e ? addDays(e.to, 1) : '2027-04-12'; }
-const cs = id => { const x = S.cards[id] || baseState(CARD[id]); return x.st==='later' && todayStr() >= laterCut() ? {st:'new', lvl:3, n:x.n||0} : x; };
+const cs = id => { const x = S.cards[id] || baseState(CARD[id]); return x.st==='later' && todayStr() >= laterCut() ? {st:'new', lvl:3, n:x.n||0} : aimed(id, x); };
+/* The goal (S.settings.aim, chosen in "Am I on track?"; Moritz, 2 Jan 2027): 1 very strong in everything (the default), 1.5 strong, 2 OK.
+   Under a lower goal, a topic that already reaches it isn't revised any more and gets at most 2 short refreshers; one that has just been revised
+   and is OK gets 3 (2 when OK is the goal). Nothing is changed in the saved topics when the goal changes: it is worked out here. Only what was
+   studied meanwhile is saved, marked with `was` (what the topic would be otherwise), so a higher goal later brings the full plan back. */
+const aim = () => { const a = +S.settings.aim; return a===1.5 || a===2 ? a : 0; };
+const aimSeen = new WeakMap();
+function aimed(id, x){
+  const A = aim(); if ((!A && !x.was) || x.lvl==null || (x.st!=='new' && x.st!=='learning' && x.st!=='review')) return x;
+  const on = S.settings.aimOn || todayStr(), c = CARD[id], ex = S.settings.exams[c.sid] || '2027-05-10', k = A + on + ex, m = aimSeen.get(x); if (m && m.k===k) return m.v;
+  let v = x;
+  if (x.was && x.st==='review' && A < (x.at||2)){   // done under a lower goal than today's: back to what it would be
+    const {was, lim, at, trk, left, ...o} = x;
+    v = was==='review' ? (stg => Object.assign(o, {stg, due: capDue(c, addDays(x.last || on, R_GAP[Math.min(stg, 4)]), on)}))(Math.min(5, (x.stg||0) + Math.max(0, (lim||2) - (left||0)))) : {st:'new', lvl:x.lvl, n:x.n||0};
+  }
+  if (A && !v.was && v.lvl <= A){
+    if (v.st==='new' || v.st==='learning'){ const T = Math.max(8, diff(on, ex) - 3);   // weak topics first: these come back later, and spread out, so they don't all land on one day
+      v = Object.assign({}, v, {st:'review', was:'new', at:A, lim:2, trk:'g2', left:2, stg:0, due: capDue(c, addDays(on, Math.round(T*0.3) + hash(id) % Math.round(T*0.4)), on)}); }
+    else if (!v.trk && 5 - Math.min(v.stg||0, 5) > 2) v = Object.assign({}, v, {was:'review', at:A, lim:2, trk:'g2', left:2});
+  }
+  aimSeen.set(x, {k, v}); return v;
+}
 const parked = () => todayStr() >= laterCut() ? [] : CURRICULUM.flatMap(sb => sb.cards).filter(c => (S.cards[c.id]||{}).st==='later');
 // a parked or switched-off topic comes back: its own ratings if it has any, otherwise "to rate"
 function unpark(id){ const x = cs(id); const vals = CARD[id].p.map((_,j) => ptLvl(CARD[id],j)); const r = deriveR(vals);
@@ -1854,15 +1873,21 @@ function capDue(c, due, today){
   return due;
 }
 
+const afterExams = c => addDays(examLast(c.sid) || S.settings.exams[c.sid] || '2027-06-18', 1);   // all refreshers done: not before the subject's last paper
 function rateCard(id, r, type, today, lvl5){
   const c = CARD[id]; const old = cs(id); const s = Object.assign({}, old);
   s.n = (s.n||0)+1; s.last = today; s.lvl = lvl5!=null ? lvl5 : r; s.lr = 1;
   const wasReview = old.st==='review' && (type==='review' || type==='quick');
-  const L5 = lvl5!=null ? lvl5 : r;
-  if (r!==1 || !wasReview) { delete s.trk; delete s.left; }
+  const L5 = lvl5!=null ? lvl5 : r, A = aim();
+  const lite = A && r!==3 && (wasReview ? old.trk && old.was && L5 <= Math.max(A, 1.5) : r===2);   // the lower goal's short track: see aimed()
+  if (!lite && (r!==1 || !wasReview)) { delete s.trk; delete s.left; }
+  if (!lite){ delete s.was; delete s.lim; delete s.at; }
+  if (lite){ s.st='review'; s.trk='g2'; if (!wasReview) Object.assign(s, {was:'review', at:A, lim:A===2 ? 2 : 3, left:A===2 ? 2 : 3, stg:0}); else s.left = Math.max(0, (old.left||1) - 1);
+    s.due = s.left ? spreadDue(c, today, s.left) : afterExams(c); }
+  else
   if (r===3){ s.st='learning'; s.stg=0; s.due=addDays(today,1); s.lapses=(s.lapses||0)+1; }
   else if (!wasReview && r===1 && L5<=1.5){ s.st='review'; s.trk = L5<=1 ? 'g1' : 'g2'; s.left = GREEN_LEFT[s.trk]; s.stg=0; s.due = spreadDue(c, today, s.left); } // green after revising: fewer, spread-out refreshers
-  else if (wasReview && old.trk && r===1){ s.left = Math.max(0, (old.left||1) - 1); s.due = s.left ? spreadDue(c, today, s.left) : addDays(S.settings.exams[c.sid] || '2027-05-10', 1); } // green track: next one, or finished
+  else if (wasReview && old.trk && r===1){ s.left = Math.max(0, (old.left||1) - 1); s.due = s.left ? spreadDue(c, today, s.left) : afterExams(c); } // green track: next one, or finished
   else if (wasReview && old.trk && r===2){ s.st='review'; s.stg=1; s.due=addDays(today, R_GAP[1]); } // slipped to OK: back to the normal refreshers
   else if (r===2 && wasReview && old.lvl===2 && (old.n||0)>0){ s.st='learning'; s.stg=0; s.due=addDays(today,1); } // amber twice running: give it a proper learn session
   else if (!wasReview){ s.st='review'; s.stg=0; s.due=addDays(today, R_GAP[0]); }                      // just learned: 1st refresher tomorrow
@@ -1892,7 +1917,7 @@ function setRating(id, r){
     const bb = band(r);
     if (!active){ S.cards[id] = {st:'new', lvl:r, n:old.n||0}; save(); return; }   // not revised with the plan yet: revise first
     if (bb==='g'){ if (!active){ s.st='review'; s.stg=2; s.due = capDue(CARD[id], addDays(today, 5 + hash(id)%10), today); } else if (old.st==='learning'){ s.st='review'; s.stg=1; s.due=addDays(today,3);} }
-    else if (bb==='a'){ s.st='review'; s.stg=0; s.due = active && old.due && old.due<addDays(today,2) ? old.due : addDays(today, active ? 2 : 1 + hash(id)%14); }
+    else if (bb==='a'){ ['trk','left','was','lim','at'].forEach(k => delete s[k]); s.st='review'; s.stg=0; s.due = active && old.due && old.due<addDays(today,2) ? old.due : addDays(today, active ? 2 : 1 + hash(id)%14); }
     else { s.st = active ? 'learning' : 'new'; if (active) s.due = today; }
   }
   S.cards[id]=s; save();
@@ -1950,7 +1975,7 @@ function pickNext(mode){
   const all = live.flatMap(s => s.cards).filter(c => !out(c.id) && !doneToday.has(c.id));
   const st = c => cs(c.id);
   const RI = runIn(today); const inRun = c => { const r = RI[c.sid]; return !!r && (!r.ids || r.ids.has(c.id)); };   // the final run-in before a paper
-  const due = all.filter(c => st(c).st==='review' && st(c).due<=today)
+  const due = all.filter(c => st(c).st==='review' && st(c).due<=today && !(st(c).trk && !st(c).left))   // all refreshers done: it stays done, between the papers too
                  .sort((a,b) => ((inRun(b)?1:0) - (inRun(a)?1:0)) || (st(a).due < st(b).due ? -1 : st(a).due > st(b).due ? 1 : (st(b).lvl||0)-(st(a).lvl||0)));
   const relearn = all.filter(c => st(c).st==='learning' && (st(c).due||today)<=today);
   const fresh_ = all.filter(c => st(c).st==='new' || st(c).st==='unrated');   // unrated topics come up as first looks
@@ -2878,7 +2903,7 @@ function tile(title, sub, st){
    rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. Playing through
    takes a moment, so it runs after the page is drawn and is remembered until something changes. */
 let trackMemo = {k:'', v:null}, trackT = null;
-const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.leave, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, S.log.length]);
+const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.leave, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, aim(), aim() ? s.aimOn : '', S.log.length]);
   let h = 0; for (let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };
 const trackCards = () => liveSubjects(todayStr()).flatMap(x => x.cards).filter(c => !['off', 'later'].includes(cs(c.id).st));
 /* more: extra minutes on every study day. mult: the share of the planned time that really gets done; small shares are saved up into proper sessions,
@@ -2897,7 +2922,7 @@ function playOut(end, more, mult){
       .forEach(([d, l]) => { let t = Math.max(0, dayInfo(d).target - (d===today ? planDoneOn(d) : 0)); time += t;
         l.forEach(x => { const m = x.mins || 45; if (x.fill) free += Math.min(m, Math.max(0, t)); t -= m; if (x.type!=='paper') x.cards.forEach(id => seen.add(id)); }); if (t >= 30) free += t; });
     const left = trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id));
-    left.forEach(c => { const m = cs(c.id).st==='unrated' ? 45 : learnMin(c.id); more_ += 25 + (m===45 ? 56 : m + 7); });   // the session, a second one for some, about 25 min of refreshers (as in pace())
+    left.forEach(c => { const m = cs(c.id).st==='unrated' ? 45 : learnMin(c.id); more_ += (aim()===2 ? 12 : aim() ? 18 : 25) + (m===45 ? 56 : m + 7); });   // the session, a second one for some, about 25 min of refreshers (as in pace())
     return {need: Math.round((time - free + more_)/60), at, left: left.length};
   } finally { S = keep; }
 }
@@ -2923,15 +2948,35 @@ function trackHTML(){
   } else if (v){   // near: enough hours in total, but some exams come before their topics do
     head = `<b>${near ? `Nearly: ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet` : 'Not for everything yet'}</b>`;
     const more = v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.';
-    say = near && need <= cap ? [!gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.`, more] : [`<b>${hrs} short.</b> ${more}`];
+    say = near && need <= cap ? [!gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.`, more] : [`<b>${hrs} short.</b> ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet.`, more];
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
     ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
+  const A = aim() || 1, low = A > 1, fits = v && !v.left, pick = v && (v.left || low);
+  if (fits && low && v.up) foot.unshift(`There’s time for <b>${AIMS.find(a => a[0]===v.up)[1]}</b> too, if you want to aim higher.`);
+  if (A===2 && liveSubjects(todayStr()).some(x => gradeNum(x.id, targetOf(x.id)) >= 8)) foot.unshift('If you’re after an 8 or 9, <b>Strong</b> is the better goal.');
   const pts = [...say, ...foot].filter(Boolean);
+  if (fits && low && v.up===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackUp(k), 60); }
   return `${top}<p class="tkh" role="status">${head}</p>
     <div class="tkr">${v ? bar('You need', need, 'need', 'still needed') : ''}${bar('You’ve planned', cap, 'plan', 'still planned')}</div>
-    <div class="tkfoot">${pts.length > 1 ? `<ul class="tks">${pts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="tks">${pts[0]}</p>`}${v && v.left ? '<button type="button" class="btn" data-setto="times">Change study times</button>' : ''}</div></section>`;
+    <div class="tkfoot">${pts.length > 1 ? `<ul class="tks">${pts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="tks">${pts[0]}</p>`}</div>
+    ${pick ? `<div class="tkaim"><b id="aimlab">Aim for</b><div class="seg" role="group" aria-labelledby="aimlab">${AIMS.map(([n, l]) => `<button type="button" data-aim="${n}" class="${A===n ? 'on' : ''}" aria-pressed="${A===n}">${l}</button>`).join('')}</div><span class="small muted">${AIMS.find(a => a[0]===A)[2]}</span><button type="button" class="btn" data-setto="times">Change study times</button></div>` : ''}</section>`;
 }
+const AIMS = [[1, 'Very strong', 'Every topic gets revised, then up to 5 refreshers.'], [1.5, 'Strong', 'Topics you know well only get short refreshers.'], [2, 'OK', 'Only weak topics get revised, the rest get short refreshers.']];
+function trackUp(k){   // under a lower goal that fits: would the next higher one fit too?
+  if (!document.getElementById('track') || trackKey()!==k || trackMemo.k!==k) return; const A = aim(), up = A===2 ? 1.5 : 1, end = pace().end, s = S.settings; let v = null;
+  try { s.aim = up; v = playOut(end, 0, 1); } finally { s.aim = A; }
+  trackMemo = {k, v: {...trackMemo.v, up: v.left ? 0 : up}}; const el = document.getElementById('track'); if (el && !v.left) { el.outerHTML = trackHTML(); trackFit(); }
+}
+/* a tap on a goal: the whole plan follows, and the bars move to the new hours */
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#track [data-aim]'); if (!b) return; const a = +b.dataset.aim, T = document.getElementById('track'); if (a===(aim() || 1) || T.getAttribute('aria-busy')) return;
+  T.setAttribute('aria-busy', 'true'); T.querySelectorAll('[data-aim]').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); });
+  setTimeout(() => { const was = {}; document.querySelectorAll('#track .tkbar').forEach((q, n) => q.querySelectorAll('i').forEach(i => was[n + i.className[0]] = i.style.flexGrow));
+    clearTimeout(trackT); S.settings.aim = a; S.settings.aimOn = todayStr(); if (!timerOpen()) current = null; frozen = null;
+    const v = {...played(pace().end, 0, 1, true)}; if (!v.left) v.more = 0; trackMemo = {k: trackKey(), v}; const y = window.scrollY; save(true); render(); window.scrollTo(0, y);
+    const n = document.querySelector(`#track [data-aim="${a}"]`); if (n) refocus(n);
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('#track .tkbar').forEach((q, j) => q.querySelectorAll('i').forEach(i => { const to = i.style.flexGrow, from = was[j + i.className[0]] || '0.01'; if (from !== to && i.animate) i.animate([{flexGrow:from}, {flexGrow:to}], {duration:550, easing:'cubic-bezier(.2,.7,.3,1)'}); }));
+  }, 30); });
 /* Names and hours sit inside the sections of the bars. One that's too narrow gets its name below, centred, without touching the next name or leaving the card. */
 function trackFit(){
   const T = document.querySelector('#track .tkr'); if (!T) return; const B = T.getBoundingClientRect();
@@ -4466,17 +4511,17 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    Private like the rest of the planner: never shared with groups. Topics ticked as costing marks drop to weak. */
 let resEdit = null, resDraft = null;   // null, 'new' or a result id; the draft survives re-renders while typing
 const resPct = r => r.got != null && r.max ? Math.round(100 * r.got / r.max) : null;
-function resBlank(only){
+function resBlank(){
   const today = todayStr(); const sid = (CURRICULUM[0]||{}).id || '';
   // the paper whose mock date is closest before today is the likely one
-  let best = null; CURRICULUM.filter(sb => !only || sb.id===only).forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock && q.mock <= today && (!best || q.mock > best.d)) best = {sid: sb.id, p: q.n, d: q.mock}; }));
-  return {sid: best ? best.sid : only || sid, p: best ? best.p : '', k: today >= '2027-08-01' ? 'exam' : 'mock', d: today, got: null, max: null, g: '', note: '', lost: []};
+  let best = null; CURRICULUM.forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock && q.mock <= today && (!best || q.mock > best.d)) best = {sid: sb.id, p: q.n, d: q.mock}; }));
+  return {sid: best ? best.sid : sid, p: best ? best.p : '', k: today >= '2027-08-01' ? 'exam' : 'mock', d: today, got: null, max: null, g: '', note: '', lost: []};
 }
-function resFormHTML(r, only){
+function resFormHTML(r){
   const sb = SUBJ[r.sid]; const papers = sb ? (S.settings.papers[sb.id]||[]).map(q => q.n) : [];
   return `<div class="resform" id="resform">
     <div class="resgrid">
-      ${only ? `<input type="hidden" id="r_sid" value="${only}">` : `<label><span class="small muted">Subject</span><select id="r_sid">${CURRICULUM.map(x => `<option value="${x.id}" ${x.id===r.sid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`}
+      <label><span class="small muted">Subject</span><select id="r_sid">${CURRICULUM.map(x => `<option value="${x.id}" ${x.id===r.sid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
       <label><span class="small muted">Paper</span><select id="r_p"><option value="" ${!r.p ? 'selected' : ''}>Whole subject</option>${papers.map(n => `<option ${n===r.p ? 'selected' : ''}>${esc(n)}</option>`).join('')}${r.p && !papers.includes(r.p) ? `<option selected>${esc(r.p)}</option>` : ''}</select></label>
       <div><span class="small muted">Type</span><div class="seg" role="group" aria-label="Mock, practice paper or final exam">${[['mock','Mock'],['practice','Practice paper'],['exam','Final exam']].map(([k,l]) => `<button type="button" class="${r.k===k ? 'on' : ''}" aria-pressed="${r.k===k}" data-rk="${k}">${l}</button>`).join('')}</div></div>
       <label><span class="small muted">Date</span><input type="date" id="r_d" value="${esc(r.d)}"></label>
@@ -4488,21 +4533,16 @@ function resFormHTML(r, only){
     <div class="row"><button class="btn primary" id="r_save">Save result</button><button class="btn ghost" id="r_cancel">Cancel</button>${resEdit && resEdit!=='new' ? '<button class="btn ghost danger" id="r_del">Delete</button>' : ''}</div>
   </div>`;
 }
-/* all results (Stats), or those of one subject (its page). One grey box per subject, newest first */
-let resShut = false; try { resShut = !DEMO && localStorage.getItem('r9-res') === 'shut'; } catch(e){}
+/* all results (Stats only). One grey box per subject, newest first */
 function resRow(r){
   const pc = resPct(r), lost = (r.lost||[]).filter(id => CARD[id]), big = r.g || (pc!=null ? pc + '%' : '–');
   return `<li class="rrow"><span class="rgr${big.length > 2 ? ' sm' : ''}">${esc(big)}${r.g ? '<small>Grade</small>' : ''}</span><b class="rpn">${esc(r.p || 'Whole subject')}</b>${r.got!=null && r.max ? `<b class="rmk">${r.got}/${r.max}</b>` : ''}<button type="button" class="red" data-redit="${r.id}" aria-label="Edit ${esc(r.p || 'whole subject')}, ${esc(fmtShort(r.d))}" title="Edit">${PENCIL}</button>
     <span class="rmt">${r.k==='exam' ? 'Exam' : r.k==='practice' ? 'Practice paper' : 'Mock'}, ${esc(fmtShort(r.d))}</span>${r.g && pc!=null ? `<span class="rpc">${pc}%</span>` : ''}${r.note ? `<p class="rnt">${esc(r.note)}</p>` : ''}${lost.length ? `<p class="rlo"><b>Lost marks on</b> ${lost.map(id => esc(CARD[id].n)).join(', ')}</p>` : ''}</li>`;
 }
-function resultsHTML(only){
+function resultsHTML(){
   if (!CURRICULUM.length) return '';
   const all = Object.entries(S.res||{}).map(([id, r]) => Object.assign({id}, r)).filter(r => SUBJ[r.sid]), of = sid => all.filter(r => r.sid===sid).sort((a,b) => a.d < b.d ? 1 : -1);
-  const ed = resEdit && resDraft && (!only || resDraft.sid===only), add = ed ? '' : '<button type="button" class="btn small" id="r_new">Add a result</button>';
-  if (only){ const l = of(only), line = targetLine(only), shut = resShut && !ed;
-    if (!l.length && !ed) return `<div class="small muted resnone" id="results" data-only="${only}">No results yet · <button type="button" class="linkbtn" id="r_new">Add a result</button></div>`;
-    return `<section class="panel results resone" id="results" data-only="${only}"><div class="sphead"><h2 class="resfold"><button type="button" id="r_fold" aria-expanded="${!shut}"><span>Results</span><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button></h2>${line ? `<p class="small muted">${line}</p>` : ''}${add}</div>
-    ${ed ? resFormHTML(resDraft, only) : ''}${shut || !l.length ? '' : `<div class="rbox${l.length > 1 ? ' two' : ''}"><ul>${l.map(resRow).join('')}</ul></div>`}</section>`; }
+  const ed = resEdit && resDraft, add = ed ? '' : '<button type="button" class="btn small" id="r_new">Add a result</button>';
   const boxes = CURRICULUM.map(sb => [sb, of(sb.id)]).filter(x => x[1].length), cols = [[], []], h = [0, 0];   // two columns on computers: the next box goes where there is more room
   boxes.forEach(([sb, l], i) => { const k = h[1] < h[0] ? 1 : 0; h[k] += 75 + l.reduce((a, r) => a + 66 + Math.ceil((r.note||'').length / 62)*24 + Math.ceil((r.lost||[]).filter(id => CARD[id]).reduce((n, id) => n + CARD[id].n.length + 2, 0) / 75)*22, 0);
     cols[k].push(`<section class="rbox" style="order:${i}"><div class="rhd"><h3>${icon(sb.id,18)}<a href="#study-${sb.id}">${esc(sb.name)}</a></h3>${targetOf(sb.id) ? `<span>Target <b>${esc(targetOf(sb.id))}</b></span>` : ''}</div><ul>${l.map(resRow).join('')}</ul></section>`); });
@@ -4513,11 +4553,10 @@ function resultsHTML(only){
   </section>`;
 }
 function bindResults(){
-  const box = $('#results'); if (!box) return; const only = box.dataset.only || '';
-  const redraw = () => { const y = window.scrollY; box.outerHTML = resultsHTML(only); bindResults(); window.scrollTo(0, y); };
-  const open = (id) => { resEdit = id; resDraft = id==='new' ? resBlank(only) : Object.assign({lost:[]}, clone(S.res[id])); redraw(); const f = $('#resform'); if (f) f.scrollIntoView({block:'nearest'}); };
+  const box = $('#results'); if (!box) return;
+  const redraw = () => { const y = window.scrollY; box.outerHTML = resultsHTML(); bindResults(); window.scrollTo(0, y); };
+  const open = (id) => { resEdit = id; resDraft = id==='new' ? resBlank() : Object.assign({lost:[]}, clone(S.res[id])); redraw(); const f = $('#resform'); if (f) f.scrollIntoView({block:'nearest'}); };
   const nb = $('#r_new'); if (nb) nb.onclick = () => open('new');
-  const fo = $('#r_fold'); if (fo) fo.onclick = () => { resShut = fo.getAttribute('aria-expanded')==='true'; if (!DEMO) try { localStorage.setItem('r9-res', resShut ? 'shut' : 'open'); } catch(e){} redraw(); const n = $('#r_fold'); if (n) refocus(n); };
   box.querySelectorAll('[data-redit]').forEach(b => b.onclick = () => open(b.dataset.redit));
   const f = $('#resform'); if (!f) return;
   const num = v => v === '' ? null : Math.max(0, Math.round(+v * 10) / 10);
@@ -4965,10 +5004,8 @@ function nextLine(id, nRated){
 const subjNarrow = () => window.matchMedia && matchMedia('(max-width:859px)').matches;
 const subjPick = () => { const m = /^#subjects-[a-z0-9]+\/(.+)$/.exec(location.hash); let id = ''; try { id = m ? decodeURIComponent(m[1]) : ''; } catch(e){} return CARD[id] ? id : ''; };
 const subjHref = (sid, id) => `#subjects-${sid}${id ? '/' + encodeURIComponent(id) : ''}`;
-/* closed sections of the topic lists, kept on this device: 'subject|section' */
-let sjShut = new Set(); try { if (!DEMO) sjShut = new Set(JSON.parse(localStorage.getItem('r9-shut') || '[]')); } catch(e){}
-const shutSave = () => { if (!DEMO) try { localStorage.setItem('r9-shut', JSON.stringify([...sjShut])); } catch(e){} };
-let subjFil = 'all', subjFrom = '';   // the filter of the open subject; the page the topic was opened from (narrow screens: Back goes there)
+const sjOpen = {};   // subject -> the one section of its list that is open ('' = none). Until one is tapped: the one with the chosen topic
+let subjFrom = '';   // the page the topic was opened from (narrow screens: Back goes there)
 const boardQuick = new Set();   // topics rated here with one tap for the whole topic: the row stays for the visit, so a slip can be put right
 /* To-do: one text per topic (the same as in Finish and rate), every line is one thing to do. A ticked one leaves the list, and stays crossed out
    on the page until you go somewhere else, so it can be put back. */
@@ -5002,13 +5039,12 @@ const topicNotes = id => S.log.filter(l => l.at && (l.c || []).includes(id) && S
 function nextBit(id){ const t = nextLine(id, CARD[id].p.filter((_, j) => ptLvl(CARD[id], j)!=null).length); if (!t.startsWith('Next: ')) return {day:t, kind:'', t};
   const k = /^Next: (refresher|revising again|revision)/.exec(t), d = nextShort(id); return {day: /^In over/.test(d) ? 'Later' : d, kind: k ? {refresher:'Refresher', 'revising again':'Revise again', revision:'Revise'}[k[1]] : '', t, on:true}; }
 const PENCIL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>';
-const SJFIL = {all:['All', () => true], weak:['Weak', c => { const x = cs(c.id); return !['off','later','unrated'].includes(x.st) && snap(x.lvl) >= 2.5; }], todo:['To-do', c => todoItems(c.id).length > 0], note:['Journal', c => topicNotes(c.id).length > 0], rate:['Not rated', c => cs(c.id).st==='unrated']};
 function renderSubjects(){
   const today = todayStr(), plan = nextPlanned(), low = s => /^(Today|Tomorrow)/.test(s) ? s.toLowerCase() : s;
   const exam = x => { const q = (S.settings.papers[x.id] || []).flatMap(p => [p.mock >= today && [p.mock, 'Mock, ' + p.n.split(':')[0]], p.exam >= today && [p.exam, p.n.split(':')[0]]]).filter(Boolean).sort((a, b) => a[0] < b[0] ? -1 : 1)[0]; if (!q) return '';
     const g = diff(today, q[0]); return `<b>${esc(q[1])}</b> ${g===0 ? 'today' : g===1 ? 'tomorrow' : `in ${g} days`}`; };
   const all = CURRICULUM.flatMap(x => x.cards).filter(c => todoItems(c.id).length).sort((a, b) => (plan[a.id] || '9') < (plan[b.id] || '9') ? -1 : 1);
-  const card = x => { const n = x.cards.filter(c => plan[c.id]).sort((a, b) => plan[a.id] < plan[b.id] ? -1 : 1)[0], td = x.cards.reduce((a, c) => a + todoLines(c.id).length, 0), un = x.cards.filter(SJFIL.rate[1]).length, ex = exam(x), bk = booksToPick(x).length;
+  const card = x => { const n = x.cards.filter(c => plan[c.id]).sort((a, b) => plan[a.id] < plan[b.id] ? -1 : 1)[0], td = x.cards.reduce((a, c) => a + todoLines(c.id).length, 0), un = x.cards.filter(c => cs(c.id).st==='unrated').length, ex = exam(x), bk = booksToPick(x).length;
     const f = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
     return `<a class="sjcard" href="${subjHref(x.id)}"><div class="sjct">${iconTile(x.id, 24)}<div><h2>${esc(x.name)}</h2><span class="small muted">${esc(x.board)}</span></div><span>${pctHTML(progressOf(x.cards))}<small class="sr"> confident</small></span></div>${stackHTML(ptCounts(x.cards))}
       <dl>${f('Next up', n ? `<b>${esc(n.n)}</b>, ${low(nextShort(n.id))}` : '')}${f('Exam', ex)}${f('To-do', td ? `<b>${td}</b> open` : 'Nothing open')}${f('To rate', bk ? `Pick your ${esc(optWord(x, booksToPick(x).length===1))}` : un ? `<b>${un}</b> ${un===1 ? 'topic' : 'topics'}` : '')}</dl></a>`; };
@@ -5031,29 +5067,25 @@ function topicHTML(c, narrow){
 function renderTopics(sid){
   if (!sid || !SUBJ[sid]){ location.hash = '#subjects'; return; }
   const s = SUBJ[sid], narrow = subjNarrow(), prev = document.querySelector('.sjpage'), same = !!prev && prev.dataset.sid===sid, keepY = window.scrollY, oldDet = $('#sjdet'), detY = oldDet ? oldDet.scrollTop : 0, oldPick = prev ? prev.dataset.pick : '';
-  if (!same){ boardQuick.clear(); subjFil = 'all'; }
-  const fits = k => s.cards.filter(SJFIL[k][1]); if (!fits(subjFil).length) subjFil = 'all';
-  const list = fits(subjFil), plan = nextPlanned(), hashed = subjPick(), asked = hashed && CARD[hashed].sid===sid ? hashed : '';
+  if (!same){ boardQuick.clear(); delete sjOpen[sid]; }
+  const list = s.cards, plan = nextPlanned(), hashed = subjPick(), asked = hashed && CARD[hashed].sid===sid ? hashed : '';
   const first = () => (list.filter(c => plan[c.id]).sort((a, b) => plan[a.id] < plan[b.id] ? -1 : 1)[0] || list[0] || {}).id;
-  const pick = narrow ? asked : asked && list.some(c => c.id===asked) ? asked : asked && same && oldPick===asked && subjFil==='all' ? asked : first();
+  const pick = narrow ? asked : asked || first();
   const det = pick ? topicHTML(CARD[pick], narrow) : '';
   const secs = []; list.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
   const item = c => { const x = cs(c.id), n = nextBit(c.id), dim = x.st==='later' || x.st==='off', t = todoLines(c.id).length, j = topicNotes(c.id).length;
     return `<a class="sjit${dim ? ' dim' : ''}" data-topic="${c.id}" href="${subjHref(sid, c.id)}" ${!narrow && c.id===pick ? 'aria-current="true"' : ''}><i class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></i><b>${esc(c.n)}</b><span class="m">${t ? `<i class="bx" data-tip="${t} to-do"></i><span class="sr">${t} to-do</span>` : ''}${j ? `${PENCIL}<span class="sr">journal</span>` : ''}<span>${esc(n.day.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),? /, ''))}</span></span></a>`; };
-  const folds = subjFil==='all' && secs.length > 1, key = g => sid + '|' + g.name, isShut = g => folds && sjShut.has(key(g));   // filtered lists are short and always open
-  if (asked && asked!==oldPick){ const g = secs.find(g => isShut(g) && g.cards.some(c => c.id===asked)); if (g){ sjShut.delete(key(g)); shutSave(); } }   // a link straight to a topic shows it in the list
-  const allShut = folds && secs.every(isShut);
+  const folds = secs.length > 1, at = asked || pick || first(), home = (secs.find(g => g.cards.some(c => c.id===at)) || {}).name;   // one section open at a time (Moritz, 2 Jan 2027)
+  if (!(sid in sjOpen) || (asked && asked!==oldPick)) sjOpen[sid] = home;   // a link straight to a topic shows it in the list
+  const isShut = g => folds && sjOpen[sid]!==g.name;
   const secHTML = g => { const shut = isShut(g), p = pctHTML(progressOf(g.cards));
-    return folds ? `<h2 class="fold"><button type="button" data-fold="${esc(key(g))}" aria-expanded="${!shut}"><span>${esc(g.name)}</span>${p}<svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg>${shut ? stackHTML(ptCounts(g.cards)) : ''}</button></h2>${shut ? '' : g.cards.map(item).join('')}` : `<h2><span>${esc(g.name)}</span>${p}</h2>${g.cards.map(item).join('')}`; };
-  const fil = Object.keys(SJFIL).map(k => [k, fits(k).length]).filter(([k, n]) => n || k==='all');
+    return folds ? `<h2 class="fold"><button type="button" data-fold="${esc(g.name)}" aria-expanded="${!shut}"><span>${esc(g.name)}</span>${p}<svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg>${shut ? stackHTML(ptCounts(g.cards)) : ''}</button></h2>${shut ? '' : g.cards.map(item).join('')}` : `<h2><span>${esc(g.name)}</span>${p}</h2>${g.cards.map(item).join('')}`; };
   const chev = '<i class="sjch"><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></i>', name = CURRICULUM.length < 2 ? `<h1>${esc(s.name)}</h1>` : `<div class="sjsw"><h1><button type="button" id="sjbtn" aria-expanded="false" aria-controls="sjmenu"><span>${esc(s.name)}</span>${chev}</button></h1>
       <nav id="sjmenu" class="sjmenu" aria-label="Your subjects" hidden>${CURRICULUM.map(x => `<a href="${subjHref(x.id)}" ${x.id===sid ? 'aria-current="page"' : ''}>${icon(x.id, 18)}<span>${esc(x.name)}</span><small>${x.cards.some(c => cs(c.id).lvl!=null) ? progressOf(x.cards) + '%' : '–'}<span class="sr"> confident</span></small></a>`).join('')}</nav></div>`;
   const one = narrow && pick, bk = booksHTML(s), bkLine = /^<div class="bkline/.test(bk);   // picked: a line under the name. Still to pick, or changing: the box
-  $('#view').innerHTML = `<div class="sjpage" data-sid="${sid}" data-pick="${pick || ''}">${one ? `<p class="sjback"><a href="${subjHref(sid)}">← ${esc(s.name)}</a></p>${det}` : `<p class="sjback"><a href="#subjects">← All subjects</a></p>
-    <div class="sjhead"><div class="sjname">${iconTile(s.id, 26)}<div>${name}<p class="small muted">${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec ? ` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>` : ''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p>${bkLine ? bk : ''}</div></div>
-      <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Revision done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w, 'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id] || 0, 'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards), 'big')}</div></div></div>
-    ${bkLine ? '' : bk}${resultsHTML(sid)}
-    <div class="sjfrow">${fil.length > 1 ? `<div class="seg sjfil" role="group" aria-label="Which topics to show">${fil.map(([k, n]) => `<button type="button" data-sjf="${k}" class="${subjFil===k ? 'on' : ''}" aria-pressed="${subjFil===k}">${SJFIL[k][0]} ${n}</button>`).join('')}</div>` : ''}${folds ? `<button type="button" class="linkbtn" id="foldall">${allShut ? 'Open all' : 'Close all'}</button>` : ''}</div>
+  $('#view').innerHTML = `<div class="sjpage" data-sid="${sid}" data-pick="${pick || ''}">${one ? `<p class="sjback"><a href="${subjHref(sid)}">← ${esc(s.name)}</a></p>${det}` : `<div class="sjtop"><p class="sjback"><a href="#subjects">← All subjects</a></p><p class="sjmeta small muted">${esc(s.board)}${s.spec ? ` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>` : ''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div>
+    <div class="sjhead"><div class="sjname">${iconTile(s.id, 26)}<div>${name}${s.note ? `<p class="small muted">${esc(s.note)}</p>` : ''}${bkLine ? bk : ''}</div></div></div>
+    ${bkLine ? '' : bk}
     <div class="sjmd"><div class="sjlist">${secs.map(secHTML).join('')}</div>${narrow ? '' : det}</div>`}</div>`;
   const nd = $('#sjdet'); if (nd && oldPick===pick) nd.scrollTop = detY;
   window.scrollTo(0, same && oldPick===(pick || '') || (same && !narrow) ? keepY : 0);
@@ -5066,10 +5098,8 @@ function bindTopics(sid, narrow){
     e.preventDefault(); e.stopPropagation(); history.replaceState({r9:1}, '', a.getAttribute('href')); renderTopics(sid); const n = document.querySelector(`#view .sjit[data-topic="${CSS.escape(a.dataset.topic)}"]`); if (n) refocus(n); });
   V('.sjback a').forEach(a => a.onclick = e => { if (subjFrom===a.getAttribute('href')){ e.preventDefault(); e.stopPropagation(); subjFrom = ''; history.back(); } });
   const sw = $('#sjbtn'), menu = $('#sjmenu'); if (sw) sw.onclick = () => { menu.hidden = !menu.hidden; sw.setAttribute('aria-expanded', !menu.hidden); if (!menu.hidden && byKey) menu.querySelector('[aria-current]').focus(); };
-  bindResults();
-  V('[data-fold]').forEach(b => b.onclick = () => { const k = b.dataset.fold; if (!sjShut.delete(k)) sjShut.add(k); shutSave(); renderTopics(sid); const n = [...V('[data-fold]')].find(x => x.dataset.fold===k); if (n) refocus(n); });
-  V('#foldall').forEach(b => b.onclick = () => { const ks = [...V('[data-fold]')].map(x => x.dataset.fold), shut = ks.some(k => !sjShut.has(k)); ks.forEach(k => shut ? sjShut.add(k) : sjShut.delete(k)); shutSave(); renderTopics(sid); const n = $('#foldall'); if (n) refocus(n); });
-  V('[data-sjf]').forEach(b => b.onclick = () => { subjFil = b.dataset.sjf; renderTopics(sid); const n = document.querySelector(`#view [data-sjf="${subjFil}"]`); if (n) refocus(n); });
+  V('[data-fold]').forEach(b => b.onclick = () => { const k = b.dataset.fold, top = b.getBoundingClientRect().top; sjOpen[sid] = sjOpen[sid]===k ? '' : k; renderTopics(sid);
+    const n = [...V('[data-fold]')].find(x => x.dataset.fold===k); if (n){ window.scrollBy(0, n.getBoundingClientRect().top - top); refocus(n); } });   // the one above closes: the heading stays under the finger
   V('.ctrl button').forEach(b => b.onclick = () => { const id = b.closest('.ctrl').dataset.id, v = b.dataset.v; current = null; if (cs(id).st===v) unpark(id); else setRating(id, v); });   // a second tap takes it back
   V('.bquick button').forEach(b => b.onclick = () => { const id = b.closest('.bquick').dataset.id, v = +b.dataset.all; current = null; editPt = null; boardQuick.add(id); CARD[id].p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); });
   V('[data-study]').forEach(b => b.onclick = () => studyNow(b.dataset.study));
@@ -5639,7 +5669,7 @@ async function signOut(){
   if (DEMO){ location.href = '/'; return; }
   if (pendingSync && !confirm('Some changes haven’t reached the online copy yet. Sign out anyway and lose them?')) return;
   signingOut = true; stopTimer(); current = null;   // a session in progress stays online, to pick up after signing in again
-  try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); localStorage.removeItem('r9-shut'); localStorage.removeItem('r9-res'); } catch(e){}   // nothing left behind on a shared computer
+  try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); } catch(e){}   // nothing left behind on a shared computer
   if (liveChannel) sb.removeChannel(liveChannel);
   await Promise.race([remindOff(), new Promise(r => setTimeout(r, 3000))]);   // no reminders on a device nobody is signed in on
   await sb.auth.signOut().catch(() => {});
