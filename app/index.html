@@ -707,8 +707,6 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .resgrid{display:grid;grid-template-columns:1fr;gap:var(--s-row) var(--s-row);align-items:end}@media (min-width:640px){.resgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .resgrid label,.resgrid>div{display:grid;gap:4px;min-width:0}.resgrid select,.resgrid input{width:100%;box-sizing:border-box}.resform .seg{border-radius:var(--btn-r)}.resform .seg button{flex:1;padding:10px 12px;border-radius:var(--btn-r)}
 .resmarks{display:flex;align-items:center;gap:var(--s-close)}.resmarks input{width:4.6em;flex:none;text-align:center;padding-left:6px;padding-right:6px}.resmarks span{color:var(--muted);font-size:var(--t-small)}.resmarks b{font-variant-numeric:tabular-nums}
-.tgtchip{font-size:var(--t-small);font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk);margin-left:auto}
-.paph .tgt{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s-close)}.tgtsel{width:auto;min-width:76px;padding:4px 8px}
 .tline{margin:var(--s-close) 0 0}
 .pmarks{display:grid;gap:var(--s-close);background:var(--sunk);border-radius:var(--btn-r);padding:12px 14px}
 .icsrow{gap:var(--s-row);align-items:center;margin:var(--s-close) 0 var(--s-row)}.icsrow span.small{flex:1 1 260px}
@@ -1164,7 +1162,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root h1,:root h2,:root h3{font-weight:700}b,strong{font-weight:700}h1 b,h2 b,h3 b,.brand b,.brand span{font-weight:inherit}
 :root .mtsec h2,:root .obsech h2,:root .mdhead h3,:root .ob h2,:root .mcard h3{font-family:var(--f-body);font-weight:700}
 :root .wk-dd,:root .wk-dn{font-family:var(--f-display);font-weight:700;color:var(--ink);letter-spacing:-.01em}
-:root .wk-sub{font-size:var(--t-text)}:root .chip,:root .tgtchip,:root .mday .mc b{font-family:var(--f-body)}
+:root .wk-sub{font-size:var(--t-text)}:root .chip,:root .mday .mc b{font-family:var(--f-body)}
 :root .pct small{font-family:var(--f-body);font-weight:400}
 /* the finer points of the five sizes */
 :root .tline{margin-bottom:var(--s-row)}:root .tline:empty{margin:0}
@@ -1523,7 +1521,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center}
  :root .setgrid .setmenu{background:var(--surface);border-radius:var(--r);gap:0;padding:4px 16px}:root .setgrid .setmenu button{border-radius:0}:root .setgrid .setmenu button + button{border-top:1px solid var(--line)}
  .pctpair{width:100%;justify-content:space-between}:root .grid7{padding:12px 10px}:root .grid7 .minf{padding:10px 2px;gap:3px}}
 @media (min-width:641px) and (max-width:760px){:root .setgrid .setmenu{background:var(--surface);gap:0;padding:4px 16px}:root .setgrid .setmenu button{border-radius:0}:root .setgrid .setmenu button + button{border-top:1px solid var(--line)}}
-.setsec .papgrid{grid-template-columns:minmax(0,1fr)}.setsec .tgt select{width:auto;min-width:96px;padding-right:34px}
+.setsec .papgrid{grid-template-columns:minmax(0,1fr)}
 :root .gmembers li{justify-content:flex-start}
 /* Settings, Groups: the h2 of a panel keeps its place when a paragraph follows */
 #scaleset p{margin:0}
@@ -1543,8 +1541,8 @@ html{scroll-padding:84px 0 24px}@media (max-width:640px){html{scroll-padding:70p
 .tkbar i.out span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(calc(-50% + var(--dx,0px)));color:var(--muted)}.tkbar i.out span b{color:var(--ink)}.tkr > .low{margin-bottom:24px}
 #track .tkfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-row) var(--s-edge);grid-column:2/-1;margin-top:4px}#track .tkfoot .btn{flex:none}.tkaim{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;grid-column:2/-1}#track .tkaim .seg{margin:0}.tka,.tkaim{margin-top:6px}
 .tkby{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.tkby > button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700}.tkby > button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}.tkby > button svg{color:var(--muted);transition:transform .26s}.tkby > button[aria-expanded="true"] svg{transform:rotate(180deg)}@media (prefers-reduced-motion:reduce){.tkby > button svg{transition:none}}
-.tkby ul{list-style:none;margin:0;padding:6px 0 2px;display:grid;gap:12px}.tkby li{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:4px 18px;align-items:center;font-size:var(--t-small)}.tkby .nm{display:flex;gap:9px;align-items:center;line-height:1.25;min-width:0}.tkby .nm svg{flex:none}.tkby .t{color:var(--muted);white-space:nowrap}.tkby .t b{color:var(--ink)}.byb{display:flex;gap:3px;height:16px;min-width:0}.byb i{height:100%;border-radius:5px;min-width:4px;box-sizing:border-box}.tkby .f{background:color-mix(in srgb,var(--accent) 38%,var(--surface))}.tkby .m{background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--item)}#track .byk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:var(--t-small);color:var(--muted)}.byk i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}#track .tks{margin:0;min-width:0}#track ul.tks{padding-left:16px;display:grid;gap:6px}
-@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px}.tkr > .tkbar{grid-column:1/-1}.tkr > :is(b,.tkv),.tkr > :is(b,.tkv).low{margin:0}.tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > :is(b,.tkv).plan{grid-row:3;margin-top:12px}.tkr > .tkbar.plan{grid-row:4}.tkr > .tka{grid-row:5;margin-top:14px}.tkr > .tkaim{grid-row:6;grid-column:1/-1;margin:0}.tkr > .tkaim > span{flex-basis:100%}#track .tkr > .tkfoot{grid-row:7;grid-column:1/-1;margin-top:10px;flex-direction:column;align-items:stretch}#track .tkfoot .btn{align-self:flex-end}.tkr > .tkby{grid-row:8;margin-top:10px}.tkby li{grid-template-columns:minmax(0,1fr) auto}.tkby .byb{grid-column:1/-1;grid-row:2}}
+.tkby ul{list-style:none;margin:0;padding:6px 0 2px;display:grid;gap:12px}.tkby li{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:4px 18px;align-items:center;font-size:var(--t-small)}#track .byhd{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:18px;margin:8px 0 2px;font-size:var(--t-small);color:var(--muted)}.byhd b{white-space:nowrap}.tkby .goals li{grid-template-columns:150px minmax(0,1fr) 190px 150px}.tkby select{width:100%;min-height:36px;font-size:var(--t-small)!important;padding:4px 10px}.tkby .nm{display:flex;gap:9px;align-items:center;line-height:1.25;min-width:0}.tkby .nm svg{flex:none}.tkby .t{color:var(--muted);white-space:nowrap}.tkby .t b{color:var(--ink)}.byb{display:flex;gap:3px;height:16px;min-width:0}.byb i{height:100%;border-radius:5px;min-width:4px;box-sizing:border-box}.tkby .f{background:color-mix(in srgb,var(--accent) 38%,var(--surface))}.tkby .m{background:var(--sunk);box-shadow:inset 0 0 0 1.5px var(--item)}#track .byk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0;font-size:var(--t-small);color:var(--muted)}.byk i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}#track .tks{margin:0;min-width:0}#track ul.tks{padding-left:16px;display:grid;gap:6px}
+@media (max-width:640px){#track .tkh b{font-size:26px}.tkr{grid-template-columns:minmax(0,1fr) max-content;gap:6px 12px}.tkr > .tkbar{grid-column:1/-1}.tkr > :is(b,.tkv),.tkr > :is(b,.tkv).low{margin:0}.tkr > :is(b,.tkv).need{grid-row:1}.tkr > .tkbar.need{grid-row:2}.tkr > :is(b,.tkv).plan{grid-row:3;margin-top:12px}.tkr > .tkbar.plan{grid-row:4}.tkr > .tka{grid-row:5;margin-top:14px}.tkr > .tkaim{grid-row:6;grid-column:1/-1;margin:0}.tkr > .tkaim > span{flex-basis:100%}#track .tkr > .tkfoot{grid-row:7;grid-column:1/-1;margin-top:10px;flex-direction:column;align-items:stretch}#track .tkfoot .btn{align-self:flex-end}.tkr > .tkby{grid-row:8;margin-top:10px}.tkby li{grid-template-columns:minmax(0,1fr) auto}.tkby .byb{grid-column:1/-1;grid-row:2}#track .byhd{grid-template-columns:minmax(0,1fr) 140px;gap:12px}.byhd span{display:none}.tkby .goals li{grid-template-columns:minmax(0,1fr) 140px;gap:6px 12px}.tkby .goals .t{grid-row:3;grid-column:1/-1}.tkby .goals{gap:18px}}
 /* ---------- one card for every step of a session (31 Dec 2026) ----------
    Bar: step left, subject right. Then headline, section, note, content, footer. The points have one size, one place and one line each in all steps;
    rating only adds a column of colours on the right (--lvw), or a row of them underneath on a narrow card. */
@@ -1742,7 +1740,7 @@ function normalise(x){
   if (!x || typeof x!=='object') return f;
   const s = Object.assign(f, x);
   const xs = x.settings || {};
-  s.settings = Object.assign(defaultSettings(), xs);
+  s.settings = Object.assign(defaultSettings(), xs); delete s.settings.target;   // target grades are gone (2 Jan 2027): the target is a confidence, settings.aim and aimBy
   if (xs.unit !== 'min'){   // older saves counted sessions: convert to minutes (1 session = 45 min)
     if (xs.week){ s.settings.week = {}; Object.keys(xs.week).forEach(k => s.settings.week[k] = (+xs.week[k]||0)*45); }
     if (xs.mocks) s.settings.mocks = Object.assign({}, xs.mocks, {target:(+xs.mocks.target||0)*45});
@@ -1834,11 +1832,13 @@ const cs = id => { const x = S.cards[id] || baseState(CARD[id]); return x.st==='
    Under a lower goal, a topic that already reaches it isn't revised any more and gets at most 2 short refreshers; one that has just been revised
    and is OK gets 3 (2 when OK is the goal). Nothing is changed in the saved topics when the goal changes: it is worked out here. Only what was
    studied meanwhile is saved, marked with `was` (what the topic would be otherwise), so a higher goal later brings the full plan back. */
-const aim = () => { const a = +S.settings.aim; return a===1.5 || a===2 ? a : 0; };
+const aim = sid => { const b = sid && (S.settings.aimBy||{})[sid], a = +(b ? b.a : S.settings.aim); return a===1.5 || a===2 ? a : 0; };   // a subject can have its own goal: settings.aimBy = {sid: {a, on}}
+const aimDay = sid => ((S.settings.aimBy||{})[sid] || {}).on || S.settings.aimOn || todayStr();
+const aimAll = () => { const l = liveSubjects(todayStr()).map(x => aim(x.id) || 1); return {low: l.some(a => a > 1), same: l.every(a => a===l[0]) ? l[0] || 1 : 0}; };   // same: the one goal, 0 when they differ
 const aimSeen = new WeakMap();
 function aimed(id, x){
-  const A = aim(); if ((!A && !x.was) || x.lvl==null || (x.st!=='new' && x.st!=='learning' && x.st!=='review')) return x;
-  const on = S.settings.aimOn || todayStr(), c = CARD[id], ex = S.settings.exams[c.sid] || '2027-05-10', k = A + on + ex, m = aimSeen.get(x); if (m && m.k===k) return m.v;
+  const A = aim(CARD[id].sid); if ((!A && !x.was) || x.lvl==null || (x.st!=='new' && x.st!=='learning' && x.st!=='review')) return x;
+  const c = CARD[id], on = aimDay(c.sid), ex = S.settings.exams[c.sid] || '2027-05-10', k = A + on + ex, m = aimSeen.get(x); if (m && m.k===k) return m.v;
   let v = x;
   if (x.was && x.st==='review' && A < (x.at||2)){   // done under a lower goal than today's: back to what it would be
     const {was, lim, at, trk, left, ...o} = x;
@@ -1881,7 +1881,7 @@ function rateCard(id, r, type, today, lvl5){
   const c = CARD[id]; const old = cs(id); const s = Object.assign({}, old);
   s.n = (s.n||0)+1; s.last = today; s.lvl = lvl5!=null ? lvl5 : r; s.lr = 1;
   const wasReview = old.st==='review' && (type==='review' || type==='quick');
-  const L5 = lvl5!=null ? lvl5 : r, A = aim();
+  const L5 = lvl5!=null ? lvl5 : r, A = aim(c.sid);
   const lite = A && r!==3 && (wasReview ? old.trk && old.was && L5 <= Math.max(A, 1.5) : r===2);   // the lower goal's short track: see aimed()
   if (!lite && (r!==1 || !wasReview)) { delete s.trk; delete s.left; }
   if (!lite){ delete s.was; delete s.lim; delete s.at; }
@@ -2031,10 +2031,9 @@ function pickNext(mode){
     const lastWasRelearn = lastLearn && lastLearn.relearn;
     lpool = lastWasRelearn ? fresh_ : relearn;
   }
-  // subject balance: target share by outstanding weakness (x exam urgency) vs recent learn share
+  // subject balance: target share by outstanding weakness (x exam urgency). Topics that reach the subject's target confidence aren't in the pool; the weak ones count in full, whatever the target vs recent learn share
   const W = {}; lpool.forEach(c => { W[c.sid] = (W[c.sid]||0) + (st(c).st==='unrated' ? 1.5 : (st(c).lvl||2)) + (st(c).st==='learning'?1:0); });
   live.forEach(s => { if (W[s.id]){ const dte = diff(today, S.settings.exams[s.id]||'2027-06-30'); W[s.id] *= 1 + Math.max(0, 28-dte)/14;
-    W[s.id] *= targetFactor(s.id);                                         // furthest below the target grade: more time
     if (RI[s.id]) W[s.id] *= 3 + (RUNIN - RI[s.id].days)/2; } });           // a paper within 10 days: most of the time
   const tot = Object.values(W).reduce((a,b)=>a+b,0);
   const recent = S.log.filter(l => l.t==='learn').slice(-12);
@@ -2906,7 +2905,7 @@ function tile(title, sub, st){
    rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. Playing through
    takes a moment, so it runs after the page is drawn and is remembered until something changes. */
 let trackMemo = {k:'', v:null}, trackT = null;
-const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.leave, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, aim(), aim() ? s.aimOn : '', S.log.length]);
+const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.leave, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, s.aim || 1, s.aimBy || '', s.aimOn || '', S.log.length]);
   let h = 0; for (let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };
 const trackCards = () => liveSubjects(todayStr()).flatMap(x => x.cards).filter(c => !['off', 'later'].includes(cs(c.id).st));
 /* more: extra minutes on every study day. mult: the share of the planned time that really gets done; small shares are saved up into proper sessions,
@@ -2925,7 +2924,7 @@ function playOut(end, more, mult){
       .forEach(([d, l]) => { let t = Math.max(0, dayInfo(d).target - (d===today ? planDoneOn(d) : 0)); time += t;
         l.forEach(x => { const m = x.mins || 45, k = Math.min(m, Math.max(0, t)), sid = x.sid || (CARD[(x.cards || [])[0]] || {}).sid; if (x.fill) free += k; else use[sid] = (use[sid]||0) + k; t -= m; if (x.type!=='paper') x.cards.forEach(id => seen.add(id)); }); if (t >= 30) free += t; });
     const left = trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id));
-    left.forEach(c => { const m = cs(c.id).st==='unrated' ? 45 : learnMin(c.id); const q = (aim()===2 ? 12 : aim() ? 18 : 25) + (m===45 ? 56 : m + 7); more_ += q; miss[c.sid] = (miss[c.sid]||0) + q; out[c.sid] = (out[c.sid]||0) + 1; });   // the session, a second one for some, about 25 min of refreshers (as in pace())
+    left.forEach(c => { const m = cs(c.id).st==='unrated' ? 45 : learnMin(c.id); const g = aim(c.sid), q = (g===2 ? 12 : g ? 18 : 25) + (m===45 ? 56 : m + 7); more_ += q; miss[c.sid] = (miss[c.sid]||0) + q; out[c.sid] = (out[c.sid]||0) + 1; });   // the session, a second one for some, about 25 min of refreshers (as in pace())
     // by subject, in whole hours that add up to the total (the short ends of days are shared out)
     const need = Math.round((time - free + more_)/60), fit = Math.min(need, Math.round((time - free)/60)), ids = CURRICULUM.map(x => x.id).filter(i => use[i] || miss[i]);
     const split = (o, tot) => { const sum = ids.reduce((a, i) => a + (o[i]||0), 0); let rest = tot; const q = ids.map(i => { const e = sum ? (o[i]||0)*tot/sum : 0, f = Math.floor(e); rest -= f; return [i, f, e - f]; }); q.slice().sort((a, b) => b[2] - a[2]).slice(0, sum ? rest : 0).forEach(z => z[1]++); return Object.fromEntries(q); }, F = split(use, fit), M = split(miss, need - fit);
@@ -2938,7 +2937,7 @@ const s_leave = () => !!(S.settings.leave && S.settings.leave.from);
 function trackHTML(){
   if (!liveSubjects(todayStr()).length) return '';
   const p = pace(), cards = trackCards(), un = cards.filter(c => cs(c.id).st==='unrated').length;
-  const top = `<section class="panel" id="track"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2></div>`;
+  const top = `<section class="panel" id="track" data-k="${trackMemo.k===trackKey() && trackMemo.v ? trackMemo.k : ''}"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2></div>`;
   if (!cards.length || un > cards.length/2) return `${top}<p class="tkh"><b>Too early to say</b></p><p class="tks">${cards.length ? `${un} of your ${nTopics(cards.length)} aren’t rated yet. Once you’ve rated half of them, this shows whether your study time is enough.` : 'This fills in once you’ve rated some topics.'}</p></section>`;
   const k = trackKey(), v = trackMemo.k===k ? trackMemo.v : null;
   if (!v || v.more===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackWork(k), 60); }
@@ -2958,40 +2957,49 @@ function trackHTML(){
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
     ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
-  const A = aim() || 1, low = A > 1, fits = v && !v.left, pick = v && (v.left || low);
-  if (fits && low && v.up) foot.unshift(`There’s time for <b>${AIMS.find(a => a[0]===v.up)[1]}</b> too, if you want to aim higher.`);
-  if (A===2 && liveSubjects(todayStr()).some(x => gradeNum(x.id, targetOf(x.id)) >= 8)) foot.unshift('If you’re after an 8 or 9, <b>Strong</b> is the better goal.');
+  const {low, same:A} = aimAll(), fits = v && !v.left, pick = v && (v.left || low);
+  if (fits && low && A && v.up) foot.unshift(`There’s time for <b>${AIMS.find(a => a[0]===v.up)[1]}</b> too, if you want to aim higher.`);
   const pts = [...say, ...foot].filter(Boolean);
-  if (fits && low && v.up===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackUp(k), 60); }
+  if (fits && low && A && v.up===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackUp(k), 60); }
   return `${top}<p class="tkh" role="status">${head}</p>
     <div class="tkr">${v ? bar('You need', need, 'need', 'still needed') : ''}${bar('You’ve planned', cap, 'plan', 'still planned')}
-      ${pick ? `<b id="aimlab" class="tka">Aim for</b><div class="tkaim"><div class="seg" role="group" aria-labelledby="aimlab">${AIMS.map(([n, l]) => `<button type="button" data-aim="${n}" class="${A===n ? 'on' : ''}" aria-pressed="${A===n}">${l}</button>`).join('')}</div><span class="small muted">${AIMS.find(a => a[0]===A)[2]}</span></div>` : ''}
+      ${pick ? `<b id="aimlab" class="tka">Target</b><div class="tkaim"><div class="seg" role="group" aria-labelledby="aimlab">${AIMS.map(([n, l]) => `<button type="button" data-aim="${n}" class="${A===n ? 'on' : ''}" aria-pressed="${A===n}">${l}</button>`).join('')}</div><span class="small muted">${A ? AIMS.find(a => a[0]===A)[2] : 'Different targets for your subjects, see below.'}</span></div>` : ''}
       <div class="tkfoot">${pts.length > 1 ? `<ul class="tks">${pts.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p class="tks">${pts[0]}</p>`}${pick ? '<button type="button" class="btn" data-setto="times">Change study times</button>' : ''}</div>${byHTML(v)}</div></section>`;
 }
 /* the hours by subject: closed until tapped, remembered on this device. Time isn't planned per subject, so it's what fits and what doesn't */
 let byOpen = false; try { byOpen = localStorage.getItem('r9-by') === '1'; } catch(e){}
+let byOrder = [];   // the order stays while goals are tried out
 function byHTML(v){
-  if (!v || !v.by || v.by.length < 2) return ''; const l = v.by.slice().sort((a, b) => b.n - a.n || (b.fit + b.miss) - (a.fit + a.miss)), mx = Math.max(1, ...l.map(x => x.fit + x.miss));
-  return `<div class="tkby"><button type="button" id="bybtn" aria-expanded="${byOpen}" aria-controls="bylist"><span>Hours still needed by subject</span><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button>
-      <div id="bylist" ${byOpen ? '' : 'hidden'}><ul>${l.map(x => `<li><span class="nm">${icon(x.sid, 17)}<b>${esc(SUBJ[x.sid].name)}</b></span><span class="byb" aria-hidden="true">${x.fit ? `<i class="f" style="width:${(100*x.fit/mx).toFixed(1)}%"></i>` : ''}${x.miss ? `<i class="m" style="width:${(100*x.miss/mx).toFixed(1)}%"></i>` : ''}</span><span class="t"><b>${x.fit + x.miss}h</b> · ${x.n ? `${nTopics(x.n)} ${x.n===1 ? 'doesn’t' : 'don’t'} fit` : 'all fits'}</span></li>`).join('')}</ul>${v.left ? '<p class="byk"><span><i class="f"></i>fits into your plan</span><span><i class="m"></i>doesn’t fit yet</span></p>' : ''}</div></div>`; }
+  if (!v || !v.by || v.by.length < 2) return ''; if (byOrder.length !== v.by.length || !v.by.every(x => byOrder.includes(x.sid))) byOrder = v.by.slice().sort((a, b) => b.n - a.n || (b.fit + b.miss) - (a.fit + a.miss)).map(x => x.sid);
+  const l = v.by.slice().sort((a, b) => byOrder.indexOf(a.sid) - byOrder.indexOf(b.sid)), mx = Math.max(1, ...l.map(x => x.fit + x.miss));
+  return `<div class="tkby"><button type="button" id="bybtn" aria-expanded="${byOpen}" aria-controls="bylist"><span>Hours and target by subject</span><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button>
+      <div id="bylist" ${byOpen ? '' : 'hidden'}><p class="byhd" aria-hidden="true"><span></span><b>Hours still needed</b><b>Target confidence</b></p><ul class="goals">${l.map(x => `<li data-s="${x.sid}"><span class="nm">${icon(x.sid, 17)}<b>${esc(SUBJ[x.sid].name)}</b></span><span class="byb" aria-hidden="true">${x.fit ? `<i class="f" style="width:${(100*x.fit/mx).toFixed(1)}%"></i>` : ''}${x.miss ? `<i class="m" style="width:${(100*x.miss/mx).toFixed(1)}%"></i>` : ''}</span><span class="t"><b>${x.fit + x.miss}h</b> · ${x.n ? `${nTopics(x.n)} ${x.n===1 ? 'doesn’t' : 'don’t'} fit` : 'all fits'}</span><select data-aimby="${x.sid}" aria-label="Target confidence in ${esc(SUBJ[x.sid].name)}">${AIMS.map(([n, q]) => `<option value="${n}" ${(aim(x.sid) || 1)===n ? 'selected' : ''}>${q}</option>`).join('')}</select></li>`).join('')}</ul>${v.left ? '<p class="byk"><span><i class="f"></i>fits into your plan</span><span><i class="m"></i>doesn’t fit yet</span></p>' : ''}</div></div>`; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#bybtn'); if (!b) return; const q = document.getElementById('bylist'); byOpen = b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded', byOpen); try { localStorage.setItem('r9-by', byOpen ? '1' : '0'); } catch(e){}
   q.getAnimations && q.getAnimations().forEach(a => a.cancel()); q.hidden = false; if (calm() || !q.animate){ q.hidden = !byOpen; return; } const h = q.offsetHeight + 'px', A = {height:'0px', opacity:0}, B = {height:h, opacity:1}; q.style.overflow = 'hidden';
   q.animate(byOpen ? [A, B] : [B, A], {duration:260, easing:'cubic-bezier(.3,.7,.2,1)'}).onfinish = () => { q.style.overflow = ''; q.hidden = !byOpen; }; });
 const AIMS = [[1, 'Very strong', 'Every topic gets revised, then up to 5 refreshers.'], [1.5, 'Strong', 'Topics you know well only get short refreshers.'], [2, 'OK', 'Only weak topics get revised, the rest get short refreshers.']];
 function trackUp(k){   // under a lower goal that fits: would the next higher one fit too?
-  if (!document.getElementById('track') || trackKey()!==k || trackMemo.k!==k) return; const A = aim(), up = A===2 ? 1.5 : 1, end = pace().end, s = S.settings; let v = null;
-  try { s.aim = up; v = playOut(end, 0, 1); } finally { s.aim = A; }
-  trackMemo = {k, v: {...trackMemo.v, up: v.left ? 0 : up}}; const el = document.getElementById('track'); if (el && !v.left) { el.outerHTML = trackHTML(); trackFit(); }
+  if (!document.getElementById('track') || trackKey()!==k || trackMemo.k!==k) return; const A = aimAll().same, up = A===2 ? 1.5 : 1, end = pace().end, s = S.settings, by = s.aimBy, a0 = s.aim; if (!A) return; let v = null;
+  try { s.aim = up; s.aimBy = {}; v = playOut(end, 0, 1); } finally { s.aim = a0; s.aimBy = by; }
+  trackMemo = {k, v: {...trackMemo.v, up: v.left ? 0 : up}}; if (!v.left) trackPut(k);
 }
 /* a tap on a goal: the whole plan follows, and the bars move to the new hours */
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#track [data-aim]'); if (!b) return; const a = +b.dataset.aim, T = document.getElementById('track'); if (a===(aim() || 1) || T.getAttribute('aria-busy')) return;
-  T.setAttribute('aria-busy', 'true'); T.querySelectorAll('[data-aim]').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); });
-  setTimeout(() => { const was = {}; document.querySelectorAll('#track .tkbar').forEach((q, n) => q.querySelectorAll('i').forEach(i => was[n + i.className[0]] = i.style.flexGrow));
-    clearTimeout(trackT); S.settings.aim = a; S.settings.aimOn = todayStr(); if (!timerOpen()) current = null; frozen = null;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#track [data-aim]'); if (!b) return; const a = +b.dataset.aim, T = document.getElementById('track'); if (a===aimAll().same || T.getAttribute('aria-busy')) return;
+  T.querySelectorAll('[data-aim]').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); });
+  aimMove(s => { s.aim = a; s.aimOn = todayStr(); s.aimBy = {}; }, `[data-aim="${a}"]`); });
+document.addEventListener('change', e => { const q = e.target.closest && e.target.closest('#track [data-aimby]'); if (!q) return; const sid = q.dataset.aimby;   // one subject's own goal
+  aimMove(s => { s.aimBy = Object.assign({}, s.aimBy, {[sid]: {a: +q.value, on: todayStr()}}); const A = aimAll().same; if (A){ s.aim = A; s.aimOn = s.aimOn && A===+q.value && Object.keys(s.aimBy).length===1 ? s.aimOn : todayStr(); s.aimBy = {}; } }, `[data-aimby="${sid}"]`); });
+function aimMove(set, back){
+  const T = document.getElementById('track'); T.setAttribute('aria-busy', 'true');
+  setTimeout(() => { const was = {}; document.querySelectorAll('#track .tkbar').forEach((q, n) => q.querySelectorAll('i').forEach(i => was[n + i.className[0]] = i.style.flexGrow)); const wb = {}; document.querySelectorAll('#track .tkby li').forEach(l => l.querySelectorAll('.byb i').forEach(i => wb[l.dataset.s + i.className] = i.style.width));
+    clearTimeout(trackT); set(S.settings); if (!timerOpen()) current = null; frozen = null;
     const v = {...played(pace().end, 0, 1, true)}; if (!v.left) v.more = 0; trackMemo = {k: trackKey(), v}; const y = window.scrollY; save(true); render(); window.scrollTo(0, y);
-    const n = document.querySelector(`#track [data-aim="${a}"]`); if (n) refocus(n);
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) document.querySelectorAll('#track .tkbar').forEach((q, j) => q.querySelectorAll('i').forEach(i => { const to = i.style.flexGrow, from = was[j + i.className[0]] || '0.01'; if (from !== to && i.animate) i.animate([{flexGrow:from}, {flexGrow:to}], {duration:550, easing:'cubic-bezier(.2,.7,.3,1)'}); }));
-  }, 30); });
+    const n = document.querySelector('#track ' + back); if (n) refocus(n);
+    if (calm()) return; const o = {duration:550, easing:'cubic-bezier(.2,.7,.3,1)'};
+    document.querySelectorAll('#track .tkbar').forEach((q, j) => q.querySelectorAll('i').forEach(i => { const to = i.style.flexGrow, from = was[j + i.className[0]] || '0.01'; if (from !== to && i.animate) i.animate([{flexGrow:from}, {flexGrow:to}], o); }));
+    document.querySelectorAll('#track .tkby li').forEach(l => l.querySelectorAll('.byb i').forEach(i => { const from = wb[l.dataset.s + i.className] || '0%'; if (from !== i.style.width && i.animate) i.animate([{width:from}, {width:i.style.width}], o); }));
+  }, 30);
+}
 /* Names and hours sit inside the sections of the bars. One that's too narrow gets its name below, centred, without touching the next name or leaving the card. */
 function trackFit(){
   const T = document.querySelector('#track .tkr'); if (!T) return; const B = T.getBoundingClientRect();
@@ -3004,9 +3012,13 @@ function trackFit(){
     row.forEach(x => x && x.classList.toggle('low', out.length > 0)); });
 }
 window.addEventListener('resize', trackFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(trackFit);
+function trackPut(k){   // the same answer with more to say: only the sentences change, so a menu that is open stays open and the focus stays
+  const el = document.getElementById('track'); if (!el) return; const t = document.createElement('template'); t.innerHTML = trackHTML(); const n = t.content.firstElementChild, a = el.querySelector('.tks'), b = n.querySelector('.tks');
+  if (el.dataset.k===k && a && b){ a.replaceWith(b); return; } el.replaceWith(n); trackFit();
+}
 function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
   if (!document.getElementById('track') || trackKey()!==k) return;
-  const show = v => { trackMemo = {k, v}; const el = document.getElementById('track'); if (el) el.outerHTML = trackHTML(); trackFit(); clearTimeout(trackT); }, end = pace().end;
+  const show = v => { trackMemo = {k, v}; trackPut(k); clearTimeout(trackT); }, end = pace().end;
   let v = trackMemo.k===k ? trackMemo.v : null;
   if (!v){ v = {...played(end, 0, 1, true)}; if (!v.left) v.more = 0; show(v); if (!v.left) return; }
   const next = (m, best) => { if (!document.getElementById('track') || trackKey()!==k) return; const ok = !played(end, m, 1, true).left;   // 60, then 30, then 15 or 45
@@ -3516,7 +3528,7 @@ function render(){
   if (el) refocus(el);
 }
 /* What's new: the same text as the page on the website (src/pages/whats-new.html, put in by tools/build.py), one card per period */
-const WHATSNEW = [["January 2027", "<li><b>Short of time?</b> \"Am I on track?\" in Stats now lets you aim for strong or OK instead of very strong. Your whole plan follows, and you can change it back at any time. You can also see how many hours each subject still needs.</li><li>New tab: <b>Subjects</b>. Tap a subject for all its topics. Every topic shows its past ratings, when it comes back, your to-dos and your journal. You can add and tick off to-dos there too. Stats is still where it was.</li><li><b>Results</b> in Stats are easier to read, with one box per subject.</li><li>While you study and rate, <b>everything around your session goes dark</b>. The light comes back when you pause or save. If you don't like it, switch it off in Settings under \"During a session\".</li><li>When you add a subject, you pick your exam board straight away. The subject moves up to your list once you have.</li><li>Something not working? <b>Report a problem</b> at the bottom of the app goes straight to us, and we reply by email.</li><li><b>What my groups see</b> in Groups now shows, line by line, what your friends can see about you. You choose what to show.</li><li>What's new opens inside the app when you're signed in.</li>"], ["28 to 31 December 2026", "<li><b>Am I on track?</b> on Stats now compares the hours you need with the hours you've planned, and shows how many you have spare or how many you're short.</li><li>If your school gives you <b>study leave</b>, add the dates and your hours in Settings. Your plan and \"Am I on track?\" then count that time.</li><li>You can pick your <b>set texts and options</b> in English Literature, History, Religious Studies, Geography, Design and Technology, Latin and Classical Greek. Your plan then only has what you take.</li><li>Your plan moves out of the way while you study and comes back when you've saved. To keep it on screen, switch on \"Keep my plan in view\" in Settings.</li><li>When a friend from your study group is studying, you can see it at the top of the page and join in.</li><li>You can revise <b>several topics in one session</b>, for example to test yourself on a whole section.</li><li><b>Practise with AI</b> writes a prompt for the topic you're on. You copy it into an AI you already use.</li><li>On phones, \"Look at tomorrow\" now opens on tomorrow, and every page starts at the top.</li>"], ["21 to 23 December 2026", "<li>The days ahead have their own page, <b>Calendar</b>.</li><li>Study lists everything planned for today. You can start any of it straight away, move a topic out of today or mute it for a while.</li><li>If you have time left, <b>Add topic</b> puts another topic into today.</li><li>You can add Road to 9 to your phone's home screen and switch on <b>one reminder a day</b>. It's off unless you want it.</li>"], ["1 to 20 December 2026", "<li>Rating a topic for the first time takes one tap. You rate its separate points after your first session on it.</li><li>Closed the tab in the middle of a session? It's still there when you come back, on any device.</li><li>You can set a <b>target grade</b> for each subject and add results from mocks and practice papers. Your plan takes both into account.</li><li>Your exam and mock dates can go into your phone's calendar.</li><li>The day before an exam, Study shows a short checklist of what to pack.</li>"], ["November 2026", "<li>The first invited students start using Road to 9.</li><li><b>Study groups</b>: join your friends with a code and choose what they can see.</li>"]]; let newFrom = false;
+const WHATSNEW = [["January 2027", "<li>New: a <b>target confidence</b> for each subject. In Stats, under \"Am I on track?\", open \"Hours and target by subject\". You see how many hours each subject still needs, and you choose very strong, strong or OK. Your whole plan follows. Short of time? One tap sets the same target for all subjects.</li><li>Target grades are gone. Confidence is something you can rate and we can measure, a grade isn't. The results you've added are still there.</li><li>New tab: <b>Subjects</b>. Tap a subject for all its topics. Every topic shows its past ratings, when it comes back, your to-dos and your journal. You can add and tick off to-dos there too. Stats is still where it was.</li><li><b>Results</b> in Stats are easier to read, with one box per subject.</li><li>While you study and rate, <b>everything around your session goes dark</b>. The light comes back when you pause or save. If you don't like it, switch it off in Settings under \"During a session\".</li><li>When you add a subject, you pick your exam board straight away. The subject moves up to your list once you have.</li><li>Something not working? <b>Report a problem</b> at the bottom of the app goes straight to us, and we reply by email.</li><li><b>What my groups see</b> in Groups now shows, line by line, what your friends can see about you. You choose what to show.</li><li>What's new opens inside the app when you're signed in.</li>"], ["28 to 31 December 2026", "<li><b>Am I on track?</b> on Stats now compares the hours you need with the hours you've planned, and shows how many you have spare or how many you're short.</li><li>If your school gives you <b>study leave</b>, add the dates and your hours in Settings. Your plan and \"Am I on track?\" then count that time.</li><li>You can pick your <b>set texts and options</b> in English Literature, History, Religious Studies, Geography, Design and Technology, Latin and Classical Greek. Your plan then only has what you take.</li><li>Your plan moves out of the way while you study and comes back when you've saved. To keep it on screen, switch on \"Keep my plan in view\" in Settings.</li><li>When a friend from your study group is studying, you can see it at the top of the page and join in.</li><li>You can revise <b>several topics in one session</b>, for example to test yourself on a whole section.</li><li><b>Practise with AI</b> writes a prompt for the topic you're on. You copy it into an AI you already use.</li><li>On phones, \"Look at tomorrow\" now opens on tomorrow, and every page starts at the top.</li>"], ["21 to 23 December 2026", "<li>The days ahead have their own page, <b>Calendar</b>.</li><li>Study lists everything planned for today. You can start any of it straight away, move a topic out of today or mute it for a while.</li><li>If you have time left, <b>Add topic</b> puts another topic into today.</li><li>You can add Road to 9 to your phone's home screen and switch on <b>one reminder a day</b>. It's off unless you want it.</li>"], ["1 to 20 December 2026", "<li>Rating a topic for the first time takes one tap. You rate its separate points after your first session on it.</li><li>Closed the tab in the middle of a session? It's still there when you come back, on any device.</li><li>You can add <b>results</b> from mocks and practice papers.</li><li>Your exam and mock dates can go into your phone's calendar.</li><li>The day before an exam, Study shows a short checklist of what to pack.</li>"], ["November 2026", "<li>The first invited students start using Road to 9.</li><li><b>Study groups</b>: join your friends with a code and choose what they can see.</li>"]]; let newFrom = false;
 function renderNew(){
   $('#view').innerHTML = `<div class="wnew"><div class="row wnhead"><h2>What’s new</h2><button class="btn small ghost" id="wnback">Back</button></div>
     ${WHATSNEW.map(([h, l]) => `<section class="panel"><h2>${h}</h2><ul>${l}</ul></section>`).join('')}
@@ -3698,7 +3710,6 @@ function whyHTML(){
   else if (r && (!r.ids || r.ids.has(id))) a = `Your ${sub} exam is ${r.days===1 ? 'tomorrow' : `in ${r.days} days`}.`;
   else if (x.st==='review'){ a = x.due <= t ? 'Due for a refresher.' : `A refresher, planned for ${esc(fmtShort(x.due))}.`; b = seen; }
   else if (x.st==='learning'){ a = 'Another go.'; b = x.lvl!=null ? ` You rated it ${LVNAME[snap(x.lvl)]} last time.` : seen; }
-  else if (targetFactor(c.sid) > 1){ a = `${sub} gets more time.`; b = ' Your last result was below your target grade.'; }
   else if (x.lvl >= 2.5) a = `One of your weakest topics in ${sub}.`;
   else { a = 'New in your plan.'; b = x.lvl!=null ? ` You rated it ${LVNAME[snap(x.lvl)]} at the start.` : ''; }
   return `<p class="why">${INFOSVG}<span><b>${a}</b>${b}</span></p>`;
@@ -4335,35 +4346,6 @@ function parkedPanel(){
     <div class="parklist">${bySubj.map(g => `<details><summary>${icon(g.sb.id,15)}${esc(g.sb.name)} · ${g.cs.length}</summary><div class="row">${g.cs.map(c => `<button class="btn small" data-taught="${c.id}">${esc(c.n)}</button>`).join('')}</div></details>`).join('')}</div>
     <div class="row"><button class="btn small ghost" id="parklater">Not yet, ask again in 2 weeks</button></div></section>`;
 }
-/* ---------- target grades ----------
-   A target per subject (9 to 1; A to E for the FSMQ). Subjects furthest below their target get more of the revise time:
-   the gap is the target minus the latest grade in Results. With no result yet, a higher target counts a little more. */
-const FSMQ = sid => /FSMQ/.test((SUBJ[sid]||{}).board||'');
-const gradeScale = sid => FSMQ(sid) ? ['A','B','C','D','E'] : ['9','8','7','6','5','4','3','2','1'];
-const LETTER = {A:9, B:7.5, C:6, D:5, E:4};
-function gradeNum(sid, g){ g = String(g||'').trim().toUpperCase(); if (!g) return null;
-  if (FSMQ(sid) && LETTER[g[0]] != null) return LETTER[g[0]];
-  const m = g.match(/\d+(\.\d+)?/); if (!m) return null; const v = +m[0]; return v >= 1 && v <= 9 ? v : null; }
-const targetOf = sid => ((S.settings.target||{})[sid]) || '';
-const latestGrade = sid => Object.values(S.res||{}).filter(r => r.sid===sid && gradeNum(sid, r.g)!=null).sort((a,b) => a.d < b.d ? 1 : -1)[0] || null;
-function targetFactor(sid){
-  const t = gradeNum(sid, targetOf(sid)); if (t==null) return 1;
-  const r = latestGrade(sid);
-  if (!r) return Math.max(0.7, Math.min(1.4, 1 + 0.1*(t - 6)));
-  return Math.max(0.5, Math.min(2.25, 1 + 0.25*(t - gradeNum(sid, r.g))));
-}
-const targetSel = sid => `<select class="tgtsel" data-target="${sid}" aria-label="Target grade for ${esc(SUBJ[sid].name)}"><option value="">None</option>${gradeScale(sid).map(g => `<option ${targetOf(sid)===g ? 'selected' : ''}>${g}</option>`).join('')}</select>`;
-function targetLine(sid){
-  const t = targetOf(sid), r = latestGrade(sid); if (!t || !r) return '';
-  const gap = gradeNum(sid, t) - gradeNum(sid, r.g);
-  return `Latest grade ${esc(r.g)} (${r.k==='exam' ? 'exam' : r.k==='practice' ? 'practice paper' : 'mock'}, ${esc(fmtShort(r.d))}). ${gap > 0 ? 'Below your target, so it gets more time.' : gap < 0 ? 'Above your target, so it gets a bit less time.' : 'On target.'}`;
-}
-document.addEventListener('change', e => { const t = e.target.closest && e.target.closest('[data-target]'); if (!t) return;
-  const o = Object.assign({}, S.settings.target); if (t.value) o[t.dataset.target] = t.value; else delete o[t.dataset.target];
-  S.settings.target = o; if (!timerOpen()) current = null;
-  document.querySelectorAll(`[data-target="${t.dataset.target}"]`).forEach(x => { if (x !== t) x.value = t.value; });
-  save(true); });
-
 /* ---------- the final run-in ----------
    In the last 10 days before an exam paper, that subject gets most of the revise time, and if the paper's topics can be told
    apart (sections named "Paper 1 …", "Component 2 …", "Prose literature …") those come first, refreshers included. */
@@ -4560,8 +4542,8 @@ function resultsHTML(){
   const ed = resEdit && resDraft, add = ed ? '' : '<button type="button" class="btn small" id="r_new">Add a result</button>';
   const boxes = CURRICULUM.map(sb => [sb, of(sb.id)]).filter(x => x[1].length), cols = [[], []], h = [0, 0];   // two columns on computers: the next box goes where there is more room
   boxes.forEach(([sb, l], i) => { const k = h[1] < h[0] ? 1 : 0; h[k] += 75 + l.reduce((a, r) => a + 66 + Math.ceil((r.note||'').length / 62)*24 + Math.ceil((r.lost||[]).filter(id => CARD[id]).reduce((n, id) => n + CARD[id].n.length + 2, 0) / 75)*22, 0);
-    cols[k].push(`<section class="rbox" style="order:${i}"><div class="rhd"><h3>${icon(sb.id,18)}<a href="#study-${sb.id}">${esc(sb.name)}</a></h3>${targetOf(sb.id) ? `<span>Target <b>${esc(targetOf(sb.id))}</b></span>` : ''}</div><ul>${l.map(resRow).join('')}</ul></section>`); });
-  return `<section class="panel results" id="results"><div class="sphead"><h2>Results${tipHTML('What goes here?', '<p>Your marks and grades from mocks, past papers you do at home and the real exams, with a note on how it went. Only you can see them; they are never shared with your groups.</p><p>Tick the topics that cost you marks and they move to weak, so the planner brings them back soon. Your latest grade is compared with your target grade, and the subjects furthest below target get more time.</p>')}</h2>${add}</div>
+    cols[k].push(`<section class="rbox" style="order:${i}"><div class="rhd"><h3>${icon(sb.id,18)}<a href="#study-${sb.id}">${esc(sb.name)}</a></h3></div><ul>${l.map(resRow).join('')}</ul></section>`); });
+  return `<section class="panel results" id="results"><div class="sphead"><h2>Results${tipHTML('What goes here?', '<p>Your marks and grades from mocks, past papers you do at home and the real exams, with a note on how it went. Only you can see them; they are never shared with your groups.</p><p>Tick the topics that cost you marks and they move to weak, so the planner brings them back soon.</p>')}</h2>${add}</div>
     ${ed ? resFormHTML(resDraft) : ''}
     ${boxes.length ? `<div class="rgrid${cols[1].length ? '' : ' one'}">${cols.filter(c => c.length).map(c => `<div class="rcol">${c.join('')}</div>`).join('')}</div>`
       : ed ? '' : '<p class="small muted" style="margin:0">No results yet. Add your mock marks as they come back, and past papers you mark at home.</p>'}
@@ -5192,7 +5174,6 @@ function renderBoard(sid){
       <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div>
       <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Revision done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w,'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id]||0,'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div><button type="button" class="btn" id="openall">${allOpen ? 'Close all' : 'Open all'}</button></div>
 </div>
-      ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}
       ${stackHTML(ptCounts(s.cards))}
       ${booksHTML(s, false, true)}
       <div class="board" data-sid="${s.id}" style="--codew:${Math.max(47, Math.ceil(Math.max(0, ...s.cards.flatMap(c => c.p.map(q => String(q.c||'').length))) * 8) + 4)}px">${(() => { const n = Math.min(bcols(), secs.length), cols = Array.from({length:n}, () => ({n:0, h:''}));   // each section goes under the shortest column so far
@@ -5354,7 +5335,7 @@ function routineSettingsHTML(s){ return `
 let planListeners = null;   // Settings autosave listeners on #view (see renderPlan)
 /* Settings in six sections with a menu (30 Dec 2026). All of them are always in the page, because they are saved together; one at a time shows.
    On a phone the menu is a page of its own and each section has a way back. setSec: the open one, null = the menu (on wider screens: the first). */
-const SETSECS = [['subjects', 'Subjects'], ['times', 'Study times'], ['exams', 'Exams and grades'], ['look', 'Personalisation'], ['remind', 'Reminders'], ['account', 'Account and data']];
+const SETSECS = [['subjects', 'Subjects'], ['times', 'Study times'], ['exams', 'Exams and mocks'], ['look', 'Personalisation'], ['remind', 'Reminders'], ['account', 'Account and data']];
 let setSec = null;
 function setSum(k){   // the line under each name on a phone: what's set now
   const s = S.settings, wk = Object.values(s.week || {}).reduce((a, b) => a + (+b || 0), 0), t = todayStr(), n = s.subjects.length;
@@ -5393,10 +5374,10 @@ function renderPlan(){
       <p class="small muted">Study leave is when you stop going to school and revise at home for your exams. Leave it empty if your school doesn’t have it. With no end date it runs to your last exam.</p>
       <div class="prow"><input value="Study leave" disabled aria-label="Name"><input id="lf" type="date" value="${s.leave.from}" aria-label="Study leave from"><input id="lt" type="date" value="${s.leave.to}" aria-label="Study leave to"><label class="minf"><input id="ln" type="number" min="0" max="600" step="15" value="${s.leave.target}" aria-label="Minutes per day during study leave"><i>min</i></label><span></span></div>
       </section>`)}
-    ${sec('exams', `    <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams, mocks and target grades</h2><span class="small muted">Leave a date empty until you know it</span></div>
+    ${sec('exams', `    <section class="panel" id="papers"><div class="row" style="justify-content:space-between;align-items:flex-end"><h2>Exams and mocks</h2><span class="small muted">Leave a date empty until you know it</span></div>
       <div class="row icsrow"><button class="btn small" data-ics="exams">Add exam dates to my calendar</button><span class="small muted">A calendar file with every mock and exam below, and results day. Your phone or computer asks where to add them.</span></div>
       
-      <div class="papgrid">${CURRICULUM.map(x => `<div class="papsub" data-sid="${x.id}"><div class="paph">${icon(x.id,16)}<b>${esc(x.name)}</b><span class="small muted">${esc(x.board)}</span><label class="tgt"><span class="small muted">Target</span>${targetSel(x.id)}</label></div>
+      <div class="papgrid">${CURRICULUM.map(x => `<div class="papsub" data-sid="${x.id}"><div class="paph">${icon(x.id,16)}<b>${esc(x.name)}</b><span class="small muted">${esc(x.board)}</span></div>
         <div class="paprow paphead small muted"><span>Paper</span><span>Mock</span><span>Exam</span><span></span></div>
         <div class="paprows">${(s.papers[x.id]||[]).map(q => paperRow(q)).join('')}</div>
         <button class="btn small ghost" data-addpaper="${x.id}">+ Add paper</button></div>`).join('')}</div></section>`)}
@@ -5710,7 +5691,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2027-01-02 13:33';
+const APP_VER = '2027-01-02 13:58';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
@@ -6051,8 +6032,7 @@ function demoState(){
       S.hist[d] = progressSnapshot();
     }
   } finally { FORCE_DAY = null; skipped = keepSkip; skipDay = keepSkipDay; }
-  // two past papers Sam marked at home, and target grades, so Results, the chart and the targets have something to show
-  S.settings.target = {bio:'8', chem:'7', maths:'8', fre:'7', hist:'7'};
+  // two past papers Sam marked at home, so Results and the chart have something to show
   S.res = {demo1:{sid:'bio', p:'Paper 1', k:'practice', d:addDays(real, -22), got:47, max:70, g:'7', note:'June 2023 Paper 1. Ran short of time on the last long answer.', lost:[]},
            demo2:{sid:'chem', p:'Paper 1', k:'practice', d:addDays(real, -9), got:40, max:70, g:'6', note:'Moles questions cost the most marks.', lost:[]}};
   S.hist[real] = progressSnapshot();

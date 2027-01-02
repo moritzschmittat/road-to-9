@@ -405,8 +405,7 @@ saved, setup finished. Never ratings, sessions, journals or to-dos.
 
 ## 4a. Planner additions (built 4 Dec 2026)
 
-- **Target grade** per subject (Settings, subject page; 9 to 1, A to E for the FSMQ). In the subject balance the weight is
-  multiplied by 1 + 0.25 × (target − latest grade in Results), between 0.5 and 2.25; with no graded result, 1 + 0.1 × (target − 6), between 0.7 and 1.4.
+- Target grades were removed on 2 January 2027, see 3ac.
 - **Results** take mocks, practice papers and final exams. A past-paper session can save marks and grade as a practice paper;
   ticked topics drop to weak. Results with marks show on the progress chart as dots at the percentage, labelled with the grade.
 - **Final run-in**: within 10 days of an exam paper, that subject's weight is multiplied by 3 + (10 − days)/2, its due refreshers
@@ -479,8 +478,9 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
 - Until now the plan always counted up to very strong in everything. In "Am I on track?", "Aim for" appears when the time doesn't fit, and stays while a lower goal is chosen. One goal for all subjects, `settings.aim` (1, 1.5, 2) and `settings.aimOn` (the day it was chosen). Default: very strong.
 - It changes the real plan, not only the card: a topic that already reaches the goal isn't revised, only refreshed (at most 2); one just revised and OK gets 3 refreshers (2 under OK). Weak topics are always revised. Their refreshers come back later, so weak topics go first.
 - Worked out in `aimed()`, inside `cs()`. Saved topics aren't touched when the goal changes, so going back to very strong gives the same plan as before; what was studied meanwhile is marked `was`, `lim`, `at`.
-- Under a lower goal that fits, the card says when the next higher goal would fit too. With a target of 8 or 9, OK says that Strong is the better goal.
-- "Hours still needed by subject" (`byHTML()`, same day): closed until tapped, remembered on the device (`r9-by`). One bar per subject, what fits and what doesn't, the one with most topics left out first. Time isn't planned per subject, so there is no "planned" per subject. The hours always add up to "still needed" (short ends of days are shared out).
+- Under a lower goal that fits, the card says when the next higher goal would fit too.
+- "Hours and target by subject" (`byHTML()`): closed until tapped, remembered on the device (`r9-by`). One bar per subject, what fits and what doesn't; the order stays while targets are tried out. Under the header "Target confidence" each subject has its own choice, always there (`settings.aimBy = {sid: {a, on}}`; `aim(sid)`, `aimDay(sid)`, `aimAll()`). The switch above sets all subjects at once and clears `aimBy`. Time isn't planned per subject, so there is no "planned" per subject. The hours always add up to "still needed" (short ends of days are shared out).
+- No target grades (Moritz, 2 Jan 2027: thin ice; confidence is what we can measure). Gone from Settings, Results, the subject pages, the plan and the test drive; saved ones are dropped when a planner loads (`normalise`). The subject balance is by weakness alone: topics that reach the target drop out of it, weak ones count in full whatever the target (weighting by distance from the target held back the weak topics of a subject with a lower one). Grades in Results stay: those are facts.
 - Fixed with it: a topic whose refreshers were all done came back every day between a subject's first and last paper. It now stays done.
 
 ## 3ab. Subjects tab (2 Jan 2027)

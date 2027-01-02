@@ -345,7 +345,7 @@ def features():
     <ul class="ticks">
       <li>Am I on track? Your plan played through to the last exam, with a straight answer.</li>
       <li>Confidence: how strong your own ratings are, subject by subject.</li>
-      <li>A target grade for each subject: the ones furthest below target get more time.</li>
+      <li>A target confidence for each subject: very strong, strong or OK. Your plan aims for that.</li>
       <li>Your mock, practice paper and exam results on the chart, next to your own confidence.</li>
       <li>A dotted line shows where your pace takes you by the last exam, next to where your plan would.</li>
       <li>A calendar of every day, and each topic’s history with your journal notes.</li>
@@ -505,7 +505,7 @@ def parents():
     <li>The student rates every topic of their subjects with one tap, from very weak to very strong, and its spec points after the first session on it.</li>
     <li>Each day it suggests a short list of revision sessions, weakest topics first, within the time the student says they have.</li>
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
-    <li>Students can set a target grade and record mock, practice paper and exam results; subjects furthest below target get more time.</li>
+    <li>Students can choose how confident they want to be in each subject, and the plan aims for that. They can also record mock, practice paper and exam results.</li>
     <li>In the last 10 days before each exam paper, its topics come first, and the evening before there is a short checklist.</li>
     <li>Students can cover several topics of a subject in one session, for example for a test they set themselves.</li>
     <li>If the student switches it on, one reminder a day at a time they choose, only on study days and only if they haven't studied yet.</li>
@@ -525,7 +525,7 @@ def parents():
   <p>Many students already revise with tools like ChatGPT, Claude or Gemini. Practise with AI helps them do it well: it gives them a prompt to copy, made from their exam board's spec points, that asks the AI to explain a topic, quiz them or set exam-style questions one at a time and wait for their answer. The prompt has the topics and how confident the student feels, never their name. We tell students that AI can mark wrongly or make things up, and that AI tools have their own age rules, some of which need a parent's permission under 18. It is optional, and the plan works just as well without it.</p>
 
   <h2>What we keep</h2>
-  <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, target grades, and mock, practice paper and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, and any problem a student reports to us, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
+  <p>An email address for sign-in links, an optional first name, and the planner itself: subjects, ratings, sessions, notes, exam dates, targets, and mock, practice paper and exam results. Nobody else can read a student's planner. We can see account details, like when someone last signed in, and any problem a student reports to us, but never what is in their planner. Students can download or delete everything in Settings at any time, and accounts unused for 12 months are deleted after a warning email. The <a href="/privacy.html">privacy note</a> has the details, including <a href="/privacy.html#safety">how we checked the risks</a>.</p>
 
   ''' + shot('data', 1620, 410, "Road to 9's Settings: buttons to download a readable copy of everything Road to 9 keeps, or a data file") + '''
 
