@@ -1827,7 +1827,8 @@ function baseState(c){
 /* "Not taught yet" is parked only until the cut-off (the day after the Easter holiday): after that anything
    still parked is planned as very weak, because it has to be learned before the exams either way. */
 function laterCut(){ const e = ((S && S.settings.periods) || []).find(p => /easter/i.test(p.name||'') && p.to); return e ? addDays(e.to, 1) : '2027-04-12'; }
-const cs = id => { const x = S.cards[id] || baseState(CARD[id]); return x.st==='later' && todayStr() >= laterCut() ? {st:'new', lvl:3, n:x.n||0} : aimed(id, x); };
+const cs = id => { const x = S.cards[id] || baseState(CARD[id]); return x.st==='later' && todayStr() >= laterCut() ? {st:'new', lvl:3, n:x.n||0} : aimFlat ? x : aimed(id, x); };
+let aimFlat = false;   // during a forecast every card in S is already worked out (aimed), which makes it several times faster
 /* The goal (S.settings.aim, chosen in "Am I on track?"; Moritz, 2 Jan 2027): 1 very strong in everything (the default), 1.5 strong, 2 OK.
    Under a lower goal, a topic that already reaches it isn't revised any more and gets at most 2 short refreshers; one that has just been revised
    and is OK gets 3 (2 when OK is the goal). Nothing is changed in the saved topics when the goal changes: it is worked out here. Only what was
@@ -1969,6 +1970,10 @@ function liveSubjects(today){ return CURRICULUM.filter(s => examLast(s.id) > tod
 /* muted topics: kept out of the plan until the day in S.settings.mute[id] (the student picked 3 days, a week or 2 weeks) */
 const muted = (id, d) => { const u = (S.settings.mute || {})[id]; return !!u && u > (d || todayStr()); };
 function muteList(){ const m = S.settings.mute || {}, t = todayStr(); return Object.keys(m).filter(id => CARD[id] && m[id] > t).sort((a,b) => m[a] < m[b] ? -1 : 1); }
+/* past papers the plan needs: each paper of a subject twice from Easter on, and once more in the last days before it. More than that only when
+   there is nothing else to do (fill): before 2 Jan 2027 every third session was a paper, 11 a subject, while topics were still waiting */
+const PAPER_ROUNDS = 2;
+function papersLeft(sid, last){ const n = (S.settings.papers[sid] || []).length || 1, from = S.settings.papersFrom || ''; return Math.max(0, n*(PAPER_ROUNDS + (last ? 1 : 0)) - S.log.filter(l => l.t==='paper' && l.s===sid && l.d >= from).length); }
 function pickNext(mode){
   const today = todayStr();
   if (skipDay!==today){ skipped = new Set(); skipDay = today; }
@@ -2008,7 +2013,7 @@ function pickNext(mode){
     const last = S.log.length ? S.log[S.log.length-1].s : null;
     const recentP = S.log.filter(l => l.t==='paper').slice(-live.length).map(l => l.s);
     const nx = id => (RI[id] && RI[id].d) || paperDates(id, null, 'exam').filter(d => d > today).sort()[0] || '9';
-    const subs = live.filter(s => !out('paper:'+s.id)).sort((a,b) => nx(a.id) < nx(b.id) ? -1 : 1);
+    const subs = live.filter(s => !out('paper:'+s.id) && papersLeft(s.id, !!RI[s.id]) > 0).sort((a,b) => nx(a.id) < nx(b.id) ? -1 : 1);
     const pick = subs.find(s => RI[s.id] && s.id!==last) || subs.find(s => s.id!==last && !recentP.includes(s.id)) || subs.find(s => s.id!==last) || subs[0];   // run-in subjects first
     if (pick) return {type:'paper', sid:pick.id, cards:[]};
   }
@@ -2898,37 +2903,65 @@ function tile(title, sub, st){
     <div class="tnum"><b>${fmtMin(st.done)}</b><span>/ ${fmtMin(st.planned)}</span></div>
     <div class="tbar"><i style="width:${pct}%"></i></div></div>`;
 }
-/* "Am I on track?" (Moritz, 31 Dec 2026; it took the place of Revision done). The planner plays the plan through to the last exam (forecast()),
-   past papers included, so the answer is what would really happen: does every topic get revised in time? Two bars, done + still needed and
-   done + still planned, every section named inside it (below it when it's too narrow, trackFit()), the difference on the shorter one. Skipped time isn't in it. Both come from the same play-through: what you need is what it used (free time it
-   filled with extra past papers doesn't count) plus the topics that didn't fit. If it isn't enough, it says how much more time would fit the
-   rest in. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. Playing through
-   takes a moment, so it runs after the page is drawn and is remembered until something changes. */
-let trackMemo = {k:'', v:null}, trackT = null;
+/* "Am I on track?" (Moritz, 31 Dec 2026; it took the place of Revision done). Is there enough time to revise every topic before its exams? Two bars,
+   done + still needed and done + still planned, every section named inside it (below it when it's too narrow, trackFit()), the difference on the
+   shorter one. Skipped time isn't in it. What's needed is added up topic by topic (topicNeeds()), past papers included, and checked against the time
+   before each subject's last exam (trackFits()). What's missing is always said in hours, not in topics (Moritz, 2 Jan 2027). If it isn't enough, it says
+   how much more time would do. With many subjects that's normal, so it isn't shown as a failure. While most topics are unrated it doesn't guess. */
+let trackMemo = {k:'', v:null};
 const trackKey = () => { const s = S.settings, t = todayStr() + JSON.stringify([S.cards, s.subjects, s.week, s.periods, s.mocks, s.leave, s.exams, s.papers, s.overrides, s.targets, s.mute, s.papersFrom, s.aim || 1, s.aimBy || '', s.aimOn || '', S.log.length]);
   let h = 0; for (let i = 0; i < t.length; i++) h = (h*31 + t.charCodeAt(i)) | 0; return h + ':' + t.length; };
 const trackCards = () => liveSubjects(todayStr()).flatMap(x => x.cards).filter(c => !['off', 'later'].includes(cs(c.id).st));
-/* more: extra minutes on every study day. mult: the share of the planned time that really gets done; small shares are saved up into proper sessions,
-   the way skipped days work. Also notes Revision done once a week and before each subject's last exam, for the prediction in Progress over time. */
+/* Hours needed, topic by topic (Moritz's screenshot, 2 Jan 2027: a lower target for one subject must never make another one or the total worse).
+   Every topic goes through the plan's own rules on its own, from the day its turn would roughly come (weakest first) to the exam; a lower target never
+   needs more than a higher one. Where everything fits this gives the same hours as playing the whole plan through, and it takes milliseconds.
+   SPARE: days end a few minutes early when the next session doesn't fit. */
+const SPARE = 1.06;
+function topicNeeds(){
+  const keep = S, today = todayStr(), live = new Set(trackCards().map(c => c.id)), out = {};
+  try { CURRICULUM.forEach(sb => { S = keep; const l = sb.cards.filter(c => live.has(c.id)); if (!l.length) return; const A = aim(sb.id) || 1, on = aimDay(sb.id), ex = S.settings.exams[sb.id] || examLast(sb.id), T = Math.max(1, diff(today, ex) - 3), lv = Object.fromEntries(l.map(c => [c.id, (keep.cards[c.id]||{}).lvl || 1.9]));
+    out[sb.id] = l.slice().sort((a, b) => lv[b.id] - lv[a.id] || a.i - b.i).map((c, i) => { let best = Infinity; const turn = addDays(today, Math.round((i + .5)/l.length*T*.85)); let isNew = false;
+      for (const a of [1, 1.5, 2]){ if (a > A) break; S = {settings: Object.assign({}, keep.settings, {aim:a, aimOn:on, aimBy:{}}), cards: keep.cards[c.id] ? {[c.id]: keep.cards[c.id]} : {}, pts: keep.pts, log: []};
+        let m = 0, d = today; isNew = cs(c.id).st !== 'review';
+        for (let g = 0; g < 16; g++){ const x = cs(c.id), rev = x.st==='review'; if (rev && x.trk && !x.left) break; d = rev || g ? (x.due > d ? x.due : d) : x.st==='learning' ? today : turn; if (d >= ex) break;
+          m += rev ? refMin(c.id) : learnMin(c.id); rateCard(c.id, rev ? 1 : 2, rev ? 'review' : 'learn', d); }
+        best = Math.min(best, m); }
+      return {m: best*SPARE, isNew}; }); }); } finally { S = keep; }
+  return out;
+}
+/* What fits: every subject's hours have to be done before its last exam. Where there isn't enough time up to some exam, the subjects up to then get the
+   same share of what they need; the least weak topics miss out, since the plan takes the weakest first. */
+function trackFits(N, extra){
+  const today = todayStr(), end = planEnd(), C = {}; let acc = -Math.min(planDoneOn(today), dayInfo(today).target); for (let d = today; d < end; d = addDays(d, 1)){ const t = dayInfo(d).target; acc += t > 0 ? t + (d > today ? extra || 0 : 0) : 0; C[addDays(d, 1)] = acc; }
+  const subs = CURRICULUM.filter(x => N[x.id]).map(x => { const l = N[x.id], sum = q => q.reduce((a, t) => a + t.m, 0), nw = l.filter(t => t.isNew && t.m); return {sid:x.id, D: examLast(x.id) || end, fix: papersLeft(x.id, true)*45 + sum(l.filter(t => !t.isNew)), flex: sum(nw), nw, f:1}; });
+  let open = subs.slice(), used = 0;
+  while (open.length){ let b = null; [...new Set(open.map(x => x.D))].sort().forEach(k => { const g = open.filter(x => x.D <= k), fx = g.reduce((a, x) => a + x.fix, 0), fl = g.reduce((a, x) => a + x.flex, 0), f = fl ? Math.max(0, ((C[k] ?? acc) - used - fx)/fl) : 9; if (!b || f < b.f - 1e-9) b = {f, g, fx, fl}; });
+    if (b.f >= 1) break; b.g.forEach(x => x.f = b.f); used += b.fx + b.f*b.fl; open = open.filter(x => !b.g.includes(x)); }
+  const by = subs.map(x => { const miss = (1 - x.f)*x.flex; let n = 0, q = 0; for (const t of x.nw.slice().reverse()){ if (q + t.m/2 > miss) break; q += t.m; n++; } return {sid:x.sid, h: Math.round((x.fix + x.flex)/60), lost:miss, n}; });
+  const need = by.reduce((a, x) => a + x.h, 0), lost = by.reduce((a, x) => a + x.lost, 0); let left = by.reduce((a, x) => a + x.n, 0);
+  if (!left && need > Math.round(acc/60)){ by.slice().sort((a, b) => b.lost - a.lost || b.h - a.h)[0].n = 1; left = 1; }   // an hour short, but less than a whole topic in every subject
+  const over = need - Math.round(acc/60); let rest = !left ? 0 : Math.max(1, Math.round(lost/60)); if (left && over > 0 && rest <= over + 1) rest = over; const short = rest;   // rounding apart, the hours short at the top; more than that when some of the time comes after the exams
+  const cut = by.filter(x => x.n).map(x => { const e = lost ? rest*x.lost/by.reduce((a, y) => a + (y.n ? y.lost : 0), 0) || 0 : rest; return {x, v: Math.min(x.h, Math.floor(e)), r: e % 1}; }); rest -= cut.reduce((a, c) => a + c.v, 0); cut.sort((a, b) => b.r - a.r).forEach(c => { if (rest > 0 && c.v < c.x.h){ c.v++; rest--; } c.x.miss = c.v; });
+  return {need, left, short, by: by.map(x => ({sid:x.sid, fit: x.h - (x.miss||0), miss: x.miss||0, n:x.n}))};
+}
+function trackCalc(){
+  const N = topicNeeds(), v = trackFits(N, 0), s = S.settings, A = aimAll(); v.more = 0; v.up = 0;
+  if (v.left) v.more = [15, 30, 45, 60, 75, 90].find(m => !trackFits(N, m).left) || 0;
+  else if (A.low && A.same){ const by = s.aimBy, a = s.aim, up = A.same===2 ? 1.5 : 1; try { s.aim = up; s.aimBy = {}; if (!trackFits(topicNeeds(), 0).left) v.up = up; } finally { s.aim = a; s.aimBy = by; } }   // would the next higher target fit too?
+  return v;
+}
+/* Playing the plan through, for the prediction in Progress over time. more: extra minutes on every study day. mult: the share of the planned time that
+   really gets done; small shares are saved up into proper sessions, the way skipped days work. Notes Revision done once a week and before each last exam. */
 function playOut(end, more, mult){
   const keep = S, today = todayStr();
   try {
     if (more || mult !== 1){ S = clone(keep); const o = S.settings.overrides = Object.assign({}, S.settings.overrides || {}); let bank = 0;
       for (let d = addDays(today, 1); d < end; d = addDays(d, 1)){ const t = dayInfo(d).target; if (!(t > 0)) continue;
         if (more){ o[d] = t + more; continue; } bank += t*mult; const g = bank >= Math.min(45, t) ? Math.round(Math.min(bank, t*Math.max(1, mult))) : 0; bank -= g; o[d] = g; } }
-    const seen = new Set(), at = {all:[]}, last = {}; const use = {}, miss = {}, out = {}; let time = 0, free = 0, more_ = 0, n = 0; CURRICULUM.forEach(x => { at[x.id] = []; const e = examLast(x.id); if (e) last[addDays(e, -1)] = 1; });
-    // free = time with nothing left to do: extra past papers, and days that end 30 minutes or more early. Shorter ends of days are too short for the
-    // next session: they are used up, not spare
-    Object.entries(forecast(addDays(end, -1), null, d => { n++; if (n%7 && !last[d] && d !== addDays(end, -1)) return;
-      at.all.push([d, workOf(CURRICULUM.flatMap(x => x.cards), true).pct]); CURRICULUM.forEach(x => at[x.id].push([d, workOf(x.cards, true).pct])); }))
-      .forEach(([d, l]) => { let t = Math.max(0, dayInfo(d).target - (d===today ? planDoneOn(d) : 0)); time += t;
-        l.forEach(x => { const m = x.mins || 45, k = Math.min(m, Math.max(0, t)), sid = x.sid || (CARD[(x.cards || [])[0]] || {}).sid; if (x.fill) free += k; else use[sid] = (use[sid]||0) + k; t -= m; if (x.type!=='paper') x.cards.forEach(id => seen.add(id)); }); if (t >= 30) free += t; });
-    const left = trackCards().filter(c => cs(c.id).st!=='review' && !seen.has(c.id));
-    left.forEach(c => { const m = cs(c.id).st==='unrated' ? 45 : learnMin(c.id); const g = aim(c.sid), q = (g===2 ? 12 : g ? 18 : 25) + (m===45 ? 56 : m + 7); more_ += q; miss[c.sid] = (miss[c.sid]||0) + q; out[c.sid] = (out[c.sid]||0) + 1; });   // the session, a second one for some, about 25 min of refreshers (as in pace())
-    // by subject, in whole hours that add up to the total (the short ends of days are shared out)
-    const need = Math.round((time - free + more_)/60), fit = Math.min(need, Math.round((time - free)/60)), ids = CURRICULUM.map(x => x.id).filter(i => use[i] || miss[i]);
-    const split = (o, tot) => { const sum = ids.reduce((a, i) => a + (o[i]||0), 0); let rest = tot; const q = ids.map(i => { const e = sum ? (o[i]||0)*tot/sum : 0, f = Math.floor(e); rest -= f; return [i, f, e - f]; }); q.slice().sort((a, b) => b[2] - a[2]).slice(0, sum ? rest : 0).forEach(z => z[1]++); return Object.fromEntries(q); }, F = split(use, fit), M = split(miss, need - fit);
-    return {need, at, left: left.length, by: ids.map(i => ({sid:i, fit:F[i], miss:M[i], n:out[i]||0}))};
+    const at = {all:[]}, last = {}; let n = 0; CURRICULUM.forEach(x => { at[x.id] = []; const e = examLast(x.id); if (e) last[addDays(e, -1)] = 1; });
+    forecast(addDays(end, -1), null, d => { n++; if (n%7 && !last[d] && d !== addDays(end, -1)) return;
+      at.all.push([d, workOf(CURRICULUM.flatMap(x => x.cards), true).pct]); CURRICULUM.forEach(x => at[x.id].push([d, workOf(x.cards, true).pct])); });
+    return {at};
   } finally { S = keep; }
 }
 const planMemo = {k:'', m:{}};   // play-throughs already worked out, until ratings or times change
@@ -2937,10 +2970,9 @@ const s_leave = () => !!(S.settings.leave && S.settings.leave.from);
 function trackHTML(){
   if (!liveSubjects(todayStr()).length) return '';
   const p = pace(), cards = trackCards(), un = cards.filter(c => cs(c.id).st==='unrated').length;
-  const top = `<section class="panel" id="track" data-k="${trackMemo.k===trackKey() && trackMemo.v ? trackMemo.k : ''}"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2></div>`;
+  const top = `<section class="panel" id="track"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Am I on track?</h2></div>`;
   if (!cards.length || un > cards.length/2) return `${top}<p class="tkh"><b>Too early to say</b></p><p class="tks">${cards.length ? `${un} of your ${nTopics(cards.length)} aren’t rated yet. Once you’ve rated half of them, this shows whether your study time is enough.` : 'This fills in once you’ve rated some topics.'}</p></section>`;
-  const k = trackKey(), v = trackMemo.k===k ? trackMemo.v : null;
-  if (!v || v.more===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackWork(k), 60); }
+  const k = trackKey(); if (trackMemo.k!==k || !trackMemo.v) trackMemo = {k, v: trackCalc()}; const v = trackMemo.v;
   const cap = Math.round(p.cap/60), need = v ? v.left ? v.need : Math.min(v.need, cap) : 0, gap = Math.abs(cap - need), hrs = `${gap} hour${gap===1 ? '' : 's'}`, near = v && v.left && need <= cap*1.05;
   // what's ahead, plus what's done in both bars; planned time that was skipped is left out (Moritz, 31 Dec 2026)
   const done = Math.round(allTime().done/60), max = Math.max(cap, need, 1) + done, word = !v || !gap ? '' : need > cap ? 'short' : near ? 'left over' : 'spare';
@@ -2951,16 +2983,16 @@ function trackHTML(){
     head = `<span class="ddtick" aria-hidden="true">✓</span><b>${gap < 5 ? 'Yes, just about' : 'Yes, your plan has enough time'}</b>`;
     say = [gap < 5 ? '<b>Hardly any time spare.</b> If you skip a day, add the time to another one.' : `<b>${hrs} spare</b>, for days when life gets in the way${gap > cap/4 ? ' and for extra past papers' : ''}.`];
   } else if (v){   // near: enough hours in total, but some exams come before their topics do
-    head = `<b>${near ? `Nearly: ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet` : 'Not for everything yet'}</b>`;
-    const more = v.more===undefined ? '' : v.more ? `${v.more===60 ? 'An hour more' : `About ${v.more} more minutes`} on each study day would fit everything in.` : 'More time at weekends and in the holidays helps most.';
-    say = near && need <= cap ? [!gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.`, more] : [`<b>${hrs} short.</b> ${nTopics(v.left)} ${v.left===1 ? 'doesn’t' : 'don’t'} fit yet.`, more];
+    const more = !v.more ? 'More time at weekends and in the holidays helps most.' : `${v.more===60 ? 'An hour more' : v.more===90 ? 'An hour and a half more' : `About ${v.more} more minutes`} on each study day would be enough.`;
+    const late = v.short > Math.max(0, need - cap), H = n => `${n} hour${n===1 ? '' : 's'}`;
+    head = `<b>${v.short <= cap*.05 ? 'Nearly' : 'Not yet'}: ${H(v.short)} short${late ? ' before your exams' : ''}</b>`;
+    say = [late ? `<b>Some of your time comes too late.</b> ${need > cap ? `Overall you’re ${hrs} short, but more than that before the exams.` : gap ? `${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, after most of your exams.` : 'Your hours add up overall, but part of them comes after most of your exams.'}` : '', 'Your weakest topics come first. Without more time, some of the topics you know better won’t be revised before the exams.', more];
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
     ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
   const {low, same:A} = aimAll(), fits = v && !v.left, pick = v && (v.left || low);
   if (fits && low && A && v.up) foot.unshift(`There’s time for <b>${AIMS.find(a => a[0]===v.up)[1]}</b> too, if you want to aim higher.`);
   const pts = [...say, ...foot].filter(Boolean);
-  if (fits && low && A && v.up===undefined){ clearTimeout(trackT); trackT = setTimeout(() => trackUp(k), 60); }
   return `${top}<p class="tkh" role="status">${head}</p>
     <div class="tkr">${v ? bar('You need', need, 'need', 'still needed') : ''}${bar('You’ve planned', cap, 'plan', 'still planned')}
       ${pick ? `<b id="aimlab" class="tka">Target</b><div class="tkaim"><div class="seg" role="group" aria-labelledby="aimlab">${AIMS.map(([n, l]) => `<button type="button" data-aim="${n}" class="${A===n ? 'on' : ''}" aria-pressed="${A===n}">${l}</button>`).join('')}</div><span class="small muted">${A ? AIMS.find(a => a[0]===A)[2] : 'Different targets for your subjects, see below.'}</span></div>` : ''}
@@ -2970,19 +3002,14 @@ function trackHTML(){
 let byOpen = false; try { byOpen = localStorage.getItem('r9-by') === '1'; } catch(e){}
 let byOrder = [];   // the order stays while goals are tried out
 function byHTML(v){
-  if (!v || !v.by || v.by.length < 2) return ''; if (byOrder.length !== v.by.length || !v.by.every(x => byOrder.includes(x.sid))) byOrder = v.by.slice().sort((a, b) => b.n - a.n || (b.fit + b.miss) - (a.fit + a.miss)).map(x => x.sid);
+  if (!v || !v.by || v.by.length < 2) return ''; if (byOrder.length !== v.by.length || !v.by.every(x => byOrder.includes(x.sid))) byOrder = v.by.slice().sort((a, b) => b.miss - a.miss || (b.fit + b.miss) - (a.fit + a.miss)).map(x => x.sid);
   const l = v.by.slice().sort((a, b) => byOrder.indexOf(a.sid) - byOrder.indexOf(b.sid)), mx = Math.max(1, ...l.map(x => x.fit + x.miss));
   return `<div class="tkby"><button type="button" id="bybtn" aria-expanded="${byOpen}" aria-controls="bylist"><span>Hours and target by subject</span><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button>
-      <div id="bylist" ${byOpen ? '' : 'hidden'}><p class="byhd" aria-hidden="true"><span></span><b>Hours still needed</b><b>Target confidence</b></p><ul class="goals">${l.map(x => `<li data-s="${x.sid}"><span class="nm">${icon(x.sid, 17)}<b>${esc(SUBJ[x.sid].name)}</b></span><span class="byb" aria-hidden="true">${x.fit ? `<i class="f" style="width:${(100*x.fit/mx).toFixed(1)}%"></i>` : ''}${x.miss ? `<i class="m" style="width:${(100*x.miss/mx).toFixed(1)}%"></i>` : ''}</span><span class="t"><b>${x.fit + x.miss}h</b> · ${x.n ? `${nTopics(x.n)} ${x.n===1 ? 'doesn’t' : 'don’t'} fit` : 'all fits'}</span><select data-aimby="${x.sid}" aria-label="Target confidence in ${esc(SUBJ[x.sid].name)}">${AIMS.map(([n, q]) => `<option value="${n}" ${(aim(x.sid) || 1)===n ? 'selected' : ''}>${q}</option>`).join('')}</select></li>`).join('')}</ul>${v.left ? '<p class="byk"><span><i class="f"></i>fits into your plan</span><span><i class="m"></i>doesn’t fit yet</span></p>' : ''}</div></div>`; }
+      <div id="bylist" ${byOpen ? '' : 'hidden'}><p class="byhd" aria-hidden="true"><span></span><b>Hours still needed</b><b>Target confidence</b></p><ul class="goals">${l.map(x => `<li data-s="${x.sid}"><span class="nm">${icon(x.sid, 17)}<b>${esc(SUBJ[x.sid].name)}</b></span><span class="byb" aria-hidden="true">${x.fit ? `<i class="f" style="width:${(100*x.fit/mx).toFixed(1)}%"></i>` : ''}${x.miss ? `<i class="m" style="width:${(100*x.miss/mx).toFixed(1)}%"></i>` : ''}</span><span class="t"><b>${x.fit + x.miss}h</b> · ${x.miss ? `${x.miss}h short` : 'enough time'}</span><select data-aimby="${x.sid}" aria-label="Target confidence in ${esc(SUBJ[x.sid].name)}">${AIMS.map(([n, q]) => `<option value="${n}" ${(aim(x.sid) || 1)===n ? 'selected' : ''}>${q}</option>`).join('')}</select></li>`).join('')}</ul>${v.left ? '<p class="byk"><span><i class="f"></i>covered by your plan</span><span><i class="m"></i>short</span></p>' : ''}</div></div>`; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#bybtn'); if (!b) return; const q = document.getElementById('bylist'); byOpen = b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded', byOpen); try { localStorage.setItem('r9-by', byOpen ? '1' : '0'); } catch(e){}
   q.getAnimations && q.getAnimations().forEach(a => a.cancel()); q.hidden = false; if (calm() || !q.animate){ q.hidden = !byOpen; return; } const h = q.offsetHeight + 'px', A = {height:'0px', opacity:0}, B = {height:h, opacity:1}; q.style.overflow = 'hidden';
   q.animate(byOpen ? [A, B] : [B, A], {duration:260, easing:'cubic-bezier(.3,.7,.2,1)'}).onfinish = () => { q.style.overflow = ''; q.hidden = !byOpen; }; });
 const AIMS = [[1, 'Very strong', 'Every topic gets revised, then up to 5 refreshers.'], [1.5, 'Strong', 'Topics you know well only get short refreshers.'], [2, 'OK', 'Only weak topics get revised, the rest get short refreshers.']];
-function trackUp(k){   // under a lower goal that fits: would the next higher one fit too?
-  if (!document.getElementById('track') || trackKey()!==k || trackMemo.k!==k) return; const A = aimAll().same, up = A===2 ? 1.5 : 1, end = pace().end, s = S.settings, by = s.aimBy, a0 = s.aim; if (!A) return; let v = null;
-  try { s.aim = up; s.aimBy = {}; v = playOut(end, 0, 1); } finally { s.aim = a0; s.aimBy = by; }
-  trackMemo = {k, v: {...trackMemo.v, up: v.left ? 0 : up}}; if (!v.left) trackPut(k);
-}
 /* a tap on a goal: the whole plan follows, and the bars move to the new hours */
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#track [data-aim]'); if (!b) return; const a = +b.dataset.aim, T = document.getElementById('track'); if (a===aimAll().same || T.getAttribute('aria-busy')) return;
   T.querySelectorAll('[data-aim]').forEach(x => { x.classList.toggle('on', x===b); x.setAttribute('aria-pressed', x===b); });
@@ -2992,8 +3019,8 @@ document.addEventListener('change', e => { const q = e.target.closest && e.targe
 function aimMove(set, back){
   const T = document.getElementById('track'); T.setAttribute('aria-busy', 'true');
   setTimeout(() => { const was = {}; document.querySelectorAll('#track .tkbar').forEach((q, n) => q.querySelectorAll('i').forEach(i => was[n + i.className[0]] = i.style.flexGrow)); const wb = {}; document.querySelectorAll('#track .tkby li').forEach(l => l.querySelectorAll('.byb i').forEach(i => wb[l.dataset.s + i.className] = i.style.width));
-    clearTimeout(trackT); set(S.settings); if (!timerOpen()) current = null; frozen = null;
-    const v = {...played(pace().end, 0, 1, true)}; if (!v.left) v.more = 0; trackMemo = {k: trackKey(), v}; const y = window.scrollY; save(true); render(); window.scrollTo(0, y);
+    set(S.settings); if (!timerOpen()) current = null; frozen = null;
+    const y = window.scrollY; save(true); render(); window.scrollTo(0, y);
     const n = document.querySelector('#track ' + back); if (n) refocus(n);
     if (calm()) return; const o = {duration:550, easing:'cubic-bezier(.2,.7,.3,1)'};
     document.querySelectorAll('#track .tkbar').forEach((q, j) => q.querySelectorAll('i').forEach(i => { const to = i.style.flexGrow, from = was[j + i.className[0]] || '0.01'; if (from !== to && i.animate) i.animate([{flexGrow:from}, {flexGrow:to}], o); }));
@@ -3012,20 +3039,6 @@ function trackFit(){
     row.forEach(x => x && x.classList.toggle('low', out.length > 0)); });
 }
 window.addEventListener('resize', trackFit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(trackFit);
-function trackPut(k){   // the same answer with more to say: only the sentences change, so a menu that is open stays open and the focus stays
-  const el = document.getElementById('track'); if (!el) return; const t = document.createElement('template'); t.innerHTML = trackHTML(); const n = t.content.firstElementChild, a = el.querySelector('.tks'), b = n.querySelector('.tks');
-  if (el.dataset.k===k && a && b){ a.replaceWith(b); return; } el.replaceWith(n); trackFit();
-}
-function trackWork(k){   // one play-through at a time, so the page stays usable: first the answer, then how much more time would close the gap
-  if (!document.getElementById('track') || trackKey()!==k) return;
-  const show = v => { trackMemo = {k, v}; trackPut(k); clearTimeout(trackT); }, end = pace().end;
-  let v = trackMemo.k===k ? trackMemo.v : null;
-  if (!v){ v = {...played(end, 0, 1, true)}; if (!v.left) v.more = 0; show(v); if (!v.left) return; }
-  const next = (m, best) => { if (!document.getElementById('track') || trackKey()!==k) return; const ok = !played(end, m, 1, true).left;   // 60, then 30, then 15 or 45
-    if (ok) best = m; const n = m===60 ? (ok ? 30 : 0) : m===30 ? (ok ? 15 : 45) : 0;
-    if (n) trackT = setTimeout(() => next(n, best), 60); else show({...v, more: best}); };
-  trackT = setTimeout(() => next(60, 0), 60);
-}
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('#view [data-setto]'); if (!t) return; e.preventDefault(); setSec = t.dataset.setto; location.hash = '#settings'; });
 let monthOffset = 0;
 /* The four tiles above the calendar follow the month shown. This month: today, this week, this month, whole project.
@@ -5047,7 +5060,7 @@ function topicSteps(id){
   const now = cs(id).lvl, l = out[out.length-1]; if (late && l && now!=null && snap(late.v)===snap(now) && snap(l.v)!==snap(now)) out.push(late);
   return out;
 }
-const STEPK = e => ({first:'First rating', hand:'Changed', mock:'Mock', paperlost:'Past paper', multi:'Several topics', review:'Refresher', quick:'Refresher'})[e.k] || (e.relearn ? 'Revised again' : 'Revised');
+const STEPK = e => ({first:'First rating', hand:'Changed', mock:'Mock', paperlost:'Past paper', multi:'Revised', review:'Refresher', quick:'Refresher'})[e.k] || (e.relearn ? 'Revised again' : 'Revised');
 const topicNotes = id => S.log.filter(l => l.at && (l.c || []).includes(id) && S.notes[l.at]).map(l => ({d:l.d, t:S.notes[l.at], r:(l.r || [])[l.c.indexOf(id)], multi:!!l.multi})).reverse();
 /* when it's next, in few words: the day and the kind (or why there is no day) */
 function nextBit(id){ const t = nextLine(id, CARD[id].p.filter((_, j) => ptLvl(CARD[id], j)!=null).length); if (!t.startsWith('Next: ')) return {day:t, kind:'', t};
@@ -5067,7 +5080,7 @@ function renderSubjects(){
 }
 function topicHTML(c, narrow){
   const x = cs(c.id), n = nextBit(c.id), st = topicSteps(c.id), notes = topicNotes(c.id), td = todoItems(c.id), sp = studyPlan(c.id), open = x.st==='unrated' || x.st==='later', quick = open || (boardQuick.has(c.id) && x.st!=='off'), today = todayStr();
-  const step = e => `<li title="${esc(`${STEPK(e)}${e.m ? `, ${e.m} min` : ''}: ${LVNAME[snap(e.v)]}`)}"><i class="rag ${lvClass(e.v)}"></i><b>${esc(fmtShort(e.d))}</b><small>${STEPK(e)}<span class="sr">, ${LVNAME[snap(e.v)]}</span></small></li>`;
+  const step = e => `<li title="${esc(`${STEPK(e)}${e.k==='multi' ? ' in a session on several topics' : ''}${e.m ? `, ${e.m} min` : ''}: ${LVNAME[snap(e.v)]}`)}"><i class="rag ${lvClass(e.v)}"></i><b>${esc(fmtShort(e.d))}</b><small>${STEPK(e)}<span class="sr">, ${LVNAME[snap(e.v)]}</span></small></li>`;
   return `<section class="panel sjdet" id="sjdet" aria-label="${esc(c.n)}"><div class="row sjdh"><div><span class="small muted">${esc(c.sec)}${c.opt ? ` · Option: ${esc(c.opt)}` : ''}</span><h2>${esc(c.n)}</h2></div>${sp ? `<button type="button" class="btn primary" data-study="${c.id}">${sp.label.replace(' · ', ', ')}</button>` : ''}</div>
     ${quick ? `<div class="allrow bquick" data-id="${c.id}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}"><div class="allin"><span class="alllbl">Whole topic:</span> ${LV.map(v => `<button type="button" class="${lvClass(v)}" data-all="${v}" aria-pressed="${!open && c.p.every((_, j) => ptLvl(c, j)===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>` : ''}
     <ol class="sjtl" aria-label="History and what’s next">${st.map(step).join('')}<li class="nx" title="${esc(n.t)}"><i class="rag"></i><b>${esc(n.day)}</b><small>${n.kind}</small></li></ol>
@@ -5207,8 +5220,8 @@ function renderBoard(sid){
 /* week forecast: replay the scheduler on a copy of your progress, assuming learn sessions come out amber and reviews green */
 function forecast(untilDay, from, each){   // each(d): called after every day, while S is the planner as it would be then
   const real = from || todayStr(); const out = {};
-  const keepS = S, keepSkip = skipped, keepSkipDay = skipDay;
-  S = JSON.parse(JSON.stringify(keepS)); skipped = new Set();
+  const keepS = S, keepSkip = skipped, keepSkipDay = skipDay, keepFlat = aimFlat;
+  S = JSON.parse(JSON.stringify(keepS)); skipped = new Set(); if (!keepFlat) Object.keys(S.cards).forEach(id => { if (CARD[id]) S.cards[id] = aimed(id, S.cards[id]); }); aimFlat = true;
   try {
     for (let d = real; d <= untilDay; d = addDays(d,1)){
       FORCE_DAY = d; skipDay = d; out[d] = [];
@@ -5220,12 +5233,12 @@ function forecast(untilDay, from, each){   // each(d): called after every day, w
         if (n.type==='paper'){ S.log.push({d, t:'paper', s:n.sid, c:[], r:[], mins:45}); continue; }
         const wasRel = n.type==='learn' && cs(n.cards[0]).st==='learning';
         const r = n.type==='learn' ? 2 : 1;
-        n.cards.forEach(id => rateCard(id, r, n.type, d));
+        n.cards.forEach(id => { rateCard(id, r, n.type, d); S.cards[id] = aimed(id, S.cards[id]); });
         S.log.push({d, t:n.type, s:CARD[n.cards[0]].sid, c:n.cards, r:n.cards.map(()=>r), relearn:wasRel, mins:n.mins, cm:n.cm});
       }
       if (each) each(d);
     }
-  } finally { FORCE_DAY = null; S = keepS; skipped = keepSkip; skipDay = keepSkipDay; }
+  } finally { FORCE_DAY = null; S = keepS; skipped = keepSkip; skipDay = keepSkipDay; aimFlat = keepFlat; }
   return out;
 }
 let weekOffset = 0;   // pages of wkDays() days, counted from today
