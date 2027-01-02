@@ -49,13 +49,13 @@ const SUBJS='bio chem cs englang englit fm fre geog ger grk hist lat maths pe ph
   for (const sid of SUBJS){ if (!want('subjects/'+sid)) continue;
     const {ctx,p}=await page(mode,1080,900,'#study');
     await p.evaluate(sid=>{ const had = S.settings.subjects.includes(sid);
-      S.settings.subjects = [sid]; applySubjects();   // one subject only, so the 'Next' dates look like a normal plan
+      S.settings.subjects = [sid]; const O=S.settings.opts=S.settings.opts||{}; if (!O[sid] && SUBJ[sid].opts){ O[sid]={}; SUBJ[sid].opts.forEach(g=>{ let k=0; O[sid][g.g]=[]; for (const c of g.c){ if (k+(c.k||1)>g.n || O[sid][g.g].some(l=>c.not===l)) continue; k+=c.k||1; O[sid][g.g].push(c.l); } }); } applySubjects();   // one subject only, so the 'Next' dates look like a normal plan
       if (!had){ const sb=SUBJ[sid]; let h=sid.length*977+13; const rnd=()=>{ h=(h*9301+49297)%233280; return h/233280; }; const today=todayStr();
         sb.cards.forEach((c,i)=>{ const done=rnd()<0.5; const base= done ? 1+rnd()*1.1 : 1.8+rnd()*1.2;
           c.p.forEach((_,j)=>{ S.pts[pk(c.id,j)] = Math.min(3, Math.max(1, Math.round((base+(rnd()-0.5)*1.2)*2)/2)); });
           const r=deriveR(c.p.map((_,j)=>S.pts[pk(c.id,j)])); S.cards[c.id] = done && r<=2 ? {st:'review', lvl:r, n:2, stg:1, due:addDays(today, 1+Math.floor(rnd()*12))} : {st:'new', lvl:r, n:0}; S.rh[c.id]=[{d:addDays(today,-25), v:done ? Math.min(3, r+1) : r}];
           if (done){ const d1=addDays(today,-16+Math.floor(rnd()*8)), d2=addDays(d1,1+Math.floor(rnd()*3)), at=x=>x+'T17:'+(10+i%50)+':00.000Z'; S.log.push({d:d1, at:at(d1), t:'learn', s:sid, c:[c.id], r:[Math.min(3, r+0.5)], mins:30}, {d:d2, at:at(d2), t:'review', s:sid, c:[c.id], r:[r], mins:5}); if (i%2) S.notes[at(d2)] = 'Explained '+c.n.replace(/ \(\d\/\d\)$/,'')+' out loud without notes. Mostly fine.'; } }); S.log.sort((x,y)=>x.at<y.at?-1:1); }
-      window.__npCache = null; const sc=c=>{ const n=topicNotes(c.id).length, st=topicSteps(c.id).length, tx=c.p.reduce((q,x)=>q+x.t.length,0); return (st>=3&&st<=4?0:5)+(n===1?0:n?4:3)+(c.p.length>=2&&c.p.length<=4?0:3)+tx/300; };
+      window.__npCache = null; resShut = true; const sc=c=>{ const n=topicNotes(c.id).length, st=topicSteps(c.id).length, tx=c.p.reduce((q,x)=>q+x.t.length,0); return (st>=3&&st<=4?0:5)+(n===1?0:n?4:3)+(c.p.length>=2&&c.p.length<=4?0:3)+tx/300; };
       const best=[...SUBJ[sid].cards.slice(0,18)].filter(c=>cs(c.id).st!=='off').sort((x,y)=>sc(x)-sc(y))[0]; if (best && !todoLines(best.id).length) setTodo(best.id, ['Try one exam question on this']); location.hash=subjHref(sid, best.id); }, sid);
     await p.waitForTimeout(900); await p.evaluate(()=>{ window.scrollTo(0,0); const d=document.querySelector('.demobar'); if (d) d.style.display='none'; document.querySelectorAll('.sjpage > .panel, .sjpage > .bks, .bkbox').forEach(e=>e.remove()); });
     const box = await p.evaluate(()=>{ const h=document.querySelector('.sjhead').getBoundingClientRect(); return {x:h.left, y:h.top+scrollY-12, w:h.width, b:document.querySelector('#sjdet').getBoundingClientRect().bottom+scrollY+14-(h.top+scrollY-12)}; });
