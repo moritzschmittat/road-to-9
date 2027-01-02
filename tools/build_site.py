@@ -190,7 +190,8 @@ FAQ = [
     ('Can other students message me?', 'No. There is no messaging and there are no public profiles. Study groups with friends are optional and show only your first name until you switch more on: that you are studying right now, how you are feeling today (from six fixed choices) and topics you can help with.'),
     ('Something isn’t working. What do I do?', 'Tap “Report a problem” at the bottom of the app and tell us what happened. It goes straight to us, and we reply by email.'),
     ('What happens to my data?', 'We keep your email, an optional first name and your planner. Nobody else can see your planner. No ads, no tracking, and you can download or delete everything in Settings.'),
-    ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. No app can promise you a grade, but the plan is built to get every topic as strong as it can be before the exam.'),
+    ('Does Road to 9 predict my grade?', 'No. All it measures is how confident you feel about each topic, which you rate yourself, and how much you study. You can set a target confidence for each subject, but there are no target grades, and very strong does not mean a 9. Your teachers are the people to ask about grades.'),
+    ('Why "Road to 9"?', 'Grade 9 is the top GCSE grade. The name is an ambition, not a promise: no app can promise you a grade. The plan is built to get every topic as strong as it can be before the exam.'),
     ('Who makes Road to 9?', 'It started as a dad building a revision plan for his son\'s GCSEs. It worked well enough that his friends wanted it too, so it became Road to 9. It is run by Schmittat Ltd, a small UK company.'),
 ]
 
@@ -505,6 +506,7 @@ def parents():
     <li>The student rates every topic of their subjects with one tap, from very weak to very strong, and its spec points after the first session on it.</li>
     <li>Each day it suggests a short list of revision sessions, weakest topics first, within the time the student says they have.</li>
     <li>Topics come back as short refreshers at growing gaps, the way memory research recommends, and past papers join in the spring.</li>
+    <li>It measures confidence, never grades: students rate how well they know each topic. There are no target grades and no predicted grades, and a high confidence is not a promise of a high grade.</li>
     <li>Students can choose how confident they want to be in each subject, and the plan aims for that. They can also record mock, practice paper and exam results.</li>
     <li>In the last 10 days before each exam paper, its topics come first, and the evening before there is a short checklist.</li>
     <li>Students can cover several topics of a subject in one session, for example for a test they set themselves.</li>
