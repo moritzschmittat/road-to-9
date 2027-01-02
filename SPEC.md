@@ -481,6 +481,7 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
 - Overview: one card per subject (confidence, the five colours, next topic, next exam, open to-dos), below it "To-do in all subjects".
 - Subject page: the switcher is its own white bar with 28 px below it. Then name and figures, a filter (All, Weak, To-do, Journal), the list on the left and the chosen topic on the right. Below 860 px the list and the topic are two steps with a link back.
 - Topic: button to study it now, the row of past ratings ending in the next date, To-do, Journal, Spec points, Not taught yet / Not on my course.
+- The sections of the list close with a tap on their heading (then they show their colour bar); Close all / Open all next to the filter. Kept on the device (`r9-shut`). Only under All; filtered lists are always open. A link to a topic opens its section.
 - To-dos are still one text per topic in `S.todo[id]`; each line is one to-do. Ticked ones stay crossed out until the page changes, then they are gone.
 - Website: the three topic films on the homepage and the picture on every subject page show the topic view (`animshots.js topics`, `siteshots2.js subjects/<sid>`).
 - Six tabs: from 641 to 1439 px the menu uses small text and sits closer, so the messages on the left and the friends on the right keep their place.
