@@ -82,6 +82,7 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
     <div class="nums" id="nums"></div>
     <div id="listMsg" role="status" style="margin:-10px 0 16px"></div>
     <section class="sec more" aria-labelledby="hT"><div class="row"><div><h2 id="hT">Tickets</h2><span id="msgN"></span></div><button class="ghost" id="tkDone" aria-expanded="false" aria-controls="tkOld" hidden></button></div><div id="msgs"></div><div id="tkOld" hidden></div></section>
+    <section class="sec" id="snapsec" aria-labelledby="hS" hidden><div class="sh"><h2 id="hS">Snapshots</h2><p>Shared by students to help us. Gone as soon as they delete them.</p></div><div class="g" id="snaps"></div></section>
     <section class="sec" aria-labelledby="hA"><div class="sh"><h2 id="hA">Active</h2><p>Opened Road to 9 in the last 7 days</p></div><div class="g" id="active"></div></section>
     <section class="sec" aria-labelledby="hP"><div class="sh"><h2 id="hP">Passive</h2><p>Not opened for 7 days or more, or not started</p></div><div class="g quiet" id="passive"></div></section>
 
@@ -89,7 +90,7 @@ dialog{width:min(480px,calc(100vw - 28px));border:1px solid var(--line);border-r
       <div class="in" id="errbox" hidden><div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="muted small" style="flex:1 1 260px">What broke in a student's browser. Never who it was.</span><button class="ghost" id="errclear">Clear all</button></div><div id="errs"></div></div></div>
     <div class="more"><div class="row"><div><h2>Invite links</h2> <span class="muted small">One-use links to hand out yourself. Whoever opens one types their own email.</span></div><button class="ghost" id="codesBtn">Make 50</button></div>
       <div id="codesMsg" role="status"></div><textarea id="codesOut" readonly rows="8" hidden aria-label="Invite links"></textarea><button class="ghost" id="codesCopy" hidden style="margin-top:10px">Copy all</button></div>
-    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
+    <p class="muted small" style="margin:16px 2px 0">Account details only. Ratings, sessions, journals and to-dos stay private to each student, apart from what's in a snapshot they've chosen to share. Study time is a total for all students. Your own account isn't counted anywhere. <span id="whoami"></span></p>
   </section>
 </main>
 
@@ -118,7 +119,7 @@ function opened(iso){ const m = Math.max(1, Math.round((Date.now() - new Date(is
 const students = () => USERS.filter(u => !u.admin && !u.excluded);   // never the admin's own account (stats_exclude): not counted, no card
 const isActive = u => !!u.seen_at && daysAgo(u.seen_at) < 7;   // today and the 6 days before
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb, USERS = [], TOTALS = null, ME = null, removeId = null, menuId = null, MYMAIL = '';
+let sb, SNAPS = [], USERS = [], TOTALS = null, ME = null, removeId = null, menuId = null, MYMAIL = '';
 
 function show(which){ for (const id of ['login','denied','panel']) $(id).hidden = id !== which; $('refresh').hidden = $('inviteOpen').hidden = which !== 'panel'; }
 function msg(el, text, ok){ $(el).innerHTML = text ? `<div class="msg ${ok ? 'ok' : 'err'}">${esc(text)}</div>` : ''; }
@@ -148,7 +149,7 @@ async function load(){
     show('panel'); msg('listMsg', r.error); return;
   }
   ME = r.me; USERS = r.users; show('panel'); draw();
-  loadMsgs(); loadErrs();
+  loadSnaps().then(loadMsgs); loadErrs();
   const t = await call('totals'); if (!t.error){ TOTALS = t; drawNums(); }
 }
 // a fold that has nothing in it has no button
@@ -165,15 +166,26 @@ async function loadErrs(){
     <div class="meta">${x.n}× · last ${when(x.last)}${x.e.src ? ' · ' + esc(x.e.src) + (x.e.line ? ':' + x.e.line : '') : ''} · ${esc([...x.ua].join(', '))}${x.e.ver ? ' · version ' + esc(x.e.ver) : ''}</div></div></div>`).join('');
 }
 $('errclear').onclick = async () => { const r = await call('clearerrors'); if (!r.error) loadErrs(); };
+// snapshots: a card like a student's, but it only has a number. Open shows their plan in the app, as it was that day; nothing there is saved.
+async function loadSnaps(){
+  const r = await call('snapshots'); if (r.error) return; SNAPS = r.snapshots; drawSnaps();
+}
+function drawSnaps(){
+  $('snapsec').hidden = !SNAPS.length; $('hS').innerHTML = `Snapshots<small>${SNAPS.length}</small>`;
+  $('snaps').innerHTML = SNAPS.map(x => { const open = menuId === x.id; return `<article class="c"><div class="n">Snapshot ${x.no}</div><div class="m">Shared ${when(x.created_at)} · ${x.subjects} subject${x.subjects === 1 ? '' : 's'}</div>${x.ticket ? `<div class="why">With ticket #${x.ticket}</div>` : ''}
+    <a class="ghost" href="/app/?snap=${esc(x.id)}" target="_blank" style="justify-self:start;margin-top:9px">Open</a>
+    <button class="dots" data-menu="${esc(x.id)}" aria-expanded="${open}" aria-label="More for snapshot ${x.no}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    ${open ? `<div class="menu"><button class="rm" data-dropsnap="${esc(x.id)}">Delete</button></div>` : ''}</article>`; }).join('');
+}
 // tickets: what students report or ask for in the app. Open ones are listed, done ones are behind a button. A reply is written in Gmail, signed.
 const gmailReply = (m, name) => 'https://mail.google.com/mail/?' + new URLSearchParams({authuser: MYMAIL, view: 'cm', fs: '1', to: m.email, su: `Your Road to 9 ticket #${m.id}`,
   body: `Hi${name ? ' ' + name : ''},\n\n\n\nTeam Road to 9\n\n\nYou wrote:\n${m.body.split('\n').map(l => '> ' + l).join('\n')}`});
 async function loadMsgs(){
   const r = await call('messages'); if (r.error) return;
   const open = r.messages.filter(m => !m.done_at), old = r.messages.filter(m => m.done_at);
-  const row = m => { const u = USERS.find(x => x.email === m.email), name = (u && u.name) || '';
+  const row = m => { const u = USERS.find(x => x.email === m.email), name = (u && u.name) || '', sn = SNAPS.find(x => x.ticket === m.id);
     return `<div class="item"><div><div class="who tk">${esc(m.body)}</div><div class="meta">#${m.id} · ${m.topic === 'subject' ? 'Missing subject' : 'Problem'} · ${name ? esc(name) + ', ' : ''}${esc(m.email)} · ${when(m.created_at)}</div></div>
-    <div class="row tkb">${m.done_at ? '' : `<a class="ghost" href="${esc(gmailReply(m, name))}" target="_blank" rel="noopener">Reply</a>`}<button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`; };
+    <div class="row tkb">${sn ? `<a class="ghost" href="/app/?snap=${esc(sn.id)}" target="_blank">Snapshot</a>` : ''}${m.done_at ? '' : `<a class="ghost" href="${esc(gmailReply(m, name))}" target="_blank" rel="noopener">Reply</a>`}<button class="ghost" data-done="${m.id}" data-undo="${m.done_at ? 1 : ''}">${m.done_at ? 'Reopen' : 'Done'}</button></div></div>`; };
   $('msgN').innerHTML = open.length ? count(open.length, ' open') : ' <span class="muted small">none open</span>';
   $('msgs').innerHTML = open.map(row).join(''); $('msgs').className = open.length ? 'in' : ''; $('tkOld').innerHTML = old.map(row).join('');
   const b = $('tkDone'); b.hidden = !old.length; if (!old.length) $('tkOld').hidden = true; b.textContent = $('tkOld').hidden ? `Show ${old.length} done` : 'Hide done'; b.setAttribute('aria-expanded', !$('tkOld').hidden); b.dataset.n = old.length;
@@ -204,7 +216,7 @@ function draw(){
   $('active').innerHTML = A.map(card).join('') || '<p class="muted" style="margin:0">No one in the last 7 days.</p>';
   $('passive').innerHTML = P.map(card).join('') || '<p class="muted" style="margin:0">No one.</p>';
 }
-function menu(id){ const was = menuId; menuId = id; draw(); const b = document.querySelector(`[data-menu="${id || was}"]`); if (b) b.focus({preventScroll:true}); }
+function menu(id){ const was = menuId; menuId = id; draw(); drawSnaps(); const b = document.querySelector(`[data-menu="${id || was}"]`); if (b) b.focus({preventScroll:true}); }
 
 document.addEventListener('click', async e => {
   const t = e.target.closest('button');
@@ -213,6 +225,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.menu) return menu(menuId === t.dataset.menu ? null : t.dataset.menu);
   if (t.dataset.fold){ const x = $(t.dataset.fold); x.hidden = !x.hidden; t.setAttribute('aria-expanded', !x.hidden); t.textContent = x.hidden ? 'Show' : 'Hide'; return; }
   if (t.dataset.close !== undefined) return t.closest('dialog').close();
+  if (t.dataset.dropsnap){ menuId = null; const r = await call('dropsnapshot', {id: t.dataset.dropsnap}); if (r.error) msg('listMsg', r.error); await loadSnaps(); return loadMsgs(); }
   if (t.dataset.done){ await call('done', {id: t.dataset.done, undo: !!t.dataset.undo}); return loadMsgs(); }
   if (t.dataset.resend){
     t.disabled = true; const r = await call('resend', {id: t.dataset.resend}); t.disabled = false;

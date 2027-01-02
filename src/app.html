@@ -1575,7 +1575,10 @@ body.dimz::before{transition:background-color .6s ease .08s}body.dim:not(.dimlit
 body.dim{--dimo:1}body.dim.dimlit,body.dim:has(:is(header.top,#foot) :focus-visible),body.dim:has(header.top .popnote.withundo:not(.out)){--dimo:0}@media (hover:hover){body.dim:has(:is(header.top,#foot):hover){--dimo:0}}
 @media (prefers-reduced-motion:reduce){#dimmer,body.dimz header.top::after,body.dimz #mainnav::after,body.dimz::before{transition:none}}@media print{#dimmer{display:none}}
 #sessset .gswitch + .gswitch{margin-top:16px}
-#probbox{width:min(460px,calc(100vw - 32px));box-sizing:border-box;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--surface);color:var(--ink)}#probbox::backdrop{background:rgba(5,12,20,.55)}#probbox h2{margin:0;font-size:var(--t-head)}#probbox p{margin:4px 0 12px}#probbox textarea{width:100%;box-sizing:border-box}#probbox .row{margin-top:14px}#probmsg:not(:empty){margin-top:10px}#probmsg{overflow-wrap:anywhere}
+#probbox{width:min(460px,calc(100vw - 32px));box-sizing:border-box;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--surface);color:var(--ink)}#probbox::backdrop{background:rgba(5,12,20,.55)}#probbox h2{margin:0;font-size:var(--t-head)}#probbox p{margin:4px 0 12px}#probbox textarea{width:100%;box-sizing:border-box}#probbox .row{margin-top:14px}#probmsg:not(:empty){margin-top:10px}
+.snc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}.snc > div{background:var(--box);border-radius:var(--r-box);padding:13px 15px}.snc h3{margin:0 0 8px;font-size:var(--t-small)}.snc ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:var(--t-small)}.snc li{padding-left:22px;position:relative}.snc li::before{content:'–';position:absolute;left:0;font-weight:800;color:var(--muted)}.snc .in li::before{content:'✓';color:var(--accent)}@media (max-width:640px){.snc{grid-template-columns:1fr}}
+#snapbox{width:min(660px,calc(100vw - 32px));box-sizing:border-box;border:1px solid var(--line);border-radius:var(--r);padding:22px;background:var(--surface);color:var(--ink)}#snapbox::backdrop{background:rgba(5,12,20,.55)}#snapbox h2{margin:0;font-size:var(--t-head)}#snapbox p{margin:4px 0 12px}#snapbox .row{justify-content:flex-end}#snapmsg:not(:empty){margin-bottom:10px}
+#probsnap{margin-top:12px;font-size:var(--t-small)}#probsnap details{margin:8px 0 0}#probsnap summary{cursor:pointer;font-weight:600;padding:6px 0}#probsnap .snc{margin-top:6px;grid-template-columns:1fr}#probmsg{overflow-wrap:anywhere}
 :root .session.cmove{position:relative;overflow:clip;display:flex;flex-direction:column;justify-self:start;align-self:start;min-width:0;max-width:none}:root .session.cmove > *{flex:none}
 :root .session.cmove > :is(.sbtns,.pfoot):last-child{position:absolute!important;left:0;right:0;margin:0!important}
 :root .cmove .allsq{overflow-y:clip}:root .cmove .rategrid :is(.points > li.rated > .pr,.allsq > .pr){width:var(--lvend,100%)}
@@ -1603,8 +1606,9 @@ body.dim{--dimo:1}body.dim.dimlit,body.dim:has(:is(header.top,#foot) :focus-visi
   </header>
   <div id="dimmer" aria-hidden="true"></div>
   <dialog id="probbox" aria-labelledby="probt"><h2 id="probt">Report a problem</h2><p class="small muted">What went wrong, or what’s missing? We reply by email.</p>
-    <textarea id="probtext" rows="5" maxlength="1000" aria-labelledby="probt"></textarea><div id="probmsg" class="small" role="status"></div>
+    <textarea id="probtext" rows="5" maxlength="1000" aria-labelledby="probt"></textarea><div id="probsnap" hidden></div><div id="probmsg" class="small" role="status"></div>
     <div class="row"><button type="button" class="btn primary" id="probsend">Send</button><button type="button" class="btn ghost" id="probclose">Close</button></div></dialog>
+  <dialog id="snapbox" aria-labelledby="snapt"></dialog>
   <main tabindex="-1" id="main"><h1 class="sr" id="pgh1">Road to 9</h1><div id="view"></div></main>
   <footer class="foot small muted" id="foot"><span>© Schmittat Ltd · company no. 09452378</span><a href="/how.html">How it works</a><a href="/whats-new.html" id="footnew">What’s new</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@roadto9.com">hello@roadto9.com</a><button type="button" id="footprob" hidden>Report a problem</button><span id="footacct"></span></footer>
 </div>
@@ -1637,7 +1641,7 @@ const DAY = 86400000;
 const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
 const parse = s => new Date(s+'T12:00:00Z');
-let FORCE_DAY = null; // used only while forecasting
+let FORCE_DAY = null; // while forecasting, and for a shared snapshot: the day it was shared
 const todayStr = () => { if (FORCE_DAY) return FORCE_DAY; const n=new Date(); return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate()); };
 const addDays = (s,n) => iso(new Date(parse(s).getTime()+n*DAY));
 /* exam and mock dates from the papers list (falls back to 10 May / the mock week) */
@@ -1710,7 +1714,9 @@ function defaultSettings(){
 let LS = 'roadto9:signedout';
 // Test drive (roadto9.com/app/?demo): a made-up student, Sam. Everything stays inside this page:
 // nothing is saved on the device (so a real planner on the same computer is never touched) and nothing is sent anywhere.
-const DEMO = new URLSearchParams(location.search).has('demo');
+// Looking at a snapshot a student has shared (/app/?snap=<id>, admin only): the same closed-off mode as the test drive, with their plan on the day they shared it.
+const SNAP = new URLSearchParams(location.search).get('snap');
+const DEMO = !!SNAP || new URLSearchParams(location.search).has('demo');
 const lsSet = v => { if (DEMO) return; try { localStorage.setItem(LS, v); } catch(e){} };
 // Came back from the "confirm deletion" email link? (read before the address is tidied up)
 const DELETE_CONFIRMED = new URLSearchParams(location.search).get('delete') === 'confirm';
@@ -2187,7 +2193,7 @@ function merge(a, b){
   return out;
 }
 function setState(st){ syncState = st; setTimeout(fillWho, 0); const el = document.getElementById('netpill'); if (!el) return;
-  const L = {ok:['Online · synced','ok'], saving:['Online · saving…','saving'], local:['Offline · this device only','off'], error:['Not synced · retrying','off'], demo:['Test drive','demo']}[st];
+  const L = {ok:['Online · synced','ok'], saving:['Online · saving…','saving'], local:['Offline · this device only','off'], error:['Not synced · retrying','off'], demo:[SNAP ? 'Snapshot' : 'Test drive','demo']}[st];
   el.className = 'netpill ' + L[1]; el.title = L[0];
   // on small phones only the first part shows ("Online", "Offline"), so the header stays on one line
   const [a1, a2] = L[0].split(' · '); el.querySelector('b').innerHTML = esc(a1) + (a2 ? `<span class="np2"> · ${esc(a2)}</span>` : ''); }
@@ -5220,7 +5226,7 @@ function renderBoard(sid){
 /* week forecast: replay the scheduler on a copy of your progress, assuming learn sessions come out amber and reviews green */
 function forecast(untilDay, from, each){   // each(d): called after every day, while S is the planner as it would be then
   const real = from || todayStr(); const out = {};
-  const keepS = S, keepSkip = skipped, keepSkipDay = skipDay, keepFlat = aimFlat;
+  const keepS = S, keepSkip = skipped, keepSkipDay = skipDay, keepDay = FORCE_DAY, keepFlat = aimFlat;
   S = JSON.parse(JSON.stringify(keepS)); skipped = new Set(); if (!keepFlat) Object.keys(S.cards).forEach(id => { if (CARD[id]) S.cards[id] = aimed(id, S.cards[id]); }); aimFlat = true;
   try {
     for (let d = real; d <= untilDay; d = addDays(d,1)){
@@ -5238,7 +5244,7 @@ function forecast(untilDay, from, each){   // each(d): called after every day, w
       }
       if (each) each(d);
     }
-  } finally { FORCE_DAY = null; S = keepS; skipped = keepSkip; skipDay = keepSkipDay; aimFlat = keepFlat; }
+  } finally { FORCE_DAY = keepDay; S = keepS; skipped = keepSkip; skipDay = keepSkipDay; aimFlat = keepFlat; }
   return out;
 }
 let weekOffset = 0;   // pages of wkDays() days, counted from today
@@ -5407,6 +5413,7 @@ function renderPlan(){
       <p class="small muted" style="margin:8px 0 0">The readable copy opens in any browser and prints. The data file moves your planner to another account.</p>
       <div id="bkmsg" class="small" role="status"></div>
       <div id="bkextra"></div></section>
+    <section class="panel" id="snapcard" hidden></section>
     <section class="panel"><h2>Account</h2>
       <p class="small" style="margin:0">Signed in as <b>${esc(USER ? USER.email : '')}</b></p>
       <details id="deldetails" ${DELETE_CONFIRMED ? 'open' : ''}><summary class="small">Delete my account</summary>
@@ -5416,7 +5423,7 @@ function renderPlan(){
         <div class="row"><button class="btn danger" id="delreq">Email me a confirmation link</button></div>`}
         <div id="delmsg" class="small" role="status"></div></details></section>`)}
     </div></div>`;
-  setShow(setSec);
+  setShow(setSec); snapPut();
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { collect(); s.periods.splice(+b.dataset.del,1); save(); });
   const bindRm = root => root.querySelectorAll('[data-rmpaper]').forEach(b => b.onclick = () => { b.closest('.paprow').remove(); autosave(false); });
   bindRm(document);
@@ -5650,16 +5657,69 @@ async function renderJoin(code){
     $('#joinbody').innerHTML = `<div class="note">✓ Done. Check your inbox for an email from Road to 9 and tap the button in it. You can close this tab.</div>`;
   };
 }
+/* ---------- snapshots (2 Jan 2027, SPEC 3ad) ----------
+   A student can send us one copy of part of their planner: in Settings, or ticked in Report a problem. snapDoc() is the list of what goes; the server
+   throws away anything else. What a student typed themselves (names of holidays and papers) is replaced, and sessions lose their time of day. */
+let SNAPME = {on:false, at:null};
+const SNAP_IN = ['Your subjects, exam boards and options', 'How you’ve rated each topic', 'Your past sessions: date, topic and length', 'Your study times and exam dates', 'Your target confidence'];
+const SNAP_OUT = ['Your name and email', 'Your journal and to-dos', 'How you’re feeling', 'Your mock and exam results', 'Your study groups and friends'];
+const snapLists = ticket => `<div class="snc"><div><h3>What we get</h3><ul class="in">${SNAP_IN.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>What stays private</h3><ul>${SNAP_OUT.map(x => `<li>${ticket && x.startsWith('Your name') ? 'Your name' : x}</li>`).join('')}</ul></div></div>
+  <p class="small muted">${ticket ? '' : 'We see it under a number, without your name or email. Someone who knows your subjects could still guess it’s yours. '}We use it only to fix and improve Road to 9. If we can’t work something out, we may ask an AI tool (Claude by Anthropic) about it, never with your name. We delete it by 31 August 2027. See the <a href="/privacy.html#snapshot" target="_blank" rel="noopener">Privacy note</a>.</p>`;
+function snapDoc(){
+  const s = S.settings, pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, clone(o[k])]));
+  const set = pick(s, ['unit','week','weekendStart','wkDays','papersFrom','mocks','leave','periods','overrides','subjects','opts','booksV','exams','papers','aim','aimOn','aimBy','confScale','curve','mute','dropped','onboarded','startedOn']);
+  const known = new Set(defaultSettings().periods.map(q => q.name)), dp = defaultPapers();
+  set.periods = (set.periods || []).map(q => ({name: known.has(q.name) ? q.name : 'Holiday', from:q.from, to:q.to, target:q.target}));
+  set.papers = Object.fromEntries(Object.entries(set.papers || {}).map(([id, l]) => [id, l.map((q, i) => ({n: (dp[id] || []).some(x => x.n===q.n) ? q.n : 'Paper ' + (i + 1), mock:q.mock || '', exam:q.exam || ''}))]));
+  return {v:1, settings:set, cards:clone(S.cards), pts:clone(S.pts),
+    rh: Object.fromEntries(Object.entries(S.rh || {}).map(([id, l]) => [id, l.map(e => ({d:e.d, v:e.v}))])),   // not where a rating came from: a mock or a paper is a result
+    log: S.log.map((l, i) => ({...pick(l, ['d','t','s','c','r','mins','plan','cm','fl','relearn','multi','prev','prevPts']), ...(l.at ? {at: `${l.d}T12:${pad(Math.floor(i/60)%60)}:${pad(i%60)}.000Z`} : {})}))};
+}
+async function snapLoad(){ try { const {data} = await sb.rpc('my_snapshot'); if (data) SNAPME = data; snapPut(); } catch(e){} }
+async function snapShare(ticket){ try { const {data, error} = await sb.rpc('share_snapshot', {p_doc: snapDoc(), p_ticket: ticket}); if (error) throw error; SNAPME.at = data || new Date().toISOString(); snapPut(); return ''; } catch(e){ return 'Couldn’t share it. Check your connection and try again.'; } }
+function snapHTML(msg){
+  const at = SNAPME.at, d = at && new Date(at).toLocaleDateString('en-GB', {day:'numeric', month:'long'});
+  return `<h2>Help us improve Road to 9</h2>${msg ? `<p class="small" role="status" style="margin:0 0 12px">${msg}</p>` : ''}<p class="small" style="margin:0 0 12px">${at ? `<b>✓ You shared a snapshot on ${d}. Thank you!</b> We’ll delete it by 31 August 2027, or as soon as you do here. Nothing you’ve done since is in it.`
+    : 'Share one snapshot of your planner with us. It shows us how Road to 9 works with a real plan. We get it once and see nothing you do afterwards.'}</p>
+    <div class="row">${at ? '<button type="button" class="btn" id="snapdel">Delete my snapshot</button><button type="button" class="btn ghost" id="snapopen">Share a new one…</button>' : '<button type="button" class="btn" id="snapopen">Share a snapshot…</button>'}</div>`;
+}
+function snapPut(msg){   // the card in Settings; empty and hidden while sharing isn't open to this student
+  const c = $('#snapcard'); if (!c) return; c.hidden = !SNAPME.on && !SNAPME.at; if (c.hidden) return; c.innerHTML = snapHTML(msg);
+  const del = $('#snapdel'); if (del) del.onclick = async () => { del.disabled = true; const {error} = await sb.rpc('drop_snapshot'); if (error){ del.disabled = false; return snapPut('⚠ Couldn’t delete it. Check your connection and try again.'); } SNAPME.at = null; snapPut('✓ Deleted. We don’t have it any more.'); const b = $('#snapopen'); if (b) b.focus(); };
+  const o = $('#snapopen'); if (o){ o.hidden = !SNAPME.on; o.onclick = () => { const d = $('#snapbox');
+    d.innerHTML = `<h2 id="snapt">Share a snapshot with Road to 9?</h2><p class="small">It’s up to you, and nothing changes if you don’t. You can delete it again at any time.${SNAPME.at ? ' It replaces the one you shared before.' : ''}</p>${snapLists()}<div id="snapmsg" class="small" role="status"></div><div class="row"><button type="button" class="btn" id="snapno">Not now</button><button type="button" class="btn" id="snapyes">Share it once</button></div>`;
+    $('#snapno').onclick = () => d.close(); $('#snapyes').onclick = async () => { const b = $('#snapyes'); b.disabled = true; const er = await snapShare(null); if (er){ b.disabled = false; $('#snapmsg').textContent = '⚠ ' + er; return; } d.close(); const x = $('#snapdel'); if (x) x.focus(); };
+    d.showModal(); $('#snapno').focus(); }; }
+}
+/* the admin's view of one: their plan on the day it was shared, in the closed-off mode of the test drive. Gone as soon as the student deletes it. */
+let SNAPDOC = null;
+function snapState(){
+  FORCE_DAY = new Date(SNAPDOC.created_at).toLocaleDateString('en-CA', {timeZone:'Europe/London'});
+  S = normalise(SNAPDOC.doc); Object.assign(S.settings, {name:'', onboarded:true, ob:{step:'done', i:0}, terms:{v:TERMS_V, at:SNAPDOC.created_at}});
+  try { S.settings.theme = localStorage.getItem('r9-theme')==='day' ? 'day' : 'night'; } catch(e){ S.settings.theme = 'night'; }
+  applySubjects(); return S;
+}
+async function openSnap(real){
+  const ask = body => real.functions.invoke('admin', {body}).then(r => r.error ? {error:true, status: r.error.context && r.error.context.status} : r.data, () => ({error:true}));
+  const gone = t => { document.body.classList.add('signedout'); $('#view').innerHTML = `<section class="panel" style="max-width:560px;margin:60px auto"><h2>${t}</h2><p><a class="btn" href="/admin.html">Back to admin</a></p></section>`; };
+  const {data} = await real.auth.getSession(); if (!data || !data.session) return gone('Sign in as admin first');
+  const r = await ask({action:'snapshot', id:SNAP}); if (r.error) return gone(r.status===404 ? 'The student has deleted this snapshot' : 'Couldn’t open this snapshot');
+  SNAPDOC = r; sb = demoClient(); startApp({id:'snapshot', email:'Snapshot ' + r.no});
+  setInterval(async () => { const q = await ask({action:'snapshots'}); if (!q.error && !q.snapshots.some(x => x.id===SNAP)) location.replace('/admin.html'); }, 60000);
+}
 /* Report a problem, at the bottom of every page when signed in: one box, which becomes a ticket on the admin page. The answer comes by email. */
 function bindProblem(){
-  const d = $('#probbox'), m = $('#probmsg'), t = $('#probtext'), b = $('#probsend');
-  $('#footprob').onclick = () => { m.textContent = ''; b.hidden = false; t.hidden = false; $('#probclose').textContent = 'Close'; d.showModal(); t.focus(); };
+  const d = $('#probbox'), m = $('#probmsg'), t = $('#probtext'), b = $('#probsend'), sn = $('#probsnap');
+  $('#footprob').onclick = () => { m.textContent = ''; b.hidden = false; t.hidden = false; $('#probclose').textContent = 'Close'; sn.hidden = !SNAPME.on;
+    sn.innerHTML = SNAPME.on ? `<label class="obterms"><input type="checkbox" id="probsn"> <span><b>Add a snapshot of my planner</b><br><span class="muted">So we can see what you see. It comes with your message, so we’ll know it’s yours.${SNAPME.at ? ' It replaces the one you shared before.' : ''}</span></span></label>
+      <details><summary>What’s in it?</summary>${snapLists(true)}</details>` : ''; d.showModal(); t.focus(); };
   $('#probclose').onclick = () => d.close();
   b.onclick = async () => {
     const v = t.value.trim(); if (!v){ m.textContent = 'Write what happened first.'; t.focus(); return; }
-    b.disabled = true; m.textContent = 'Sending…'; const x = await callFn('message', {topic:'other', text:v}); b.disabled = false;
+    const tick = $('#probsn'), add = !!(tick && tick.checked);
+    b.disabled = true; m.textContent = 'Sending…'; const x = await callFn('message', {topic:'other', text:v}), er = !x.error && add ? await snapShare(x.id || null) : ''; b.disabled = false;
     if (x.error){ m.textContent = '⚠ ' + x.error; return; }
-    t.value = ''; t.hidden = b.hidden = true; m.textContent = `✓ Sent. Thanks! We’ll reply to ${USER.email}.`; $('#probclose').focus();
+    t.value = ''; t.hidden = b.hidden = sn.hidden = true; m.textContent = `✓ Sent. Thanks! We’ll reply to ${USER.email}.${er ? ' The snapshot didn’t go through, but your message did.' : add ? ' You can delete the snapshot in Settings, under Account and data.' : ''}`; $('#probclose').focus();
   };
 }
 function bindMissing(){
@@ -5693,7 +5753,7 @@ function bindAccount(){
   };
 }
 async function signOut(){
-  if (DEMO){ location.href = '/'; return; }
+  if (DEMO){ location.href = SNAP ? '/admin.html' : '/'; return; }
   if (pendingSync && !confirm('Some changes haven’t reached the online copy yet. Sign out anyway and lose them?')) return;
   signingOut = true; stopTimer(); current = null;   // a session in progress stays online, to pick up after signing in again
   try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); } catch(e){}   // nothing left behind on a shared computer
@@ -5728,18 +5788,18 @@ function startPresence(){
 function startApp(user){
   USER = user; LS = 'roadto9:' + user.id;
   document.body.classList.remove('signedout');
-  if (DEMO) S = demoState();
+  if (DEMO) S = SNAP ? snapState() : demoState();
   else try { S = normalise(JSON.parse(localStorage.getItem(LS)||'null')); } catch(e){ S = fresh(); }
   if (!DEMO && schoolMocks(user.email)) lsSet(JSON.stringify(S));
   lastSnap = clone(S);
   $('#footnew').href = '#whats-new';   // signed in: inside the app
   $('#footprob').hidden = DEMO; bindProblem();
-  $('#footacct').innerHTML = `<button id="footsignout">${DEMO ? 'Leave the test drive' : 'Sign out'}</button>`; $('#footsignout').onclick = () => signOut();
+  $('#footacct').innerHTML = `<button id="footsignout">${SNAP ? 'Back to admin' : DEMO ? 'Leave the test drive' : 'Sign out'}</button>`; $('#footsignout').onclick = () => signOut();
   if (/access_token|error_description|type=/.test(location.hash)) history.replaceState(null, '', location.pathname + (DELETE_CONFIRMED ? '#settings' : '#study'));
   if (location.search && !DEMO) history.replaceState(null, '', location.pathname + location.hash);   // drop ?join= once signed in
-  if (DEMO){ demoBanner(); if (location.hash.slice(1)) render(); else tipsStart(); setState('demo'); setSync('Test drive: nothing is saved'); startFriendWatch(); return; }
+  if (DEMO){ demoBanner(); if (SNAP || location.hash.slice(1)) render(); else tipsStart(); setState('demo'); setSync('Test drive: nothing is saved'); startFriendWatch(); return; }
   restoreRun();
-  render(); connect(); startPresence(); startFriendWatch(); checkServerRun();
+  render(); connect(); startPresence(); startFriendWatch(); checkServerRun(); snapLoad();
 }
 /* ---------- onboarding: welcome → subjects → rate every topic → study time ---------- */
 // Terms of use version. Change it when terms.html changes in a way that matters: everyone is asked to agree again.
@@ -5960,7 +6020,7 @@ function demoClient(){
   const t0 = Date.now(), ago = d => new Date(t0 - d*864e5).toISOString();
   const pickIds = (sid, n, from) => (ALL_SUBJECTS.find(x => x.id===sid) || {cards:[]}).cards.slice(from, from+n).map(c => c.id);
   const bio = ALL_SUBJECTS.find(x => x.id==='bio');
-  const rows = {
+  const rows = SNAP ? {shares:[{}, {}, {}]} : {
     groups: [{id:'demo-g1', name:'Biology buddies', code:'DEMO-ONLY', created_by:'demo-ana', created_at: ago(12)}],
     group_members: ['demo-sam','demo-ana','demo-leo','demo-maya'].map(u => ({group_id:'demo-g1', user_id:u, joined_at: ago(10)})),
     shares: [
@@ -5974,7 +6034,7 @@ function demoClient(){
   setTimeout(() => { const m = rows.shares[2]; m.feeling = 'break'; m.feeling_day = todayStr(); }, 50000);
   const NO = {message: 'Not in the test drive. In your own account this works.'};
   const q = table => { let one = false, write = false;
-    const res = () => Promise.resolve(write ? {data: null, error: table==='shares' || table==='progress' ? null : NO} : {data: one ? null : (rows[table] || []), error: null});
+    const res = () => Promise.resolve(write ? {data: null, error: table==='shares' || table==='progress' ? null : NO} : {data: one || SNAP ? (one ? null : []) : (rows[table] || []), error: null});
     const b = {select(){ return b; }, eq(){ return b; }, order(){ return b; }, limit(){ return b; }, in(){ return b; }, gte(){ return b; },
       maybeSingle(){ one = true; return b; }, single(){ one = true; return b; },
       upsert(){ write = true; return b; }, insert(){ write = true; return b; }, update(){ write = true; return b; }, delete(){ write = true; return b; },
@@ -6059,6 +6119,8 @@ function demoBanner(){
 }
 function demoBarFill(){
   const bar = document.querySelector('.demobar'); if (!bar) return;
+  if (SNAP){ bar.setAttribute('aria-label', 'Snapshot'); bar.innerHTML = `<span><b>Snapshot ${SNAPDOC.no}.</b> A student’s plan on ${esc(dayMonth(FORCE_DAY))}. Try anything: nothing is saved or sent.</span><span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small primary" href="/admin.html">Back to admin</a></span>`;
+    $('#demoreset').onclick = () => location.reload(); return; }
   bar.innerHTML = `<span><b>Test drive.</b> This is Sam, a made-up student. Try anything: nothing you do is saved.</span>
     <span class="demobtns"><button class="btn small ghost" id="demoreset">Start again</button><a class="btn small ghost" href="/" id="demohome"><span class="dlong">Back to the h</span><span class="dshort">H</span>omepage</a><a class="btn small primary" href="/questions.html#join">Get an invite</a></span>`;
   $('#demoreset').onclick = () => { history.replaceState(null, '', location.pathname + location.search); location.reload(); };
@@ -6126,9 +6188,10 @@ window.addEventListener('hashchange', () => { const back = !!(history.state && h
   const el = day && wkPhone() && document.querySelector(`#view .wk-day[data-day="${day}"]`), h = document.querySelector('header');
   window.scrollTo(0, el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - (h ? h.offsetHeight : 0) - 12) : 0); });
 (async function boot(){
-  if (DEMO){ sb = demoClient(); startApp(DEMO_USER); return; }
+  if (DEMO && !SNAP){ sb = demoClient(); startApp(DEMO_USER); return; }
   if (!window.supabase || SB_URL.startsWith('%%')){ renderLogin('⚠ The site isn’t connected to its database yet.'); return; }
   sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
+  if (SNAP){ openSnap(sb); return; }
   const errHash = /error_description=([^&]+)/.exec(location.hash);
   // Email links carry a one-time token_hash. Mail scanners open links to check them, so nothing is
   // used up until the person presses Continue.

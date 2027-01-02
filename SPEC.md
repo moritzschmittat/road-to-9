@@ -474,6 +474,13 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
 - Look: corners --r-xs 4, --r-s 8, --btn-r and --r-box 12, --r 16, 999px; shadows --shadow, --shadow-top, --glow; button heights --bh-xs 30, --bh-s 36, --bh 46. No colours outside the named ones.
 - Words: Not now · Set aside / Bring back · Add several · Several topics · Since you started · Revision done · Rate all points · Can't study today / this day · Past paper.
 
+## 3ad. Snapshots (2 Jan 2027)
+- A student can send us one copy of part of their planner: Settings → Account and data ("Help us improve Road to 9", a box lists what we get and what stays private), or ticked in Report a problem (never ticked beforehand). Both answers look the same, no reminders, no reward (Children's Code: no nudging).
+- `snapDoc()` is the list of what goes. Not in it: name, email, journal, to-dos, feelings, results, routine questions, school, own names of holidays and papers, time of day. `share_snapshot()` (019_snapshots.sql) throws away every field that isn't on its list. One per student, a new one replaces the old one.
+- Admin page: a card "Snapshot 7" like a student's, not counted in any number. Open = `/app/?snap=<id>`, the real app in the closed-off mode of the test drive, on the day it was shared (`FORCE_DAY`). The admin function never returns whose it is; with a ticket we know from the ticket.
+- Gone when the student deletes it (an open tab notices within a minute), with the account, or on 31 August 2027 (cron `snapshots-end`). Left out of the nightly backup.
+- `snapshots_open()` decides who sees the button: only the accounts in `stats_exclude` until the DPIA addendum is signed and the privacy note, Questions, parents page and What's new are changed (wording: Claude Doc "snapshot wording and DPIA addendum"). Then its body becomes `select true`, on the same day as the texts.
+
 ## 3ac. The goal: very strong, strong or OK (2 Jan 2027)
 - Until now the plan always counted up to very strong in everything. In "Am I on track?", "Aim for" appears when the time doesn't fit, and stays while a lower goal is chosen. One goal for all subjects, `settings.aim` (1, 1.5, 2) and `settings.aimOn` (the day it was chosen). Default: very strong.
 - It changes the real plan, not only the card: a topic that already reaches the goal isn't revised, only refreshed (at most 2); one just revised and OK gets 3 refreshers (2 under OK). Weak topics are always revised. Their refreshers come back later, so weak topics go first.

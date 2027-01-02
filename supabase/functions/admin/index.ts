@@ -2,6 +2,7 @@
 // Runs on Supabase's servers, never in a browser: it holds the master key and checks that the
 // caller is signed in as one of the admin emails (secret ADMIN_EMAILS, comma separated) before
 // doing anything. It returns account details only, never anyone's ratings, sessions or notes.
+// The one exception: snapshots a student has chosen to share (019_snapshots.sql), under a number. Whose it is, is never returned.
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const ORIGINS = ["https://roadto9.com", "https://www.roadto9.com"];
@@ -112,6 +113,24 @@ Deno.serve(async (req) => {
       const { data, error } = await svc.from("messages").select("id, email, topic, body, created_at, done_at").order("created_at", { ascending: false }).limit(200);
       if (error) return reply({ error: error.message }, 500);
       return reply({ messages: data ?? [] });
+    }
+
+    case "snapshots": {
+      const { data, error } = await svc.from("snapshots").select("id, no, ticket, created_at, subjects:doc->settings->subjects").order("created_at", { ascending: false });
+      if (error) return reply({ error: error.message }, 500);
+      return reply({ snapshots: (data ?? []).map((s) => ({ ...s, subjects: Array.isArray(s.subjects) ? s.subjects.length : 0 })) });
+    }
+
+    case "snapshot": {
+      const { data, error } = await svc.from("snapshots").select("id, no, ticket, created_at, doc").eq("id", String(body.id ?? "")).maybeSingle();
+      if (error || !data) return reply({ error: "This snapshot isn't here any more." }, 404);
+      return reply(data);
+    }
+
+    case "dropsnapshot": {
+      const { error } = await svc.from("snapshots").delete().eq("id", String(body.id ?? ""));
+      if (error) return reply({ error: error.message }, 400);
+      return reply({ ok: true });
     }
 
     case "errors": {

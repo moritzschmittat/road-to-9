@@ -55,5 +55,5 @@ Deno.serve(async (req) => {
       });
     } catch (e) { console.error("mail failed", e); } // the message is saved either way
   }
-  return reply({ ok: true });
+  return reply({ ok: true, id: made.id }); // the app adds a snapshot to this ticket if the student ticked it
 });
