@@ -315,18 +315,9 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .key span{display:inline-flex;gap:5px;align-items:center}
 .cellkey{display:inline-grid;place-items:center;width:26px;height:20px;border-radius:var(--r-xs);font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:var(--t-tiny);font-weight:700}
 .lv-1{background:var(--lv1);color:#fff}.lv-15{background:var(--lv15);color:var(--cell-ink)}.lv-2{background:var(--lv2);color:var(--cell-ink)}.lv-25{background:var(--lv25);color:var(--cell-ink)}.lv-3{background:var(--lv3);color:#fff}.lv-x{background:var(--lvx);color:var(--muted)}
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,1fr);gap:var(--s-row);overflow-x:auto;padding-bottom:12px;align-items:start;margin-top:var(--s-close)}
-.bcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--btn-r);min-width:0;display:grid;align-content:start}
-.bcol-h{position:sticky;top:0;padding:12px 14px;border-bottom:2px solid var(--ink);display:grid;gap:var(--s-close);background:var(--surface);border-radius:12px 12px 0 0}
 .bsec{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);line-height:1.2}
-.bchunk{padding:10px 14px 12px;border-top:1px solid var(--line);display:grid;gap:var(--s-close)}
-.bchunk:first-of-type{border-top:0}
-.bchunk.dim{opacity:.3}
 .bchunk.dim:hover,.bchunk.dim:focus-within{opacity:.6}
-.bch-h{display:flex;gap:var(--s-close);align-items:center}
 .optchip{white-space:normal;display:inline-block;max-width:100%;border-radius:var(--r-s);line-height:1.35}
-.bch-h .nm{font-weight:700}
-.bch-when{font-size:var(--t-small);font-weight:700;color:var(--muted);margin:-4px 0 0 18px}
 .bpts{display:grid;gap:2px}
 .bquick{margin:2px 0 4px}
 .bpt{display:grid;grid-template-columns:var(--codew,3.6em) minmax(0,1fr) 40px;gap:var(--s-close);align-items:center;font-size:var(--t-small);line-height:1.35;padding:3px 0}
@@ -367,7 +358,6 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .hpts{grid-column:2/-1;display:inline-flex;gap:3px;align-items:center}.hpts small{color:var(--muted);margin-left:4px;font-size:var(--t-small)}
 .hn{grid-column:2/-1;margin:2px 0 0;color:var(--muted);white-space:pre-wrap}
 .hn b{display:block;color:var(--ink);font-weight:700}
-@media (max-width:700px){ .board{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible} }
 /* progress percentages */
 .pct.warn{color:var(--warn)}
 .pct{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
@@ -950,7 +940,7 @@ body.signedout #view{min-height:calc(100vh - 90px)}
 .popnote button{all:unset;position:relative;flex:none;cursor:pointer;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}.popnote button::after{content:"";position:absolute;inset:-14px -12px}.popnote button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}:root[data-theme="dark"] .popnote button{color:var(--lime)}
 .top .brand{transition:opacity .25s ease}
 @media (max-width:1330px){.popspot{position:static}.popnotes{inset:0}.top:has(.popnote:not(.out)) .brand{opacity:0}}
-@media (min-width:761px) and (max-width:1000px){.popnote{font-size:13px}.popnote .pi{display:none}}
+@media (min-width:761px) and (max-width:1100px){.popnote{font-size:13px}.popnote .pi{display:none}}
 @media (max-width:900px){.top > .row{position:static}.popnotes{inset:0 0 auto;height:100%}.top:has(.popnote:not(.out)) :is(.hdrright,nav){opacity:0;pointer-events:none}}
 @media (min-width:641px) and (max-width:760px){.popnotes{height:50px}.top:has(.popnote:not(.out)) nav{opacity:1!important;pointer-events:auto!important}}
 @media (max-width:640px){.top:has(.popnote:not(.out)) nav{opacity:1!important;pointer-events:auto!important}}
@@ -1218,7 +1208,6 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .ob > .obsteps{background:var(--zone);margin:calc(var(--py) * -1) calc(var(--px) * -1) 0;padding:13px var(--px);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
 :root .ob > .obnav,:root[data-theme="dark"] .ob > .obnav{order:9;background:var(--zone);margin:0 calc(var(--px) * -1) calc(var(--py) * -1);padding:12px var(--px);border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
 .ob > .obnav .btn:not(.primary){background:var(--surface)}.ob > #obmsg:empty{display:none}
-:root .bcol-h{background:var(--zone);border-bottom:0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
 /* Stats: the numbers carry no words; Confidence has one number, so its bars run further than the ones below (wider again when mock marks stand beside it) */
 .sp .pp{position:relative}@media (min-width:521px){:root .sp.cf{grid-template-columns:150px minmax(0,1fr) 72px}:root .panel:has(.sp.cf .ppl) .sp.cf{grid-template-columns:150px minmax(0,1fr) 168px}}
 /* how confidence is counted: two cards with a staircase each (Settings), the same staircase in the ? of Stats */
@@ -1236,7 +1225,8 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:520px){:root .panel:not(.results) > :is(.sphead):first-child:has(.tip){padding-right:var(--px)}.panel:not(.results) > :is(.sphead) > h2{margin-right:34px}}
 @media (max-width:999px){:root .panel > .tl-head:first-child:has(.tip){padding-right:var(--px)}.panel > .tl-head > div:first-child{flex:1 1 100%}}
 .confpick button{grid-template-rows:auto 1fr auto;align-content:stretch}
-@media (min-width:641px) and (max-width:819px){:root header.top nav a,:root header.top nav button{padding-left:9px;padding-right:9px}}
+@media (min-width:641px) and (max-width:1439px){:root header.top nav#mainnav{gap:2px}:root header.top nav#mainnav a{font-size:var(--t-small);padding:8px 12px}}   /* six tabs: a little closer, so messages and friends keep their place beside them */
+@media (min-width:641px) and (max-width:1339px){:root header.top nav#mainnav{gap:0}:root header.top nav#mainnav a{padding-left:10px;padding-right:10px}}@media (min-width:641px) and (max-width:819px){:root header.top nav#mainnav a{padding-left:8px;padding-right:8px}}@media (max-width:350px){:root header.top nav#mainnav a{font-size:10px}}
 /* the boxes under Study: opening lines and the rating rows in normal text size (Moritz, 30 Dec 2026); only side notes stay small */
 :root .spanel > .spintro,:root .spanel > h2 + p,:root .spanel > .spintro + p,:root .spanel .alllbl,:root .spanel .points .code{font-size:var(--t-text)}
 @media (min-width:521px){:root .spanel .allrow button{font-size:var(--t-text)}}
@@ -1344,12 +1334,6 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:760px){.chf .chx{margin-left:0}}
 .htip{position:fixed;z-index:9999;pointer-events:none;max-width:260px;padding:5px 11px;border-radius:var(--r-s);background:var(--ink);color:var(--surface);font-size:var(--t-small);font-weight:700;line-height:1.3;box-shadow:var(--shadow-top)}.htip[hidden]{display:none}[data-tip]{cursor:help}button [data-tip],[data-mday] [data-tip]{cursor:inherit}
 /* subject page: the menu sits at the right of the date line and holds everything you can do with a topic; more air around the lines between topics */
-:root .bch-when{display:flex;justify-content:space-between;align-items:center;gap:var(--s-close)}.bmore{font-weight:400;flex:none}:root .bmore > summary{padding:0 10px;line-height:26px;color:var(--ink)}
-.bmore .moremenu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);box-shadow:var(--shadow-top)}.bmore.up .moremenu{top:auto;bottom:calc(100% + 4px)}
-.bmore .ctrl{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
-:root .bmore .moremenu button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:var(--r-s)!important;font-size:var(--t-small);font-weight:400;line-height:1.3;color:var(--ink);white-space:nowrap}:root .bmore .moremenu button:is(:hover,:focus-visible){background:var(--box)}:root .bmore .moremenu button:focus-visible{outline:2px solid var(--accent)}
-:root .bmore .moremenu .studybtn{background:none;padding:9px 10px!important;color:var(--accent)!important;font-weight:700;margin:0}:root .bmore .moremenu .studybtn:is(:hover,:focus-visible){background:var(--accent-soft)!important}.bmore [aria-pressed="true"]::before{content:"✓ "}
-:root .bchunk{padding:18px 14px 20px}.bchunk.dim:has(.bmore[open]){opacity:1}
 .qtip{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;border:1px solid var(--item);border-radius:50%;background:var(--surface);color:var(--ink);font-size:var(--t-tiny);font-weight:700;line-height:1;cursor:help;vertical-align:middle}.qtip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Plan: topic names in the size of the subject names in the calendar */
 :root .tdt{font-size:var(--t-small)}
@@ -1461,20 +1445,28 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:700px){.seerow{grid-template-columns:minmax(0,1fr) auto}.seerow .k{grid-area:1/1}.seerow :is(label,.ok){grid-area:1/2}.seerow .v,.seerow .v:last-child{grid-column:1/-1}}
 @media (max-width:520px){:root .gmembers{grid-template-columns:minmax(0,1fr)}:root .gmembers li{min-height:0}}
 /* ----- a subject at a glance ----- */
-:root .board{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-columns:auto;gap:16px;overflow:visible;padding:0}.board{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}.bstack{display:grid;gap:16px;align-content:start;min-width:0}
-:root .bcol{border-radius:var(--r);box-shadow:var(--shadow)}:root .bcol-h{position:static}.bcol h2.bsec{margin:0}
-:root .bchunk{padding:0;gap:0;border-top:1px solid var(--line)}:root .bchunk:first-of-type{border-top:0}:root .bchunk.dim{opacity:1}.bchunk.dim .nm{color:var(--muted)}
-:root .bchunk > .bch-h{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;color:var(--ink)}.bch-h .nm{flex:1;min-width:0;font-size:var(--t-small);font-weight:700;overflow-wrap:anywhere}.bch-h .small{flex:none;max-width:45%;text-align:right;font-size:var(--t-tiny)}.bch-h .rag{flex:none;margin:0}.bchev{flex:none;color:var(--muted);transition:transform .15s}.bchunk.open .bchev{transform:rotate(180deg)}.bchunk > .bch-h:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--btn-r)}@media (hover:hover){.bchunk > .bch-h:hover{background:var(--zone)}}
-.bchunk > :not(.bch-h){margin:0 14px 12px}.bchunk.open{padding-bottom:4px}.bchunk.open > .bch-when{margin-bottom:10px}
 .pctpair{align-items:flex-end}.pctpair > .btn{align-self:center}
 @media (prefers-reduced-motion:reduce){.bchev{transition:none}}
+/* ----- Subjects tab ----- */
+.sjcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--s-edge)}.sjcard{display:grid;gap:14px;align-content:start;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}@media (hover:hover){.sjcard:hover{border-color:var(--item)}}
+.sjct{display:flex;align-items:center;gap:2px}.sjct > div{flex:1;min-width:0}.sjct h2{margin:0;font-size:var(--t-head);line-height:1.25}.sjct .pct{font-size:var(--t-title)}.sjcard .stack{margin:0}.sjcard dl{display:grid;gap:7px;margin:0;font-size:var(--t-small);line-height:1.5}.sjcard dl > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}.sjcard dt{color:var(--muted)}.sjcard dd{margin:0}
+.sjtodo{list-style:none;margin:0;padding:0}.sjtodo li{display:flex;justify-content:space-between;align-items:center;gap:6px 20px;border-top:1px solid var(--line)}.sjtodo li:first-child{border-top:0}.sjtodo label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}.sjtodo input{width:18px;height:18px;margin:2px 0 0;flex:none}.sjtodo .done span{text-decoration:line-through;color:var(--muted)}.sjtodo a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-small);text-align:right}.sjtodo a svg{flex:none}.panel > .sjtodo{margin:-10px 0!important}
+.sjpage{display:grid;grid-template-columns:minmax(0,1fr)}.sjbar{display:flex;flex-wrap:wrap;gap:4px;width:auto;padding:8px;margin:0 0 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.sjbar a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--btn-r);font-size:var(--t-small);font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}.sjbar a svg{display:block!important;flex:none}.sjbar a[aria-current="page"]{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent)}@media (hover:hover){.sjbar a:not([aria-current]):hover{background:var(--box);color:var(--ink)}}
+.sjhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px var(--s-sec)}.sjname{display:flex;align-items:center;gap:6px;min-width:0}.sjname h1{margin:0;font-size:var(--t-title);line-height:1.2;text-align:left}.sjname p{margin:3px 0 0}.sjname .itile{width:46px;height:46px}.sjpage .tline{margin:12px 0 0}.sjpage .optbox{margin:16px 0 0}.sjfil{width:fit-content;margin:18px 0 0}.sjfil button{white-space:nowrap;padding:7px 14px}
+.sjmd{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:var(--s-edge);align-items:start;margin-top:14px}.sjlist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.sjlist h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:12px 16px;background:var(--zone);font-size:var(--t-text);line-height:1.35}.sjlist h2 .pct{font-size:var(--t-text)}.sjlist a + h2{border-top:1px solid var(--line)}
+.sjit{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);text-decoration:none;font-size:var(--t-small);line-height:1.35}:root a.sjit,:root a.sjcard{color:var(--ink)}:root .sjtodo a,:root .sjbar a:not([aria-current]){color:var(--muted)}:root .sjbar a[aria-current]{color:var(--ink)}.sjit .rag{width:14px;height:14px;border-radius:4px;margin:0}.sjit .m{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-tiny);white-space:nowrap}.sjit .bx{width:12px;height:12px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:3px}.sjit.dim b{color:var(--muted);font-weight:400}.sjit[aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}.sjlist > .sjit:last-child{border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}.sjit:focus-visible{outline-offset:-3px}@media (hover:hover){.sjit:not([aria-current]):hover{background:var(--box)}}
+.sjdet{position:sticky;top:var(--sjtop,16px);max-height:calc(100vh - var(--sjtop,16px) - 16px);overflow:auto;margin:0!important}.sjdh{justify-content:space-between;align-items:center;flex-wrap:nowrap!important}.sjdh > div{min-width:0}.sjdh h2{margin:2px 0 0!important;font-size:22px!important;line-height:1.25}.sjdh .btn{flex:none}
+.sjtl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 0;overflow:hidden}.sjtl li{display:grid;justify-items:center;gap:3px;text-align:center;position:relative;font-size:var(--t-small);line-height:1.3;min-width:0}.sjtl li::before{content:"";position:absolute;top:10px;right:50%;width:100%;height:2px;background:var(--line)}.sjtl li:first-child::before{display:none}.sjtl .rag{width:22px;height:22px;border-radius:7px;margin:0 0 4px;position:relative;z-index:1}.sjtl small{color:var(--muted);font-size:var(--t-tiny)}.sjtl .nx .rag{background:var(--surface);box-shadow:inset 0 0 0 2px var(--item)}
+.sjtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sjbx{background:var(--box);border-radius:var(--r-box);padding:14px 18px 16px;display:grid;gap:10px;align-content:start;min-width:0}.sjbx h3{margin:0;font-size:var(--t-text);font-family:var(--f-body)}.sjbx p{margin:0}.sjbx .sjtodo label{padding:7px 0;font-size:var(--t-small)}.sjbx .sjtodo li:first-child label{padding-top:0}.sjadd{display:flex;gap:8px}.sjadd input{flex:1;min-width:0;font-size:var(--t-small)}.sjn{display:grid;gap:2px;font-size:var(--t-small);line-height:1.5}.sjn p{white-space:pre-wrap;overflow-wrap:anywhere}.sjn small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--t-tiny)}.sjn .rag{width:10px;height:10px;border-radius:3px;margin:0}.sjn + .sjn{border-top:1px solid var(--line);padding-top:10px}.sjback{margin:0 0 12px}
+@media (max-width:1099px){.sjtwo{grid-template-columns:minmax(0,1fr)}.sjmd{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}}@media (max-width:859px){.sjmd{grid-template-columns:minmax(0,1fr)}.sjdet{position:static;max-height:none}.sjbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:22px}.sjbar::-webkit-scrollbar{display:none}}
+@media (max-width:640px){.sjcards{grid-template-columns:minmax(0,1fr)}.sjcards > .sjcard{padding:16px}.sjdh{flex-wrap:wrap!important}.sjdh .btn{width:100%}.sjfil{width:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}.sjfil button{flex:1;padding:8px 9px}.sjtl{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.sjtodo li:has(a){flex-wrap:wrap;padding-bottom:10px}.sjtodo li:has(a) label{flex-basis:100%;padding-bottom:0}.sjtodo a{margin-left:30px;text-align:left}.sjbx{padding:14px}}
 /* ----- the phone: one slim row at the top, the pages at the bottom where the thumb is ----- */
 nav a svg{display:none}
 @media (max-width:640px){
  :root{--navh:calc(62px + env(safe-area-inset-bottom,0px))}
  body.signedout,body.onboarding{--navh:0px}
  :root header.top{flex-wrap:nowrap;padding-block:10px 8px}
- :root header.top nav#mainnav{position:fixed;left:0;right:0;bottom:0;z-index:60;width:100%;transform:none;box-sizing:border-box;max-width:none;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.4)}
+ :root header.top nav#mainnav{position:fixed;left:0;right:0;bottom:0;z-index:60;width:100%;transform:none;box-sizing:border-box;max-width:none;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:5px 2px calc(5px + env(safe-area-inset-bottom,0px));border-radius:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px -18px rgba(0,0,0,.4)}
  :root header.top nav#mainnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:51px;padding:0;border-radius:var(--btn-r);background:none;box-shadow:none;font-size:var(--t-tiny);color:var(--muted)}:root header.top nav#mainnav a[aria-current="page"]{color:var(--accent);background:none;box-shadow:none}:root header.top nav#mainnav a svg{display:block}
  body{padding-bottom:calc(var(--navh) + 24px)}
  :root .hdrmode button{min-width:34px;min-height:32px}
@@ -1498,7 +1490,6 @@ nav a svg{display:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center}
 :root :is(.chf button,.feelpick button,.wk-ov){box-sizing:border-box}:root .chf button{min-height:var(--bh-s)}:root .feelpick button{min-height:var(--bh)}:root .wk-ov{min-height:var(--bh-xs)}
 :root .seg.wkzoom{border-radius:var(--btn-r)}
-.bch-h[aria-expanded="true"] > .small{visibility:hidden}   /* the date stands right below when a topic is open */
 @media (min-width:761px){:root[data-theme="dark"] .setmenu button[aria-current="page"]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}}
 @media (max-width:640px){:root header.top.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:none}:root header.top.top::before{content:"";position:absolute;inset:0 -16px;background:var(--bg);z-index:-1}
  :root .setgrid .setmenu{background:var(--surface);border-radius:var(--r);gap:0;padding:4px 16px}:root .setgrid .setmenu button{border-radius:0}:root .setgrid .setmenu button + button{border-top:1px solid var(--line)}
@@ -1574,6 +1565,7 @@ body.dim{--dimo:1}body.dim.dimlit,body.dim:has(:is(header.top,#foot) :focus-visi
     <nav aria-label="Views" id="mainnav">
       <a href="#study" id="nav-next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></svg>Study</a>
       <a href="#calendar" id="nav-cal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800v4M16 2.800v4"/></svg>Calendar</a>
+      <a href="#subjects" id="nav-topics"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.500V6a2.500 2.500 0 0 1 2.500-2.500H19v17H7.500A2.500 2.500 0 0 1 5 18z"/><path d="M5 18a2.500 2.500 0 0 1 2.500-2.500H19"/></svg>Subjects</a>
       <a href="#stats" id="nav-home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Stats</a>
       <a href="#groups" id="nav-groups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.600"/><path d="M2.800 20c.4-3.800 2.900-5.800 6.200-5.800s5.800 2 6.200 5.800"/><path d="M16 4.800a3.600 3.600 0 0 1 0 6.600M18 14.600c2 .8 3 2.600 3.200 5.400"/></svg>Groups</a>
       <a href="#settings" id="nav-plan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>Settings</a>
@@ -2905,7 +2897,7 @@ function trackHTML(){
     say = near && need <= cap ? [!gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.`, more] : [`<b>${hrs} short.</b> ${more}`];
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
-    ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
+    ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#subjects-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
   const pts = [...say, ...foot].filter(Boolean);
   return `${top}<p class="tkh" role="status">${head}</p>
     <div class="tkr">${v ? bar('You need', need, 'need', 'still needed') : ''}${bar('You’ve planned', cap, 'plan', 'still planned')}</div>
@@ -3274,8 +3266,8 @@ function renderHome(){
       ${!DEMO && confMode()==='even' && (S.settings.startedOn || '9') < '2026-12-30' && !(S.settings.hide || {}).evenNote ? '<p class="small muted spintro closable" style="margin:0">Confidence is now counted in even steps, so your percentages have changed. Your ratings haven’t.<button type="button" class="introx" data-hideintro="evenNote" aria-label="Close this note for good" title="Don’t show this again">×</button></p>' : ''}
       <div class="sp all cf"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="sr"> confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
-        return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
-      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
+        return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#subjects-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
+      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#subjects-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
     </div>
   </div>
   ${resultsHTML()}
@@ -3393,18 +3385,18 @@ const actualMins = () => current.actual != null ? current.actual : timer.used >=
 const minsRowHTML = () => `<div class="minsrow"><label for="actmins">Minutes you actually spent</label>
   <span class="mstep"><button type="button" class="btn small ghost" data-mstep="-5" aria-label="5 minutes less">−5</button><input id="actmins" type="number" inputmode="numeric" min="1" max="240" value="${actualMins()}"><button type="button" class="btn small ghost" data-mstep="5" aria-label="5 minutes more">+5</button></span></div>`;
 
-// Address bar names match the tabs: #study, #groups, #stats, #settings, #study-<subject>.
-// Inside, the views keep their old names; old links (#next, #home, #plan, #topics-…) still work and are renamed.
+// Address bar names match the tabs: #study, #groups, #stats, #settings, #subjects, #subjects-<subject>, #subjects-<subject>/<topic>.
+// Inside, the views keep their old names; old links (#next, #home, #plan, #topics-…, #study-<subject>) still work and are renamed.
 const HASH_IN = {study:'next', calendar:'cal', stats:'home', settings:'plan', groups:'groups', subjects:'topics'};
 const HASH_OLD = {next:'study', home:'stats', plan:'settings', topics:'subjects'};
 function route(){
   let h = (location.hash||'').slice(1);
   if (!h) return 'next';
-  if (HASH_OLD[h] || h.startsWith('topics-')){   // an old link: show the new name in the address bar
-    h = h.startsWith('topics-') ? 'study-' + h.slice(7) : HASH_OLD[h];
-    history.replaceState(null, '', location.pathname + location.search + '#' + h);
+  if (HASH_OLD[h] || /^(topics|study)-/.test(h)){   // an old link: show the new name in the address bar
+    h = HASH_OLD[h] || h.replace(/^(topics|study)-/, 'subjects-');
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + h);
   }
-  if (h.startsWith('study-')) return 'topics-' + h.slice(6);
+  if (h.startsWith('subjects-')) return 'topics-' + h.slice(9).split('/')[0];
   return HASH_IN[h] || h;
 }
 function headerMeta(){
@@ -3446,20 +3438,19 @@ function drawPage(){
   if (USER) setTimeout(saveRun, 0);
   const hm = document.getElementById('hdrmeta'); if (hm) hm.innerHTML = headerMeta();
   const r = route();
-  // Study = today's session + the subjects list; a subject's own page sits under Study too
-  const tab = r.startsWith('topics') ? 'home' : r;
-  ['home','next','cal','groups','plan'].forEach(n => $('#nav-'+n).setAttribute('aria-current', tab===n ? 'page' : 'false'));
+  const tab = r.startsWith('topics') ? 'topics' : r;
+  ['home','next','cal','topics','groups','plan'].forEach(n => $('#nav-'+n).setAttribute('aria-current', tab===n ? 'page' : 'false'));
   syncStudying();
   if (r==='home') renderHome();
   else if (r==='cal') renderCal();
   else if (r==='groups') renderGroups();
   else if (r.startsWith('topics-') && SUBJ[r.split('-')[1]]) renderTopics(r.split('-')[1]);
-  else if (r.startsWith('topics')){ history.replaceState(null, '', location.pathname + location.search + '#stats'); renderHome(); const el = document.querySelector('.sprog'); if (el) el.scrollIntoView(); }
+  else if (r.startsWith('topics')) renderSubjects();
   else if (r==='plan') renderPlan();
   else if (r==='whats-new') renderNew();
   else renderNext();
   setSync(syncMsg); fillWho();
-  pageName({home:'Stats', next:'Study', cal:'Calendar', groups:'Groups', plan:'Settings', 'whats-new':'What’s new'}[r] || (r.startsWith('topics-') && SUBJ[r.slice(7)] ? SUBJ[r.slice(7)].name : 'Study'), r.startsWith('topics-'));
+  pageName({home:'Stats', topics:'Subjects', next:'Study', cal:'Calendar', groups:'Groups', plan:'Settings', 'whats-new':'What’s new'}[r] || (r.startsWith('topics-') && SUBJ[r.slice(7)] ? SUBJ[r.slice(7)].name : 'Study'), r.startsWith('topics-'));
 }
 /* Every page has its own name in the browser tab and one main heading (for screen readers, except on a subject's page, which shows its own) */
 function pageName(n, own){ document.title = n + ' · Road to 9'; const h = document.getElementById('pgh1'); if (h){ h.textContent = n; h.hidden = !!own; } }
@@ -3652,7 +3643,7 @@ function renderNext(){
       if (!n){
         html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">Nothing scheduled</div><h2 class="topic">Rate your topics to get started.</h2>
           <p class="muted" style="margin:0">Every rated topic you haven't mastered becomes a session. Open a subject and rate a few topics.</p></div>
-          <div class="row"><a class="btn primary" href="#study-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-openadd="1">Choose a topic</button></div></section>`;
+          <div class="row"><a class="btn primary" href="#subjects-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-openadd="1">Choose a topic</button></div></section>`;
       } else {
         current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}};
         resetTimer();
@@ -3809,7 +3800,7 @@ function paperHTML(){
   const cur = current;
   const subj = SUBJ[current.sid];
   return `<section class="session ${sessCls()}">${stepBar('Study', subj.id)}${cardHead('Past paper', esc(subj.board))}
-    <p class="small" style="margin:0">${pastOf(subj.id) ? `${ppLink(subj.id)} and mark schemes (opens the exam board’s site). ` : ''}<a href="#study-${subj.id}">Your ${esc(subj.name)} topics</a></p>
+    <p class="small" style="margin:0">${pastOf(subj.id) ? `${ppLink(subj.id)} and mark schemes (opens the exam board’s site). ` : ''}<a href="#subjects-${subj.id}">Your ${esc(subj.name)} topics</a></p>
     <div class="pmarks"><div class="eyebrow">After marking</div>
       <div class="resgrid"><label><span class="small muted">Paper</span><select id="pp_p"><option value="">Whole subject</option>${(S.settings.papers[subj.id]||[]).map(q => `<option ${cur.pp && cur.pp.p===q.n ? 'selected' : ''}>${esc(q.n)}</option>`).join('')}</select></label>
         <div><span class="small muted">Marks <span class="muted">(optional)</span></span><div class="resmarks"><input id="pp_got" type="number" inputmode="numeric" min="0" placeholder="61" value="${cur.pp && cur.pp.got != null ? cur.pp.got : ''}"><span>out of</span><input id="pp_max" type="number" inputmode="numeric" min="1" placeholder="80" value="${cur.pp && cur.pp.max != null ? cur.pp.max : ''}"></div></div>
@@ -4405,7 +4396,7 @@ document.addEventListener('change', e => { const sid = e.target.dataset && e.tar
 function bookAskHTML(){ const w = CURRICULUM.filter(x => booksToPick(x).length); if (!w.length) return ''; const x = w[0], n = booksToPick(x);
   const one = n.length===1 && n[0].n===1, word = optWord(x, one), opt = x.what==='options';
   return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${x.what==='materials' ? 'Schools specialise in different ones. Pick yours and your Section B topics name what you need for it.' : opt ? askOpts(x, n) : `Schools choose different ones, so ${one ? `your ${esc(lowFirst(n[0].g))}${/(prose|drama|heritage)$/.test(n[0].g) ? ' book' : ''} isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
-    <div class="row"><a class="btn primary" href="#study-${x.id}">Pick your ${word}</a></div></div></section>`; }
+    <div class="row"><a class="btn primary" href="#subjects-${x.id}">Pick your ${word}</a></div></div></section>`; }
 function askOpts(x, n){ const many = n.filter(g => pickCount(x, g) > g.n), few = n.filter(g => !many.includes(g)), names = a => esc(a.map(g => lowFirst(gTitle(g))).join(', '));
   return !few.length ? 'Your plan still has more than you need. Untap the ones you don’t study.' : `Schools choose different ones. Still to pick: ${names(few)}.${many.length ? ` Too many picked: ${names(many)}.` : ''}`; }
 const optLab = t => esc(t).replace(/c?\d{4}(–| to )c?(\d{4}|present)/g, '<span style="white-space:nowrap">$&</span>').replace(/ ([A-Z])$/, '&nbsp;$1');   // years stay on one line, and so does the letter of "Theme A"
@@ -4895,7 +4886,6 @@ function applyPoint(k, v){
   if (x.st==='later' || x.st==='off' || (x.st==='unrated' && !allIn) || !vals.some(v => v!=null)) save();
   else setRating(id, deriveR(vals));
 }
-let openHist = new Set();
 function topicHistory(id){
   const c = CARD[id]; const ev = [];
   (S.rh[id]||[]).forEach(e => ev.push({d:e.d, at:e.d+'~', k: e.v==='later' ? 'later' : e.v==='off' ? 'off' : e.mock===2 ? 'paperlost' : e.mock ? 'mock' : 'manual', v: typeof e.v==='number' ? e.v : null}));
@@ -4913,15 +4903,6 @@ function topicHistory(id){
   ev.forEach(e => { if (e.pv!=null && e.pv!==lastV) out.push({d:e.d, at:e.at+'-', k:'before', v:e.pv, pts:e.ppts}); out.push(e); if (e.v!=null) lastV = e.v; });
   return out;
 }
-function historyHTML(id){
-  const ev = topicHistory(id).filter(e => e.k!=='manual'); const x = cs(id);   // ratings changed on the Subjects board aren't listed
-  const label = e => e.k==='mock' ? 'Lost marks in the mock: moved to weak' : e.k==='paperlost' ? 'Lost marks in a past paper: moved to weak' : e.k==='start' ? 'Starting rating' : e.k==='before' ? 'Before this session' : e.k==='manual' ? 'Rated on the Subjects board' : e.k==='later' ? 'Marked not taught yet' : e.k==='off' ? 'Marked off' : e.k==='multi' ? 'After a session on several topics' :
-    e.k==='learn' ? 'After ' + (e.m ? e.m + ' min ' : '') + (e.relearn ? 'revising again' : 'revision') : e.k==='quick' ? 'After ' + (e.m || 5) + ' min quick refresher' : 'After ' + (e.m ? e.m + ' min ' : '') + 'refresher';
-  const next = ['review', 'learning', 'new'].includes(x.st) ? nextLine(id) : '';
-  return `<div class="thist">
-    <ol class="hlist">${ev.map((e, i) => `<li${i && ev[i-1].d===e.d ? ' class="same"' : ''}><span class="hd">${i && ev[i-1].d===e.d ? '' : esc(fmtShort(e.d))}</span><span class="hk">${esc(label(e))}</span><span></span>${e.pts && e.pts.some(v => v!=null) && CARD[id].p.length > 1 ? `<span class="hpts">${e.pts.map((v,j) => `<i class="rag ${v==null ? 'lv-x' : lvClass(v)}" title="${esc(CARD[id].p[j].c||'')}"></i>`).join('')}<small>spec points</small></span>` : ''}${e.note ? `<p class="hn"><b>Journal:</b>${esc(e.note)}</p>` : ''}</li>`).join('') || '<li class="muted small">Nothing yet.</li>'}</ol>
-    ${S.todo[id] ? `<div class="small htodo"><b>To-do:</b>${esc(S.todo[id])}</div>` : ''}${next ? `<div class="small muted">${esc(next)}</div>` : ''}</div>`;
-}
 // when a topic is next in the plan, as it stands now (the same forecast as the week view)
 function nextLine(id, nRated){
   const x = cs(id), c = CARD[id], today = todayStr();
@@ -4935,76 +4916,112 @@ function nextLine(id, nRated){
     return `Next: ${kind} ${g <= 0 ? 'today' : g === 1 ? 'tomorrow' : 'on ' + parse(d).toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', timeZone:'UTC'})}`; }
   return x.st==='review' && x.due > today ? `Next: ${kind} after ${fmtShort(x.due)}` : `Next: ${kind}, not in the next 8 weeks`;
 }
-/* Subjects board: a topic that hasn't been rated yet gets the same quick rating as in setup, one tap for the whole topic.
-   The row stays for the rest of the visit on topics rated with it, so a slip can be put right. */
-const boardQuick = new Set();
-const openTopic = new Set();   // subject pages: the topics that are open
-const bcols = () => Math.max(1, Math.min(4, Math.floor(((document.getElementById('view') || {}).clientWidth || 1200) / 350)));   // columns that fit side by side
-function chunkHTML(c){
-  const x = cs(c.id); const b = x.st==='unrated' ? 'x' : band(x.lvl);
-  const open = x.st==='unrated' || x.st==='later', quick = open || (boardQuick.has(c.id) && x.st!=='off');
-  const nRated = c.p.filter((_,j) => ptLvl(c,j)!=null).length;
-  const dim = x.st==='later' || x.st==='off';
-  const quickRow = `<div class="allrow bquick" data-id="${c.id}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}"><div class="allin"><span class="alllbl">Whole topic:</span> ${LV.map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${!open && c.p.every((_, j) => ptLvl(c, j)===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>`;
-  const shown = openTopic.has(c.id), nl = nextLine(c.id, nRated);
-  return `<div class="bchunk ${dim?'dim':''}${shown ? ' open' : ''}" data-topic="${c.id}">
-    <button type="button" class="bch-h" data-topen="${c.id}" aria-expanded="${shown}"><span class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></span><span class="nm">${esc(c.n)}</span><span class="small muted">${esc(nl.startsWith('Next: ') ? nextShort(c.id) : nl)}</span><svg class="bchev" viewBox="0 0 14 10" width="14" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></button>
-    ${!shown ? (open && x.st==='unrated' ? quickRow : '') + '</div>' : `<div class="bch-when">${(t => t.startsWith('Next: ') ? optDate(nextShort(c.id), t) : `<span>${esc(t)}</span>`)(nl)}
-      <details class="more bmore"><summary aria-label="Options for ${esc(c.n)}: study now, history" title="Study now, history and more">⋯</summary><div class="moremenu">${studyBtn(c.id)}<button data-hist="${c.id}" aria-expanded="${openHist.has(c.id)}">${openHist.has(c.id) ? 'Hide history' : 'History'}</button><span class="ctrl" data-id="${c.id}">${todayStr() < laterCut() ? `<button data-v="later" aria-pressed="${x.st==='later'}">Not taught yet</button>` : ''}<button data-v="off" aria-pressed="${x.st==='off'}">Not on my course</button></span></div></details></div>
-    ${c.opt ? `<div><span class="chip optchip">Option: ${esc(c.opt)}</span></div>` : ''}
-    ${quick ? quickRow : ''}
-    <div class="bpts">${c.p.map((p,i) => { const k = pk(c.id,i); const v = ptLvl(c,i);
-      return `<div class="bpt"><span class="code">${esc(p.c)}</span><span class="tx">${esc(p.t)}</span>
-        <button class="cell lv-${lvCls(v)}" data-k="${k}" aria-label="${esc(p.c)}: ${v==null?'not rated':LVNAME[v]}. Change rating" aria-expanded="${editPt===k}" title="${v==null?'Not rated':LVNAME[v]}"></button></div>
-        ${editPt===k ? `<div class="swatches" data-k="${k}">${LV.map(l => `<button class="lv-${lvCls(l)}" data-v="${l}" title="${LVNAME[l]}" aria-label="${LVNAME[l]}" aria-pressed="${v===l}"></button>`).join('')}<button class="clr" data-v="">Clear</button></div>` : ''}`; }).join('')}</div>
-    ${openHist.has(c.id) ? historyHTML(c.id) : ''}</div>`}`;
+/* ---------- Subjects tab: an overview with one card per subject, and a page per subject ----------
+   The page: every topic on the left, the chosen one in full on the right (Moritz, 2 Jan 2027, version B). Narrow screens show the list,
+   then the topic on a page of its own. The address holds the topic: #subjects-chem/chem-1.8. */
+const subjNarrow = () => window.matchMedia && matchMedia('(max-width:859px)').matches;
+const subjPick = () => { const m = /^#subjects-[a-z0-9]+\/(.+)$/.exec(location.hash); let id = ''; try { id = m ? decodeURIComponent(m[1]) : ''; } catch(e){} return CARD[id] ? id : ''; };
+const subjHref = (sid, id) => `#subjects-${sid}${id ? '/' + encodeURIComponent(id) : ''}`;
+let subjFil = 'all', subjFrom = '';   // the filter of the open subject; the page the topic was opened from (narrow screens: Back goes there)
+const boardQuick = new Set();   // topics rated here with one tap for the whole topic: the row stays for the visit, so a slip can be put right
+/* To-do: one text per topic (the same as in Finish and rate), every line is one thing to do. A ticked one leaves the list, and stays crossed out
+   on the page until you go somewhere else, so it can be put back. */
+const todoLines = id => (S.todo[id] || '').split('\n').map(x => x.trim()).filter(Boolean);
+let todoDone = []; const todoDraft = {};
+const setTodo = (id, l) => { if (l.length) S.todo[id] = l.join('\n'); else delete S.todo[id]; };
+const todoItems = id => { const l = todoLines(id).map(t => ({t})); todoDone.filter(x => x.id===id).forEach(x => l.splice(Math.min(x.i, l.length), 0, {t:x.t, done:true})); return l; };
+const todoRow = (id, x, link) => `<li class="${x.done ? 'done' : ''}"><label><input type="checkbox" data-tdo="${id}" data-tdt="${esc(x.t)}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}</span></label>${link ? `<a href="${subjHref(CARD[id].sid, id)}">${icon(CARD[id].sid, 16)}<span>${esc(CARD[id].n)}</span></a>` : ''}</li>`;
+document.addEventListener('change', e => { const b = e.target, id = b.dataset && b.dataset.tdo; if (!id || !CARD[id]) return; const t = b.dataset.tdt, l = todoLines(id);
+  if (b.checked){ const i = l.indexOf(t); if (i < 0) return; l.splice(i, 1); todoDone.push({id, t, i}); }
+  else { const k = todoDone.findIndex(x => x.id===id && x.t===t); if (k < 0) return; l.splice(Math.min(todoDone[k].i, l.length), 0, t); todoDone.splice(k, 1); }
+  setTodo(id, l); save(); });
+document.addEventListener('input', e => { if (e.target.id==='tdnew') todoDraft[e.target.dataset.for] = e.target.value; });
+document.addEventListener('submit', e => { const f = e.target.closest && e.target.closest('.sjadd'); if (!f) return; e.preventDefault(); const n = f.querySelector('#tdnew'), id = n.dataset.for, t = n.value.replace(/\s+/g, ' ').trim(); if (!t) return;
+  delete todoDraft[id]; setTodo(id, todoLines(id).concat(t)); save(); const x = document.getElementById('tdnew'); if (x) x.focus({preventScroll:true}); });
+window.addEventListener('hashchange', () => { todoDone = []; }, true);
+/* The topic's history as one line of steps: the first rating, every session, and ratings changed by hand on another day */
+function topicSteps(id){
+  const out = []; let late = null;
+  topicHistory(id).forEach(e => { if (e.v==null) return; const l = out[out.length-1];
+    if (!l){ out.push(e.k==='before' || e.k==='manual' ? {d:e.d, v:e.v, k:'first'} : e); return; }
+    if (e.k==='before') return;
+    if (e.k==='manual'){ if (l.d===e.d) late = {d:e.d, v:e.v, k:'hand'}; else if (snap(e.v)!==snap(l.v)) out.push({d:e.d, v:e.v, k:'hand'}); return; }
+    out.push(e); });
+  const now = cs(id).lvl, l = out[out.length-1]; if (late && l && now!=null && snap(late.v)===snap(now) && snap(l.v)!==snap(now)) out.push(late);
+  return out;
+}
+const STEPK = e => ({first:'First rating', hand:'Changed', mock:'Mock', paperlost:'Past paper', multi:'Several topics', review:'Refresher', quick:'Refresher'})[e.k] || (e.relearn ? 'Revised again' : 'Revised');
+const topicNotes = id => S.log.filter(l => l.at && (l.c || []).includes(id) && S.notes[l.at]).map(l => ({d:l.d, t:S.notes[l.at], r:(l.r || [])[l.c.indexOf(id)], multi:!!l.multi})).reverse();
+/* when it's next, in few words: the day and the kind (or why there is no day) */
+function nextBit(id){ const t = nextLine(id, CARD[id].p.filter((_, j) => ptLvl(CARD[id], j)!=null).length); if (!t.startsWith('Next: ')) return {day:t, kind:'', t};
+  const k = /^Next: (refresher|revising again|revision)/.exec(t), d = nextShort(id); return {day: /^In over/.test(d) ? 'Later' : d, kind: k ? {refresher:'Refresher', 'revising again':'Revise again', revision:'Revise'}[k[1]] : '', t, on:true}; }
+const PENCIL = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>';
+const SJFIL = {all:['All', () => true], weak:['Weak', c => { const x = cs(c.id); return !['off','later','unrated'].includes(x.st) && snap(x.lvl) >= 2.5; }], todo:['To-do', c => todoItems(c.id).length > 0], note:['Journal', c => topicNotes(c.id).length > 0], rate:['Not rated', c => cs(c.id).st==='unrated']};
+function renderSubjects(){
+  const today = todayStr(), plan = nextPlanned(), low = s => /^(Today|Tomorrow)/.test(s) ? s.toLowerCase() : s;
+  const exam = x => { const q = (S.settings.papers[x.id] || []).flatMap(p => [p.mock >= today && [p.mock, 'Mock, ' + p.n.split(':')[0]], p.exam >= today && [p.exam, p.n.split(':')[0]]]).filter(Boolean).sort((a, b) => a[0] < b[0] ? -1 : 1)[0]; if (!q) return '';
+    const g = diff(today, q[0]); return `<b>${esc(q[1])}</b> ${g===0 ? 'today' : g===1 ? 'tomorrow' : `in ${g} days`}`; };
+  const all = CURRICULUM.flatMap(x => x.cards).filter(c => todoItems(c.id).length).sort((a, b) => (plan[a.id] || '9') < (plan[b.id] || '9') ? -1 : 1);
+  const card = x => { const n = x.cards.filter(c => plan[c.id]).sort((a, b) => plan[a.id] < plan[b.id] ? -1 : 1)[0], td = x.cards.reduce((a, c) => a + todoLines(c.id).length, 0), un = x.cards.filter(SJFIL.rate[1]).length, ex = exam(x), bk = booksToPick(x).length;
+    const f = (k, v) => v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : '';
+    return `<a class="sjcard" href="${subjHref(x.id)}"><div class="sjct">${iconTile(x.id, 24)}<div><h2>${esc(x.name)}</h2><span class="small muted">${esc(x.board)}</span></div><span>${pctHTML(progressOf(x.cards))}<small class="sr"> confident</small></span></div>${stackHTML(ptCounts(x.cards))}
+      <dl>${f('Next up', n ? `<b>${esc(n.n)}</b>, ${low(nextShort(n.id))}` : '')}${f('Exam', ex)}${f('To-do', td ? `<b>${td}</b> open` : 'Nothing open')}${f('To rate', bk ? `Pick your ${esc(optWord(x, booksToPick(x).length===1))}` : un ? `<b>${un}</b> ${un===1 ? 'topic' : 'topics'}` : '')}</dl></a>`; };
+  $('#view').innerHTML = CURRICULUM.length ? `<div class="sjcards">${CURRICULUM.map(card).join('')}</div>${all.length ? `<section class="panel"><h2>To-do in all subjects</h2><ul class="sjtodo">${all.map(c => todoItems(c.id).map(x => todoRow(c.id, x, true)).join('')).join('')}</ul></section>` : ''}`
+    : `<section class="panel"><h2>Your subjects</h2><p>Choose the subjects you’re taking and they show up here.</p><div class="row"><a class="btn primary" style="text-decoration:none" href="#settings">Choose subjects</a></div></section>`;
+}
+function topicHTML(c, narrow){
+  const x = cs(c.id), n = nextBit(c.id), st = topicSteps(c.id), notes = topicNotes(c.id), td = todoItems(c.id), sp = studyPlan(c.id), open = x.st==='unrated' || x.st==='later', quick = open || (boardQuick.has(c.id) && x.st!=='off'), today = todayStr();
+  const step = e => `<li title="${esc(`${STEPK(e)}${e.m ? `, ${e.m} min` : ''}: ${LVNAME[snap(e.v)]}`)}"><i class="rag ${lvClass(e.v)}"></i><b>${esc(fmtShort(e.d))}</b><small>${STEPK(e)}<span class="sr">, ${LVNAME[snap(e.v)]}</span></small></li>`;
+  return `<section class="panel sjdet" id="sjdet" aria-label="${esc(c.n)}"><div class="row sjdh"><div><span class="small muted">${esc(c.sec)}${c.opt ? ` · Option: ${esc(c.opt)}` : ''}</span><h2>${esc(c.n)}</h2></div>${sp ? `<button type="button" class="btn primary" data-study="${c.id}">${sp.label.replace(' · ', ', ')}</button>` : ''}</div>
+    ${quick ? `<div class="allrow bquick" data-id="${c.id}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}"><div class="allin"><span class="alllbl">Whole topic:</span> ${LV.map(v => `<button type="button" class="${lvClass(v)}" data-all="${v}" aria-pressed="${!open && c.p.every((_, j) => ptLvl(c, j)===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>` : ''}
+    <ol class="sjtl" aria-label="History and what’s next">${st.map(step).join('')}<li class="nx" title="${esc(n.t)}"><i class="rag"></i><b>${esc(n.day)}</b><small>${n.kind}</small></li></ol>
+    <div class="sjtwo"><div class="sjbx"><h3>To-do</h3>${td.length ? `<ul class="sjtodo">${td.map(t => todoRow(c.id, t)).join('')}</ul>` : ''}<form class="sjadd"><input id="tdnew" data-for="${c.id}" maxlength="200" autocomplete="off" placeholder="Add a to-do" aria-label="Add a to-do" value="${esc(todoDraft[c.id] || '')}"><button class="btn small">Add</button></form></div>
+      <div class="sjbx"><h3>Journal</h3>${notes.length ? notes.map(t => `<div class="sjn"><small><i class="rag ${lvClass(t.r)}"></i>${esc(fmtShort(t.d))}${t.multi ? ' · several topics' : ''}</small><p>${esc(t.t)}</p></div>`).join('') : '<p class="small muted">What you write after a session shows here.</p>'}</div></div>
+    <div class="sjbx"><h3>${c.p.length===1 ? 'Spec point' : 'Spec points'}</h3><div class="bpts" style="--codew:${Math.max(40, Math.max(0, ...c.p.map(q => String(q.c || '').length)) * 8 + 6)}px">${c.p.map((p, i) => { const k = pk(c.id, i), v = ptLvl(c, i);
+      return `<div class="bpt"><span class="code">${esc(p.c)}</span><span class="tx">${esc(p.t)}</span><button type="button" class="cell lv-${lvCls(v)}" data-k="${k}" aria-label="${esc(p.c)}: ${v==null ? 'not rated' : LVNAME[v]}. Change rating" aria-expanded="${editPt===k}" title="${v==null ? 'Not rated' : LVNAME[v]}"></button></div>
+        ${editPt===k ? `<div class="swatches" data-k="${k}">${LV.map(l => `<button type="button" class="lv-${lvCls(l)}" data-v="${l}" title="${LVNAME[l]}" aria-label="${LVNAME[l]}" aria-pressed="${v===l}"></button>`).join('')}<button type="button" class="clr" data-v="">Clear</button></div>` : ''}`; }).join('')}</div></div>
+    <div class="row pfoot ctrl" data-id="${c.id}">${today < laterCut() || x.st==='later' ? `<button type="button" class="btn small${x.st==='later' ? ' on' : ''}" data-v="later" aria-pressed="${x.st==='later'}">Not taught yet</button>` : ''}<button type="button" class="btn small${x.st==='off' ? ' on' : ''}" data-v="off" aria-pressed="${x.st==='off'}">Not on my course</button></div></section>`;
 }
 function renderTopics(sid){
-  let html='';
-  const prevBoard = document.querySelector('.board'); const keepX = prevBoard && prevBoard.dataset.sid===sid ? prevBoard.scrollLeft : 0; const keepY = window.scrollY;
-  if (!sid || !SUBJ[sid]){ location.hash = '#stats'; return; }
-  if (!(prevBoard && prevBoard.dataset.sid===sid)) boardQuick.clear();
-  {
-    const s = SUBJ[sid]; const k = counts(s);
-    const secs = []; s.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
-    const secHTML = g => { const kk = counts({cards:g.cards});
-        return `<section class="bcol"><header class="bcol-h"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:nowrap;gap:12px"><h2 class="bsec">${esc(g.name)}</h2>${pctHTML(progressOf(g.cards))}</div><div class="small muted">${nTopics(g.cards.length)} · ${g.cards.reduce((a,c)=>a+c.p.length,0)} points${kk.x?` · ${kk.x} to rate`:''}</div>${stackHTML(ptCounts(g.cards))}</header>
-          ${g.cards.map(chunkHTML).join('')}</section>`; };
-    const allOpen = s.cards.every(c => openTopic.has(c.id));
-    html += `<div class="bhead-top"><div><p style="margin:8px 0"><a href="#stats">← Back to Stats</a></p><h1 style="font-size:var(--t-title);display:flex;gap:12px;align-items:center">${iconTile(s.id,26)}${esc(s.name)}</h1>
-      <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div>
-      <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Revision done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w,'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id]||0,'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div><button type="button" class="btn" id="openall">${allOpen ? 'Close all' : 'Open all'}</button></div>
-</div>
-      ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}
-      ${stackHTML(ptCounts(s.cards))}
-      ${booksHTML(s)}
-      <div class="board" data-sid="${s.id}" style="--codew:${Math.max(47, Math.ceil(Math.max(0, ...s.cards.flatMap(c => c.p.map(q => String(q.c||'').length))) * 8) + 4)}px">${(() => { const n = Math.min(bcols(), secs.length), cols = Array.from({length:n}, () => ({n:0, h:''}));   // each section goes under the shortest column so far
-        secs.forEach(g => { const c = cols.reduce((a, b) => b.n < a.n ? b : a); c.n += g.cards.length + 2; c.h += secHTML(g); }); return cols.map(c => `<div class="bstack">${c.h}</div>`).join(''); })()}</div>`;
-  }
-  $('#view').innerHTML = html;
-  const bd = document.querySelector('.board'); if (bd && keepX) bd.scrollLeft = keepX;
-  window.scrollTo(0, prevBoard && prevBoard.dataset.sid===sid ? keepY : 0);   // same subject re-drawn: stay put; arriving from Study: start at the top
-  document.querySelectorAll('#view .ctrl').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
-    const v = b.dataset.v; const id = g.dataset.id; current = null;
-    const x = cs(id);
-    if (x.st===v){ unpark(id); return; }   // toggle back on
-    setRating(id, v); }));
-  // one tap rates the whole topic (every spec point the same), as in setup
-  document.querySelectorAll('#view .bquick button').forEach(b => b.onclick = () => { const id = b.closest('.bquick').dataset.id, v = +b.dataset.all; current = null; editPt = null;
-    boardQuick.add(id); CARD[id].p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); });
-  document.querySelectorAll('#view [data-study]').forEach(b => b.onclick = () => studyNow(b.dataset.study));
-  $('#openall').onclick = () => { const cs2 = SUBJ[sid].cards, all = cs2.every(c => openTopic.has(c.id)); cs2.forEach(c => all ? openTopic.delete(c.id) : openTopic.add(c.id)); renderTopics(sid); $('#openall').focus({preventScroll:true}); };
-  document.querySelectorAll('#view [data-topen]').forEach(b => b.onclick = () => { const id = b.dataset.topen; if (!openTopic.delete(id)) openTopic.add(id); else editPt = null; renderTopics(sid); const n = document.querySelector(`#view [data-topen="${id}"]`); if (n) n.focus({preventScroll:true}); });
-  document.querySelectorAll('#view .bmore').forEach(m => m.ontoggle = () => { if (!m.open) return;   // one menu at a time; it opens upwards where there is no room below
-    document.querySelectorAll('#view .bmore[open]').forEach(o => { if (o !== m) o.open = false; }); m.classList.remove('up');
-    const b = m.querySelector('.moremenu').getBoundingClientRect(); m.classList.toggle('up', b.bottom > innerHeight - 6 - (matchMedia('(max-width:640px)').matches ? 64 : 0) && b.top - b.height > 120); });
-  document.querySelectorAll('#view [data-hist]').forEach(b => b.onclick = () => { const id = b.dataset.hist; openHist.has(id) ? openHist.delete(id) : openHist.add(id); renderTopics(sid); });
-  document.querySelectorAll('#view .cell').forEach(b => b.onclick = () => { editPt = editPt===b.dataset.k ? null : b.dataset.k; renderTopics(sid); });
-  document.querySelectorAll('#view .swatches').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
-    editPt = null; applyPoint(g.dataset.k, b.dataset.v==='' ? null : +b.dataset.v); }));
+  if (!sid || !SUBJ[sid]){ location.hash = '#subjects'; return; }
+  const s = SUBJ[sid], narrow = subjNarrow(), prev = document.querySelector('.sjpage'), same = !!prev && prev.dataset.sid===sid, keepY = window.scrollY, oldDet = $('#sjdet'), detY = oldDet ? oldDet.scrollTop : 0, oldPick = prev ? prev.dataset.pick : '', bar0 = document.querySelector('.sjbar'), barX = bar0 ? bar0.scrollLeft : 0;
+  if (!same){ boardQuick.clear(); subjFil = 'all'; }
+  const fits = k => s.cards.filter(SJFIL[k][1]); if (!fits(subjFil).length) subjFil = 'all';
+  const list = fits(subjFil), plan = nextPlanned(), hashed = subjPick(), asked = hashed && CARD[hashed].sid===sid ? hashed : '';
+  const first = () => (list.filter(c => plan[c.id]).sort((a, b) => plan[a.id] < plan[b.id] ? -1 : 1)[0] || list[0] || {}).id;
+  const pick = narrow ? asked : asked && list.some(c => c.id===asked) ? asked : asked && same && oldPick===asked && subjFil==='all' ? asked : first();
+  const det = pick ? topicHTML(CARD[pick], narrow) : '';
+  const secs = []; list.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
+  const item = c => { const x = cs(c.id), n = nextBit(c.id), dim = x.st==='later' || x.st==='off', t = todoLines(c.id).length, j = topicNotes(c.id).length;
+    return `<a class="sjit${dim ? ' dim' : ''}" data-topic="${c.id}" href="${subjHref(sid, c.id)}" ${!narrow && c.id===pick ? 'aria-current="true"' : ''}><i class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></i><b>${esc(c.n)}</b><span class="m">${t ? `<i class="bx" data-tip="${t} to-do"></i><span class="sr">${t} to-do</span>` : ''}${j ? `${PENCIL}<span class="sr">journal</span>` : ''}<span>${esc(n.day.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun),? /, ''))}</span></span></a>`; };
+  const fil = Object.keys(SJFIL).map(k => [k, fits(k).length]).filter(([k, n]) => n || k==='all');
+  const bar = `<div class="sjbar" role="navigation" aria-label="Your subjects"><a href="#subjects">All subjects</a>${CURRICULUM.map(x => `<a href="${subjHref(x.id)}" ${x.id===sid ? 'aria-current="page"' : ''}>${icon(x.id, 16)}${esc(x.name)}</a>`).join('')}</div>`;
+  const one = narrow && pick;
+  $('#view').innerHTML = `<div class="sjpage" data-sid="${sid}" data-pick="${pick || ''}">${one ? `<p class="sjback"><a href="${subjHref(sid)}">← ${esc(s.name)}</a></p>${det}` : `${bar}
+    <div class="sjhead"><div class="sjname">${iconTile(s.id, 26)}<div><h1>${esc(s.name)}</h1><p class="small muted">${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec ? ` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>` : ''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div></div>
+      <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Revision done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w, 'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id] || 0, 'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards), 'big')}</div></div></div>
+    ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}${booksHTML(s)}
+    ${fil.length > 1 ? `<div class="seg sjfil" role="group" aria-label="Which topics to show">${fil.map(([k, n]) => `<button type="button" data-sjf="${k}" class="${subjFil===k ? 'on' : ''}" aria-pressed="${subjFil===k}">${SJFIL[k][0]} ${n}</button>`).join('')}</div>` : ''}
+    <div class="sjmd"><div class="sjlist">${secs.map(g => `<h2><span>${esc(g.name)}</span>${pctHTML(progressOf(g.cards))}</h2>${g.cards.map(item).join('')}`).join('')}</div>${narrow ? '' : det}</div>`}</div>`;
+  const nd = $('#sjdet'); if (nd && oldPick===pick) nd.scrollTop = detY;
+  const nb = document.querySelector('.sjbar'); if (nb){ if (same) nb.scrollLeft = barX; else { const c = nb.querySelector('[aria-current]'); if (c) nb.scrollLeft = Math.max(0, c.offsetLeft - (nb.clientWidth - c.offsetWidth)/2); } }
+  window.scrollTo(0, same && oldPick===(pick || '') || (same && !narrow) ? keepY : 0);
+  bindTopics(sid, narrow);
 }
-
-{ let n = 0; window.addEventListener('resize', () => { const r = USER || DEMO ? route() : ''; if (!r.startsWith('topics-')) return; const c = bcols(); if (n && c !== n) renderTopics(r.slice(7)); n = c; }); }
+function bindTopics(sid, narrow){
+  if (!narrow) document.querySelector('.sjpage').style.setProperty('--sjtop', ['.demobar', 'header.top'].reduce((t, q) => { const e = document.querySelector(q); return t + (e && /sticky|fixed/.test(getComputedStyle(e).position) ? e.offsetHeight : 0); }, 12) + 'px');   // the topic stays in view below whatever is stuck at the top
+  const V = q => document.querySelectorAll('#view ' + q);
+  V('.sjit').forEach(a => a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; editPt = null; if (narrow){ subjFrom = location.hash; return; }   // narrow: a page of its own, so Back works
+    e.preventDefault(); e.stopPropagation(); history.replaceState({r9:1}, '', a.getAttribute('href')); renderTopics(sid); const n = document.querySelector(`#view .sjit[data-topic="${CSS.escape(a.dataset.topic)}"]`); if (n) refocus(n); });
+  V('.sjback a').forEach(a => a.onclick = e => { if (subjFrom===a.getAttribute('href')){ e.preventDefault(); e.stopPropagation(); subjFrom = ''; history.back(); } });
+  V('[data-sjf]').forEach(b => b.onclick = () => { subjFil = b.dataset.sjf; renderTopics(sid); const n = document.querySelector(`#view [data-sjf="${subjFil}"]`); if (n) refocus(n); });
+  V('.ctrl button').forEach(b => b.onclick = () => { const id = b.closest('.ctrl').dataset.id, v = b.dataset.v; current = null; if (cs(id).st===v) unpark(id); else setRating(id, v); });   // a second tap takes it back
+  V('.bquick button').forEach(b => b.onclick = () => { const id = b.closest('.bquick').dataset.id, v = +b.dataset.all; current = null; editPt = null; boardQuick.add(id); CARD[id].p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); });
+  V('[data-study]').forEach(b => b.onclick = () => studyNow(b.dataset.study));
+  V('.cell').forEach(b => b.onclick = () => { editPt = editPt===b.dataset.k ? null : b.dataset.k; renderTopics(sid); const n = document.querySelector(`#view .cell[data-k="${CSS.escape(b.dataset.k)}"]`); if (n) refocus(n); });
+  V('.swatches').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { editPt = null; applyPoint(g.dataset.k, b.dataset.v==='' ? null : +b.dataset.v); }));
+}
+{ let n = null; window.addEventListener('resize', () => { const r = USER || DEMO ? route() : '', c = subjNarrow(); if (r.startsWith('topics-') && n !== null && c !== n) renderTopics(r.slice(7)); n = c; }); }
 /* week forecast: replay the scheduler on a copy of your progress, assuming learn sessions come out amber and reviews green */
 function forecast(untilDay, from, each){   // each(d): called after every day, while S is the planner as it would be then
   const real = from || todayStr(); const out = {};
@@ -5120,7 +5137,7 @@ function unratedNote(){
   if (!todo.length) return '';
   const n = todo.reduce((a, x) => a + x.n, 0);
   return `<div class="wkunr" role="note"><b>${n} ${n===1 ? 'topic isn’t' : 'topics aren’t'} rated yet.</b>
-    ${n===1 ? 'It comes' : 'They come'} up as a first look, where you rate before you study. Or rate ${n===1 ? 'it' : 'them'} now and the plan fits you better: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</div>`;
+    ${n===1 ? 'It comes' : 'They come'} up as a first look, where you rate before you study. Or rate ${n===1 ? 'it' : 'them'} now and the plan fits you better: ${todo.map(x => `<a href="#subjects-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</div>`;
 }
 
 const paperRow = q => `<div class="paprow"><input class="pn" value="${esc(q.n)}" aria-label="Paper name"><label class="pd"><span>Mock</span><input class="pm" type="date" value="${q.mock||''}" aria-label="Mock date"></label><label class="pd"><span>Exam</span><input class="pe" type="date" value="${q.exam||''}" aria-label="Exam date"></label><button class="x" data-rmpaper="1" aria-label="Remove paper" title="Remove paper">×</button></div>`;
@@ -5911,7 +5928,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 window.addEventListener('hashchange', () => { const back = !!(history.state && history.state.r9); seenMark(); if (!USER) return; render();
   const link = Date.now() - linkAt < 1000, day = goDay; linkAt = 0; goDay = null;
   if (back){ if (leftAt[location.hash] != null) window.scrollTo(0, leftAt[location.hash]); return; }
-  if (!link || /^#topics$/.test(location.hash)) return;
+  if (!link) return;
   const el = day && wkPhone() && document.querySelector(`#view .wk-day[data-day="${day}"]`), h = document.querySelector('header');
   window.scrollTo(0, el ? Math.max(0, el.getBoundingClientRect().top + window.scrollY - (h ? h.offsetHeight : 0) - 12) : 0); });
 (async function boot(){
