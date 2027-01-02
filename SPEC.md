@@ -476,8 +476,8 @@ Where older sections say Mute, multi-topic session, Learning done, Skip day, Set
 - Words: Not now · Set aside / Bring back · Add several · Several topics · Since you started · Revision done · Rate all points · Can't study today / this day · Past paper.
 
 ## 3ab. Subjects tab (2 Jan 2027)
-- Sixth tab, between Calendar and Stats. Replaces the board that opened from Stats; every link to a subject now leads here.
-- Addresses: `#subjects` overview, `#subjects-<sid>` subject, `#subjects-<sid>/<topic>` topic. The old `#study-<sid>`, `#topics-<sid>` and `#topics` still work.
+- Sixth tab, between Calendar and Stats. It is an extra: Stats and the page of a subject under it (all topics in columns, `#study-<sid>`, `renderBoard`) stay as they were, and every link that led there before still does (asked for by users, 2 Jan 2027).
+- Addresses: `#subjects` overview, `#subjects-<sid>` subject, `#subjects-<sid>/<topic>` topic. `#topics` leads to the overview, `#topics-<sid>` to the page under Stats.
 - Overview: one card per subject (confidence, the five colours, next topic, next exam, open to-dos), below it "To-do in all subjects".
 - Subject page: a link back to all subjects, then the subject's name, which is the switcher: a tap opens the list of subjects with their confidence (arrow keys, Escape, a tap elsewhere). No bar. Then the figures, the subject's results, a filter (All, Weak, To-do, Journal), the list on the left and the chosen topic on the right. Below 860 px the list and the topic are two steps with a link back.
 - Topic: button to study it now, the row of past ratings ending in the next date, To-do, Journal, Spec points, Not taught yet / Not on my course.
@@ -508,8 +508,8 @@ Four layers, always in this order. New parts of the app use these variables and 
 - Add topic: Muted and Not rated are off until "Show muted" / "Show unrated" (right of the subjects, with their counts) is tapped; if nothing is rated yet, Not rated shows anyway. Subject counts leave hidden topics out.
   Columns are boxes like calendar days (--box, 12 px inside, colour as the header; items 10/12 px) (30 Dec 2026).
 - App width 1400 px at most (was 1240; most students use a Surface Pro, 1368 to 1464 px wide in landscape). Subject page columns are at least 320 px, so four fit on every Surface. Its spec point rows are top aligned (30 Dec 2026).
-- (Replaced by 3ab, 2 Jan 2027) Subject page (Stats), header: name, board, Learning done, Time spent, Confidence. No target grade (it is set in Settings), no colour legend, no hint to add results; Learning done has a question mark ("Rate topics to see this") only while there is no figure (30 Dec 2026).
-- (Replaced by 3ab, 2 Jan 2027) Subject page (Stats): the line under a topic is the same calendar sign and date, in line with the spec point numbers. At its right a ⋯ menu: study now, history, Not taught yet, Not on my course (no buttons under the spec points any more). 18/20 px around the lines between topics (30 Dec 2026).
+- Subject page (Stats), header: name, board, Learning done, Time spent, Confidence. No target grade (it is set in Settings), no colour legend, no hint to add results; Learning done has a question mark ("Rate topics to see this") only while there is no figure (30 Dec 2026).
+- Subject page (Stats): the line under a topic is the same calendar sign and date, in line with the spec point numbers. At its right a ⋯ menu: study now, history, Not taught yet, Not on my course (no buttons under the spec points any more). 18/20 px around the lines between topics (30 Dec 2026).
 - Icons that stand for a name (holidays in Calendar and Stats, subjects in Add topic) carry data-tip, in the look of the subject names in Plan: their name shows at once on hover, two seconds on a tap (30 Dec 2026).
 - Add topic cards: the subject's icon at the top right (name on hover, none when one subject is picked) and a calendar sign with the next date; the kind of session is only in the hover text (30 Dec 2026).
 - Add topic, "All" (any number of columns at once): the column runs to the bottom of the card (at least 560 px) and scrolls between its header and "Show fewer" (30 Dec 2026). Check: r9test/colall.js.

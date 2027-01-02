@@ -315,9 +315,18 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .key span{display:inline-flex;gap:5px;align-items:center}
 .cellkey{display:inline-grid;place-items:center;width:26px;height:20px;border-radius:var(--r-xs);font-style:normal;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:var(--t-tiny);font-weight:700}
 .lv-1{background:var(--lv1);color:#fff}.lv-15{background:var(--lv15);color:var(--cell-ink)}.lv-2{background:var(--lv2);color:var(--cell-ink)}.lv-25{background:var(--lv25);color:var(--cell-ink)}.lv-3{background:var(--lv3);color:#fff}.lv-x{background:var(--lvx);color:var(--muted)}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(320px,1fr);gap:var(--s-row);overflow-x:auto;padding-bottom:12px;align-items:start;margin-top:var(--s-close)}
+.bcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--btn-r);min-width:0;display:grid;align-content:start}
+.bcol-h{position:sticky;top:0;padding:12px 14px;border-bottom:2px solid var(--ink);display:grid;gap:var(--s-close);background:var(--surface);border-radius:12px 12px 0 0}
 .bsec{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);line-height:1.2}
+.bchunk{padding:10px 14px 12px;border-top:1px solid var(--line);display:grid;gap:var(--s-close)}
+.bchunk:first-of-type{border-top:0}
+.bchunk.dim{opacity:.3}
 .bchunk.dim:hover,.bchunk.dim:focus-within{opacity:.6}
+.bch-h{display:flex;gap:var(--s-close);align-items:center}
 .optchip{white-space:normal;display:inline-block;max-width:100%;border-radius:var(--r-s);line-height:1.35}
+.bch-h .nm{font-weight:700}
+.bch-when{font-size:var(--t-small);font-weight:700;color:var(--muted);margin:-4px 0 0 18px}
 .bpts{display:grid;gap:2px}
 .bquick{margin:2px 0 4px}
 .bpt{display:grid;grid-template-columns:var(--codew,3.6em) minmax(0,1fr) 40px;gap:var(--s-close);align-items:center;font-size:var(--t-small);line-height:1.35;padding:3px 0}
@@ -358,6 +367,7 @@ input[type=date]{min-height:2.6em}   /* an empty date box keeps its height on iP
 .hpts{grid-column:2/-1;display:inline-flex;gap:3px;align-items:center}.hpts small{color:var(--muted);margin-left:4px;font-size:var(--t-small)}
 .hn{grid-column:2/-1;margin:2px 0 0;color:var(--muted);white-space:pre-wrap}
 .hn b{display:block;color:var(--ink);font-weight:700}
+@media (max-width:700px){ .board{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible} }
 /* progress percentages */
 .pct.warn{color:var(--warn)}
 .pct{font-family:var(--f-display);font-weight:700;font-size:var(--t-head);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
@@ -1213,6 +1223,7 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root .ob > .obsteps{background:var(--zone);margin:calc(var(--py) * -1) calc(var(--px) * -1) 0;padding:13px var(--px);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
 :root .ob > .obnav,:root[data-theme="dark"] .ob > .obnav{order:9;background:var(--zone);margin:0 calc(var(--px) * -1) calc(var(--py) * -1);padding:12px var(--px);border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}
 .ob > .obnav .btn:not(.primary){background:var(--surface)}.ob > #obmsg:empty{display:none}
+:root .bcol-h{background:var(--zone);border-bottom:0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0}
 /* Stats: the numbers carry no words; Confidence has one number, so its bars run further than the ones below (wider again when mock marks stand beside it) */
 .sp .pp{position:relative}@media (min-width:521px){:root .sp.cf{grid-template-columns:150px minmax(0,1fr) 72px}:root .panel:has(.sp.cf .ppl) .sp.cf{grid-template-columns:150px minmax(0,1fr) 168px}}
 /* how confidence is counted: two cards with a staircase each (Settings), the same staircase in the ? of Stats */
@@ -1339,6 +1350,12 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:760px){.chf .chx{margin-left:0}}
 .htip{position:fixed;z-index:9999;pointer-events:none;max-width:260px;padding:5px 11px;border-radius:var(--r-s);background:var(--ink);color:var(--surface);font-size:var(--t-small);font-weight:700;line-height:1.3;box-shadow:var(--shadow-top)}.htip[hidden]{display:none}[data-tip]{cursor:help}button [data-tip],[data-mday] [data-tip]{cursor:inherit}
 /* subject page: the menu sits at the right of the date line and holds everything you can do with a topic; more air around the lines between topics */
+:root .bch-when{display:flex;justify-content:space-between;align-items:center;gap:var(--s-close)}.bmore{font-weight:400;flex:none}:root .bmore > summary{padding:0 10px;line-height:26px;color:var(--ink)}
+.bmore .moremenu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;display:grid;gap:2px;min-width:190px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-item);box-shadow:var(--shadow-top)}.bmore.up .moremenu{top:auto;bottom:calc(100% + 4px)}
+.bmore .ctrl{display:grid;gap:2px;border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+:root .bmore .moremenu button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px;border-radius:var(--r-s)!important;font-size:var(--t-small);font-weight:400;line-height:1.3;color:var(--ink);white-space:nowrap}:root .bmore .moremenu button:is(:hover,:focus-visible){background:var(--box)}:root .bmore .moremenu button:focus-visible{outline:2px solid var(--accent)}
+:root .bmore .moremenu .studybtn{background:none;padding:9px 10px!important;color:var(--accent)!important;font-weight:700;margin:0}:root .bmore .moremenu .studybtn:is(:hover,:focus-visible){background:var(--accent-soft)!important}.bmore [aria-pressed="true"]::before{content:"✓ "}
+:root .bchunk{padding:18px 14px 20px}.bchunk.dim:has(.bmore[open]){opacity:1}
 .qtip{all:unset;box-sizing:border-box;display:inline-grid;place-items:center;width:20px;height:20px;margin-left:4px;border:1px solid var(--item);border-radius:50%;background:var(--surface);color:var(--ink);font-size:var(--t-tiny);font-weight:700;line-height:1;cursor:help;vertical-align:middle}.qtip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Plan: topic names in the size of the subject names in the calendar */
 :root .tdt{font-size:var(--t-small)}
@@ -1450,6 +1467,11 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:700px){.seerow{grid-template-columns:minmax(0,1fr) auto}.seerow .k{grid-area:1/1}.seerow :is(label,.ok){grid-area:1/2}.seerow .v,.seerow .v:last-child{grid-column:1/-1}}
 @media (max-width:520px){:root .gmembers{grid-template-columns:minmax(0,1fr)}:root .gmembers li{min-height:0}}
 /* ----- a subject at a glance ----- */
+:root .board{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-columns:auto;gap:16px;overflow:visible;padding:0}.board{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}.bstack{display:grid;gap:16px;align-content:start;min-width:0}
+:root .bcol{border-radius:var(--r);box-shadow:var(--shadow)}:root .bcol-h{position:static}.bcol h2.bsec{margin:0}
+:root .bchunk{padding:0;gap:0;border-top:1px solid var(--line)}:root .bchunk:first-of-type{border-top:0}:root .bchunk.dim{opacity:1}.bchunk.dim .nm{color:var(--muted)}
+:root .bchunk > .bch-h{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;color:var(--ink)}.bch-h .nm{flex:1;min-width:0;font-size:var(--t-small);font-weight:700;overflow-wrap:anywhere}.bch-h .small{flex:none;max-width:45%;text-align:right;font-size:var(--t-tiny)}.bch-h .rag{flex:none;margin:0}.bchev{flex:none;color:var(--muted);transition:transform .15s}.bchunk.open .bchev{transform:rotate(180deg)}.bchunk > .bch-h:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--btn-r)}@media (hover:hover){.bchunk > .bch-h:hover{background:var(--zone)}}
+.bchunk > :not(.bch-h){margin:0 14px 12px}.bchunk.open{padding-bottom:4px}.bchunk.open > .bch-when{margin-bottom:10px}
 .pctpair{align-items:flex-end}.pctpair > .btn{align-self:center}
 @media (prefers-reduced-motion:reduce){.bchev{transition:none}}
 /* ----- Subjects tab ----- */
@@ -1479,7 +1501,7 @@ nav a svg{display:none}
 }
 /* ----- set texts ----- */
 .bkgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}.bkgrid .chip{display:grid;align-content:start;justify-items:start;gap:1px;text-align:left;white-space:normal;padding:9px 14px;line-height:1.3;min-width:0}.bkgrid .chip b{font-weight:700;overflow-wrap:anywhere}.bkgrid .chip small{font-size:var(--t-small);font-weight:400;opacity:.85}
-.bkhead{display:flex;justify-content:space-between;align-items:center;gap:var(--s-row)}.bkline{margin-top:3px;line-height:1.5}.bkline p{display:inline;margin:0}:root .bkline .linkbtn{margin:0;position:relative;text-decoration:underline;text-underline-offset:3px}.bkline .linkbtn::after{content:"";position:absolute;inset:-12px -10px}.bkcw{margin:2px 0}.bkask a.btn{text-decoration:none}
+.bkhead{display:flex;justify-content:space-between;align-items:center;gap:var(--s-row)}.optbox.bkcard{display:flex;justify-content:space-between;align-items:center;gap:var(--s-row);padding:12px 16px}.bkline{margin-top:3px;line-height:1.5}.bkline p{display:inline;margin:0}:root .bkline .linkbtn{margin:0;position:relative;text-decoration:underline;text-underline-offset:3px}.bkline .linkbtn::after{content:"";position:absolute;inset:-12px -10px}.bkcw{margin:2px 0}.bkask a.btn{text-decoration:none}
 @media (max-width:640px){.bkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bkgrid .chip{padding:8px 11px}}
 /* ----- small repairs ----- */
 :root[data-theme="light"]{--ring:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}   /* by day the glow around a field is blue, not green */
@@ -1496,6 +1518,7 @@ nav a svg{display:none}
 a.btn{display:inline-flex;align-items:center;justify-content:center}
 :root :is(.chf button,.feelpick button,.wk-ov){box-sizing:border-box}:root .chf button{min-height:var(--bh-s)}:root .feelpick button{min-height:var(--bh)}:root .wk-ov{min-height:var(--bh-xs)}
 :root .seg.wkzoom{border-radius:var(--btn-r)}
+.bch-h[aria-expanded="true"] > .small{visibility:hidden}   /* the date stands right below when a topic is open */
 @media (min-width:761px){:root[data-theme="dark"] .setmenu button[aria-current="page"]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}}
 @media (max-width:640px){:root header.top.top{-webkit-backdrop-filter:none;backdrop-filter:none;background:none}:root header.top.top::before{content:"";position:absolute;inset:0 -16px;background:var(--bg);z-index:-1}
  :root .setgrid .setmenu{background:var(--surface);border-radius:var(--r);gap:0;padding:4px 16px}:root .setgrid .setmenu button{border-radius:0}:root .setgrid .setmenu button + button{border-top:1px solid var(--line)}
@@ -2903,7 +2926,7 @@ function trackHTML(){
     say = near && need <= cap ? [!gap ? `<b>Just short.</b> You need all the time that’s still ahead, and ${nTopics(v.left)} ${v.left===1 ? 'doesn’t get its turn before the exam' : 'don’t get their turn before the exams'}.` : `<b>Some of your time comes too late.</b> ${hrs} ${gap===1 ? 'is' : 'are'} left over at the end, but ${nTopics(v.left)} ${v.left===1 ? 'has its exam' : 'have their exams'} before then.`, more] : [`<b>${hrs} short.</b> ${more}`];
   }
   const foot = !v ? [] : [v.left && !s_leave() ? 'If your school gives you study leave, add its dates: that time isn’t counted yet.' : '', un ? `Includes a guess for ${nTopics(un)} you haven’t rated yet.` : '',
-    ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#subjects-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
+    ...CURRICULUM.filter(x => booksToPick(x).some(g => !g.base && pickCount(x, g) < g.n)).map(x => `<a href="#study-${x.id}">Pick your ${esc(x.name)} ${optWord(x, booksToPick(x).length===1)}</a>: not counted yet.`)].filter(Boolean);
   const pts = [...say, ...foot].filter(Boolean);
   return `${top}<p class="tkh" role="status">${head}</p>
     <div class="tkr">${v ? bar('You need', need, 'need', 'still needed') : ''}${bar('You’ve planned', cap, 'plan', 'still planned')}</div>
@@ -3272,8 +3295,8 @@ function renderHome(){
       ${!DEMO && confMode()==='even' && (S.settings.startedOn || '9') < '2026-12-30' && !(S.settings.hide || {}).evenNote ? '<p class="small muted spintro closable" style="margin:0">Confidence is now counted in even steps, so your percentages have changed. Your ratings haven’t.<button type="button" class="introx" data-hideintro="evenNote" aria-label="Close this note for good" title="Don’t show this again">×</button></p>' : ''}
       <div class="sp all cf"><span class="nm">Everything</span>${stackHTML(ptCounts(CURRICULUM.flatMap(x => x.cards)))}<span class="pp"><span>${pctHTML(progressOf(CURRICULUM.flatMap(x => x.cards)), 'mid')}<small class="sr"> confident</small></span></span></div>
       ${(() => { const todo = CURRICULUM.map(s => ({s, n: s.cards.filter(c => cs(c.id).st==='unrated').length})).filter(x => x.n);
-        return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#subjects-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
-      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#subjects-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
+        return todo.length ? `<p class="ratenote">Still to rate (they come up as first looks until you do): ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</p>` : ''; })()}
+      <div class="sprog">${CURRICULUM.map(sb => `<a class="sp cf" href="#study-${sb.id}"><span class="nm">${icon(sb.id,17)}${esc(sb.name)}</span>${stackHTML(ptCounts(sb.cards))}<span class="pp"><span>${pctHTML(progressOf(sb.cards))}<small class="sr"> confident</small></span>${(r => r && r.pct!=null ? `<span title="${progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'Your ratings look higher than your mock mark: rate a bit more strictly' : 'Your last mock mark'}">${pctHTML(r.pct, progressOf(sb.cards, 'strict') - r.pct >= 20 ? 'warn' : '')}<small class="ppl">mock</small></span>` : '')((S.settings.mockRes||{})[sb.id])}</span></a>`).join('')}</div></section>
     </div>
   </div>
   ${resultsHTML()}
@@ -3391,17 +3414,18 @@ const actualMins = () => current.actual != null ? current.actual : timer.used >=
 const minsRowHTML = () => `<div class="minsrow"><label for="actmins">Minutes you actually spent</label>
   <span class="mstep"><button type="button" class="btn small ghost" data-mstep="-5" aria-label="5 minutes less">−5</button><input id="actmins" type="number" inputmode="numeric" min="1" max="240" value="${actualMins()}"><button type="button" class="btn small ghost" data-mstep="5" aria-label="5 minutes more">+5</button></span></div>`;
 
-// Address bar names match the tabs: #study, #groups, #stats, #settings, #subjects, #subjects-<subject>, #subjects-<subject>/<topic>.
-// Inside, the views keep their old names; old links (#next, #home, #plan, #topics-…, #study-<subject>) still work and are renamed.
+// Address bar names match the tabs: #study, #groups, #stats, #settings, #subjects, #subjects-<subject>, #subjects-<subject>/<topic>, and #study-<subject>: the subject's page under Stats.
+// Inside, the views keep their old names; old links (#next, #home, #plan, #topics-…) still work and are renamed.
 const HASH_IN = {study:'next', calendar:'cal', stats:'home', settings:'plan', groups:'groups', subjects:'topics'};
 const HASH_OLD = {next:'study', home:'stats', plan:'settings', topics:'subjects'};
 function route(){
   let h = (location.hash||'').slice(1);
   if (!h) return 'next';
-  if (HASH_OLD[h] || /^(topics|study)-/.test(h)){   // an old link: show the new name in the address bar
-    h = HASH_OLD[h] || h.replace(/^(topics|study)-/, 'subjects-');
+  if (HASH_OLD[h] || h.startsWith('topics-')){   // an old link: show the new name in the address bar
+    h = HASH_OLD[h] || 'study-' + h.slice(7);
     history.replaceState(history.state, '', location.pathname + location.search + '#' + h);
   }
+  if (h.startsWith('study-')) return 'board-' + h.slice(6);
   if (h.startsWith('subjects-')) return 'topics-' + h.slice(9).split('/')[0];
   return HASH_IN[h] || h;
 }
@@ -3444,7 +3468,7 @@ function drawPage(){
   if (USER) setTimeout(saveRun, 0);
   const hm = document.getElementById('hdrmeta'); if (hm) hm.innerHTML = headerMeta();
   const r = route();
-  const tab = r.startsWith('topics') ? 'topics' : r;
+  const tab = r.startsWith('topics') ? 'topics' : r.startsWith('board-') ? 'home' : r;
   ['home','next','cal','topics','groups','plan'].forEach(n => $('#nav-'+n).setAttribute('aria-current', tab===n ? 'page' : 'false'));
   syncStudying();
   if (r==='home') renderHome();
@@ -3452,11 +3476,12 @@ function drawPage(){
   else if (r==='groups') renderGroups();
   else if (r.startsWith('topics-') && SUBJ[r.split('-')[1]]) renderTopics(r.split('-')[1]);
   else if (r.startsWith('topics')) renderSubjects();
+  else if (r.startsWith('board-')) renderBoard(r.slice(6));
   else if (r==='plan') renderPlan();
   else if (r==='whats-new') renderNew();
   else renderNext();
   setSync(syncMsg); fillWho();
-  pageName({home:'Stats', topics:'Subjects', next:'Study', cal:'Calendar', groups:'Groups', plan:'Settings', 'whats-new':'What’s new'}[r] || (r.startsWith('topics-') && SUBJ[r.slice(7)] ? SUBJ[r.slice(7)].name : 'Study'), r.startsWith('topics-'));
+  pageName({home:'Stats', topics:'Subjects', next:'Study', cal:'Calendar', groups:'Groups', plan:'Settings', 'whats-new':'What’s new'}[r] || ((x => x ? x.name : 'Study')(SUBJ[(/^(?:topics|board)-(.+)$/.exec(r) || [])[1]])), /^(topics|board)-/.test(r));
 }
 /* Every page has its own name in the browser tab and one main heading (for screen readers, except on a subject's page, which shows its own) */
 function pageName(n, own){ document.title = n + ' · Road to 9'; const h = document.getElementById('pgh1'); if (h){ h.textContent = n; h.hidden = !!own; } }
@@ -3649,7 +3674,7 @@ function renderNext(){
       if (!n){
         html += `<section class="session">${STUDY_H}<div class="head"><div class="eyebrow">Nothing scheduled</div><h2 class="topic">Rate your topics to get started.</h2>
           <p class="muted" style="margin:0">Every rated topic you haven't mastered becomes a session. Open a subject and rate a few topics.</p></div>
-          <div class="row"><a class="btn primary" href="#subjects-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-openadd="1">Choose a topic</button></div></section>`;
+          <div class="row"><a class="btn primary" href="#study-${(CURRICULUM.find(x => x.cards.some(c => cs(c.id).st==='unrated')) || CURRICULUM[0] || {}).id}" style="text-decoration:none">Rate topics</a><button class="btn ghost" data-openadd="1">Choose a topic</button></div></section>`;
       } else {
         current = {type:n.type, cards:n.cards, sid:n.sid, mins:n.mins, cm:n.cm, phase:'work', ratings:{}, pr:{}};
         resetTimer();
@@ -3806,7 +3831,7 @@ function paperHTML(){
   const cur = current;
   const subj = SUBJ[current.sid];
   return `<section class="session ${sessCls()}">${stepBar('Study', subj.id)}${cardHead('Past paper', esc(subj.board))}
-    <p class="small" style="margin:0">${pastOf(subj.id) ? `${ppLink(subj.id)} and mark schemes (opens the exam board’s site). ` : ''}<a href="#subjects-${subj.id}">Your ${esc(subj.name)} topics</a></p>
+    <p class="small" style="margin:0">${pastOf(subj.id) ? `${ppLink(subj.id)} and mark schemes (opens the exam board’s site). ` : ''}<a href="#study-${subj.id}">Your ${esc(subj.name)} topics</a></p>
     <div class="pmarks"><div class="eyebrow">After marking</div>
       <div class="resgrid"><label><span class="small muted">Paper</span><select id="pp_p"><option value="">Whole subject</option>${(S.settings.papers[subj.id]||[]).map(q => `<option ${cur.pp && cur.pp.p===q.n ? 'selected' : ''}>${esc(q.n)}</option>`).join('')}</select></label>
         <div><span class="small muted">Marks <span class="muted">(optional)</span></span><div class="resmarks"><input id="pp_got" type="number" inputmode="numeric" min="0" placeholder="61" value="${cur.pp && cur.pp.got != null ? cur.pp.got : ''}"><span>out of</span><input id="pp_max" type="number" inputmode="numeric" min="1" placeholder="80" value="${cur.pp && cur.pp.max != null ? cur.pp.max : ''}"></div></div>
@@ -4381,8 +4406,9 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 
 /* ---------- options within a subject: the picker (set texts, exam options, materials); see pickBooks() ---------- */
 let bookEdit = null;   // the subject whose books are being changed on its page
-function booksHTML(sb, setup){
+function booksHTML(sb, setup, card){
   const G = bookGroups(sb), wait = booksToPick(sb), cw = (sb.opts||[]).some(g => g.cw && g.c.length > 1), on = courseworkOn(sb.id); if (!G.length && !cw) return '';
+  if (card && !wait.length && bookEdit!==sb.id) return `<section class="optbox bkcard" data-optsid="${sb.id}"><p><b>Your ${optWord(sb, G.length===1 && optPick(sb.id, G[0].g).length < 2)}:</b> ${G.flatMap(g => g.c.filter(c => optPick(sb.id, g.g).includes(c.l)).map(c => optLab(c.l))).join(' · ')}${on ? ' · coursework instead of Paper 2' : ''}</p><button type="button" class="linkbtn" data-bookedit="${sb.id}">Change</button></section>`;
   if (!setup && !wait.length && bookEdit!==sb.id) return `<div class="bkline small muted" data-optsid="${sb.id}"><p>Your ${optWord(sb, G.length===1 && optPick(sb.id, G[0].g).length < 2)}: ${G.flatMap(g => g.c.filter(c => optPick(sb.id, g.g).includes(c.l)).map(c => optLab(c.l))).join(' · ')}${on ? ' · coursework instead of Paper 2' : ''}</p> · <button type="button" class="linkbtn" data-bookedit="${sb.id}">Change</button></div>`;
   const one = G.length===1 && G[0].n===1, opt = sb.what==='options', mat = sb.what==='materials', NUM = ['', 'one', 'two', 'three', 'four'], tick = cw ? `<label class="gswitch bkcw"><input type="checkbox" data-cw="${sb.id}" ${on ? 'checked' : ''}><span><b>We do coursework instead of Paper 2</b><br><span class="small muted">Takes the Paper 2 books and the Paper 2 exam out of your plan.</span></span></label>` : '';
   return `<section class="optbox bkbox${wait.length ? '' : ' done'}" data-optsid="${sb.id}"><div class="bkhead"><h2>Which ${optWord(sb, one)} are you studying?</h2>${setup || wait.length ? '' : '<button type="button" class="btn small" data-bookedit="">Done</button>'}</div>
@@ -4402,7 +4428,7 @@ document.addEventListener('change', e => { const sid = e.target.dataset && e.tar
 function bookAskHTML(){ const w = CURRICULUM.filter(x => booksToPick(x).length); if (!w.length) return ''; const x = w[0], n = booksToPick(x);
   const one = n.length===1 && n[0].n===1, word = optWord(x, one), opt = x.what==='options';
   return `<section class="panel backp bkask"><h2>Which ${word} are you studying in ${esc(x.name)}?</h2><div class="bkrow"><div><p>${x.what==='materials' ? 'Schools specialise in different ones. Pick yours and your Section B topics name what you need for it.' : opt ? askOpts(x, n) : `Schools choose different ones, so ${one ? `your ${esc(lowFirst(n[0].g))}${/(prose|drama|heritage)$/.test(n[0].g) ? ' book' : ''} isn’t` : 'these aren’t'} in your plan yet.`}</p></div>
-    <div class="row"><a class="btn primary" href="#subjects-${x.id}">Pick your ${word}</a></div></div></section>`; }
+    <div class="row"><a class="btn primary" href="#study-${x.id}">Pick your ${word}</a></div></div></section>`; }
 function askOpts(x, n){ const many = n.filter(g => pickCount(x, g) > g.n), few = n.filter(g => !many.includes(g)), names = a => esc(a.map(g => lowFirst(gTitle(g))).join(', '));
   return !few.length ? 'Your plan still has more than you need. Untap the ones you don’t study.' : `Schools choose different ones. Still to pick: ${names(few)}.${many.length ? ` Too many picked: ${names(many)}.` : ''}`; }
 const optLab = t => esc(t).replace(/c?\d{4}(–| to )c?(\d{4}|present)/g, '<span style="white-space:nowrap">$&</span>').replace(/ ([A-Z])$/, '&nbsp;$1');   // years stay on one line, and so does the letter of "Theme A"
@@ -4479,7 +4505,7 @@ function resultsHTML(only){
     ${ed ? resFormHTML(resDraft, only) : ''}${shut || !l.length ? '' : `<div class="rbox${l.length > 1 ? ' two' : ''}"><ul>${l.map(resRow).join('')}</ul></div>`}</section>`; }
   const boxes = CURRICULUM.map(sb => [sb, of(sb.id)]).filter(x => x[1].length), cols = [[], []], h = [0, 0];   // two columns on computers: the next box goes where there is more room
   boxes.forEach(([sb, l], i) => { const k = h[1] < h[0] ? 1 : 0; h[k] += 75 + l.reduce((a, r) => a + 66 + Math.ceil((r.note||'').length / 62)*24 + Math.ceil((r.lost||[]).filter(id => CARD[id]).reduce((n, id) => n + CARD[id].n.length + 2, 0) / 75)*22, 0);
-    cols[k].push(`<section class="rbox" style="order:${i}"><div class="rhd"><h3>${icon(sb.id,18)}<a href="${subjHref(sb.id)}">${esc(sb.name)}</a></h3>${targetOf(sb.id) ? `<span>Target <b>${esc(targetOf(sb.id))}</b></span>` : ''}</div><ul>${l.map(resRow).join('')}</ul></section>`); });
+    cols[k].push(`<section class="rbox" style="order:${i}"><div class="rhd"><h3>${icon(sb.id,18)}<a href="#study-${sb.id}">${esc(sb.name)}</a></h3>${targetOf(sb.id) ? `<span>Target <b>${esc(targetOf(sb.id))}</b></span>` : ''}</div><ul>${l.map(resRow).join('')}</ul></section>`); });
   return `<section class="panel results" id="results"><div class="sphead"><h2>Results${tipHTML('What goes here?', '<p>Your marks and grades from mocks, past papers you do at home and the real exams, with a note on how it went. Only you can see them; they are never shared with your groups.</p><p>Tick the topics that cost you marks and they move to weak, so the planner brings them back soon. Your latest grade is compared with your target grade, and the subjects furthest below target get more time.</p>')}</h2>${add}</div>
     ${ed ? resFormHTML(resDraft) : ''}
     ${boxes.length ? `<div class="rgrid${cols[1].length ? '' : ' one'}">${cols.filter(c => c.length).map(c => `<div class="rcol">${c.join('')}</div>`).join('')}</div>`
@@ -5055,6 +5081,84 @@ function bindTopics(sid, narrow){
   document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.sjsw') || e.target.closest('#sjmenu a')) shut(); });
   document.addEventListener('keydown', e => { const m = $('#sjmenu'); if (!m || m.hidden) return; if (e.key==='Escape'){ shut(true); return; } if (!/^Arrow(Up|Down)$/.test(e.key)) return;
     const a = [...m.querySelectorAll('a')], i = a.indexOf(document.activeElement); e.preventDefault(); a[(i + (e.key==='ArrowDown' ? 1 : i < 0 ? 0 : -1) + a.length) % a.length].focus(); }); }
+/* ---------- a subject's page under Stats (#study-<subject>): all topics in columns, each opens in place ---------- */
+let openHist = new Set();
+function historyHTML(id){
+  const ev = topicHistory(id).filter(e => e.k!=='manual'); const x = cs(id);   // ratings changed on the Subjects board aren't listed
+  const label = e => e.k==='mock' ? 'Lost marks in the mock: moved to weak' : e.k==='paperlost' ? 'Lost marks in a past paper: moved to weak' : e.k==='start' ? 'Starting rating' : e.k==='before' ? 'Before this session' : e.k==='manual' ? 'Rated on the Subjects board' : e.k==='later' ? 'Marked not taught yet' : e.k==='off' ? 'Marked off' : e.k==='multi' ? 'After a session on several topics' :
+    e.k==='learn' ? 'After ' + (e.m ? e.m + ' min ' : '') + (e.relearn ? 'revising again' : 'revision') : e.k==='quick' ? 'After ' + (e.m || 5) + ' min quick refresher' : 'After ' + (e.m ? e.m + ' min ' : '') + 'refresher';
+  const next = ['review', 'learning', 'new'].includes(x.st) ? nextLine(id) : '';
+  return `<div class="thist">
+    <ol class="hlist">${ev.map((e, i) => `<li${i && ev[i-1].d===e.d ? ' class="same"' : ''}><span class="hd">${i && ev[i-1].d===e.d ? '' : esc(fmtShort(e.d))}</span><span class="hk">${esc(label(e))}</span><span></span>${e.pts && e.pts.some(v => v!=null) && CARD[id].p.length > 1 ? `<span class="hpts">${e.pts.map((v,j) => `<i class="rag ${v==null ? 'lv-x' : lvClass(v)}" title="${esc(CARD[id].p[j].c||'')}"></i>`).join('')}<small>spec points</small></span>` : ''}${e.note ? `<p class="hn"><b>Journal:</b>${esc(e.note)}</p>` : ''}</li>`).join('') || '<li class="muted small">Nothing yet.</li>'}</ol>
+    ${S.todo[id] ? `<div class="small htodo"><b>To-do:</b>${esc(S.todo[id])}</div>` : ''}${next ? `<div class="small muted">${esc(next)}</div>` : ''}</div>`;
+}
+const openTopic = new Set();   // subject pages: the topics that are open
+const bcols = () => Math.max(1, Math.min(4, Math.floor(((document.getElementById('view') || {}).clientWidth || 1200) / 350)));   // columns that fit side by side
+function chunkHTML(c){
+  const x = cs(c.id); const b = x.st==='unrated' ? 'x' : band(x.lvl);
+  const open = x.st==='unrated' || x.st==='later', quick = open || (boardQuick.has(c.id) && x.st!=='off');
+  const nRated = c.p.filter((_,j) => ptLvl(c,j)!=null).length;
+  const dim = x.st==='later' || x.st==='off';
+  const quickRow = `<div class="allrow bquick" data-id="${c.id}" role="group" aria-label="Rate the whole topic: ${esc(c.n)}"><div class="allin"><span class="alllbl">Whole topic:</span> ${LV.map(v => `<button class="${lvClass(v)}" data-all="${v}" aria-pressed="${!open && c.p.every((_, j) => ptLvl(c, j)===v)}" title="${LVNAME[v]}">${LVNAME[v]}</button>`).join('')}</div></div>`;
+  const shown = openTopic.has(c.id), nl = nextLine(c.id, nRated);
+  return `<div class="bchunk ${dim?'dim':''}${shown ? ' open' : ''}" data-topic="${c.id}">
+    <button type="button" class="bch-h" data-topen="${c.id}" aria-expanded="${shown}"><span class="rag ${dim || x.st==='unrated' ? 'lv-x' : lvClass(x.lvl)}"></span><span class="nm">${esc(c.n)}</span><span class="small muted">${esc(nl.startsWith('Next: ') ? nextShort(c.id) : nl)}</span><svg class="bchev" viewBox="0 0 14 10" width="14" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></button>
+    ${!shown ? (open && x.st==='unrated' ? quickRow : '') + '</div>' : `<div class="bch-when">${(t => t.startsWith('Next: ') ? optDate(nextShort(c.id), t) : `<span>${esc(t)}</span>`)(nl)}
+      <details class="more bmore"><summary aria-label="Options for ${esc(c.n)}: study now, history" title="Study now, history and more">⋯</summary><div class="moremenu">${studyBtn(c.id)}<button data-hist="${c.id}" aria-expanded="${openHist.has(c.id)}">${openHist.has(c.id) ? 'Hide history' : 'History'}</button><span class="ctrl" data-id="${c.id}">${todayStr() < laterCut() ? `<button data-v="later" aria-pressed="${x.st==='later'}">Not taught yet</button>` : ''}<button data-v="off" aria-pressed="${x.st==='off'}">Not on my course</button></span></div></details></div>
+    ${c.opt ? `<div><span class="chip optchip">Option: ${esc(c.opt)}</span></div>` : ''}
+    ${quick ? quickRow : ''}
+    <div class="bpts">${c.p.map((p,i) => { const k = pk(c.id,i); const v = ptLvl(c,i);
+      return `<div class="bpt"><span class="code">${esc(p.c)}</span><span class="tx">${esc(p.t)}</span>
+        <button class="cell lv-${lvCls(v)}" data-k="${k}" aria-label="${esc(p.c)}: ${v==null?'not rated':LVNAME[v]}. Change rating" aria-expanded="${editPt===k}" title="${v==null?'Not rated':LVNAME[v]}"></button></div>
+        ${editPt===k ? `<div class="swatches" data-k="${k}">${LV.map(l => `<button class="lv-${lvCls(l)}" data-v="${l}" title="${LVNAME[l]}" aria-label="${LVNAME[l]}" aria-pressed="${v===l}"></button>`).join('')}<button class="clr" data-v="">Clear</button></div>` : ''}`; }).join('')}</div>
+    ${openHist.has(c.id) ? historyHTML(c.id) : ''}</div>`}`;
+}
+function renderBoard(sid){
+  let html='';
+  const prevBoard = document.querySelector('.board'); const keepX = prevBoard && prevBoard.dataset.sid===sid ? prevBoard.scrollLeft : 0; const keepY = window.scrollY;
+  if (!sid || !SUBJ[sid]){ location.hash = '#stats'; return; }
+  if (!(prevBoard && prevBoard.dataset.sid===sid)) boardQuick.clear();
+  {
+    const s = SUBJ[sid]; const k = counts(s);
+    const secs = []; s.cards.forEach(c => { let g = secs[secs.length-1]; if (!g || g.name!==c.sec){ g = {name:c.sec, cards:[]}; secs.push(g); } g.cards.push(c); });
+    const secHTML = g => { const kk = counts({cards:g.cards});
+        return `<section class="bcol"><header class="bcol-h"><div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:nowrap;gap:12px"><h2 class="bsec">${esc(g.name)}</h2>${pctHTML(progressOf(g.cards))}</div><div class="small muted">${nTopics(g.cards.length)} · ${g.cards.reduce((a,c)=>a+c.p.length,0)} points${kk.x?` · ${kk.x} to rate`:''}</div>${stackHTML(ptCounts(g.cards))}</header>
+          ${g.cards.map(chunkHTML).join('')}</section>`; };
+    const allOpen = s.cards.every(c => openTopic.has(c.id));
+    html += `<div class="bhead-top"><div><p style="margin:8px 0"><a href="#stats">← Back to Stats</a></p><h1 style="font-size:var(--t-title);display:flex;gap:12px;align-items:center">${iconTile(s.id,26)}${esc(s.name)}</h1>
+      <p class="small muted" style="margin:4px 0 0">Exam board: ${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec?` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>`:''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p></div>
+      <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Revision done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w,'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id]||0,'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards),'big')}</div><button type="button" class="btn" id="openall">${allOpen ? 'Close all' : 'Open all'}</button></div>
+</div>
+      ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}
+      ${stackHTML(ptCounts(s.cards))}
+      ${booksHTML(s, false, true)}
+      <div class="board" data-sid="${s.id}" style="--codew:${Math.max(47, Math.ceil(Math.max(0, ...s.cards.flatMap(c => c.p.map(q => String(q.c||'').length))) * 8) + 4)}px">${(() => { const n = Math.min(bcols(), secs.length), cols = Array.from({length:n}, () => ({n:0, h:''}));   // each section goes under the shortest column so far
+        secs.forEach(g => { const c = cols.reduce((a, b) => b.n < a.n ? b : a); c.n += g.cards.length + 2; c.h += secHTML(g); }); return cols.map(c => `<div class="bstack">${c.h}</div>`).join(''); })()}</div>`;
+  }
+  $('#view').innerHTML = html;
+  const bd = document.querySelector('.board'); if (bd && keepX) bd.scrollLeft = keepX;
+  window.scrollTo(0, prevBoard && prevBoard.dataset.sid===sid ? keepY : 0);   // same subject re-drawn: stay put; arriving from Study: start at the top
+  document.querySelectorAll('#view .ctrl').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const v = b.dataset.v; const id = g.dataset.id; current = null;
+    const x = cs(id);
+    if (x.st===v){ unpark(id); return; }   // toggle back on
+    setRating(id, v); }));
+  // one tap rates the whole topic (every spec point the same), as in setup
+  document.querySelectorAll('#view .bquick button').forEach(b => b.onclick = () => { const id = b.closest('.bquick').dataset.id, v = +b.dataset.all; current = null; editPt = null;
+    boardQuick.add(id); CARD[id].p.forEach((_, j) => S.pts[pk(id, j)] = v); setRating(id, v); });
+  document.querySelectorAll('#view [data-study]').forEach(b => b.onclick = () => studyNow(b.dataset.study));
+  $('#openall').onclick = () => { const cs2 = SUBJ[sid].cards, all = cs2.every(c => openTopic.has(c.id)); cs2.forEach(c => all ? openTopic.delete(c.id) : openTopic.add(c.id)); renderBoard(sid); $('#openall').focus({preventScroll:true}); };
+  document.querySelectorAll('#view [data-topen]').forEach(b => b.onclick = () => { const id = b.dataset.topen; if (!openTopic.delete(id)) openTopic.add(id); else editPt = null; renderBoard(sid); const n = document.querySelector(`#view [data-topen="${id}"]`); if (n) n.focus({preventScroll:true}); });
+  document.querySelectorAll('#view .bmore').forEach(m => m.ontoggle = () => { if (!m.open) return;   // one menu at a time; it opens upwards where there is no room below
+    document.querySelectorAll('#view .bmore[open]').forEach(o => { if (o !== m) o.open = false; }); m.classList.remove('up');
+    const b = m.querySelector('.moremenu').getBoundingClientRect(); m.classList.toggle('up', b.bottom > innerHeight - 6 - (matchMedia('(max-width:640px)').matches ? 64 : 0) && b.top - b.height > 120); });
+  document.querySelectorAll('#view [data-hist]').forEach(b => b.onclick = () => { const id = b.dataset.hist; openHist.has(id) ? openHist.delete(id) : openHist.add(id); renderBoard(sid); });
+  document.querySelectorAll('#view .cell').forEach(b => b.onclick = () => { editPt = editPt===b.dataset.k ? null : b.dataset.k; renderBoard(sid); });
+  document.querySelectorAll('#view .swatches').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+    editPt = null; applyPoint(g.dataset.k, b.dataset.v==='' ? null : +b.dataset.v); }));
+}
+
+{ let n = 0; window.addEventListener('resize', () => { const r = USER || DEMO ? route() : ''; if (!r.startsWith('board-')) return; const c = bcols(); if (n && c !== n) renderBoard(r.slice(6)); n = c; }); }
 { let n = null; window.addEventListener('resize', () => { const r = USER || DEMO ? route() : '', c = subjNarrow(); if (r.startsWith('topics-') && n !== null && c !== n) renderTopics(r.slice(7)); n = c; }); }
 /* week forecast: replay the scheduler on a copy of your progress, assuming learn sessions come out amber and reviews green */
 function forecast(untilDay, from, each){   // each(d): called after every day, while S is the planner as it would be then
@@ -5171,7 +5275,7 @@ function unratedNote(){
   if (!todo.length) return '';
   const n = todo.reduce((a, x) => a + x.n, 0);
   return `<div class="wkunr" role="note"><b>${n} ${n===1 ? 'topic isn’t' : 'topics aren’t'} rated yet.</b>
-    ${n===1 ? 'It comes' : 'They come'} up as a first look, where you rate before you study. Or rate ${n===1 ? 'it' : 'them'} now and the plan fits you better: ${todo.map(x => `<a href="#subjects-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</div>`;
+    ${n===1 ? 'It comes' : 'They come'} up as a first look, where you rate before you study. Or rate ${n===1 ? 'it' : 'them'} now and the plan fits you better: ${todo.map(x => `<a href="#study-${x.s.id}">${esc(x.s.name)} ${x.n}</a>`).join(', ')}</div>`;
 }
 
 const paperRow = q => `<div class="paprow"><input class="pn" value="${esc(q.n)}" aria-label="Paper name"><label class="pd"><span>Mock</span><input class="pm" type="date" value="${q.mock||''}" aria-label="Mock date"></label><label class="pd"><span>Exam</span><input class="pe" type="date" value="${q.exam||''}" aria-label="Exam date"></label><button class="x" data-rmpaper="1" aria-label="Remove paper" title="Remove paper">×</button></div>`;
@@ -5543,7 +5647,7 @@ async function signOut(){
 }
 /* Errors in the browser go to the admin page's error log: the message, where in the code, browser and version.
    Never the user, never anything they typed (emails and long numbers are blanked out). At most 5 per page load. */
-const APP_VER = '2027-01-02 11:30';
+const APP_VER = '2027-01-02 12:24';
 let errSent = 0; const errSeen = new Set();
 function reportError(msg, src, line){
   try {
