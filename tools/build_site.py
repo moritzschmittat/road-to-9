@@ -195,7 +195,7 @@ FAQ = [
 ]
 
 
-SUBJ_PICS = json.loads((root / 'tools' / 'subjectpics.json').read_text())   # img/subjects: heading and two whole sections
+SUBJ_PICS = json.loads((root / 'tools' / 'subjectpics.json').read_text())   # img/subjects: top of each subject's page
 
 
 def pic(name, alt, m=None, lazy=True, cls='', delay=0):
@@ -261,7 +261,7 @@ def home():
 <section class="scr side"><div class="say">{say('See how far', 'you’ve come.')}<p>Your confidence, <br>week after week.</p></div>
   {pic('stats', "Stats in Road to 9: Am I on track, with the answer yes, and confidence for each subject", m=True)}</section>
 <section class="scr below"><div class="say">{say(f'{len(SUBJ)} subjects.', 'Every topic of the spec.')}<a class="more" href="/subjects/">Find yours</a></div>
-  <div class="trio">{pic('topics-bio', "A section of Biology in Road to 9: each spec point in the colour of how well the student knows it")}{pic('topics-maths', "A section of Maths in Road to 9", delay=350)}{pic('topics-fre', "A section of French in Road to 9", delay=700)}</div></section>
+  <div class="trio">{pic('topics-bio', "A Biology topic in Road to 9: how each rating went, when it comes back, a to-do, the journal and every spec point in the colour of how well the student knows it")}{pic('topics-maths', "A Maths topic in Road to 9", delay=350)}{pic('topics-hist', "A History topic in Road to 9", delay=700)}</div></section>
 <section class="scr side"><div class="say">{say('No ads. No&nbsp;streaks.', 'No tracking.')}<p>Calm, private, and free for students taking their GCSEs in summer 2027.</p><a class="more" href="/parents.html">For parents and teachers</a></div>
   {pic('privacy', "Groups in Road to 9: showing when you study, how you feel and what you can help with are all off until you switch them on", m=True)}</section>
 <section class="scr side last"><div class="say"><h2>Invite only.</h2><p>Ask a friend who uses it for one of their <a href="/questions.html#join">three invites</a>. Or see it for yourself first.</p><a class="btn primary go" href="/demo/">Take a test drive</a></div>
@@ -479,9 +479,9 @@ def subject_page(sid):
     <p class="muted">Not studying some of these topics? Schools choose different options in some subjects. In Road to 9 you switch those topics off and they leave your plan.</p>
   </div>
   <div class="sec"><h2>{e(s["name"])} in Road to 9</h2>
-    <p class="muted">The same topics, with every spec point coloured by how well you know it, and each topic showing what's next: revise it, or a short refresher on a set day. For any topic you can copy a ready-made prompt that turns the AI you use into a tutor, a quiz or an examiner for this course.</p>
-    {shot('subjects/' + sid, *SUBJ_PICS[sid], f'{s["name"]} in Road to 9: two of its sections, each spec point coloured from very weak to very strong')}
-    <p class="small muted">Two of the sections, with made-up ratings from the test drive.</p>
+    <p class="muted">The same topics on one page. Tap one to see how your past ratings went, when it comes back, your to-dos, your journal and every spec point coloured by how well you know it. For any topic you can copy a ready-made prompt that turns the AI you use into a tutor, a quiz or an examiner for this course.</p>
+    {shot('subjects/' + sid, *SUBJ_PICS[sid], f'{s["name"]} in Road to 9: the list of topics with their colours, and one topic open with its past ratings, to-do, journal and spec points')}
+    <p class="small muted">With made-up ratings from the test drive.</p>
   </div>
   <div class="cta"><h2>Let Road to 9 plan it for you</h2><p>Rate the spec points once, and every day you get a short list of sessions for {e(s["name"])} and your other subjects, weakest first, with refreshers before you forget.</p>
     <div class="btns"><a class="btn primary" href="/demo/">Take a test drive</a><a class="btn" href="/how.html">How it works</a></div></div>

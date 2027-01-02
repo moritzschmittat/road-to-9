@@ -25,7 +25,6 @@ const SUBJS='bio chem cs englang englit fm fre geog ger grk hist lat maths pe ph
     await p.waitForTimeout(150); await p.evaluate(()=>{ const t=document.querySelector('#view [data-todo]'); if(t){ t.value='Redo Q4 on haemoglobin'; t.dispatchEvent(new Event('input',{bubbles:true})); } const n=document.getElementById('note'); if(n){ n.value='Drew the circulatory system from memory, then 5 exam questions (17/20). Mixed up plasma and platelets once.'; n.dispatchEvent(new Event('input',{bubbles:true})); } });
     jobs.push(await shotEl(p,'rate',mode,'#view .session',16,{})); await ctx.close(); }
   if (want('week')){ const {ctx,p}=await page(mode,980,1000,'#calendar'); jobs.push(await shotEl(p,'week',mode,'#view section.panel:has(.wk-day)',16)); await ctx.close(); }
-  if (want('topics')){ const {ctx,p}=await page(mode,1300,1000,'#study-bio'); await p.click('#openall'); await p.waitForTimeout(200); jobs.push(await shotEl(p,'topics',mode,'#view .board',6,{h:800})); await ctx.close(); }
   if (want('stats')){ const {ctx,p}=await page(mode,1000,1000,'#stats'); await p.waitForFunction(()=>/Yes/.test(document.querySelector('#track').textContent)); await p.evaluate(()=>{ document.querySelector('#mpanel').remove(); }); jobs.push(await shotEl(p,'stats',mode,'#track',16,{toSel:'#view .homecol'})); await ctx.close(); }
   if (want('pick')){ const {ctx,p}=await page(mode,1080,1000,'#settings'); await p.evaluate(()=>setShow('subjects')); jobs.push(await shotEl(p,'pick',mode,'#view section.panel:has(.subjpick)',16)); await ctx.close(); }
   if (want('data')){ const {ctx,p}=await page(mode,1080,1000,'#settings'); await p.evaluate(()=>setShow('account')); jobs.push(await shotEl(p,'data',mode,'#backup',16)); await ctx.close(); }
@@ -47,10 +46,6 @@ const SUBJS='bio chem cs englang englit fm fre geog ger grk hist lat maths pe ph
     await p.evaluate(()=>{ const vs=['2','1.5','2.5']; document.querySelectorAll('#view .spanel .pr[data-k]').forEach((r,i)=>{ const b=r.querySelector(`button[data-v="${vs[i%vs.length]}"]`); if(b) b.click(); }); });
     const h = await p.evaluate(()=>{ const sp=document.querySelector('#view .spanel'), rows=sp.querySelectorAll('.rategrid .points > li'); const last=rows[Math.min(1, rows.length-1)]; return Math.round((last.closest('li')||last).getBoundingClientRect().bottom - sp.getBoundingClientRect().top + 4); });
     jobs.push(await shotEl(p,'step-rate',mode,'#view .spanel',10,{h})); await ctx.close(); }
-  if (want('step-refresh')){ const {ctx,p}=await page(mode,430,1200,'#study-bio'); await p.waitForTimeout(400);
-    const idx = await p.evaluate(()=>{ const cs=[...document.querySelectorAll('.bchunk')]; return cs.findIndex(c=>/Variety of living organisms/.test(c.querySelector('.nm').textContent)); });
-    await p.evaluate(i=>document.querySelectorAll('.bchunk')[i].querySelector('[data-topen]').click(), idx); await p.waitForTimeout(200); await p.evaluate(i=>{ const c=document.querySelectorAll('.bchunk')[i]; const h=[...c.querySelectorAll('button,a')].find(x=>/History/.test(x.textContent)); if(h) h.click(); }, idx); await p.waitForTimeout(400);
-    jobs.push(await shotEl(p,'step-refresh',mode,'.bchunk',8,{nth:idx})); await ctx.close(); }
   for (const sid of SUBJS){ if (!want('subjects/'+sid)) continue;
     const {ctx,p}=await page(mode,1080,900,'#study');
     await p.evaluate(sid=>{ const had = S.settings.subjects.includes(sid);
@@ -58,11 +53,12 @@ const SUBJS='bio chem cs englang englit fm fre geog ger grk hist lat maths pe ph
       if (!had){ const sb=SUBJ[sid]; let h=sid.length*977+13; const rnd=()=>{ h=(h*9301+49297)%233280; return h/233280; }; const today=todayStr();
         sb.cards.forEach((c,i)=>{ const done=rnd()<0.5; const base= done ? 1+rnd()*1.1 : 1.8+rnd()*1.2;
           c.p.forEach((_,j)=>{ S.pts[pk(c.id,j)] = Math.min(3, Math.max(1, Math.round((base+(rnd()-0.5)*1.2)*2)/2)); });
-          const r=deriveR(c.p.map((_,j)=>S.pts[pk(c.id,j)])); S.cards[c.id] = done && r<=2 ? {st:'review', lvl:r, n:2, stg:1, due:addDays(today, 1+Math.floor(rnd()*12))} : {st:'new', lvl:r, n:0}; S.rh[c.id]=[{d:addDays(today,-25), v:r}]; }); }
-      window.__npCache = null; location.hash='#study-'+sid; }, sid);
-    await p.waitForTimeout(900); await p.click('#openall'); await p.waitForTimeout(150); await p.evaluate(()=>{ window.scrollTo(0,0); const d=document.querySelector('.demobar'); if (d) d.style.display='none'; });
-    const box = await p.evaluate(()=>{ const h=document.querySelector('#view h1'); const board=document.querySelector('.board'); const cols=[...board.querySelectorAll(':scope > .bstack')]; const br=board.getBoundingClientRect(); const last=cols.filter(c=>c.getBoundingClientRect().right<=br.right+1).pop(); const top=(h||board).getBoundingClientRect().top - 4;
-       return {x:br.left, y:top+scrollY-8, w:last.getBoundingClientRect().right-br.left}; });
-    const clip={x:box.x-8, y:box.y, width:Math.round(box.w+16), height:620}; const png=__dirname+`/s-subjects_${sid}-${mode}.png`; await p.screenshot({path:png, fullPage:true, clip}); sizes['subjects/'+sid]=[clip.width*2, clip.height*2]; jobs.push(png); await ctx.close(); }
+          const r=deriveR(c.p.map((_,j)=>S.pts[pk(c.id,j)])); S.cards[c.id] = done && r<=2 ? {st:'review', lvl:r, n:2, stg:1, due:addDays(today, 1+Math.floor(rnd()*12))} : {st:'new', lvl:r, n:0}; S.rh[c.id]=[{d:addDays(today,-25), v:done ? Math.min(3, r+1) : r}];
+          if (done){ const d1=addDays(today,-16+Math.floor(rnd()*8)), d2=addDays(d1,1+Math.floor(rnd()*3)), at=x=>x+'T17:'+(10+i%50)+':00.000Z'; S.log.push({d:d1, at:at(d1), t:'learn', s:sid, c:[c.id], r:[Math.min(3, r+0.5)], mins:30}, {d:d2, at:at(d2), t:'review', s:sid, c:[c.id], r:[r], mins:5}); if (i%2) S.notes[at(d2)] = 'Explained '+c.n.replace(/ \(\d\/\d\)$/,'')+' out loud without notes. Mostly fine.'; } }); S.log.sort((x,y)=>x.at<y.at?-1:1); }
+      window.__npCache = null; const sc=c=>{ const n=topicNotes(c.id).length, st=topicSteps(c.id).length, tx=c.p.reduce((q,x)=>q+x.t.length,0); return (st>=3&&st<=4?0:5)+(n===1?0:n?4:3)+(c.p.length>=2&&c.p.length<=4?0:3)+tx/300; };
+      const best=[...SUBJ[sid].cards.slice(0,18)].filter(c=>cs(c.id).st!=='off').sort((x,y)=>sc(x)-sc(y))[0]; if (best && !todoLines(best.id).length) setTodo(best.id, ['Try one exam question on this']); location.hash=subjHref(sid, best.id); }, sid);
+    await p.waitForTimeout(900); await p.evaluate(()=>{ window.scrollTo(0,0); const d=document.querySelector('.demobar'); if (d) d.style.display='none'; document.querySelectorAll('.sjpage > .panel, .sjpage > .bks, .bkbox').forEach(e=>e.remove()); });
+    const box = await p.evaluate(()=>{ const h=document.querySelector('.sjhead').getBoundingClientRect(); return {x:h.left, y:h.top+scrollY-12, w:h.width, b:document.querySelector('#sjdet').getBoundingClientRect().bottom+scrollY+14-(h.top+scrollY-12)}; });
+    const clip={x:box.x-8, y:box.y, width:Math.round(box.w+16), height:Math.round(Math.min(900, Math.max(600, box.b)))}; const png=__dirname+`/s-subjects_${sid}-${mode}.png`; await p.screenshot({path:png, fullPage:true, clip}); sizes['subjects/'+sid]=[clip.width*2, clip.height*2]; jobs.push(png); await ctx.close(); }
  }
  fs.writeFileSync(__dirname+'/sizes.json', JSON.stringify(sizes,null,1)); console.log(JSON.stringify(sizes)); await b.close(); })();
