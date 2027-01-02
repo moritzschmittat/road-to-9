@@ -683,11 +683,22 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .obcount{margin-left:auto;align-self:flex-start;white-space:nowrap}.obsubj > div:nth-child(2){min-width:0;flex:1}
 @media (max-width:600px){.obcount .oblong{display:none}}
 .results .sphead{display:flex;justify-content:space-between;align-items:center;gap:var(--s-row);flex-wrap:wrap}.results h2{margin:0}
-.resform{display:grid;gap:var(--s-row);padding:14px;border:2px solid var(--accent);border-radius:var(--btn-r)}
+.resform{display:grid;gap:var(--s-row);padding:16px 18px;background:var(--box);border-radius:var(--r-box)}
+/* results: one grey box per subject. Grade on the left, marks on the right, note and lost topics below */
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.rcol{display:grid;gap:16px}.rbox{background:var(--box);border-radius:var(--r-box);padding:16px 18px;min-width:0}.rbox ul{list-style:none;margin:0;padding:0}
+.rhd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:var(--t-small);color:var(--muted)}.rhd b{color:var(--ink)}:root .rhd h3{display:flex;align-items:center;gap:10px;margin:0;font-family:var(--f-body);font-size:var(--t-text);font-weight:700;color:var(--ink)}:root .rhd h3 a{color:inherit;text-decoration:none}.rhd h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.rrow{display:grid;grid-template-columns:54px minmax(0,1fr) auto 34px;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line);align-items:start;align-content:start}.rbox .rrow:last-child{padding-bottom:0}.resone .rbox .rrow:first-child{border-top:0;padding-top:0}
+.rgr{grid-row:1/3;grid-column:1;display:grid;justify-items:center;gap:4px;font-size:30px;font-weight:700;line-height:1}.rgr.sm{font-size:21px;padding-top:3px}.rgr small{font-size:var(--t-tiny);font-weight:400;color:var(--muted)}
+.rpn{grid-column:2;line-height:1.35;overflow-wrap:anywhere}.rmk,.rpc{grid-column:3;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rmk{line-height:1.35}.rmt{grid-column:2;grid-row:2}.rpc{grid-row:2}.rmt:not(:has(+ .rpc)){grid-column:2/4}.rmt,.rpc{color:var(--muted);font-size:var(--t-small);line-height:1.45}
+.red{all:unset;box-sizing:border-box;position:relative;grid-column:4;grid-row:1/3;width:34px;height:34px;margin-top:3px;display:grid;place-items:center;border-radius:10px;color:var(--muted);cursor:pointer}.red::after{content:"";position:absolute;inset:-5px}.red svg{width:17px;height:17px}.red:hover{background:var(--surface);color:var(--ink)}.red:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.rnt,.rlo{grid-column:2/-1;line-height:1.5;overflow-wrap:anywhere}.rrow .rnt{margin:8px 0 0;white-space:pre-wrap}.rrow .rlo{margin:6px 0 0;font-size:var(--t-small);color:var(--muted)}.rlo b{color:var(--ink)}
+.resone .sphead p{flex:1;min-width:0;margin:0;text-align:left}.resfold button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px}.resfold button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}.resfold button.quiet{outline:none}.resfold svg{color:var(--muted)}.resfold [aria-expanded="true"] svg{transform:rotate(180deg)}.resnone{margin:12px 0 0}.resnone .linkbtn{margin:0;position:relative;text-decoration:underline;text-underline-offset:3px}.resnone .linkbtn::after{content:"";position:absolute;inset:-12px -8px}
+@media (min-width:1001px){.rbox.two ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}.resone .rbox.two .rrow:nth-child(2){border-top:0;padding-top:0}.resone .rbox.two .rrow:nth-last-child(2):nth-child(odd){padding-bottom:0}}
+@media (max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr)}.rcol{display:contents}}.rgrid.one{grid-template-columns:minmax(0,1fr)}
+@media (max-width:640px){.rbox{padding:14px}.rrow{grid-template-columns:46px minmax(0,1fr) auto 26px;gap:2px 10px}.rgr{font-size:26px}.rgr.sm{font-size:19px}.red{width:26px}.resone .sphead p{order:3;flex-basis:100%}.resone .sphead .btn{margin-left:auto}}
 .resgrid{display:grid;grid-template-columns:1fr;gap:var(--s-row) var(--s-row);align-items:end}@media (min-width:640px){.resgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .resgrid label,.resgrid>div{display:grid;gap:4px;min-width:0}.resgrid select,.resgrid input{width:100%;box-sizing:border-box}.resform .seg{border-radius:var(--btn-r)}.resform .seg button{flex:1;padding:10px 12px;border-radius:var(--btn-r)}
 .resmarks{display:flex;align-items:center;gap:var(--s-close)}.resmarks input{width:4.6em;flex:none;text-align:center;padding-left:6px;padding-right:6px}.resmarks span{color:var(--muted);font-size:var(--t-small)}.resmarks b{font-variant-numeric:tabular-nums}
-.resh .chip.prac{background:color-mix(in srgb,var(--break) 25%,var(--sunk));color:var(--ink)}
 .tgtchip{font-size:var(--t-small);font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk);margin-left:auto}
 .paph .tgt{margin-left:auto;display:inline-flex;align-items:center;gap:var(--s-close)}.tgtsel{width:auto;min-width:76px;padding:4px 8px}
 .tline{margin:var(--s-close) 0 0}
@@ -708,11 +719,6 @@ body.onboarding #mainnav,body.onboarding #hdrmeta{visibility:hidden}
 .prepl input:checked + span{text-decoration:line-through;color:var(--muted)}
 .gjoin{margin-left:6px;padding:3px 10px;font-size:var(--t-small);white-space:nowrap;flex:none}
 
-.ressub h3{display:flex;align-items:center;gap:var(--s-close);font-size:var(--t-text);margin:var(--s-close) 0 4px;font-family:var(--f-body);font-weight:700;letter-spacing:0}.ressub ul{list-style:none;margin:0;padding:0}
-.resrow{padding:10px 0;border-top:1px solid var(--line)}.resh{display:flex;align-items:center;gap:var(--s-close) var(--s-row);flex-wrap:wrap}
-.resh .chip{font-size:var(--t-small);font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk)}.resh .chip.exam{background:var(--accent);color:var(--accent-ink)}
-.resnum{margin-left:auto;display:flex;gap:var(--s-row);align-items:baseline;font-weight:700;font-variant-numeric:tabular-nums}.resg{padding:2px 8px;border:1px solid var(--line);border-radius:var(--r-s)}
-.resnote{margin:var(--s-close) 0 0;white-space:pre-wrap}.resl{margin:4px 0 0}
 .optbox{display:grid;gap:var(--s-row);margin:var(--s-row) 0;padding:14px 16px;border:2px solid var(--accent);border-radius:var(--btn-r)}.optbox h2{margin:0;font-size:var(--t-head)}.optbox p{margin:0}
 .optg{display:grid;gap:var(--s-close)}.optgh{display:flex;gap:var(--s-row);align-items:baseline;flex-wrap:wrap}.optg .chips{display:flex;flex-wrap:wrap;gap:var(--s-close)}
 .missbox{display:grid;gap:var(--s-close);margin-top:var(--s-row);padding:12px 14px;border:1px dashed var(--line);border-radius:var(--r)}
@@ -1124,7 +1130,6 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root .wk-go{padding:3px 9px;margin-top:var(--s-close)}:root .wk-day.is-today .wk-meta{color:var(--ink)}
 /* small squares and month days: a plain line where nothing is rated or planned yet */
 :root .hc:not(.y):not(.n),:root .hc-k:not(.y):not(.n),:root .cell.lv-x,:root .cellkey.lv-x{border:1.5px solid var(--item)}:root .mday.fut{border:1px solid var(--line)}:root .mtmuted .mth{border:0}
-:root .resg{border:0;background:var(--box)}
 /* Settings and setup: your subjects first, the rest below as buttons */
 .sprows{display:grid;gap:var(--s-close);margin-top:var(--s-row)}.sprow{display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr) auto;gap:var(--s-close) var(--s-edge);align-items:center;padding:9px 16px}
 .sprow[hidden],.spadd[hidden],.spgrp[hidden],.sprow small[hidden],.spask[hidden]{display:none}
@@ -1149,7 +1154,7 @@ body:not(.signedout) .note{border:0;background:var(--box);border-radius:var(--r-
 :root{--t-title:32px;--t-head:20px;--t-text:16px;--t-small:14px;--t-tiny:12px}
 @media (max-width:760px){:root{--t-title:26px}}
 :root h1,:root h2,:root h3{font-weight:700}b,strong{font-weight:700}h1 b,h2 b,h3 b,.brand b,.brand span{font-weight:inherit}
-:root .mtsec h2,:root .obsech h2,:root .ressub h3,:root .mdhead h3,:root .ob h2,:root .mcard h3{font-family:var(--f-body);font-weight:700}
+:root .mtsec h2,:root .obsech h2,:root .mdhead h3,:root .ob h2,:root .mcard h3{font-family:var(--f-body);font-weight:700}
 :root .wk-dd,:root .wk-dn{font-family:var(--f-display);font-weight:700;color:var(--ink);letter-spacing:-.01em}
 :root .wk-sub{font-size:var(--t-text)}:root .chip,:root .tgtchip,:root .mday .mc b{font-family:var(--f-body)}
 :root .pct small{font-family:var(--f-body);font-weight:400}
@@ -1262,14 +1267,14 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 :root :is(.panel,.spanel) > :is(h2,.row,.sphead,.mnav,.mttop):first-child + *{margin-top:0}
 :root .panel > :last-child:not(.pfoot,.tdadd,.mtbar,:only-child){margin-bottom:0}
 :root .panel > p{margin-top:0;margin-bottom:0}
-:root .panel > :is(.gswitch + .eyebrow,.ressub + .ressub,.missbox,.papgrid,.sprog){margin-top:calc(var(--s-sec) - var(--s-row))}:root .panel > .gmembers{margin-bottom:0}:root .panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
+:root .panel > :is(.gswitch + .eyebrow,.missbox,.papgrid,.sprog){margin-top:calc(var(--s-sec) - var(--s-row))}:root .panel > .gmembers{margin-bottom:0}:root .panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
 :root :is(.panel > .pfoot,.spanel > .pfoot,.spanel > .aip > .pfoot,.spanel > .timer > .row,.todayl > .tdadd,.panel > .mtbar){margin-top:calc(var(--s-edge) - var(--s-row))}:root .session > .row:last-child{margin-top:0}
 @media (min-width:1000px){:root .main.side :is(.session > .row:last-child,.todayl > .tdadd){margin-top:auto}}
 :root .session > .todoshow{margin:calc(var(--s-sec) - var(--s-edge)) 0 0}
 :root .homegrid2{margin-top:var(--s-edge)}
 :root .panel > p{margin-top:0!important;margin-bottom:0}
 :root .panel > .wk{margin-top:0}:root .panel > .legend{margin-top:0}:root .panel > .mgrid{margin-bottom:0}
-:root .panel > .sp.all{margin-bottom:0}:root .ressub h3{margin-top:0}:root .panel > .icsrow{margin-bottom:0;margin-top:0}
+:root .panel > .sp.all{margin-bottom:0}:root .panel > .icsrow{margin-bottom:0;margin-top:0}
 :root .panel > .gswitch + .eyebrow{margin-bottom:0}:root .panel.panel > .gswitch + .eyebrow + .ghelp{margin-top:calc(var(--s-close) - var(--s-row))}
 :root .subjpick > .sprows:first-child,:root .subjpick > p:first-child + .sprows{margin-top:0}:root .subjpick .spaddh{margin-top:var(--s-sec)}
 :root .session.session > .nextup.nextup:first-child{margin-bottom:0}
@@ -1451,14 +1456,15 @@ button.tdmark:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sjcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--s-edge)}.sjcard{display:grid;gap:14px;align-content:start;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}@media (hover:hover){.sjcard:hover{border-color:var(--item)}}
 .sjct{display:flex;align-items:center;gap:2px}.sjct > div{flex:1;min-width:0}.sjct h2{margin:0;font-size:var(--t-head);line-height:1.25}.sjct .pct{font-size:var(--t-title)}.sjcard .stack{margin:0}.sjcard dl{display:grid;gap:7px;margin:0;font-size:var(--t-small);line-height:1.5}.sjcard dl > div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}.sjcard dt{color:var(--muted)}.sjcard dd{margin:0}
 .sjtodo{list-style:none;margin:0;padding:0}.sjtodo li{display:flex;justify-content:space-between;align-items:center;gap:6px 20px;border-top:1px solid var(--line)}.sjtodo li:first-child{border-top:0}.sjtodo label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;flex:1;min-width:0;line-height:1.45;overflow-wrap:anywhere}.sjtodo input{width:18px;height:18px;margin:2px 0 0;flex:none}.sjtodo .done span{text-decoration:line-through;color:var(--muted)}.sjtodo a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-small);text-align:right}.sjtodo a svg{flex:none}.panel > .sjtodo{margin:-10px 0!important}
-.sjpage{display:grid;grid-template-columns:minmax(0,1fr)}.sjbar{display:flex;flex-wrap:wrap;gap:4px;width:auto;padding:8px;margin:0 0 28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}.sjbar a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--btn-r);font-size:var(--t-small);font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}.sjbar a svg{display:block!important;flex:none}.sjbar a[aria-current="page"]{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent)}@media (hover:hover){.sjbar a:not([aria-current]):hover{background:var(--box);color:var(--ink)}}
+.sjpage{display:grid;grid-template-columns:minmax(0,1fr)}@media (hover:hover){}
 .sjhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px var(--s-sec)}.sjname{display:flex;align-items:center;gap:6px;min-width:0}.sjname h1{margin:0;font-size:var(--t-title);line-height:1.2;text-align:left}.sjname p{margin:3px 0 0}.sjname .itile{width:46px;height:46px}.sjpage .tline{margin:12px 0 0}.sjpage .optbox{margin:16px 0 0}.sjfil{width:fit-content}.sjfil button{white-space:nowrap;padding:7px 14px}
 .sjmd{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:var(--s-edge);align-items:start;margin-top:14px}.sjlist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}.sjlist h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:12px 16px;background:var(--zone);font-size:var(--t-text);line-height:1.35}.sjlist h2 .pct{font-size:var(--t-text)}.sjlist a + h2,.sjlist h2 + h2{border-top:1px solid var(--line)}.sjlist h2.fold{display:block;padding:0}.sjlist h2.fold button{all:unset;box-sizing:border-box;width:100%;min-height:46px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:8px 12px;align-items:center;padding:12px 16px}.sjlist h2.fold button:hover{background:var(--box)}.sjlist h2.fold button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}.sjlist h2.fold button.quiet{outline:none}.sjlist h2.fold svg{color:var(--muted)}.sjlist h2.fold [aria-expanded="true"] svg{transform:rotate(180deg)}.sjlist h2.fold .stack{height:8px;margin:0}.sjfrow{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s-edge);margin:18px 0 0}:root #foldall{min-height:44px;margin:0;text-decoration:underline;text-underline-offset:3px}@media (max-width:640px){:root #foldall{margin:2px 0 -10px auto}}#foldall{min-height:44px;font-size:var(--t-small)}@media (max-width:640px){#foldall{margin-left:auto}}
-.sjit{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);text-decoration:none;font-size:var(--t-small);line-height:1.35}:root a.sjit,:root a.sjcard{color:var(--ink)}:root .sjtodo a,:root .sjbar a:not([aria-current]){color:var(--muted)}:root .sjbar a[aria-current]{color:var(--ink)}.sjit .rag{width:14px;height:14px;border-radius:4px;margin:0}.sjit .m{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-tiny);white-space:nowrap}.sjit .bx{width:12px;height:12px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:3px}.sjit.dim b{color:var(--muted);font-weight:400}.sjit[aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}.sjlist > .sjit:last-child{border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}.sjit:focus-visible{outline-offset:-3px}@media (hover:hover){.sjit:not([aria-current]):hover{background:var(--box)}}
+.sjit{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);text-decoration:none;font-size:var(--t-small);line-height:1.35}:root a.sjit,:root a.sjcard{color:var(--ink)}:root .sjtodo a{color:var(--muted)}.sjit .rag{width:14px;height:14px;border-radius:4px;margin:0}.sjit .m{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:var(--t-tiny);white-space:nowrap}.sjit .bx{width:12px;height:12px;box-sizing:border-box;border:1.5px solid currentColor;border-radius:3px}.sjit.dim b{color:var(--muted);font-weight:400}.sjit[aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}.sjlist > .sjit:last-child{border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px)}.sjit:focus-visible{outline-offset:-3px}@media (hover:hover){.sjit:not([aria-current]):hover{background:var(--box)}}
 .sjdet{position:sticky;top:var(--sjtop,16px);max-height:calc(100vh - var(--sjtop,16px) - 16px);overflow:auto;margin:0!important}.sjdh{justify-content:space-between;align-items:center;flex-wrap:nowrap!important}.sjdh > div{min-width:0}.sjdh h2{margin:2px 0 0!important;font-size:22px!important;line-height:1.25}.sjdh .btn{flex:none}
 .sjtl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:18px 0;overflow:hidden}.sjtl li{display:grid;justify-items:center;gap:3px;text-align:center;position:relative;font-size:var(--t-small);line-height:1.3;min-width:0}.sjtl li::before{content:"";position:absolute;top:10px;right:50%;width:100%;height:2px;background:var(--line)}.sjtl li:first-child::before{display:none}.sjtl .rag{width:22px;height:22px;border-radius:7px;margin:0 0 4px;position:relative;z-index:1}.sjtl small{color:var(--muted);font-size:var(--t-tiny)}.sjtl .nx .rag{background:var(--surface);box-shadow:inset 0 0 0 2px var(--item)}
-.sjtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sjbx{background:var(--box);border-radius:var(--r-box);padding:14px 18px 16px;display:grid;gap:10px;align-content:start;min-width:0}.sjbx h3{margin:0;font-size:var(--t-text);font-family:var(--f-body)}.sjbx p{margin:0}.sjbx .sjtodo label{padding:7px 0;font-size:var(--t-small)}.sjbx .sjtodo li:first-child label{padding-top:0}.sjadd{display:flex;gap:8px}.sjadd input{flex:1;min-width:0;font-size:var(--t-small)}.sjn{display:grid;gap:2px;font-size:var(--t-small);line-height:1.5}.sjn p{white-space:pre-wrap;overflow-wrap:anywhere}.sjn small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--t-tiny)}.sjn .rag{width:10px;height:10px;border-radius:3px;margin:0}.sjn + .sjn{border-top:1px solid var(--line);padding-top:10px}.sjback{margin:0 0 12px}
-@media (max-width:1099px){.sjtwo{grid-template-columns:minmax(0,1fr)}.sjmd{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}}@media (max-width:859px){.sjmd{grid-template-columns:minmax(0,1fr)}.sjdet{position:static;max-height:none}.sjbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:22px}.sjbar::-webkit-scrollbar{display:none}}
+.sjtwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.sjbx{background:var(--box);border-radius:var(--r-box);padding:14px 18px 16px;display:grid;gap:10px;align-content:start;min-width:0}.sjbx h3{margin:0;font-size:var(--t-text);font-family:var(--f-body)}.sjbx p{margin:0}.sjbx .sjtodo label{padding:7px 0;font-size:var(--t-small)}.sjbx .sjtodo li:first-child label{padding-top:0}.sjadd{display:flex;gap:8px}.sjadd input{flex:1;min-width:0;font-size:var(--t-small)}.sjn{display:grid;gap:2px;font-size:var(--t-small);line-height:1.5}.sjn p{white-space:pre-wrap;overflow-wrap:anywhere}.sjn small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:var(--t-tiny)}.sjn .rag{width:10px;height:10px;border-radius:3px;margin:0}.sjn + .sjn{border-top:1px solid var(--line);padding-top:10px}.sjback{margin:0 0 12px}.sjsw{position:relative;width:fit-content}:root .sjsw h1{margin:0}.sjsw h1 button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;color:var(--ink)}.sjsw h1 button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:8px}.sjch{flex:none;width:34px;height:34px;box-sizing:border-box;display:grid;place-items:center;border-radius:10px;background:var(--surface);border:1px solid var(--item);color:var(--ink)}.sjsw button:hover .sjch{background:var(--box)}.sjsw [aria-expanded="true"] .sjch svg{transform:rotate(180deg)}
+:root nav.sjmenu{all:unset;position:absolute;z-index:19;left:0;top:calc(100% + 10px);width:340px;box-sizing:border-box;max-height:min(70vh,600px);overflow-y:auto;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-top)}:root nav.sjmenu[hidden]{display:none}:root nav.sjmenu a{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:var(--t-small);font-weight:600;line-height:1.3}:root nav.sjmenu a svg{display:block!important;width:18px;height:18px;color:var(--muted)}.sjmenu small{font-size:var(--t-small);font-weight:400;color:var(--muted)}:root nav.sjmenu a:hover{background:var(--box)}:root nav.sjmenu a[aria-current]{background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)}:root nav.sjmenu a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}@media (max-width:640px){:root nav.sjmenu{left:-62px;width:calc(100vw - 32px)}}
+@media (max-width:1099px){.sjtwo{grid-template-columns:minmax(0,1fr)}.sjmd{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}}@media (max-width:859px){.sjmd{grid-template-columns:minmax(0,1fr)}.sjdet{position:static;max-height:none}}
 @media (max-width:640px){.sjcards{grid-template-columns:minmax(0,1fr)}.sjcards > .sjcard{padding:16px}.sjdh{flex-wrap:wrap!important}.sjdh .btn{width:100%}.sjfil{width:100%;overflow-x:auto;scrollbar-width:none;box-sizing:border-box}.sjfil button{flex:1;padding:8px 9px}.sjtl{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.sjtodo li:has(a){flex-wrap:wrap;padding-bottom:10px}.sjtodo li:has(a) label{flex-basis:100%;padding-bottom:0}.sjtodo a{margin-left:30px;text-align:left}.sjbx{padding:14px}}
 /* ----- the phone: one slim row at the top, the pages at the bottom where the thumb is ----- */
 nav a svg{display:none}
@@ -4434,17 +4440,17 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    Private like the rest of the planner: never shared with groups. Topics ticked as costing marks drop to weak. */
 let resEdit = null, resDraft = null;   // null, 'new' or a result id; the draft survives re-renders while typing
 const resPct = r => r.got != null && r.max ? Math.round(100 * r.got / r.max) : null;
-function resBlank(){
+function resBlank(only){
   const today = todayStr(); const sid = (CURRICULUM[0]||{}).id || '';
   // the paper whose mock date is closest before today is the likely one
-  let best = null; CURRICULUM.forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock && q.mock <= today && (!best || q.mock > best.d)) best = {sid: sb.id, p: q.n, d: q.mock}; }));
-  return {sid: best ? best.sid : sid, p: best ? best.p : '', k: today >= '2027-08-01' ? 'exam' : 'mock', d: today, got: null, max: null, g: '', note: '', lost: []};
+  let best = null; CURRICULUM.filter(sb => !only || sb.id===only).forEach(sb => (S.settings.papers[sb.id]||[]).forEach(q => { if (q.mock && q.mock <= today && (!best || q.mock > best.d)) best = {sid: sb.id, p: q.n, d: q.mock}; }));
+  return {sid: best ? best.sid : only || sid, p: best ? best.p : '', k: today >= '2027-08-01' ? 'exam' : 'mock', d: today, got: null, max: null, g: '', note: '', lost: []};
 }
-function resFormHTML(r){
+function resFormHTML(r, only){
   const sb = SUBJ[r.sid]; const papers = sb ? (S.settings.papers[sb.id]||[]).map(q => q.n) : [];
   return `<div class="resform" id="resform">
     <div class="resgrid">
-      <label><span class="small muted">Subject</span><select id="r_sid">${CURRICULUM.map(x => `<option value="${x.id}" ${x.id===r.sid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>
+      ${only ? `<input type="hidden" id="r_sid" value="${only}">` : `<label><span class="small muted">Subject</span><select id="r_sid">${CURRICULUM.map(x => `<option value="${x.id}" ${x.id===r.sid ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>`}
       <label><span class="small muted">Paper</span><select id="r_p"><option value="" ${!r.p ? 'selected' : ''}>Whole subject</option>${papers.map(n => `<option ${n===r.p ? 'selected' : ''}>${esc(n)}</option>`).join('')}${r.p && !papers.includes(r.p) ? `<option selected>${esc(r.p)}</option>` : ''}</select></label>
       <div><span class="small muted">Type</span><div class="seg" role="group" aria-label="Mock, practice paper or final exam">${[['mock','Mock'],['practice','Practice paper'],['exam','Final exam']].map(([k,l]) => `<button type="button" class="${r.k===k ? 'on' : ''}" aria-pressed="${r.k===k}" data-rk="${k}">${l}</button>`).join('')}</div></div>
       <label><span class="small muted">Date</span><input type="date" id="r_d" value="${esc(r.d)}"></label>
@@ -4456,25 +4462,36 @@ function resFormHTML(r){
     <div class="row"><button class="btn primary" id="r_save">Save result</button><button class="btn ghost" id="r_cancel">Cancel</button>${resEdit && resEdit!=='new' ? '<button class="btn ghost danger" id="r_del">Delete</button>' : ''}</div>
   </div>`;
 }
-function resultsHTML(){
+/* all results (Stats), or those of one subject (its page). One grey box per subject, newest first */
+let resShut = false; try { resShut = !DEMO && localStorage.getItem('r9-res') === 'shut'; } catch(e){}
+function resRow(r){
+  const pc = resPct(r), lost = (r.lost||[]).filter(id => CARD[id]), big = r.g || (pc!=null ? pc + '%' : '–');
+  return `<li class="rrow"><span class="rgr${big.length > 2 ? ' sm' : ''}">${esc(big)}${r.g ? '<small>Grade</small>' : ''}</span><b class="rpn">${esc(r.p || 'Whole subject')}</b>${r.got!=null && r.max ? `<b class="rmk">${r.got}/${r.max}</b>` : ''}<button type="button" class="red" data-redit="${r.id}" aria-label="Edit ${esc(r.p || 'whole subject')}, ${esc(fmtShort(r.d))}" title="Edit">${PENCIL}</button>
+    <span class="rmt">${r.k==='exam' ? 'Exam' : r.k==='practice' ? 'Practice paper' : 'Mock'}, ${esc(fmtShort(r.d))}</span>${r.g && pc!=null ? `<span class="rpc">${pc}%</span>` : ''}${r.note ? `<p class="rnt">${esc(r.note)}</p>` : ''}${lost.length ? `<p class="rlo"><b>Lost marks on</b> ${lost.map(id => esc(CARD[id].n)).join(', ')}</p>` : ''}</li>`;
+}
+function resultsHTML(only){
   if (!CURRICULUM.length) return '';
-  const all = Object.entries(S.res||{}).map(([id, r]) => Object.assign({id}, r)).filter(r => SUBJ[r.sid]);
-  const bySid = CURRICULUM.map(sb => [sb, all.filter(r => r.sid===sb.id).sort((a,b) => a.d < b.d ? 1 : -1)]).filter(x => x[1].length);
-  const row = r => `<li class="resrow"><div class="resh"><span class="chip ${r.k==='exam' ? 'exam' : r.k==='practice' ? 'prac' : ''}">${r.k==='exam' ? 'Exam' : r.k==='practice' ? 'Practice' : 'Mock'}</span><b>${esc(r.p || 'Whole subject')}</b><span class="muted small">${esc(fmtShort(r.d))}</span>
-      <span class="resnum">${r.got!=null && r.max ? `${r.got}/${r.max} <span class="muted">· ${resPct(r)}%</span>` : ''}${r.g ? `<span class="resg">Grade ${esc(r.g)}</span>` : ''}</span>
-      <button class="btn small ghost" data-redit="${r.id}">Edit</button></div>
-    ${r.note ? `<p class="resnote">${esc(r.note)}</p>` : ''}${(r.lost||[]).length ? `<p class="small muted resl">Cost marks: ${r.lost.filter(id => CARD[id]).map(id => esc(CARD[id].n)).join(', ')}</p>` : ''}</li>`;
-  return `<section class="panel results" id="results"><div class="sphead"><h2>Results${tipHTML('What goes here?', '<p>Your marks and grades from mocks, past papers you do at home and the real exams, with a note on how it went. Only you can see them; they are never shared with your groups.</p><p>Tick the topics that cost you marks and they move to weak, so the planner brings them back soon. Your latest grade is compared with your target grade, and the subjects furthest below target get more time.</p>')}</h2>${resEdit ? '' : '<button class="btn small" id="r_new">Add a result</button>'}</div>
-    ${resEdit ? resFormHTML(resDraft) : ''}
-    ${bySid.length ? bySid.map(([sb, list]) => `<div class="ressub"><h3>${icon(sb.id,17)}${esc(sb.name)}${targetOf(sb.id) ? `<span class="chip tgtchip">Target ${esc(targetOf(sb.id))}</span>` : ''}</h3><ul>${list.map(row).join('')}</ul></div>`).join('')
-      : resEdit ? '' : '<p class="small muted" style="margin:0">No results yet. Add your mock marks as they come back, and past papers you mark at home.</p>'}
+  const all = Object.entries(S.res||{}).map(([id, r]) => Object.assign({id}, r)).filter(r => SUBJ[r.sid]), of = sid => all.filter(r => r.sid===sid).sort((a,b) => a.d < b.d ? 1 : -1);
+  const ed = resEdit && resDraft && (!only || resDraft.sid===only), add = ed ? '' : '<button type="button" class="btn small" id="r_new">Add a result</button>';
+  if (only){ const l = of(only), line = targetLine(only), shut = resShut && !ed;
+    if (!l.length && !ed) return `<div class="small muted resnone" id="results" data-only="${only}">No results yet · <button type="button" class="linkbtn" id="r_new">Add a result</button></div>`;
+    return `<section class="panel results resone" id="results" data-only="${only}"><div class="sphead"><h2 class="resfold"><button type="button" id="r_fold" aria-expanded="${!shut}"><span>Results</span><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button></h2>${line ? `<p class="small muted">${line}</p>` : ''}${add}</div>
+    ${ed ? resFormHTML(resDraft, only) : ''}${shut || !l.length ? '' : `<div class="rbox${l.length > 1 ? ' two' : ''}"><ul>${l.map(resRow).join('')}</ul></div>`}</section>`; }
+  const boxes = CURRICULUM.map(sb => [sb, of(sb.id)]).filter(x => x[1].length), cols = [[], []], h = [0, 0];   // two columns on computers: the next box goes where there is more room
+  boxes.forEach(([sb, l], i) => { const k = h[1] < h[0] ? 1 : 0; h[k] += 75 + l.reduce((a, r) => a + 66 + Math.ceil((r.note||'').length / 62)*24 + Math.ceil((r.lost||[]).filter(id => CARD[id]).reduce((n, id) => n + CARD[id].n.length + 2, 0) / 75)*22, 0);
+    cols[k].push(`<section class="rbox" style="order:${i}"><div class="rhd"><h3>${icon(sb.id,18)}<a href="${subjHref(sb.id)}">${esc(sb.name)}</a></h3>${targetOf(sb.id) ? `<span>Target <b>${esc(targetOf(sb.id))}</b></span>` : ''}</div><ul>${l.map(resRow).join('')}</ul></section>`); });
+  return `<section class="panel results" id="results"><div class="sphead"><h2>Results${tipHTML('What goes here?', '<p>Your marks and grades from mocks, past papers you do at home and the real exams, with a note on how it went. Only you can see them; they are never shared with your groups.</p><p>Tick the topics that cost you marks and they move to weak, so the planner brings them back soon. Your latest grade is compared with your target grade, and the subjects furthest below target get more time.</p>')}</h2>${add}</div>
+    ${ed ? resFormHTML(resDraft) : ''}
+    ${boxes.length ? `<div class="rgrid${cols[1].length ? '' : ' one'}">${cols.filter(c => c.length).map(c => `<div class="rcol">${c.join('')}</div>`).join('')}</div>`
+      : ed ? '' : '<p class="small muted" style="margin:0">No results yet. Add your mock marks as they come back, and past papers you mark at home.</p>'}
   </section>`;
 }
 function bindResults(){
-  const box = $('#results'); if (!box) return;
-  const redraw = () => { const y = window.scrollY; box.outerHTML = resultsHTML(); bindResults(); window.scrollTo(0, y); };
-  const open = (id) => { resEdit = id; resDraft = id==='new' ? resBlank() : Object.assign({lost:[]}, clone(S.res[id])); redraw(); const f = $('#resform'); if (f) f.scrollIntoView({block:'nearest'}); };
+  const box = $('#results'); if (!box) return; const only = box.dataset.only || '';
+  const redraw = () => { const y = window.scrollY; box.outerHTML = resultsHTML(only); bindResults(); window.scrollTo(0, y); };
+  const open = (id) => { resEdit = id; resDraft = id==='new' ? resBlank(only) : Object.assign({lost:[]}, clone(S.res[id])); redraw(); const f = $('#resform'); if (f) f.scrollIntoView({block:'nearest'}); };
   const nb = $('#r_new'); if (nb) nb.onclick = () => open('new');
+  const fo = $('#r_fold'); if (fo) fo.onclick = () => { resShut = fo.getAttribute('aria-expanded')==='true'; if (!DEMO) try { localStorage.setItem('r9-res', resShut ? 'shut' : 'open'); } catch(e){} redraw(); const n = $('#r_fold'); if (n) refocus(n); };
   box.querySelectorAll('[data-redit]').forEach(b => b.onclick = () => open(b.dataset.redit));
   const f = $('#resform'); if (!f) return;
   const num = v => v === '' ? null : Math.max(0, Math.round(+v * 10) / 10);
@@ -4987,7 +5004,7 @@ function topicHTML(c, narrow){
 }
 function renderTopics(sid){
   if (!sid || !SUBJ[sid]){ location.hash = '#subjects'; return; }
-  const s = SUBJ[sid], narrow = subjNarrow(), prev = document.querySelector('.sjpage'), same = !!prev && prev.dataset.sid===sid, keepY = window.scrollY, oldDet = $('#sjdet'), detY = oldDet ? oldDet.scrollTop : 0, oldPick = prev ? prev.dataset.pick : '', bar0 = document.querySelector('.sjbar'), barX = bar0 ? bar0.scrollLeft : 0;
+  const s = SUBJ[sid], narrow = subjNarrow(), prev = document.querySelector('.sjpage'), same = !!prev && prev.dataset.sid===sid, keepY = window.scrollY, oldDet = $('#sjdet'), detY = oldDet ? oldDet.scrollTop : 0, oldPick = prev ? prev.dataset.pick : '';
   if (!same){ boardQuick.clear(); subjFil = 'all'; }
   const fits = k => s.cards.filter(SJFIL[k][1]); if (!fits(subjFil).length) subjFil = 'all';
   const list = fits(subjFil), plan = nextPlanned(), hashed = subjPick(), asked = hashed && CARD[hashed].sid===sid ? hashed : '';
@@ -5003,16 +5020,16 @@ function renderTopics(sid){
   const secHTML = g => { const shut = isShut(g), p = pctHTML(progressOf(g.cards));
     return folds ? `<h2 class="fold"><button type="button" data-fold="${esc(key(g))}" aria-expanded="${!shut}"><span>${esc(g.name)}</span>${p}<svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg>${shut ? stackHTML(ptCounts(g.cards)) : ''}</button></h2>${shut ? '' : g.cards.map(item).join('')}` : `<h2><span>${esc(g.name)}</span>${p}</h2>${g.cards.map(item).join('')}`; };
   const fil = Object.keys(SJFIL).map(k => [k, fits(k).length]).filter(([k, n]) => n || k==='all');
-  const bar = `<div class="sjbar" role="navigation" aria-label="Your subjects"><a href="#subjects">All subjects</a>${CURRICULUM.map(x => `<a href="${subjHref(x.id)}" ${x.id===sid ? 'aria-current="page"' : ''}>${icon(x.id, 16)}${esc(x.name)}</a>`).join('')}</div>`;
+  const chev = '<i class="sjch"><svg viewBox="0 0 16 10" width="14" height="9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></i>', name = CURRICULUM.length < 2 ? `<h1>${esc(s.name)}</h1>` : `<div class="sjsw"><h1><button type="button" id="sjbtn" aria-expanded="false" aria-controls="sjmenu"><span>${esc(s.name)}</span>${chev}</button></h1>
+      <nav id="sjmenu" class="sjmenu" aria-label="Your subjects" hidden>${CURRICULUM.map(x => `<a href="${subjHref(x.id)}" ${x.id===sid ? 'aria-current="page"' : ''}>${icon(x.id, 18)}<span>${esc(x.name)}</span><small>${x.cards.some(c => cs(c.id).lvl!=null) ? progressOf(x.cards) + '%' : '–'}<span class="sr"> confident</span></small></a>`).join('')}</nav></div>`;
   const one = narrow && pick, bk = booksHTML(s), bkLine = /^<div class="bkline/.test(bk);   // picked: a line under the name. Still to pick, or changing: the box
-  $('#view').innerHTML = `<div class="sjpage" data-sid="${sid}" data-pick="${pick || ''}">${one ? `<p class="sjback"><a href="${subjHref(sid)}">← ${esc(s.name)}</a></p>${det}` : `${bar}
-    <div class="sjhead"><div class="sjname">${iconTile(s.id, 26)}<div><h1>${esc(s.name)}</h1><p class="small muted">${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec ? ` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>` : ''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p>${bkLine ? bk : ''}</div></div>
+  $('#view').innerHTML = `<div class="sjpage" data-sid="${sid}" data-pick="${pick || ''}">${one ? `<p class="sjback"><a href="${subjHref(sid)}">← ${esc(s.name)}</a></p>${det}` : `<p class="sjback"><a href="#subjects">← All subjects</a></p>
+    <div class="sjhead"><div class="sjname">${iconTile(s.id, 26)}<div>${name}<p class="small muted">${esc(s.board)}${s.note ? ' · ' + esc(s.note) : ''}${s.spec ? ` · <a href="${esc(s.spec)}" target="_blank" rel="noopener">Specification</a>` : ''}${pastOf(s.id) ? ' · ' + ppLink(s.id) : ''}</p>${bkLine ? bk : ''}</div></div>
       <div class="pctpair">${(w => `<div class="pctbox"><div class="eyebrow">Revision done${w.pct==null ? ' <button type="button" class="qtip" data-tip="Rate topics to see this" aria-label="Rate topics to see this">?</button>' : ''}</div>${workHTML(w, 'big')}</div>`)(workOf(s.cards))}<div class="pctbox"><div class="eyebrow">Time spent</div>${spentHTML(spentBy()[s.id] || 0, 'big')}</div><div class="pctbox"><div class="eyebrow">Confidence</div>${pctHTML(progressOf(s.cards), 'big')}</div></div></div>
-    ${targetLine(s.id) ? `<p class="small muted tline">${targetLine(s.id)}</p>` : ''}${bkLine ? '' : bk}
+    ${bkLine ? '' : bk}${resultsHTML(sid)}
     <div class="sjfrow">${fil.length > 1 ? `<div class="seg sjfil" role="group" aria-label="Which topics to show">${fil.map(([k, n]) => `<button type="button" data-sjf="${k}" class="${subjFil===k ? 'on' : ''}" aria-pressed="${subjFil===k}">${SJFIL[k][0]} ${n}</button>`).join('')}</div>` : ''}${folds ? `<button type="button" class="linkbtn" id="foldall">${allShut ? 'Open all' : 'Close all'}</button>` : ''}</div>
     <div class="sjmd"><div class="sjlist">${secs.map(secHTML).join('')}</div>${narrow ? '' : det}</div>`}</div>`;
   const nd = $('#sjdet'); if (nd && oldPick===pick) nd.scrollTop = detY;
-  const nb = document.querySelector('.sjbar'); if (nb){ if (same) nb.scrollLeft = barX; else { const c = nb.querySelector('[aria-current]'); if (c) nb.scrollLeft = Math.max(0, c.offsetLeft - (nb.clientWidth - c.offsetWidth)/2); } }
   window.scrollTo(0, same && oldPick===(pick || '') || (same && !narrow) ? keepY : 0);
   bindTopics(sid, narrow);
 }
@@ -5022,6 +5039,8 @@ function bindTopics(sid, narrow){
   V('.sjit').forEach(a => a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; editPt = null; if (narrow){ subjFrom = location.hash; return; }   // narrow: a page of its own, so Back works
     e.preventDefault(); e.stopPropagation(); history.replaceState({r9:1}, '', a.getAttribute('href')); renderTopics(sid); const n = document.querySelector(`#view .sjit[data-topic="${CSS.escape(a.dataset.topic)}"]`); if (n) refocus(n); });
   V('.sjback a').forEach(a => a.onclick = e => { if (subjFrom===a.getAttribute('href')){ e.preventDefault(); e.stopPropagation(); subjFrom = ''; history.back(); } });
+  const sw = $('#sjbtn'), menu = $('#sjmenu'); if (sw) sw.onclick = () => { menu.hidden = !menu.hidden; sw.setAttribute('aria-expanded', !menu.hidden); if (!menu.hidden && byKey) menu.querySelector('[aria-current]').focus(); };
+  bindResults();
   V('[data-fold]').forEach(b => b.onclick = () => { const k = b.dataset.fold; if (!sjShut.delete(k)) sjShut.add(k); shutSave(); renderTopics(sid); const n = [...V('[data-fold]')].find(x => x.dataset.fold===k); if (n) refocus(n); });
   V('#foldall').forEach(b => b.onclick = () => { const ks = [...V('[data-fold]')].map(x => x.dataset.fold), shut = ks.some(k => !sjShut.has(k)); ks.forEach(k => shut ? sjShut.add(k) : sjShut.delete(k)); shutSave(); renderTopics(sid); const n = $('#foldall'); if (n) refocus(n); });
   V('[data-sjf]').forEach(b => b.onclick = () => { subjFil = b.dataset.sjf; renderTopics(sid); const n = document.querySelector(`#view [data-sjf="${subjFil}"]`); if (n) refocus(n); });
@@ -5031,6 +5050,11 @@ function bindTopics(sid, narrow){
   V('.cell').forEach(b => b.onclick = () => { editPt = editPt===b.dataset.k ? null : b.dataset.k; renderTopics(sid); const n = document.querySelector(`#view .cell[data-k="${CSS.escape(b.dataset.k)}"]`); if (n) refocus(n); });
   V('.swatches').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => { editPt = null; applyPoint(g.dataset.k, b.dataset.v==='' ? null : +b.dataset.v); }));
 }
+/* the list of subjects under the name: a tap elsewhere or Escape closes it, the arrow keys move in it */
+{ const shut = back => { const m = $('#sjmenu'); if (!m || m.hidden) return false; m.hidden = true; const b = $('#sjbtn'); b.setAttribute('aria-expanded', 'false'); if (back) b.focus({preventScroll:true}); return true; };
+  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('.sjsw') || e.target.closest('#sjmenu a')) shut(); });
+  document.addEventListener('keydown', e => { const m = $('#sjmenu'); if (!m || m.hidden) return; if (e.key==='Escape'){ shut(true); return; } if (!/^Arrow(Up|Down)$/.test(e.key)) return;
+    const a = [...m.querySelectorAll('a')], i = a.indexOf(document.activeElement); e.preventDefault(); a[(i + (e.key==='ArrowDown' ? 1 : i < 0 ? 0 : -1) + a.length) % a.length].focus(); }); }
 { let n = null; window.addEventListener('resize', () => { const r = USER || DEMO ? route() : '', c = subjNarrow(); if (r.startsWith('topics-') && n !== null && c !== n) renderTopics(r.slice(7)); n = c; }); }
 /* week forecast: replay the scheduler on a copy of your progress, assuming learn sessions come out amber and reviews green */
 function forecast(untilDay, from, each){   // each(d): called after every day, while S is the planner as it would be then
@@ -5511,7 +5535,7 @@ async function signOut(){
   if (DEMO){ location.href = '/'; return; }
   if (pendingSync && !confirm('Some changes haven’t reached the online copy yet. Sign out anyway and lose them?')) return;
   signingOut = true; stopTimer(); current = null;   // a session in progress stays online, to pick up after signing in again
-  try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); localStorage.removeItem('r9-shut'); } catch(e){}   // nothing left behind on a shared computer
+  try { localStorage.removeItem(runKey()); localStorage.removeItem(LS); localStorage.removeItem('r9-shut'); localStorage.removeItem('r9-res'); } catch(e){}   // nothing left behind on a shared computer
   if (liveChannel) sb.removeChannel(liveChannel);
   await Promise.race([remindOff(), new Promise(r => setTimeout(r, 3000))]);   // no reminders on a device nobody is signed in on
   await sb.auth.signOut().catch(() => {});
